@@ -1,5 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
-import { defaultLocale, type Locale } from '../i18n';
+import { defaultLocale, hiddenLocales, type Locale } from '../i18n';
 
 export type Kind = 'pages' | 'experiences' | 'areas' | 'guides';
 export type AnyEntry =
@@ -20,7 +20,7 @@ export async function allEntries(): Promise<AnyEntry[]> {
     getCollection('areas', published),
     getCollection('guides', published),
   ]);
-  const entries = lists.flat() as AnyEntry[];
+  const entries = (lists.flat() as AnyEntry[]).filter((e) => !hiddenLocales.includes(e.data.lang));
 
   // Fail the build on duplicate URLs or duplicate lang+key pairs.
   const seenPath = new Map<string, string>();

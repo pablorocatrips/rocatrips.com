@@ -1,0 +1,65 @@
+---
+// Course catalogue on the courses page: one block per course, from the page's
+// `courses` frontmatter. Add a course by adding an entry there.
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import { photo } from '../lib/images';
+import { ui, type Locale } from '../i18n';
+
+interface Course { id: string; title: string; text: string; points: string[]; duration?: string; prices: string[]; image?: string; gallery: string[]; }
+interface Props { courses: Course[]; lang: Locale; heading?: string; }
+const { courses, lang, heading } = Astro.props;
+const t = ui[lang];
+---
+
+<section class="courses" id="courses">
+  <h2>{heading ?? t.courses}</h2>
+  <div class="courses__grid">
+    {courses.map((c) => (
+      <article class:list={['course', { 'course--wide': c.points.length > 0 || c.gallery.length > 0, 'course--photo': c.image }]} id={c.id}>
+        {c.image && (() => { const p = photo(c.image); return <Image src={p.src} alt={p.alt} widths={[400, 640, 900]} sizes="(max-width: 760px) 100vw, 360px" class="course__img" />; })()}
+        <div class="course__body">
+        <h3>{c.title}</h3>
+        {(c.duration || c.prices.length > 0) && (
+          <p class="course__meta">
+            {c.duration && <span><Icon name="clock" size="20px" />{c.duration}</span>}
+            {c.prices.map((p) => <span><Icon name="euro" size="20px" />{p}</span>)}
+          </p>
+        )}
+        <p>{c.text}</p>
+        {c.points.length > 0 && <ul>{c.points.map((p) => <li><Icon name="check-circle" size="20px" /><span>{p}</span></li>)}</ul>}
+        {c.gallery.length > 0 && (
+          <div class="course__gallery">
+            {c.gallery.map((n) => { const p = photo(n); return <Image src={p.src} alt={p.alt} widths={[320, 480, 720]} sizes="(max-width: 760px) 50vw, 240px" />; })}
+          </div>
+        )}
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .courses { margin: 0 0 56px; }
+  .courses h2 { margin-top: 24px; }
+  .courses__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .course { padding: clamp(20px, 3vw, 30px); background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--accent); }
+  .course--wide { grid-column: 1 / -1; }
+  .course--photo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 320px); gap: 28px; align-items: start; }
+  .course--photo .course__img { order: 2; width: 100%; height: auto; display: block; }
+  .course--photo ul { grid-template-columns: 1fr; }
+  .course__gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; margin-top: 18px; }
+  .course__gallery :global(img) { width: 100%; height: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+  .course h3 { margin: 0 0 12px; }
+  .course p { margin: 0; }
+  .course .course__meta { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-bottom: 12px; font-weight: 700; color: var(--ink); }
+  .course__meta span { display: inline-flex; align-items: center; gap: 8px; }
+  .course :global(.icon) { flex: none; color: var(--accent); }
+  .course ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 12px 32px; margin: 18px 0 0; padding: 0; list-style: none; }
+  .course li { display: flex; gap: 10px; align-items: flex-start; line-height: 1.45; }
+  @media (max-width: 760px) {
+    .courses__grid { grid-template-columns: 1fr; }
+    .course--photo { grid-template-columns: 1fr; }
+    .course--photo .course__img { order: 0; max-height: 420px; object-fit: cover; }
+  }
+</style>

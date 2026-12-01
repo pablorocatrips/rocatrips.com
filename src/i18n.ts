@@ -1,6 +1,10 @@
 export const locales = ['en', 'es', 'de', 'fr'] as const;
 export type Locale = (typeof locales)[number];
 export const defaultLocale: Locale = 'en';
+// Languages kept in the content folder but not published yet (no pages, no
+// hreflang, not in the language switcher or sitemap). German is off until a
+// native speaker can review it: remove 'de' here to publish it again.
+export const hiddenLocales: readonly Locale[] = ['de'];
 
 export const localeNames: Record<Locale, string> = {
   en: 'English',
@@ -38,6 +42,7 @@ export const ui = {
     aegmTitle: 'AEGM member',
     aegmText: 'Spanish Mountain Guides Association · Member no.',
     book: 'Book now',
+    courses: 'Our courses',
     requirements: 'Requirements',
     ctaTitle: 'Want to climb in Tenerife?',
     ctaText: 'Climb with Rocatrips. Local guides, all the gear, and the right crag for your level and the day\'s weather.',
@@ -92,6 +97,7 @@ export const ui = {
     aegmTitle: 'Miembro de la AEGM',
     aegmText: 'Asociación Española de Guías de Montaña · Socio nº',
     book: 'Reservar',
+    courses: 'Nuestros cursos',
     requirements: 'Requisitos',
     ctaTitle: '¿Quieres escalar en Tenerife?',
     ctaText: 'Escala con Rocatrips. Guías locales, todo el material y la zona adecuada para tu nivel y el tiempo del día.',
@@ -146,6 +152,7 @@ export const ui = {
     aegmTitle: 'Mitglied der AEGM',
     aegmText: 'Spanischer Bergführerverband · Mitgliedsnr.',
     book: 'Jetzt buchen',
+    courses: 'Unsere Kurse',
     requirements: 'Voraussetzungen',
     ctaTitle: 'Klettern auf Teneriffa?',
     ctaText: 'Klettere mit Rocatrips. Lokale Guides, komplette Ausrüstung und der richtige Fels für dein Niveau und das Wetter des Tages.',
@@ -200,6 +207,7 @@ export const ui = {
     aegmTitle: "Membre de l'AEGM",
     aegmText: 'Association espagnole des guides de montagne · Membre nº',
     book: 'Réserver',
+    courses: 'Nos stages',
     requirements: 'Prérequis',
     ctaTitle: 'Envie de grimper à Tenerife ?',
     ctaText: 'Grimpez avec Rocatrips. Des guides locaux, tout le matériel, et le bon site pour votre niveau et la météo du jour.',
@@ -227,6 +235,48 @@ export const ui = {
     viewPhoto: 'Voir la photo', closePhoto: 'Fermer', prevPhoto: 'Photo précédente', nextPhoto: 'Photo suivante',
   },
 } satisfies Record<Locale, Record<string, string>>;
+
+// What every client must know before booking. Rendered by Considerations.astro
+// and in the Markdown twins of the same pages.
+interface Considerations { heading: string; items: { icon: string; title: string; text: string }[] }
+export const considerations: Record<Locale, Considerations> = {
+  en: {
+    heading: 'Please note',
+    items: [
+      { icon: 'car', title: 'Make your own way there', text: 'You need to reach the meeting point by your own means, such as a hire car or your own car.' },
+      { icon: 'cloud-sunny', title: 'The location may change', text: 'The proposed location may change because of the weather.' },
+      { icon: 'shield-check', title: 'Always follow your guide', text: "It's vital that you follow your guide's instructions throughout the activity." },
+    ],
+  },
+  es: {
+    heading: 'Consideraciones',
+    items: [
+      { icon: 'car', title: 'Llega por tus propios medios', text: 'Es importante que llegues al punto de encuentro por tus propios medios: coche de alquiler, coche propio, etc.' },
+      { icon: 'cloud-sunny', title: 'La ubicación puede cambiar', text: 'La ubicación propuesta puede cambiar debido a posibles cambios meteorológicos.' },
+      { icon: 'shield-check', title: 'Haz caso siempre al guía', text: 'Es de vital importancia seguir las indicaciones del guía durante toda la actividad.' },
+    ],
+  },
+  de: {
+    heading: 'Bitte beachten',
+    items: [
+      { icon: 'car', title: 'Eigene Anreise', text: 'Du musst selbstständig zum Treffpunkt kommen, zum Beispiel mit dem Mietwagen oder dem eigenen Auto.' },
+      { icon: 'cloud-sunny', title: 'Der Ort kann sich ändern', text: 'Der vorgeschlagene Ort kann sich je nach Wetter ändern.' },
+      { icon: 'shield-check', title: 'Folge immer deinem Guide', text: 'Es ist äußerst wichtig, dass du während der gesamten Aktivität die Anweisungen des Guides befolgst.' },
+    ],
+  },
+  fr: {
+    heading: 'À prendre en compte',
+    items: [
+      { icon: 'car', title: 'Venez par vos propres moyens', text: 'Vous devez rejoindre le point de rendez-vous par vos propres moyens : voiture de location, voiture personnelle, etc.' },
+      { icon: 'cloud-sunny', title: 'Le lieu peut changer', text: 'Le lieu proposé peut changer en fonction de la météo.' },
+      { icon: 'shield-check', title: 'Suivez toujours votre guide', text: "Il est primordial de suivre les consignes du guide pendant toute l'activité." },
+    ],
+  },
+};
+
+/** Pages that show the considerations: every experience, plus home, the experiences hub and the booking page. */
+export const showsConsiderations = (collection: string, translationKey: string) =>
+  collection === 'experiences' || ['home', 'experiences', 'book'].includes(translationKey);
 
 export const levelLabels: Record<Locale, Record<string, string>> = {
   en: { beginner: 'Beginner', intermediate: 'Intermediate', advanced: 'Advanced', 'intermediate-advanced': 'Intermediate & advanced', all: 'All levels' },

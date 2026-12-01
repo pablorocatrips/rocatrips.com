@@ -33,7 +33,7 @@ faq:
 
   - group: Cursos de escalada
     q: ¿Qué cursos de escalada puedo hacer en Tenerife?
-    a: Ofrecemos el paso del rocódromo a la roca, escalar de primero en vías equipadas, entrenamiento de caídas y trabajo de cabeza, además de formación en vías largas. Los cursos duran 4 o 6 horas. Consulta nuestra página de cursos de escalada para más detalle.
+    a: Ofrecemos el paso del rocódromo a la roca, escalar de primero en vías equipadas, entrenamiento de caídas, trabajo mental, escalada clásica y autoprotección, y un curso de varios largos de dos días. Los cursos duran de 4 horas a 2 días. Consulta nuestra página de cursos de escalada para más detalle.
   - group: Cursos de escalada
     q: Escalo en rocódromo. ¿Necesito un curso para escalar en roca?
     a: Es muy recomendable. La escalada en roca añade técnicas que no usas en el rocódromo, como leer la roca, revisar el material fijo, pasar la cuerda y descolgarte, o lidiar con la roca suelta. Nuestro curso del rocódromo a la roca lo cubre todo en un día.

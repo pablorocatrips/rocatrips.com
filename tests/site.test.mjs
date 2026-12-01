@@ -137,6 +137,27 @@ test('home page renders its key sections', () => {
   assert.equal(cards, experiences, 'one card per English experience');
 });
 
+test('considerations box shows on home, hub, booking and every experience', () => {
+  const experiences = contentPages.filter((f) => /"@type":"TouristTrip"/.test(read(f))).map(url);
+  assert.ok(experiences.length > 0, 'no experience pages found');
+  for (const p of ['/', '/es/', '/climbing-tenerife/', '/es/escalada-tenerife/', '/book/', '/es/reservar/', ...experiences]) {
+    const html = read(join(DIST, p, 'index.html'));
+    assert.equal((html.match(/id="considerations"/g) ?? []).length, 1, `${p}: considerations box`);
+  }
+  assert.match(read(join(DIST, 'es/reservar/index.md')), /## Consideraciones/, 'Markdown twin');
+});
+
+test('courses page lists every course, with the trad course price and duration', () => {
+  for (const p of ['climbing-tenerife/courses', 'es/escalada-tenerife/cursos', 'fr/escalade-tenerife/stages']) {
+    const html = read(join(DIST, p, 'index.html'));
+    assert.equal((html.match(/<article class="course[ "]/g) ?? []).length, 6, `${p}: six courses`);
+    const trad = html.match(/<article[^>]* id="trad"[\s\S]*?<\/article>/)?.[0] ?? '';
+    assert.match(trad, /€250[\s\S]*€180/, `${p}: trad prices`);
+    assert.match(trad, /6 (hours|horas|Stunden|heures)/, `${p}: trad duration`);
+    assert.match(read(join(DIST, p, 'index.md')), /€250.*€180/, `${p}: Markdown twin`);
+  }
+});
+
 test('production build hides dev-only placeholders', () => {
   for (const f of contentPages) {
     const html = read(f);
@@ -211,11 +232,13 @@ test('area and guide pages highlight Plan your trip in the nav', () => {
   }
 });
 
-test('every page is translated: hreflang links to en, es, de and fr', () => {
+test('every page is translated: hreflang links to en, es and fr (German hidden)', () => {
   const missing = [];
   for (const f of contentPages) {
     const langs = [...read(f).matchAll(/<link rel="alternate" hreflang="(\w\w)"/g)].map(([, l]) => l);
-    for (const l of ['en', 'es', 'de', 'fr']) if (!langs.includes(l)) missing.push(`${url(f)}: no ${l}`);
+    for (const l of ['en', 'es', 'fr']) if (!langs.includes(l)) missing.push(`${url(f)}: no ${l}`);
+    if (langs.includes('de')) missing.push(`${url(f)}: still links to German`);
   }
   assert.deepEqual(missing, [], `Missing translations:\n${missing.join('\n')}`);
+  assert.ok(!existsSync(join(DIST, 'de')), 'no German pages are built while German is hidden');
 });

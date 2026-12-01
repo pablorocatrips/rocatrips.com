@@ -33,7 +33,7 @@ faq:
 
   - group: Kletterkurse
     q: Welche Kletterkurse kann ich auf Teneriffa machen?
-    a: Wir bieten den Übergang von der Halle an den Fels, Vorstieg an Bohrhaken, Sturztraining und Mentaltraining sowie Anleitung für Mehrseillängen an langen Routen. Die Kurse dauern 4 oder 6 Stunden. Details findest du auf unserer Seite zu den Kletterkursen.
+    a: Wir bieten den Übergang von der Halle an den Fels, Vorstieg an Bohrhaken, Sturztraining, Mentaltraining, Tradklettern mit mobilen Sicherungen und einen zweitägigen Mehrseillängenkurs. Die Kurse dauern zwischen 4 Stunden und 2 Tagen. Details findest du auf unserer Seite zu den Kletterkursen.
   - group: Kletterkurse
     q: Ich klettere in der Halle. Brauche ich einen Kurs, um draußen zu klettern?
     a: Dringend empfohlen. Am Fels brauchst du Fähigkeiten, die du in der Halle nicht nutzt, etwa den Fels lesen, fixe Sicherungen prüfen, am Umlenker fädeln und ablassen und mit lockerem Gestein umgehen. Unser Kurs Halle an den Fels deckt all das an einem Tag ab.

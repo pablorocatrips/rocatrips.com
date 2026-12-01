@@ -6,12 +6,13 @@
 /guides/ /plan-your-trip/ 301
 # Language homes without the trailing slash
 /es /es/ 301
-/de /de/ 301
 /fr /fr/ 301
 # Translated guide folders have no hub of their own (same as /guides/)
 /es/guias /es/planifica-tu-viaje/ 301
 /es/guias/ /es/planifica-tu-viaje/ 301
-/de/ratgeber /de/reiseplanung/ 301
-/de/ratgeber/ /de/reiseplanung/ 301
 /fr/guides /fr/preparer-votre-voyage/ 301
 /fr/guides/ /fr/preparer-votre-voyage/ 301
+# German is hidden for now (hiddenLocales in src/i18n.ts): send old German links
+# to the English site. Temporary (302) so it can come back.
+/de / 302
+/de/* / 302
