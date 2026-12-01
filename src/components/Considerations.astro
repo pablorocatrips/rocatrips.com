@@ -1,0 +1,32 @@
+---
+// "Good to know" box: what every client must accept before booking. The wording
+// lives in i18n.ts, so all pages (and their Markdown twins) say the same thing.
+import Icon from './Icon.astro';
+import { considerations, type Locale } from '../i18n';
+
+interface Props { lang: Locale; }
+const { lang } = Astro.props;
+const c = considerations[lang];
+---
+
+<section class="considerations" id="considerations" aria-labelledby="considerations-title">
+  <h2 id="considerations-title">{c.heading}</h2>
+  <ul>
+    {c.items.map(({ icon, title, text }) => (
+      <li>
+        <Icon name={icon} size="24px" />
+        <div><strong>{title}</strong><p>{text}</p></div>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .considerations { margin: 40px 0; padding: clamp(20px, 3vw, 32px); background: #fff4ec; border: 1px solid var(--line); border-left: 4px solid var(--accent); }
+  .considerations h2 { font-size: 18px; margin: 0 0 20px; }
+  .considerations ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 20px 36px; margin: 0; padding: 0; list-style: none; }
+  .considerations li { display: flex; gap: 12px; align-items: flex-start; line-height: 1.45; }
+  .considerations li :global(.icon) { flex: none; color: var(--accent); }
+  .considerations strong { color: var(--ink); }
+  .considerations p { margin: 4px 0 0; font-size: 16px; }
+</style>

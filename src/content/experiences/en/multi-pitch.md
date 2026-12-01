@@ -43,6 +43,8 @@ faq:
 
 Long adventure routes feel different from any other kind of climbing. The rope team, the companionship, the height beneath your feet, the belays halfway up the wall and reaching the top make it an unforgettable experience. Tenerife has plenty of options, both on the coast and inland.
 
+![Climbing a big reddish rock wall, with a pine valley and a winding road far below](../../../assets/photos/multipitch-wall-valley-road.jpg)
+
 **Long routes need experience.** Our lead guide is a Técnico Deportivo Superior en Escalada (TD3) who has climbed long adventure routes from Yosemite to Kyrgyzstan. It's always two climbers per guide at most, so every day is tailored to each climber's needs and level.
 
 ![Climber smiling at a hanging belay on an orange wall above a pine-covered gorge in Tenerife](../../../assets/photos/multipitch-hanging-belay.jpg)
@@ -51,6 +53,8 @@ Long adventure routes feel different from any other kind of climbing. The rope t
 
 From the walls of Arico to the coast at Taganana and Teide National Park, we choose the route for your level, the weather and how busy the wall is. See our [climbing areas](/climbing-areas/) to get to know the island.
 
+![Climber in a helmet coiling the rope on the normal route up La Catedral, in Teide National Park](../../../assets/photos/catedral-normal-route.jpg)
+
 ## How the day works
 
 1. Early start. We meet and drive to the approach.
@@ -58,6 +62,12 @@ From the walls of Arico to the coast at Taganana and Teide National Park, we cho
 3. The climb, with your guide leading or swapping leads if you have the experience.
 4. Descent by abseil or walk-off, then a debrief.
 
+![Climber seconding a pitch on a huge orange wall, seen from the belay, with a green gorge far below](../../../assets/photos/multipitch-orange-wall-second.jpg)
+
 ## Who it's for
 
 Climbers who already enjoy single-pitch sport climbing and want the bigger adventure of a long route, and teams who want a local guide on their first multi-pitch in Tenerife.
+
+![Three smiling climbers in helmets at a belay on a multi-pitch route, with an orange rock canyon behind](../../../assets/photos/multipitch-belay-selfie.jpg)
+
+![A team of three at a belay on a multi-pitch route: one sets off on the next pitch while the other two manage the ropes, with an orange rock canyon behind](../../../assets/photos/multipitch-belay-team.jpg)

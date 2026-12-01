@@ -6,7 +6,7 @@
 // - Relative links become absolute, so citations point to the real page.
 // - HTML comments and tags are stripped.
 import { site } from '../site.config';
-import { levelLabels, ui, type Locale } from '../i18n';
+import { considerations, levelLabels, showsConsiderations, ui, type Locale } from '../i18n';
 import { byKey, type AnyEntry } from './routes';
 
 export const abs = (path: string) => new URL(path, site.url).toString();
@@ -92,6 +92,17 @@ export async function entryToMarkdown(entry: AnyEntry, { level = 1 } = {}): Prom
     out.push(...entry.data.stats.map((st) => `- **${st.value}** ${st.label.toLowerCase()}`), '');
   }
 
+  if (entry.collection === 'experiences' && entry.data.courses.length) {
+    out.push(`${h(2)} ${entry.data.coursesHeading ?? ui[lang].courses}`, '');
+    for (const c of entry.data.courses) {
+      out.push(`${h(3)} ${c.title}`, '');
+      const meta = [c.duration, ...c.prices].filter(ok).join(' · ');
+      if (meta) out.push(`**${meta}**`, '');
+      out.push(c.text, '');
+      if (c.points.length) out.push(...c.points.map((p) => `- ${p}`), '');
+    }
+  }
+
   if (body) out.push(body, '');
 
   if (entry.collection === 'pages') {
@@ -100,6 +111,11 @@ export async function entryToMarkdown(entry: AnyEntry, { level = 1 } = {}): Prom
       if (ok(sec.intro)) out.push(sec.intro, '');
       out.push(...sec.items.map((i) => `- **${i.title}.** ${i.text}${i.href ? ` [More](${abs(i.href)})` : ''}`), '');
     }
+  }
+
+  if (showsConsiderations(entry.collection, d.translationKey)) {
+    const c = considerations[lang];
+    out.push(`${h(2)} ${c.heading}`, '', ...c.items.map((i) => `- **${i.title}.** ${i.text}`), '');
   }
 
   if (entry.collection === 'areas' && entry.data.links.length) {

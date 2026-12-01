@@ -61,6 +61,11 @@ const experiences = defineCollection({
     requirements: z.array(z.string()).default([]), // prerequisites ("Voraussetzungen")
     includes: z.array(z.string()).default([]),
     bring: z.array(z.string()).default([]),
+    // Individual courses offered on the page (see Courses.astro). `prices`: one line per group size.
+    coursesHeading: z.string().optional(), // heading above `courses` (default: "Our courses")
+    courses: z
+      .array(z.object({ id: z.string(), title: z.string(), text: z.string(), points: z.array(z.string()).default([]), duration: z.string().optional(), prices: z.array(z.string()).default([]), image: z.string().optional(), gallery: z.array(z.string()).default([]) }))
+      .default([]),
     areas: z.array(z.string()).default([]), // area translationKeys
     related: z.array(z.string()).default([]), // experience translationKeys
     kinecallUrl: z.url().optional(), // deep link; falls back to site default

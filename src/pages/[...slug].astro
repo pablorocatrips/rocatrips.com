@@ -11,6 +11,8 @@ import Banner from '../components/Banner.astro';
 import Stats from '../components/Stats.astro';
 import Tiles from '../components/Tiles.astro';
 import Reasons from '../components/Reasons.astro';
+import Considerations from '../components/Considerations.astro';
+import Courses from '../components/Courses.astro';
 import Gallery from '../components/Gallery.astro';
 import { Image } from 'astro:assets';
 import Icon from '../components/Icon.astro';
@@ -19,7 +21,7 @@ import { photoFor, photo, areaPhotos, galleryPhotos } from '../lib/images';
 import { allEntries, byKey, listing, bookingUrl, type AnyEntry } from '../lib/routes';
 import { forEntry } from '../lib/schema';
 import { site } from '../site.config';
-import { ui, levelLabels, type Locale } from '../i18n';
+import { ui, levelLabels, showsConsiderations, type Locale } from '../i18n';
 
 export async function getStaticPaths() {
   const entries = await allEntries();
@@ -40,6 +42,7 @@ const schema = forEntry(entry, bookUrl);
 const template = entry.collection === 'pages' ? entry.data.template : entry.collection;
 const showCta = entry.collection !== 'pages' || entry.data.cta;
 const showTrust = entry.collection === 'experiences' || template === 'experiences-hub' || d.translationKey === 'about';
+const showConsiderations = showsConsiderations(entry.collection, d.translationKey);
 // On the experiences hub the cards come first, so the "why us" body doesn't push them down.
 const cardsFirst = template === 'experiences-hub';
 
@@ -128,6 +131,7 @@ const eyebrow = exp ? `${levelLabels[lang][exp.level]} · ${exp.duration}` : are
     {cardsFirst && experiences.length > 0 && <ul class="cards">{experiences.map((e) => <Card entry={e} />)}</ul>}
 
 
+    {exp && exp.courses.length > 0 && <Courses courses={exp.courses} lang={lang} heading={exp.coursesHeading} />}
     <div class:list={['prose', { 'home-intro': isHome }]}><Content /></div>
     {galleryNames.length > 0 && <Gallery names={galleryNames} lang={lang} heading={area || exp ? t.photos : undefined} />}
 
@@ -138,6 +142,7 @@ const eyebrow = exp ? `${levelLabels[lang][exp.level]} · ${exp.duration}` : are
         {exp.bring.length > 0 && <section><h2>{t.bring}</h2><ul>{exp.bring.map((i) => <li><Icon name="bag" size="20px" />{i}</li>)}</ul></section>}
       </div>
     )}
+    {showConsiderations && !isHome && <Considerations lang={lang} />}
     {exp && <p><a class="btn" href={bookUrl} rel="noopener" target="_blank">{t.book}</a></p>}
     {linkedAreas.length > 0 && (<><h2>{t.where}</h2><ul class="cards">{linkedAreas.map((e) => <Card entry={e} />)}</ul></>)}
 
@@ -165,6 +170,7 @@ const eyebrow = exp ? `${levelLabels[lang][exp.level]} · ${exp.duration}` : are
     )}
     {tenerife && <Tiles heading={tenerife.heading} items={tenerife.items} />}
     {whyUs && <Reasons heading={whyUs.heading} items={whyUs.items} link={whyUs.link} photo={photo('pablo-vicens')} badge={{ title: t.aegmTitle, text: `${t.aegmText} ${site.trust.association.memberNumber}`, href: site.trust.association.url, logo: site.trust.association.logo }} />}
+    {isHome && <Considerations lang={lang} />}
     {isHome && areasHub && (
       <Banner photo={photo('teide-roques-sunset')} title={t.bannerTitle} text={t.bannerText} href={areasHub.data.path} label={t.bannerButton} />
     )}

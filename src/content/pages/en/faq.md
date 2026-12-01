@@ -35,7 +35,7 @@ faq:
   # ── Courses & progression ───────────────────────────────────────
   - group: Climbing courses
     q: What climbing courses can I take in Tenerife?
-    a: We offer indoor-to-outdoor transition, learn to lead on bolts, fall training and the mental game, plus multi-pitch instruction on long routes. Courses last 4 or 6 hours. See our climbing courses page for details.
+    a: We offer indoor-to-outdoor transition, learn to lead on bolts, fall training, the mental game, trad climbing and gear placement, and a two-day multi-pitch course. Courses last from 4 hours to 2 days. See our climbing courses page for details.
   - group: Climbing courses
     q: I climb indoors. Do I need a course to climb outside?
     a: It's strongly recommended. Outdoor climbing adds skills you don't use in a gym, such as reading the rock, checking fixed gear, threading and lowering off, and dealing with loose rock. Our indoor-to-outdoor course covers all of this in a day.

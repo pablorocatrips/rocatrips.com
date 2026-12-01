@@ -44,6 +44,8 @@ faq:
 
 Lange Abenteuerrouten fühlen sich anders an als jede andere Disziplin. Die Seilschaft, die Kameradschaft, die Höhe unter den Füßen, die Standplätze mitten in der Wand und der Ausstieg am Gipfel machen das Erlebnis unvergesslich. Auf Teneriffa gibt es zahlreiche Möglichkeiten, an der Küste wie im Inselinneren.
 
+![Klettern an einer großen rötlichen Felswand, tief unten ein Kiefertal und eine kurvige Straße](../../../assets/photos/multipitch-wall-valley-road.jpg)
+
 **Lange Routen erfordern Erfahrung.** Unser leitender Guide ist Técnico Deportivo Superior en Escalada (TD3) und hat lange Abenteuerrouten von Yosemite bis Kirgistan geklettert. Es sind immer höchstens zwei Kletterer pro Guide, so ist jeder Tag auf die Wünsche und das Niveau jedes Teilnehmers zugeschnitten.
 
 ![Kletterer lächelt an einem hängenden Standplatz in einer orangefarbenen Wand über einer Kiefernschlucht auf Teneriffa](../../../assets/photos/multipitch-hanging-belay.jpg)
@@ -52,6 +54,8 @@ Lange Abenteuerrouten fühlen sich anders an als jede andere Disziplin. Die Seil
 
 Von den Wänden in Arico über die Küste bei Taganana bis in den Teide-Nationalpark: Wir wählen die Route nach deinem Niveau, dem Wetter und dem Andrang an der Wand. In unseren [Klettergebieten](/de/klettergebiete/) lernst du die Insel kennen.
 
+![Kletterer mit Helm nimmt auf der Normalroute der Catedral im Teide-Nationalpark das Seil auf](../../../assets/photos/catedral-normal-route.jpg)
+
 ## Wie der Tag abläuft
 
 1. Früher Start. Wir treffen uns und fahren zum Zustieg.
@@ -59,6 +63,12 @@ Von den Wänden in Arico über die Küste bei Taganana bis in den Teide-National
 3. Die Kletterei, mit deinem Guide im Vorstieg oder im Wechsel, wenn du die Erfahrung hast.
 4. Abstieg per Abseilen oder zu Fuß, dann Nachbesprechung.
 
+![Nachstieg an einer großen orangefarbenen Wand einer Mehrseillänge, vom Standplatz aus gesehen, tief unten eine grüne Schlucht](../../../assets/photos/multipitch-orange-wall-second.jpg)
+
 ## Für wen es ist
 
 Kletterer, die Einseillängen im Sportklettern schon genießen und das größere Abenteuer einer langen Route suchen, und Seilschaften, die für ihre erste Mehrseillänge auf Teneriffa einen lokalen Guide wollen.
+
+![Drei lachende Kletternde mit Helm an einem Standplatz einer Mehrseillänge, dahinter ein Canyon aus orangefarbenem Fels](../../../assets/photos/multipitch-belay-selfie.jpg)
+
+![Dreierseilschaft an einem Standplatz einer Mehrseillänge: einer steigt in die nächste Seillänge ein, die anderen beiden bedienen die Seile, dahinter ein Canyon aus orangefarbenem Fels](../../../assets/photos/multipitch-belay-team.jpg)

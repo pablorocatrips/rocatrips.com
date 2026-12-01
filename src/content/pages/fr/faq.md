@@ -33,7 +33,7 @@ faq:
 
   - group: Stages d'escalade
     q: Quels stages d'escalade peut-on faire à Tenerife ?
-    a: Nous proposons le passage de la salle à la falaise, l'escalade en tête sur spits, l'apprentissage de la chute et le travail du mental, ainsi que l'initiation aux grandes voies. Les stages durent 4 ou 6 heures. Voir notre page des stages d'escalade pour les détails.
+    a: Nous proposons le passage de la salle à la falaise, l'escalade en tête sur spits, l'apprentissage de la chute, le travail du mental, le trad et la pose de protections, ainsi qu'un stage grandes voies de deux jours. Les stages durent de 4 heures à 2 jours. Voir notre page des stages d'escalade pour les détails.
   - group: Stages d'escalade
     q: Je grimpe en salle. Ai-je besoin d'un stage pour grimper dehors ?
     a: C'est vivement recommandé. La falaise demande des compétences qu'on n'utilise pas en salle, comme lire le rocher, vérifier le matériel en place, faire la manip de relais et descendre, ou gérer la roche instable. Notre stage de la salle à la falaise couvre tout cela en une journée.
