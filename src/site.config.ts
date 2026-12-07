@@ -8,8 +8,8 @@ export const site = {
   description:
     'Small-group guided rock climbing days, courses and multi-pitch routes in Tenerife, Canary Islands. Gear included, all levels.',
   email: 'hello@rocatrips.com', // TODO
-  phone: '', // TODO: E.164 format, e.g. +34600000000
-  whatsapp: '', // TODO: international format, digits only, e.g. 34600000000. "Ask us anything" links open WhatsApp once set (contact page until then)
+  phone: '+34 697 73 57 34', // international format; spaces are stripped for tel: links
+  whatsapp: '34697735734', // international format, digits only. "Ask us anything" links open WhatsApp once set (contact page until then)
   address: {
     locality: 'Arico', // TODO: confirm base location
     region: 'Santa Cruz de Tenerife',

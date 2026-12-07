@@ -4,6 +4,7 @@ import { defaultLocale, localeNames, mainNav, footerNav, ui, type Locale } from 
 import { byKey, translations, breadcrumbs, listing, type AnyEntry } from '../lib/routes';
 import { organization, breadcrumbList } from '../lib/schema';
 import { mdPath } from '../lib/markdown';
+import { askUsLink } from '../lib/contact';
 import Icon from '../components/Icon.astro';
 import Lightbox from '../components/Lightbox.astro';
 import { ClientRouter, fade } from 'astro:transitions';
@@ -39,6 +40,7 @@ const current = (n: AnyEntry) =>
   d.path === n.data.path ? 'page' : d.path.startsWith(n.data.path) || n.data.translationKey === navSection ? 'true' : undefined;
 const phone = site.phone.replace(/\s/g, '');
 const whatsapp = site.whatsapp.replace(/\D/g, '');
+const ask = await askUsLink(lang);
 
 const jsonLd = [organization(), ...(trail.length > 1 ? [breadcrumbList(trail)] : []), ...schema];
 ---
@@ -240,6 +242,12 @@ const jsonLd = [organization(), ...(trail.length > 1 ? [breadcrumbList(trail)] :
       .site-footer .contact a { display: inline-flex; align-items: center; gap: 8px; }
       .site-footer .legal { border-top: 1px solid #26282c; padding-top: 20px; margin: 0; font-size: 13px; }
 
+      /* Floating WhatsApp button, fixed bottom-right on every page. */
+      .wa-float { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 40; display: inline-flex; align-items: center; gap: 10px; padding: 14px; border-radius: 999px; background: #25d366; color: #fff; text-decoration: none; font: 800 14px/1 var(--font); box-shadow: 0 8px 24px rgb(0 0 0 / 0.22); transition: transform 0.15s, background 0.15s; }
+      .wa-float:hover { background: #1ebe5b; color: #fff; transform: translateY(-2px); }
+      .wa-float span { padding-right: 6px; }
+      @media (max-width: 640px) { .wa-float span { display: none; } }
+
       .todo { background: #fff4cc; color: #1d1d1b; padding: 2px 6px; }
       /* Placeholders are visible in `npm run dev` only, never on the live site. */
       body:not(.dev) .todo { display: none; }
@@ -323,13 +331,18 @@ const jsonLd = [organization(), ...(trail.length > 1 ? [breadcrumbList(trail)] :
         <div>{t.tagline}</div>
         <p class="contact">
           {site.email && <a href={`mailto:${site.email}`}><Icon name="mail" size="18px" />{t.contactEmail}: {site.email}</a>}
-          {phone && <a href={`tel:${phone}`}><Icon name="phone" size="18px" />{site.phone}</a>}
-          {whatsapp && <a href={`https://wa.me/${whatsapp}`} rel="noopener">WhatsApp</a>}
+          {phone && <a href={`tel:${phone}`}><Icon name="phone" size="18px" />{t.callUs}: {site.phone}</a>}
+          {whatsapp && <a href={`https://wa.me/${whatsapp}`} rel="noopener"><Icon name="whatsapp" size="18px" />WhatsApp</a>}
         </p>
         <nav aria-label="Footer">{footer.map((n) => <a href={n.data.path}>{n.data.navLabel ?? n.data.title}</a>)}</nav>
         <p class="legal">© {new Date().getFullYear()} {site.name} · {site.address.locality}, Tenerife</p>
       </div>
     </footer>
+    {ask?.external && (
+      <a class="wa-float" href={ask.href} target="_blank" rel="noopener" aria-label={t.whatsappFloat} transition:persist>
+        <Icon name="whatsapp" size="26px" /><span>WhatsApp</span>
+      </a>
+    )}
     <Lightbox lang={lang} />
     <script>
       // Mobile submenu: tapping "Experiences" slides to its panel instead of
