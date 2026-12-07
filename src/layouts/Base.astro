@@ -339,7 +339,7 @@ const jsonLd = [organization(), ...(trail.length > 1 ? [breadcrumbList(trail)] :
       </div>
     </footer>
     {ask?.external && (
-      <a class="wa-float" href={ask.href} target="_blank" rel="noopener" aria-label={t.whatsappFloat} transition:persist>
+      <a class="wa-float" href={ask.href} target="_blank" rel="noopener" aria-label={t.whatsappFloat} transition:persist={`wa-float-${lang}`}>
         <Icon name="whatsapp" size="26px" /><span>WhatsApp</span>
       </a>
     )}
