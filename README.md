@@ -72,6 +72,6 @@ One-time setup:
 3. The site is live at https://rocatrips.com (custom domain set in `wrangler.jsonc`; https://rocatrips.enriqueaf.workers.dev also works).
 4. **Important:** check Cloudflare's *AI Crawl Control* settings. Cloudflare can block AI crawlers by default, which would undo the `robots.txt` above.
 
-To deploy from your machine instead, run `npm run deploy` (asks you to log in with `npx wrangler login` the first time).
+Deploys only happen from GitHub Actions. There is no local deploy command: to ship a change, push it to `main`.
 
 `public/_headers` and `public/_redirects` hold the header and redirect rules; Workers static assets applies them the same way Pages did.
