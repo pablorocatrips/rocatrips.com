@@ -16,6 +16,14 @@ export const site = {
     country: 'ES',
   },
   geo: { lat: 28.166, lng: -16.48 }, // TODO: approximate Arico, replace with meeting point
+  // Analytics and ads tracking (see docs/analytics.md). Everything goes through
+  // one Google Tag Manager container: GA4 now, Google Ads tags later, with no
+  // site code changes. While gtmId is empty the site ships no tracking code and
+  // no cookie banner. The ID is public. GA4 measurement ID (set inside GTM, not here): G-VKQC0Q5NVG.
+  // The PUBLIC_GTM_ID environment variable takes precedence (handy for test builds).
+  analytics: {
+    gtmId: (import.meta.env.PUBLIC_GTM_ID as string | undefined) || 'GTM-WH4ZK62W',
+  },
   kinecall: {
     // Experiences can override this with their own `kinecallUrl` deep link.
     bookingUrl: 'https://rocatrips-9-dtg.kinecall.com/',

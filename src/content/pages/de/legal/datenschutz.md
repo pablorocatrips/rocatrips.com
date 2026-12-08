@@ -7,7 +7,7 @@ h1: Datenschutzerklärung
 description: Wie Rocatrips personenbezogene Daten erhebt, nutzt und schützt, gemäß der EU-Datenschutz-Grundverordnung (DSGVO).
 navLabel: Datenschutz
 order: 30
-updated: 2026-11-17
+updated: 2026-12-07
 cta: false
 ---
 
@@ -19,7 +19,7 @@ Rocatrips ist verantwortlich für die über diese Website verarbeiteten personen
 
 - **Wenn du uns kontaktierst:** deinen Namen, deine E-Mail-Adresse und die Informationen in deiner Nachricht.
 - **Wenn du buchst:** die Daten, die du unserem Buchungspartner gibst (Name, Kontaktdaten, Teilnehmerzahl und relevante Angaben wie Erfahrungsniveau oder gesundheitliche Hinweise).
-- **Wenn du die Website besuchst:** Wir nutzen eine datenschutzfreundliche, cookiefreie Analyse, die dich nicht persönlich identifiziert.
+- **Wenn du die Website besuchst, und nur wenn du Cookies akzeptierst:** Nutzungsdaten, die Google Analytics erhebt (aufgerufene Seiten, ungefährer Standort, Gerät, die Anzeige oder der Link, über den du kamst, und Klicks auf Buchen, WhatsApp, Telefon oder E-Mail). Details in der [Cookie-Richtlinie](/de/rechtliches/cookies/). Ohne Einwilligung erhält Google nur anonyme, cookiefreie Signale.
 
 ## Wofür wir sie nutzen
 
@@ -27,7 +27,7 @@ Um deine Fragen zu beantworten, deine Buchung abzuwickeln und dich und die Grupp
 
 ## An wen wir sie weitergeben
 
-An unseren Buchungspartner, der Buchungen in unserem Auftrag verarbeitet, und an niemanden sonst, außer wenn das Gesetz es verlangt. Wir verkaufen deine Daten nie.
+An unseren Buchungspartner, der Buchungen in unserem Auftrag verarbeitet, und an Google Ireland Ltd. (Google Analytics und Google Ads), die mit deiner Einwilligung Besuche und Anzeigen in unserem Auftrag misst; Übermittlungen in die USA sind durch das EU-US Data Privacy Framework abgedeckt. An niemanden sonst, außer wenn das Gesetz es verlangt. Wir verkaufen deine Daten nie.
 
 ## Wie lange wir sie speichern
 

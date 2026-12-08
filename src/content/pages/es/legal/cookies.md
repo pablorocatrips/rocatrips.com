@@ -4,15 +4,28 @@ path: /es/legal/cookies/
 translationKey: cookies
 title: Política de cookies | Rocatrips
 h1: Política de cookies
-description: rocatrips.com no usa cookies de seguimiento ni de publicidad. Información sobre la analítica y las páginas de reserva de terceros.
+description: rocatrips.com usa cookies de Google Analytics y Google Ads solo con tu consentimiento. Qué hace cada cookie y cómo cambiar tu elección.
 navLabel: Cookies
 order: 33
-updated: 2026-11-17
+updated: 2026-12-07
 cta: false
 ---
 
-**Esta web no usa cookies** de seguimiento, publicidad ni analítica, así que no hay banner de cookies.
+Solo usamos cookies de medición o de publicidad **si las aceptas** en el aviso de cookies. Si las rechazas, no se guarda nada en tu dispositivo para esos fines. Puedes cambiar tu elección cuando quieras con el enlace **Configurar cookies** al pie de cada página.
 
-Medimos las visitas con una analítica sin cookies y respetuosa con la privacidad, que no identifica a visitantes individuales.
+## Cookies y almacenamiento que usamos
 
-Cuando pulsas **Reservar**, vas a la web de nuestro socio de reservas, que tiene su propia política de cookies y de privacidad.
+| Nombre | Proveedor | Finalidad | Duración |
+|---|---|---|---|
+| `rt-consent` (almacenamiento local) | Rocatrips | Recuerda tu elección sobre cookies | 12 meses |
+| `_ga`, `_ga_*` | Google Analytics | **Analítica** (con consentimiento): cuenta las visitas y nos dice qué páginas son útiles, sin identificarte | 14 meses |
+| `_gcl_au`, `_gcl_aw` | Google Ads | **Publicidad** (con consentimiento): nos dice si una visita o una reserva vino de uno de nuestros anuncios de Google | 90 días |
+| `rt-landing` (almacenamiento de sesión) | Rocatrips | **Publicidad** (con consentimiento): conserva el anuncio o la campaña por la que llegaste hasta que reservas | Hasta que cierras la pestaña |
+
+Sin consentimiento, las etiquetas de Google solo envían señales anónimas y sin cookies (Modo de consentimiento de Google) que no pueden vincularse contigo.
+
+## Terceros
+
+Google Ireland Ltd. trata estos datos por cuenta nuestra. Las transferencias a Estados Unidos están cubiertas por el Marco de Privacidad de Datos UE-EE. UU. Más información: [policies.google.com/technologies/cookies](https://policies.google.com/technologies/cookies).
+
+Cuando pulsas **Reservar**, vas a nuestra web de reservas en kinecall.com, que pide su propio consentimiento de cookies y tiene su propia política de cookies y de privacidad. Cuando nos escribes por WhatsApp, el mensaje incluye una breve referencia a la página desde la que vienes, para saber qué información te ayudó.

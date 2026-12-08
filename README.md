@@ -56,8 +56,12 @@ The build fails on duplicate URLs, or when two pages share a language and transl
 | `/<any-page>/index.md` | Markdown version of each page, advertised with `<link rel="alternate" type="text/markdown">`; its canonical header points to the HTML page |
 
 Anything containing `TODO` is left out of these files automatically, so placeholders never reach an AI. Business facts in `llms.txt` come from `src/site.config.ts`. Fill those in and they appear.
-- Zero client-side JavaScript: all content is in the HTML, which matters for AI crawlers that don't run JS
+- All content is in the HTML (JavaScript only adds page transitions, the menu, accordions and, when enabled, analytics), which matters for AI crawlers that don't run JS
 - Booking links carry UTM tags (`utm_campaign` = the page's translationKey)
+
+## Analytics and conversion tracking
+
+Google Tag Manager (GA4 now, Google Ads later) with Consent Mode v2 and a small cookie banner. Off until you set `analytics.gtmId` in `src/site.config.ts`. It tracks page views, Book clicks (with attribution passed on to Kinecall) and WhatsApp/phone/email clicks. Setup, events, funnels and the Kinecall spec: [docs/analytics.md](docs/analytics.md).
 
 ## Deploying to Cloudflare Workers (free)
 

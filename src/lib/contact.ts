@@ -13,9 +13,17 @@ const greeting: Record<Locale, string> = {
 
 export interface AskLink { href: string; external: boolean; }
 
-export async function askUsLink(lang: Locale): Promise<AskLink | undefined> {
+/**
+ * `ref` (the page's translationKey) is appended to the prefilled message as
+ * "[ref: beginners]", so each WhatsApp chat shows which page it came from. The
+ * tracking script adds "-ads" when the visit came from a Google Ads click.
+ */
+export async function askUsLink(lang: Locale, ref?: string): Promise<AskLink | undefined> {
   const number = site.whatsapp.replace(/\D/g, '');
-  if (number) return { href: `https://wa.me/${number}?text=${encodeURIComponent(greeting[lang])}`, external: true };
+  if (number) {
+    const text = ref ? `${greeting[lang]} [ref: ${ref}]` : greeting[lang];
+    return { href: `https://wa.me/${number}?text=${encodeURIComponent(text)}`, external: true };
+  }
   const contact = await byKey('contact', lang);
   return contact ? { href: contact.data.path, external: false } : undefined;
 }

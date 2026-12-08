@@ -8,15 +8,15 @@ import { photo } from '../lib/images';
 import Icon from './Icon.astro';
 import { askUsLink } from '../lib/contact';
 
-interface Props { lang: Locale; bookUrl: string; }
-const { lang, bookUrl } = Astro.props;
+interface Props { lang: Locale; bookUrl: string; refKey?: string; }
+const { lang, bookUrl, refKey } = Astro.props;
 const t = ui[lang];
 const experiences = await byKey('experiences', lang);
-const ask = await askUsLink(lang);
+const ask = await askUsLink(lang, refKey);
 const pic = photo('anaga-ridges');
 ---
 
-<aside class="cta" aria-label={t.ctaTitle}>
+<aside class="cta" data-cta="cta-band" aria-label={t.ctaTitle}>
   <Image src={pic.src} alt="" widths={[640, 1024, 1600, 2200]} sizes="100vw" class="cta__img" />
   <div class="cta__inner">
     <h2 class="display">{t.ctaTitle}</h2>

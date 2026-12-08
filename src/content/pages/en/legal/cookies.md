@@ -4,15 +4,28 @@ path: /legal/cookies/
 translationKey: cookies
 title: Cookie Policy | Rocatrips
 h1: Cookie policy
-description: rocatrips.com does not use tracking or advertising cookies. Information about analytics and third-party booking pages.
+description: rocatrips.com uses Google Analytics and Google Ads cookies only with your consent. What each cookie does and how to change your choice.
 navLabel: Cookies
 order: 33
-updated: 2026-11-17
+updated: 2026-12-07
 cta: false
 ---
 
-**This website doesn't use cookies** for tracking, advertising or analytics, so there's no cookie banner.
+We only use cookies that measure visits or advertising **if you accept them** in the cookie banner. If you reject them, nothing is stored on your device for those purposes. You can change your choice at any time with the **Cookie settings** link at the bottom of every page.
 
-We measure visits with cookie-free, privacy-friendly analytics that don't identify individual visitors.
+## Cookies and storage we use
 
-When you click **Book now**, you go to our booking partner's website, which has its own cookie and privacy policy.
+| Name | Provider | Purpose | Duration |
+|---|---|---|---|
+| `rt-consent` (local storage) | Rocatrips | Remembers your cookie choice | 12 months |
+| `_ga`, `_ga_*` | Google Analytics | **Analytics** (with consent): counts visits and tells us which pages are useful, without identifying you | 14 months |
+| `_gcl_au`, `_gcl_aw` | Google Ads | **Advertising** (with consent): tells us whether a visit or booking came from one of our Google ads | 90 days |
+| `rt-landing` (session storage) | Rocatrips | **Advertising** (with consent): keeps the ad or campaign you arrived from until you book | Until you close the tab |
+
+Without consent, Google tags send only anonymous, cookieless signals (Google Consent Mode) that can't be linked to you.
+
+## Third parties
+
+Google Ireland Ltd. processes this data on our behalf. Transfers to the United States are covered by the EU-US Data Privacy Framework. More information: [policies.google.com/technologies/cookies](https://policies.google.com/technologies/cookies).
+
+When you click **Book now**, you go to our booking site on kinecall.com, which asks for its own cookie consent and has its own cookie and privacy policy. When you write to us on WhatsApp, the message includes a short reference to the page you came from, so we know which information helped you.
