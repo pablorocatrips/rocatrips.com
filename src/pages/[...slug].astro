@@ -72,7 +72,7 @@ const page = entry.collection === 'pages' ? entry.data : null;
 const section = (id: string) => page?.sections.find((s) => s.id === id);
 const tenerife = section('tenerife');
 const whyUs = section('why-us');
-const ask = isHome ? await askUsLink(lang) : undefined;
+const ask = isHome ? await askUsLink(lang, d.translationKey) : undefined;
 const promoPic = photo('gorge-belayer-blue-sky');
 const galleryNames = d.translationKey === 'gallery' ? galleryPhotos : (areaPhotos[d.translationKey] ?? []);
 
@@ -109,7 +109,7 @@ const eyebrow = exp ? `${levelLabels[lang][exp.level]} · ${exp.duration}` : are
 
 <Base entry={entry} bookUrl={bookUrl} schema={schema}>
   <Hero slot="hero" photo={photoFor(entry)} title={d.h1 ?? d.title} lead={lead} eyebrow={eyebrow} size={isHome ? 'full' : 'page'}>
-    {(isHome || exp) && <a class="btn" href={bookUrl} rel="noopener" target="_blank">{t.book}</a>}
+    {(isHome || exp) && <a class="btn" data-cta="hero" href={bookUrl} rel="noopener" target="_blank">{t.book}</a>}
     {isHome && experiences.length > 0 && <a class="btn btn--light" href="#experiences">{t.ctaButton}</a>}
   </Hero>
   {page && page.stats.length > 0 && <Stats slot="hero" stats={page.stats} />}
@@ -143,7 +143,7 @@ const eyebrow = exp ? `${levelLabels[lang][exp.level]} · ${exp.duration}` : are
       </div>
     )}
     {showConsiderations && !isHome && <Considerations lang={lang} />}
-    {exp && <p><a class="btn" href={bookUrl} rel="noopener" target="_blank">{t.book}</a></p>}
+    {exp && <p><a class="btn" data-cta="experience-body" href={bookUrl} rel="noopener" target="_blank">{t.book}</a></p>}
     {linkedAreas.length > 0 && (<><h2>{t.where}</h2><ul class="cards">{linkedAreas.map((e) => <Card entry={e} />)}</ul></>)}
 
     {area && area.links.length > 0 && (
@@ -159,7 +159,7 @@ const eyebrow = exp ? `${levelLabels[lang][exp.level]} · ${exp.duration}` : are
             <div class="promo__text">
               <h3 class="display">{t.promoTitle}</h3>
               <p>{t.promoText}</p>
-              <a class="btn btn--light" href={ask.href} {...(ask.external ? { target: '_blank', rel: 'noopener' } : {})}>
+              <a class="btn btn--light" data-cta="home-promo" href={ask.href} {...(ask.external ? { target: '_blank', rel: 'noopener' } : {})}>
                 {ask.external && <Icon name="whatsapp" size="18px" />}{t.ctaContact}
               </a>
             </div>
@@ -214,7 +214,7 @@ const eyebrow = exp ? `${levelLabels[lang][exp.level]} · ${exp.duration}` : are
 
     {related.length > 0 && (<><h2>{t.related}</h2><ul class="cards">{related.map((e) => <Card entry={e} />)}</ul></>)}
   </article>
-  {showCta && <Cta slot="after" lang={lang} bookUrl={bookUrl} />}
+  {showCta && <Cta slot="after" lang={lang} bookUrl={bookUrl} refKey={d.translationKey} />}
 </Base>
 
 <style>

@@ -4,15 +4,28 @@ path: /de/rechtliches/cookies/
 translationKey: cookies
 title: Cookie-Richtlinie | Rocatrips
 h1: Cookie-Richtlinie
-description: rocatrips.com verwendet keine Tracking- oder Werbe-Cookies. Informationen zur Analyse und zu Buchungsseiten von Drittanbietern.
+description: rocatrips.com nutzt Cookies von Google Analytics und Google Ads nur mit deiner Einwilligung. Was jedes Cookie tut und wie du deine Wahl änderst.
 navLabel: Cookies
 order: 33
-updated: 2026-11-17
+updated: 2026-12-07
 cta: false
 ---
 
-**Diese Website verwendet keine Cookies** für Tracking, Werbung oder Analyse, deshalb gibt es kein Cookie-Banner.
+Wir nutzen Cookies zur Messung oder Werbung **nur, wenn du sie im Cookie-Hinweis akzeptierst**. Lehnst du sie ab, wird für diese Zwecke nichts auf deinem Gerät gespeichert. Du kannst deine Wahl jederzeit über den Link **Cookie-Einstellungen** unten auf jeder Seite ändern.
 
-Wir messen Besuche mit einer cookiefreien, datenschutzfreundlichen Analyse, die keine einzelnen Besucher identifiziert.
+## Cookies und Speicher, die wir nutzen
 
-Wenn du auf **Jetzt buchen** klickst, gelangst du auf die Website unseres Buchungspartners, die eigene Cookie- und Datenschutzrichtlinien hat.
+| Name | Anbieter | Zweck | Dauer |
+|---|---|---|---|
+| `rt-consent` (Local Storage) | Rocatrips | Speichert deine Cookie-Auswahl | 12 Monate |
+| `_ga`, `_ga_*` | Google Analytics | **Analyse** (mit Einwilligung): zählt Besuche und zeigt uns, welche Seiten hilfreich sind, ohne dich zu identifizieren | 14 Monate |
+| `_gcl_au`, `_gcl_aw` | Google Ads | **Werbung** (mit Einwilligung): zeigt uns, ob ein Besuch oder eine Buchung von einer unserer Google-Anzeigen kam | 90 Tage |
+| `rt-landing` (Session Storage) | Rocatrips | **Werbung** (mit Einwilligung): merkt sich die Anzeige oder Kampagne, über die du kamst, bis du buchst | Bis du den Tab schließt |
+
+Ohne Einwilligung senden Google-Tags nur anonyme, cookiefreie Signale (Google Consent Mode), die nicht mit dir verknüpft werden können.
+
+## Dritte
+
+Google Ireland Ltd. verarbeitet diese Daten in unserem Auftrag. Übermittlungen in die USA sind durch das EU-US Data Privacy Framework abgedeckt. Mehr Informationen: [policies.google.com/technologies/cookies](https://policies.google.com/technologies/cookies).
+
+Wenn du auf **Jetzt buchen** klickst, gelangst du zu unserer Buchungsseite auf kinecall.com, die eine eigene Cookie-Einwilligung einholt und eigene Cookie- und Datenschutzrichtlinien hat. Wenn du uns per WhatsApp schreibst, enthält die Nachricht einen kurzen Hinweis auf die Seite, von der du kommst, damit wir wissen, welche Information dir geholfen hat.

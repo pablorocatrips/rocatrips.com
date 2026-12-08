@@ -1,0 +1,194 @@
+---
+// Google Tag Manager with Consent Mode v2. Rendered in <head> only when
+// site.analytics.gtmId is set. See docs/analytics.md for the GTM/GA4 setup and
+// the dataLayer events this pushes.
+//
+// The script is identical on every page (page facts are read from <html>
+// data attributes), and marked as persistent so Astro's ClientRouter keeps it
+// across page swaps instead of running it again.
+import { site } from '../site.config';
+
+const gtmId = site.analytics.gtmId;
+---
+
+{gtmId && (
+  <script is:inline data-astro-transition-persist="rt-analytics" define:vars={{ gtmId }}>
+    if (!window.rtAnalytics) {
+      var dl = (window.dataLayer = window.dataLayer || []);
+      var gtag = (window.gtag = function () { dl.push(arguments); });
+
+      // 1. Consent Mode v2: everything denied until the visitor chooses.
+      // "Advanced" mode: tags still load and send cookieless pings, which
+      // GA4/Ads use to model conversions of people who reject.
+      gtag('consent', 'default', {
+        ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
+        analytics_storage: 'denied', functionality_storage: 'granted', security_storage: 'granted',
+        wait_for_update: 500,
+      });
+      gtag('set', 'ads_data_redaction', true);
+      gtag('set', 'url_passthrough', true); // keep gclid on links while cookies are denied
+
+      var KEY = 'rt-consent', VERSION = 1, MAX_AGE = 365 * 864e5;
+      var readConsent = function () {
+        try {
+          var c = JSON.parse(localStorage.getItem(KEY) || 'null');
+          if (c && c.v === VERSION && Date.now() - c.ts < MAX_AGE) return c;
+        } catch (e) {}
+        return null;
+      };
+      var applyConsent = function (c) {
+        var a = c.analytics ? 'granted' : 'denied', ad = c.ads ? 'granted' : 'denied';
+        gtag('consent', 'update', { analytics_storage: a, ad_storage: ad, ad_user_data: ad, ad_personalization: ad });
+      };
+      var stored = readConsent();
+      if (stored) applyConsent(stored);
+
+      // 2. Ad-click and campaign parameters of the landing page. Kept in memory
+      // (ClientRouter navigations don't reload the page) and, only with
+      // advertising consent, in sessionStorage. Added to booking links so
+      // Kinecall can attribute the booking to the ad/campaign.
+      var AD_PARAMS = ['gclid', 'gbraid', 'wbraid', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
+      var landing = {};
+      try { landing = JSON.parse(sessionStorage.getItem('rt-landing') || '{}'); } catch (e) {}
+      var qs = new URLSearchParams(location.search);
+      if (AD_PARAMS.some(function (p) { return qs.has(p); })) {
+        landing = {};
+        AD_PARAMS.forEach(function (p) { if (qs.get(p)) landing[p] = qs.get(p); });
+      }
+      var saveLanding = function () {
+        var c = readConsent();
+        try {
+          if (c && c.ads) sessionStorage.setItem('rt-landing', JSON.stringify(landing));
+          else sessionStorage.removeItem('rt-landing');
+        } catch (e) {}
+      };
+      saveLanding();
+
+      var page = function () {
+        var h = document.documentElement;
+        return { page_key: h.dataset.pageKey, page_type: h.dataset.pageType, page_lang: h.lang };
+      };
+      dl.push(page());
+
+      // 3. Page views after ClientRouter navigations (the first one is sent by
+      // the GA4 Google tag itself).
+      var first = true;
+      document.addEventListener('astro:page-load', function () {
+        if (first) { first = false; return; }
+        var p = page();
+        p.event = 'virtual_page_view';
+        p.page_location = location.href;
+        p.page_title = document.title;
+        p.page_referrer = window.rtLastUrl || document.referrer;
+        dl.push(p);
+      });
+      document.addEventListener('astro:before-preparation', function () { window.rtLastUrl = location.href; });
+
+      // 4. Conversion clicks: booking (Kinecall) and contact (WhatsApp, phone, email).
+      var where = function (a) {
+        var tagged = a.closest('[data-cta]');
+        if (tagged) return tagged.dataset.cta;
+        if (a.closest('.site-header')) return 'header';
+        if (a.closest('footer')) return 'footer';
+        if (a.closest('main')) return 'content';
+        return 'other';
+      };
+      // Repeat clicks on the same link element within 2 s (double-clicks) count once.
+      var lastHit = { el: null, at: 0 };
+      var onLinkClick = function (e) {
+        if (e.type === 'auxclick' && e.button !== 1) return; // middle-click = open in new tab
+        var a = e.target.closest && e.target.closest('a[href]');
+        if (!a) return;
+        var host = a.hostname, ev = null, method = null;
+        if (/(^|\.)kinecall\.com$/.test(host)) ev = 'book_click';
+        else if (host === 'wa.me' || /(^|\.)whatsapp\.com$/.test(host)) method = 'whatsapp';
+        else if (a.protocol === 'tel:') method = 'phone';
+        else if (a.protocol === 'mailto:') method = 'email';
+        if (method) ev = 'generate_lead';
+        if (!ev) return;
+
+        if (ev === 'book_click') {
+          // Pass attribution on to Kinecall (the Google tag adds _gl itself).
+          // The static link carries utm_source=rocatrips.com; in a shared GA4
+          // property that would overwrite the visitor's real source (Google,
+          // Ads…), so the page moves to rt_page and the landing campaign, if
+          // any, replaces the site's own UTMs.
+          var u = new URL(a.href), sp = u.searchParams;
+          if (sp.get('utm_source') === 'rocatrips.com') {
+            if (sp.get('utm_campaign')) sp.set('rt_page', sp.get('utm_campaign'));
+            ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function (p) { sp.delete(p); });
+          }
+          Object.keys(landing).forEach(function (p) { sp.set(p, landing[p]); });
+          a.href = u.toString();
+        } else if (method === 'whatsapp') {
+          // "[ref: <page>]" names the page the chat started on (the floating
+          // button persists across pages, so set it at click time), plus
+          // "-ads" for visits from a Google Ads click.
+          var ads = landing.gclid || landing.gbraid || landing.wbraid ? '-ads' : '';
+          var key = document.documentElement.dataset.pageKey || '';
+          a.href = a.href.replace(/%5Bref%3A(?:%20|\+)[^%]*%5D/i, '%5Bref%3A%20' + encodeURIComponent(key + ads) + '%5D');
+        }
+        var p = page();
+        p.event = ev;
+        p.cta_location = where(a);
+        p.link_url = a.href.split('?')[0];
+        if (method) p.contact_method = method;
+        if (a === lastHit.el && e.timeStamp - lastHit.at < 2000) return;
+        lastHit = { el: a, at: e.timeStamp };
+        dl.push(p);
+      };
+      document.addEventListener('click', onLinkClick, true);
+      document.addEventListener('auxclick', onLinkClick, true);
+
+      // 5. Consent banner (markup in ConsentBanner.astro).
+      var banner = function () { return document.querySelector('[data-consent-banner]'); };
+      var syncBanner = function (open) {
+        var b = banner();
+        if (!b) return;
+        var c = readConsent();
+        if (open) {
+          b.querySelector('[name=analytics]').checked = !!(c && c.analytics);
+          b.querySelector('[name=ads]').checked = !!(c && c.ads);
+          b.dataset.prefs = '';
+        } else if (!c) {
+          delete b.dataset.prefs;
+        }
+        b.hidden = !open && !!c;
+      };
+      var choose = function (c) {
+        c.v = VERSION;
+        c.ts = Date.now();
+        try { localStorage.setItem(KEY, JSON.stringify(c)); } catch (e) {}
+        applyConsent(c);
+        saveLanding();
+        dl.push({ event: 'consent_update', consent_analytics: c.analytics, consent_ads: c.ads });
+        var b = banner();
+        if (b) b.hidden = true;
+      };
+      document.addEventListener('click', function (e) {
+        var btn = e.target.closest && e.target.closest('[data-consent]');
+        if (!btn) return;
+        var action = btn.dataset.consent, b = banner();
+        if (action === 'accept') choose({ analytics: true, ads: true });
+        else if (action === 'reject') choose({ analytics: false, ads: false });
+        else if (action === 'save' && b) choose({ analytics: b.querySelector('[name=analytics]').checked, ads: b.querySelector('[name=ads]').checked });
+        else if (action === 'customize' && b) b.dataset.prefs = '';
+        else if (action === 'open') { syncBanner(true); b && b.querySelector('button') && b.querySelector('button').focus(); }
+      });
+      document.addEventListener('astro:page-load', function () { syncBanner(false); });
+      if (document.readyState !== 'loading') syncBanner(false);
+      else document.addEventListener('DOMContentLoaded', function () { syncBanner(false); });
+
+      // 6. Google Tag Manager.
+      (function (w, d, s, l, i) {
+        w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+        var f = d.getElementsByTagName(s)[0], j = d.createElement(s);
+        j.async = true;
+        j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i;
+        f.parentNode.insertBefore(j, f);
+      })(window, document, 'script', 'dataLayer', gtmId);
+
+      window.rtAnalytics = true;
+    }
+  </script>
+)}

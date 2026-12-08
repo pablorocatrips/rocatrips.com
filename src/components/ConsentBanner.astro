@@ -1,0 +1,55 @@
+---
+// Small, non-blocking cookie consent card (bottom-left, clear of the WhatsApp
+// button). Accept and Reject look the same, as the Spanish DPA (AEPD) requires.
+// Behaviour lives in Analytics.astro; this file is markup and styles only.
+// Hidden until that script finds no saved choice, so no-JS visitors and
+// crawlers never see it.
+import { site } from '../site.config';
+import { ui, type Locale } from '../i18n';
+import { byKey } from '../lib/routes';
+
+interface Props { lang: Locale; }
+const { lang } = Astro.props;
+const t = ui[lang];
+const cookies = await byKey('cookies', lang);
+---
+
+{site.analytics.gtmId && (
+  <section class="consent" data-consent-banner hidden aria-label={t.consentSettings} transition:persist={`consent-${lang}`}>
+    <p>{t.consentText} {cookies && <a href={cookies.data.path}>{t.consentMore}</a>}</p>
+    <fieldset class="consent__prefs">
+      <legend class="visually-hidden">{t.consentSettings}</legend>
+      <label><input type="checkbox" checked disabled /> {t.consentNecessary}</label>
+      <label><input type="checkbox" name="analytics" /> {t.consentAnalytics}</label>
+      <label><input type="checkbox" name="ads" /> {t.consentAds}</label>
+    </fieldset>
+    <div class="consent__actions">
+      <button type="button" data-consent="reject">{t.consentReject}</button>
+      <button type="button" data-consent="accept">{t.consentAccept}</button>
+      <button type="button" class="consent__more" data-consent="customize">{t.consentCustomize}</button>
+      <button type="button" class="consent__save" data-consent="save">{t.consentSave}</button>
+    </div>
+  </section>
+)}
+
+<style>
+  .consent { position: fixed; left: max(16px, env(safe-area-inset-left)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 45; width: min(380px, calc(100vw - 32px)); padding: 16px 18px; background: var(--surface); color: var(--fg); border: 1px solid var(--line); border-top: 3px solid var(--accent); box-shadow: 0 12px 32px rgb(0 0 0 / 0.18); font-size: 14px; line-height: 1.5; }
+  .consent[hidden] { display: none; }
+  .consent p { margin: 0 0 12px; }
+  .consent__prefs { display: none; margin: 0 0 12px; padding: 0; border: 0; }
+  .consent[data-prefs] .consent__prefs { display: grid; gap: 6px; }
+  .consent__prefs label { display: flex; gap: 8px; align-items: flex-start; }
+  .consent__prefs input { margin-top: 4px; accent-color: var(--accent); }
+  .consent__actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .consent__actions button { flex: 1 1 0; padding: 10px 14px; background: var(--ink); color: #fff; border: 2px solid var(--ink); cursor: pointer; font: 900 12px/1 var(--font); font-stretch: 125%; letter-spacing: 0.08em; text-transform: uppercase; }
+  .consent__actions button:hover { background: var(--accent); border-color: var(--accent); }
+  .consent__actions .consent__more { flex: 0 0 100%; padding: 4px 0 0; background: none; border: 0; color: var(--muted); font: 600 13px/1.3 var(--font); letter-spacing: 0; text-transform: none; text-decoration: underline; text-underline-offset: 3px; text-align: left; }
+  .consent__actions .consent__more:hover { background: none; color: var(--ink); }
+  .consent__save, .consent[data-prefs] .consent__more { display: none; }
+  .consent[data-prefs] .consent__save { display: block; flex: 0 0 100%; }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  /* Phones: full-width bar, leaving room for the round WhatsApp button. */
+  @media (max-width: 640px) {
+    .consent { left: 8px; right: 84px; bottom: max(8px, env(safe-area-inset-bottom)); width: auto; padding: 12px 14px; font-size: 13px; }
+  }
+</style>

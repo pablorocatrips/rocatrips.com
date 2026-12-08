@@ -242,3 +242,55 @@ test('every page is translated: hreflang links to en, es and fr (German hidden)'
   assert.deepEqual(missing, [], `Missing translations:\n${missing.join('\n')}`);
   assert.ok(!existsSync(join(DIST, 'de')), 'no German pages are built while German is hidden');
 });
+
+// Analytics is off unless the build had a GTM ID (PUBLIC_GTM_ID, or
+// analytics.gtmId in src/site.config.ts). Run these with the same value:
+// `PUBLIC_GTM_ID=GTM-TEST123 npm run build && PUBLIC_GTM_ID=GTM-TEST123 npm test`.
+const gtmId = process.env.PUBLIC_GTM_ID || readFileSync(fileURLToPath(new URL('../src/site.config.ts', import.meta.url)), 'utf8').match(/gtmId:.*\|\| '([^']*)'/)?.[1] || '';
+
+test('analytics: tracking code and banner only when a GTM ID is set', () => {
+  for (const f of contentPages) {
+    const html = read(f);
+    if (!gtmId) {
+      assert.doesNotMatch(html, /googletagmanager\.com|data-consent-banner|data-consent="open"/, `${url(f)}: tracking without a GTM ID`);
+      continue;
+    }
+    const head = html.slice(0, html.indexOf('</head>'));
+    const consent = head.indexOf("gtag('consent', 'default'");
+    assert.ok(consent > 0, `${url(f)}: consent default in <head>`);
+    assert.ok(consent < head.indexOf('googletagmanager.com/gtm.js'), `${url(f)}: consent default before GTM`);
+    assert.ok(head.includes(JSON.stringify(gtmId)), `${url(f)}: container ID`);
+    assert.equal((html.match(/<section[^>]*data-consent-banner/g) ?? []).length, 1, `${url(f)}: one banner`);
+    assert.match(html, /data-consent-banner hidden/, `${url(f)}: banner hidden until the script decides`);
+    assert.match(html, /data-consent="accept"/, `${url(f)}: accept`);
+    assert.match(html, /data-consent="reject"/, `${url(f)}: reject`);
+    assert.match(html, /data-consent="open"/, `${url(f)}: footer cookie settings`);
+  }
+});
+
+test('analytics: pages expose their key and type for events', () => {
+  for (const f of contentPages) {
+    assert.match(read(f), /<html[^>]* data-page-key="[^"]+" data-page-type="[^"]+"/, `${url(f)}: page data attributes`);
+  }
+});
+
+test('analytics: CTA locations come from the documented list', () => {
+  const allowed = new Set(['header', 'hero', 'experience-body', 'cta-band', 'home-promo', 'float', 'footer', 'content']);
+  for (const f of contentPages) {
+    for (const [, name] of read(f).matchAll(/data-cta="([^"]+)"/g)) assert.ok(allowed.has(name), `${url(f)}: unknown data-cta "${name}" (add it to docs/analytics.md and this list)`);
+  }
+});
+
+test('WhatsApp "ask us" links carry the page reference', () => {
+  const html = read(join(DIST, 'climbing-tenerife/beginners/index.html'));
+  const key = html.match(/data-page-key="([^"]+)"/)[1];
+  assert.match(html, new RegExp(`wa\\.me/\\d+\\?text=[^"]*%5Bref%3A%20${key}%5D`), 'ref in prefilled message');
+});
+
+test('cookie policy describes the analytics cookies in every language', () => {
+  for (const p of ['legal/cookies', 'es/legal/cookies', 'fr/legal/cookies']) {
+    const html = read(join(DIST, p, 'index.html'));
+    assert.match(html, /_ga/, `${p}: lists _ga`);
+    assert.match(html, /rt-consent/, `${p}: lists rt-consent`);
+  }
+});

@@ -7,6 +7,8 @@ import { mdPath } from '../lib/markdown';
 import { askUsLink } from '../lib/contact';
 import Icon from '../components/Icon.astro';
 import Lightbox from '../components/Lightbox.astro';
+import Analytics from '../components/Analytics.astro';
+import ConsentBanner from '../components/ConsentBanner.astro';
 import { ClientRouter, fade } from 'astro:transitions';
 
 // Page transition (Astro ClientRouter): a plain opacity crossfade, no movement.
@@ -40,16 +42,19 @@ const current = (n: AnyEntry) =>
   d.path === n.data.path ? 'page' : d.path.startsWith(n.data.path) || n.data.translationKey === navSection ? 'true' : undefined;
 const phone = site.phone.replace(/\s/g, '');
 const whatsapp = site.whatsapp.replace(/\D/g, '');
-const ask = await askUsLink(lang);
+const ask = await askUsLink(lang, d.translationKey);
+// Page facts read by the analytics script (see Analytics.astro).
+const pageType = entry.collection === 'pages' ? (entry.data.template === 'basic' ? 'page' : entry.data.template) : entry.collection;
 
 const jsonLd = [organization(), ...(trail.length > 1 ? [breadcrumbList(trail)] : []), ...schema];
 ---
 
 <!doctype html>
-<html lang={lang} transition:animate={pageAnim}>
+<html lang={lang} data-page-key={d.translationKey} data-page-type={pageType} transition:animate={pageAnim}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <Analytics />
     <ClientRouter />
     <title>{d.title}</title>
     <meta name="description" content={d.description} />
@@ -241,6 +246,8 @@ const jsonLd = [organization(), ...(trail.length > 1 ? [breadcrumbList(trail)] :
       .site-footer .contact { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 16px 0 0; }
       .site-footer .contact a { display: inline-flex; align-items: center; gap: 8px; }
       .site-footer .legal { border-top: 1px solid #26282c; padding-top: 20px; margin: 0; font-size: 13px; }
+      .site-footer .linklike { padding: 0; background: none; border: 0; color: #e6e7ea; font: inherit; cursor: pointer; }
+      .site-footer .linklike:hover { color: #fff; text-decoration: underline; }
 
       /* Floating WhatsApp button, fixed bottom-right on every page. */
       .wa-float { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 40; display: inline-flex; align-items: center; gap: 10px; padding: 14px; border-radius: 999px; background: #25d366; color: #fff; text-decoration: none; font: 800 14px/1 var(--font); box-shadow: 0 8px 24px rgb(0 0 0 / 0.22); transition: transform 0.15s, background 0.15s; }
@@ -332,17 +339,18 @@ const jsonLd = [organization(), ...(trail.length > 1 ? [breadcrumbList(trail)] :
         <p class="contact">
           {site.email && <a href={`mailto:${site.email}`}><Icon name="mail" size="18px" />{t.contactEmail}: {site.email}</a>}
           {phone && <a href={`tel:${phone}`}><Icon name="phone" size="18px" />{t.callUs}: {site.phone}</a>}
-          {whatsapp && <a href={`https://wa.me/${whatsapp}`} rel="noopener"><Icon name="whatsapp" size="18px" />WhatsApp</a>}
+          {whatsapp && <a href={ask?.external ? ask.href : `https://wa.me/${whatsapp}`} rel="noopener"><Icon name="whatsapp" size="18px" />WhatsApp</a>}
         </p>
         <nav aria-label="Footer">{footer.map((n) => <a href={n.data.path}>{n.data.navLabel ?? n.data.title}</a>)}</nav>
-        <p class="legal">© {new Date().getFullYear()} {site.name} · {site.address.locality}, Tenerife</p>
+        <p class="legal">© {new Date().getFullYear()} {site.name} · {site.address.locality}, Tenerife{site.analytics.gtmId && <> · <button type="button" class="linklike" data-consent="open">{t.consentSettings}</button></>}</p>
       </div>
     </footer>
     {ask?.external && (
-      <a class="wa-float" href={ask.href} target="_blank" rel="noopener" aria-label={t.whatsappFloat} transition:persist={`wa-float-${lang}`}>
+      <a class="wa-float" data-cta="float" href={ask.href} target="_blank" rel="noopener" aria-label={t.whatsappFloat} transition:persist={`wa-float-${lang}`}>
         <Icon name="whatsapp" size="26px" /><span>WhatsApp</span>
       </a>
     )}
+    <ConsentBanner lang={lang} />
     <Lightbox lang={lang} />
     <script>
       // Mobile submenu: tapping "Experiences" slides to its panel instead of
