@@ -18,6 +18,7 @@ import Departures from '../components/Departures.astro';
 import LeadForm from '../components/LeadForm.astro';
 import Meanwhile from '../components/Meanwhile.astro';
 import TripsBand from '../components/TripsBand.astro';
+import TripsNote from '../components/TripsNote.astro';
 import { Image } from 'astro:assets';
 import Icon from '../components/Icon.astro';
 import { askUsLink, askTopic } from '../lib/contact';
@@ -72,7 +73,8 @@ const areas = template === 'areas-hub' || isPlanHub ? await listing('areas', lan
 const guides = isPlanHub ? await listing('guides', lang) : [];
 // Tenerife guide pages (the hub, the pages under it, the long-form guides) and climbing areas.
 const planHub = await byKey('plan', lang);
-const isGuidePage = entry.collection === 'guides' || entry.collection === 'areas' || (!!planHub && d.path.startsWith(planHub.data.path));
+const isPlanPage = entry.collection === 'guides' || (!!planHub && d.path.startsWith(planHub.data.path));
+const isGuidePage = isPlanPage || entry.collection === 'areas';
 const planPages =
   template === 'plan-hub'
     ? (await listing('pages', lang)).filter((p) => p.data.path !== d.path && p.data.path.startsWith(d.path))
@@ -278,6 +280,7 @@ const eyebrow = exp ? `${levelLabels[lang][exp.level]} · ${exp.duration}` : tri
     )}
 
     {related.length > 0 && (<><h2>{trip ? t.relatedTrips : t.related}</h2><ul class="cards">{related.map((e) => <Card entry={e} />)}</ul></>)}
+    {isPlanPage && <TripsNote lang={lang} />}
   </article>
   {showCta && <Cta slot="after" lang={lang} bookUrl={bookUrl} refKey={d.translationKey} section={pageSection} topic={askTopic(entry)} />}
 </Base>
