@@ -60,6 +60,9 @@ const headerCta =
 // guides, Plan your trip), never on Tenerife booking pages, legal or contact.
 const planHub = await byKey('plan', lang);
 const noindex = entry.collection === 'pages' && entry.data.noindex;
+// Trips pages hide "Plan your trip": it's about planning a Tenerife visit and
+// would blur the two offers.
+const navShown = section === 'trips' ? nav.filter((n) => n.data.translationKey !== 'plan') : nav;
 const popup =
   !noindex &&
   (section === 'trips' ||
@@ -151,6 +154,8 @@ const jsonLd = [organization(), ...(trail.length > 1 ? [breadcrumbList(trail)] :
       .util a { color: var(--muted); text-decoration: none; }
       .util a:hover { color: var(--ink); }
       .util strong { font-weight: 700; }
+      /* The header keeps the brand orange on every page; only the trips CTA button is green. */
+      .site-header { --accent: #d4521c; --accent-dark: #b2420f; }
       .site-header { position: sticky; top: 0; z-index: 50; background: var(--ink); color: #fff; }
       .site-header .wrap { display: flex; align-items: center; gap: 28px; min-height: 64px; }
       .brand { display: inline-flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font: 900 20px/1 var(--font); font-stretch: 112%; letter-spacing: -0.01em; }
@@ -319,7 +324,7 @@ const jsonLd = [organization(), ...(trail.length > 1 ? [breadcrumbList(trail)] :
         <details class="menu-toggle"><summary>{t.menu}<Icon name="menu" size="22px" class="i-open" /><Icon name="xmark" size="22px" class="i-close" /></summary></details>
         <nav class="menu" aria-label="Main">
           <ul>
-            {nav.map((n) => {
+            {navShown.map((n) => {
               const label = n.data.navLabel ?? n.data.title;
               const sub = subNav[n.data.translationKey];
               if (!sub?.length) return <li><a href={n.data.path} aria-current={current(n)}>{label}</a></li>;
@@ -340,7 +345,7 @@ const jsonLd = [organization(), ...(trail.length > 1 ? [breadcrumbList(trail)] :
               );
             })}
           </ul>
-          <a class="btn" href={headerCta.href} {...(headerCta.external ? { rel: 'noopener', target: '_blank' } : {})}>{headerCta.label}</a>
+          <a class:list={['btn', { 'theme-trips': section === 'trips' }]} href={headerCta.href} {...(headerCta.external ? { rel: 'noopener', target: '_blank' } : {})}>{headerCta.label}</a>
         </nav>
       </div>
     </header>

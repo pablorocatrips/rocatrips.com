@@ -21,9 +21,12 @@ const picks = (await Promise.all(['exp-sport', 'exp-multipitch', 'exp-private'].
 </aside>
 
 <style>
-  .meanwhile { margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--line); }
-  .meanwhile h3 { font-size: clamp(18px, 2vw, 22px); margin: 0 0 8px; }
-  .meanwhile > p { margin: 0 0 8px; max-width: 60ch; color: var(--muted); }
-  .meanwhile .cards { margin: 20px 0 24px; }
-  .meanwhile .btn--ghost { color: var(--ink); }
+  /* A different section, so a different colour: solid Tenerife orange. */
+  .meanwhile { margin-top: 40px; padding: clamp(24px, 4vw, 44px); background: var(--accent); color: #fff; }
+  .meanwhile h3 { font-size: clamp(20px, 2.4vw, 28px); margin: 0 0 10px; color: #fff; }
+  .meanwhile > p { margin: 0 0 8px; max-width: 60ch; }
+  .meanwhile .cards { margin: 24px 0 28px; }
+  .meanwhile :global(.card) { border-color: transparent; }
+  .meanwhile .btn--ghost { color: #fff; border-color: #fff; }
+  .meanwhile .btn--ghost:hover { background: #fff; color: var(--accent-dark); }
 </style>

@@ -335,7 +335,7 @@ test('trip pages: key facts, dates block, schema, and no booking claims without 
   }
   const en = read(join(DIST, 'climbing-trips/taghia/index.html'));
   assert.doesNotMatch(en, />Book now</, 'no "Book now" on an undated trip');
-  assert.match(en, /<a class="btn" href="#get-dates">Get the dates<\/a>/, 'header CTA is "Get the dates"');
+  assert.match(en, /<a class="btn theme-trips" href="#get-dates">Get the dates<\/a>/, 'header CTA is a green "Get the dates"');
 });
 
 test('sign-up forms: email first, then where/when, WhatsApp last; consents unticked; privacy link per language', () => {
@@ -353,6 +353,14 @@ test('sign-up forms: email first, then where/when, WhatsApp last; consents untic
       assert.match(lead, /<form[^>]*data-step="2"[^>]*hidden[\s\S]*?name="trips"[\s\S]*?name="season"/, `${p}: step 2 = trips + season`);
       assert.match(lead, /<form[^>]*data-step="3"[^>]*hidden[\s\S]*?name="phone"[\s\S]*?name="consentWhatsapp"/, `${p}: step 3 = WhatsApp`);
     }
+  }
+});
+
+test('trips pages hide "Plan your trip" from the main nav', () => {
+  for (const p of ['climbing-trips/', 'climbing-trips/taghia/', 'es/viajes-de-escalada/taghia/']) {
+    const links = mainNavLinks(read(join(DIST, p, 'index.html'))).map((l) => l.href);
+    assert.ok(!links.some((h) => /plan|planifica|preparer/.test(h)), `${p}: ${links.join(', ')}`);
+    assert.ok(links.length >= 3, `${p}: nav still has Tenerife, trips and about`);
   }
 });
 
