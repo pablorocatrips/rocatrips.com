@@ -45,9 +45,10 @@ const seasons = [['', t.seasonAny], ['spring', t.seasonSpring], ['summer', t.sea
   data-msg-consent={t.formConsentRequired}
   data-msg-wa={t.formWaRequired}
   data-msg-phone={t.formPhoneInvalid}
+  data-msg-verify={t.formVerifyFailed}
 >
   {/* Step 1: email */}
-  <form action={site.newsletter.endpoint} method="post" novalidate data-step="1">
+  <form action={site.newsletter.endpoint} method="post" novalidate data-step="1" data-astro-reload>
     {heading && (
       <div class="lead__head">
         <h2 class="display">{compact ? t.footerNewsTitle : t.formTitle}</h2>
@@ -71,13 +72,12 @@ const seasons = [['', t.seasonAny], ['spring', t.seasonSpring], ['summer', t.sea
     <p class="lead__privacy">
       {t.privacyNotice}{privacy && <> <a href={privacy.data.path}>{t.privacyLink}</a>.</>}
     </p>
-    <div class="lead__turnstile" data-lead-turnstile></div>
     <p class="lead__error" role="alert" hidden data-lead-error></p>
     <noscript><p class="lead__privacy">{t.noscriptForm}</p></noscript>
   </form>
 
   {/* Step 2: where and when */}
-  <form novalidate data-step="2" hidden tabindex="-1">
+  <form novalidate data-step="2" hidden tabindex="-1" data-astro-reload>
     <p class="lead__ok"><Icon name="check-circle" size="20px" />{t.formStepSent}</p>
     <p class="lead__progress">{t.formStep} 2/3</p>
     <h3 class="display">{t.formWhereWhen}</h3>
@@ -101,7 +101,7 @@ const seasons = [['', t.seasonAny], ['spring', t.seasonSpring], ['summer', t.sea
   </form>
 
   {/* Step 3: WhatsApp (optional, last) */}
-  <form novalidate data-step="3" hidden tabindex="-1">
+  <form novalidate data-step="3" hidden tabindex="-1" data-astro-reload>
     <p class="lead__progress">{t.formStep} 3/3</p>
     <h3 class="display">{t.formWaAsk}</h3>
     <p class="lead__sub">{t.formWaAskText}</p>
@@ -137,32 +137,22 @@ const seasons = [['', t.seasonAny], ['spring', t.seasonSpring], ['summer', t.sea
 <script>
   // One delegated set of listeners for every sign-up form (page, footer, popup),
   // so it survives ClientRouter page swaps without re-binding.
+  import { humanPass, resetBackground, warmUp } from '../lib/human-check';
   type DL = Record<string, unknown>[];
-  const w = window as unknown as { dataLayer?: DL; turnstile?: { render: (el: Element, o: object) => string; reset: (id?: string) => void } };
-  let tsLoading: Promise<void> | null = null;
-  const loadTurnstile = () =>
-    (tsLoading ??= new Promise<void>((resolve, reject) => {
-      const s = document.createElement('script');
-      s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
-      s.async = true;
-      s.onload = () => resolve();
-      s.onerror = () => reject(new Error('turnstile'));
-      document.head.append(s);
-    }));
-  // Load the spam check only when someone starts typing their email.
-  document.addEventListener('focusin', async (e) => {
-    const form = (e.target as Element).closest?.<HTMLFormElement>('[data-lead] form[data-step="1"]');
-    const root = form?.closest<HTMLElement>('[data-lead]');
-    const box = form?.querySelector<HTMLElement>('[data-lead-turnstile]');
-    if (!root?.dataset.turnstile || !box || box.dataset.ready) return;
-    box.dataset.ready = '1';
-    try {
-      await loadTurnstile();
-      box.dataset.widget = w.turnstile!.render(box, { sitekey: root.dataset.turnstile, size: 'flexible', appearance: 'interaction-only', language: document.documentElement.lang });
-    } catch {
-      delete box.dataset.ready;
-    }
+  const w = window as unknown as { dataLayer?: DL };
+
+  // Spam check: start it invisibly as soon as a form gets near the screen (or
+  // someone focuses one), so it's done before they press the button.
+  let io: IntersectionObserver | null = null;
+  document.addEventListener('astro:page-load', () => {
+    io?.disconnect();
+    io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) { io?.disconnect(); warmUp(); }
+    }, { rootMargin: '600px 0px' });
+    document.querySelectorAll('[data-lead]').forEach((el) => io!.observe(el));
   });
+  document.addEventListener('astro:before-swap', resetBackground);
+  document.addEventListener('focusin', (e) => { if ((e.target as Element).closest?.('[data-lead]')) warmUp(); });
 
   const show = (root: HTMLElement, step: string) => {
     root.querySelectorAll<HTMLElement>('form[data-step], [data-lead-done]').forEach((el) => (el.hidden = true));
@@ -204,11 +194,14 @@ const seasons = [['', t.seasonAny], ['spring', t.seasonSpring], ['summer', t.sea
     else finish(root, false);
   });
 
+  // Capture phase + data-astro-reload: Astro's ClientRouter would otherwise post
+  // the form itself and navigate to /api/subscribe.
   document.addEventListener('submit', async (e) => {
     const form = e.target as HTMLFormElement;
     const root = form.closest?.<HTMLElement>('[data-lead]');
     if (!root || !form.dataset.step) return;
     e.preventDefault();
+    e.stopPropagation();
     const err = form.querySelector<HTMLElement>('[data-lead-error]')!;
     const btn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
     const fail = (key: string) => {
@@ -223,7 +216,7 @@ const seasons = [['', t.seasonAny], ['spring', t.seasonSpring], ['summer', t.sea
       const email = String(fd.get('email') ?? '').trim();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return fail('email');
       if (!fd.get('consentEmail')) return fail('consent');
-      body = { email, consentEmail: true, trips: fd.getAll('trips').map(String), website: fd.get('website'), turnstile: fd.get('cf-turnstile-response') ?? '' };
+      body = { email, consentEmail: true, trips: fd.getAll('trips').map(String), website: fd.get('website') };
     } else if (step === '2') {
       body = { step: 'details', email: root.dataset.email, token: root.dataset.token, trips: fd.getAll('trips').map(String), season: String(fd.get('season') ?? '') };
     } else {
@@ -236,6 +229,10 @@ const seasons = [['', t.seasonAny], ['spring', t.seasonSpring], ['summer', t.sea
     btn.disabled = true;
     btn.textContent = btn.dataset.sending ?? '…';
     try {
+      // Step 1 carries the "verified" pass (usually ready already; otherwise the quick-check popup).
+      if (step === '1') {
+        try { body.pass = await humanPass(); } catch { throw new Error('verify'); }
+      }
       const out = await post(root, body);
       if (step === '1') {
         root.dataset.email = String(body.email);
@@ -252,16 +249,14 @@ const seasons = [['', t.seasonAny], ['spring', t.seasonSpring], ['summer', t.sea
         finish(root, true);
       }
     } catch (x) {
-      fail(String((x as Error).message) === 'phone' ? 'phone' : 'error');
-      if (step === '1') {
-        const id = form.querySelector<HTMLElement>('[data-lead-turnstile]')?.dataset.widget;
-        if (id) w.turnstile?.reset(id);
-      }
+      const code = String((x as Error).message);
+      if (code === 'turnstile') { try { sessionStorage.removeItem('rt-human'); } catch {} } // pass rejected: get a fresh one next time
+      fail(code === 'phone' ? 'phone' : code === 'verify' || code === 'turnstile' ? 'verify' : 'error');
     } finally {
       btn.disabled = false;
       btn.textContent = btn.dataset.label ?? '';
     }
-  });
+  }, true);
 </script>
 
 <style>
@@ -288,7 +283,6 @@ const seasons = [['', t.seasonAny], ['spring', t.seasonSpring], ['summer', t.sea
   .lead__error { margin: 0; padding: 10px 12px; background: #fff4ec; color: #b2420f; font-weight: 700; font-size: 15px; }
   .lead__hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
   .lead .btn:disabled { opacity: 0.6; cursor: progress; }
-  .lead__turnstile:empty { display: none; }
   .lead__ok { display: flex; align-items: center; gap: 8px; margin: 0; font-weight: 700; color: var(--accent-dark); }
   .lead__progress { margin: 0; font: 800 11px/1.3 var(--font); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
   .lead__sub { margin: -8px 0 0; color: var(--muted); max-width: 60ch; }

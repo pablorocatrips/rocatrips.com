@@ -421,3 +421,12 @@ test('WhatsApp messages: trip pages ask about that trip, the hub about trips, Te
   assert.match(msg('climbing-trips/'), /your climbing trips/);
   assert.match(msg('climbing-tenerife/beginners/'), /climbing in Tenerife/);
 });
+
+test('spam check: one quick-check popup per page with a form, and the forms bypass the page router', () => {
+  for (const p of ['climbing-trips/taghia/', 'climbing-tenerife/beginners/', 'es/']) {
+    const html = read(join(DIST, p, 'index.html'));
+    assert.equal((html.match(/<dialog[^>]*data-verify/g) ?? []).length, 1, `${p}: one verify dialog`);
+    for (const [form] of html.matchAll(/<form[^>]*data-step="\d"[^>]*>/g)) assert.match(form, /data-astro-reload/, `${p}: ClientRouter must not post the form`);
+    assert.match(html, /data-turnstile="[^"]+"/, `${p}: Turnstile site key on the forms`);
+  }
+});

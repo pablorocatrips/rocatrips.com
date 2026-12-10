@@ -11,6 +11,7 @@ import Analytics from '../components/Analytics.astro';
 import ConsentBanner from '../components/ConsentBanner.astro';
 import LeadForm from '../components/LeadForm.astro';
 import NewsletterPopup from '../components/NewsletterPopup.astro';
+import VerifyDialog from '../components/VerifyDialog.astro';
 import { ClientRouter, fade } from 'astro:transitions';
 
 // Page transition (Astro ClientRouter): a plain opacity crossfade, no movement.
@@ -399,6 +400,7 @@ const jsonLd = [organization(), ...(trail.length > 1 ? [breadcrumbList(trail)] :
       </a>
     )}
     {popup && <NewsletterPopup lang={lang} />}
+    {!noindex && <VerifyDialog lang={lang} />}
     <ConsentBanner lang={lang} />
     <Lightbox lang={lang} />
     <script>

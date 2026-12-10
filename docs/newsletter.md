@@ -47,9 +47,14 @@ A trip only shows "Reserve your spot" once it has a departure with real dates.
 5. **SMTP & API → API keys**: create a key.
 6. Verify the sender domain (rocatrips.com) so emails don't go to spam.
 
-### Cloudflare Turnstile
+### Cloudflare Turnstile (spam check)
 
-Cloudflare dashboard → Turnstile → Add widget for `rocatrips.com` (mode: Managed). You get a **site key** (public) and a **secret key**.
+Widget for `rocatrips.com` (mode: Managed). The **site key** is in `src/site.config.ts`; the **secret key** is a Worker secret (below).
+
+How it works for visitors (`src/lib/human-check.ts`):
+1. When a sign-up form comes near the screen, Turnstile runs invisibly and its token is swapped at `/api/verify` for a signed "verified" pass (2 hours).
+2. The pass is kept in `sessionStorage` (`rt-human`): every sign-up in the session uses it, so submitting is instant and Turnstile isn't loaded again.
+3. Only if Cloudflare wants a click does a small "Quick check" popup open (`VerifyDialog.astro`); the sign-up continues by itself once it's solved.
 
 ### Wire it up
 
@@ -71,11 +76,16 @@ Until these are set, the form answers "something went wrong" (the Worker can't r
 
 ### Local testing
 
+The real Turnstile key refuses `localhost`, so build with Cloudflare's test keys:
+
 ```sh
-npm run build
-echo 'DRY_RUN=1' > .dev.vars     # accept sign-ups without calling Brevo
-npx wrangler dev                 # http://localhost:8787
+PUBLIC_TURNSTILE_SITE_KEY=1x00000000000000000000AA npm run build   # always passes, invisible
+# or 3x00000000000000000000FF to force the "Quick check" popup
+printf 'DRY_RUN=1\nTURNSTILE_SECRET=1x0000000000000000000000000000000AA\n' > .dev.vars
+npx wrangler dev                                                    # http://localhost:8787
 ```
+
+`DRY_RUN=1` accepts sign-ups without calling Brevo.
 
 MCP: `npx @modelcontextprotocol/inspector` → Streamable HTTP → `http://localhost:8787/mcp`.
 

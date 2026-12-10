@@ -30,7 +30,7 @@ export const site = {
   // (local dev). The secret and the Brevo API key are Worker secrets.
   newsletter: {
     endpoint: '/api/subscribe',
-    turnstileSiteKey: (import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | undefined) || '', // TODO: Cloudflare Turnstile site key
+    turnstileSiteKey: (import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | undefined) || '0x4AAAAAAGpRXoCvto3J0NNY',
   },
   kinecall: {
     // Experiences can override this with their own `kinecallUrl` deep link.

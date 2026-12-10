@@ -41,6 +41,7 @@ export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
     if (url.pathname === '/api/subscribe') return subscribeRoute(request, env);
+    if (url.pathname === '/api/verify') return verifyRoute(request, env);
     if (url.pathname === '/mcp' || url.pathname === '/mcp/') return mcpRoute(request, env);
     return env.ASSETS.fetch(request);
   },
@@ -122,6 +123,26 @@ async function turnstileOk(env: Env, token: string, ip: string | null): Promise<
 }
 
 // ---------------------------------------------------------------------------
+// POST /api/verify: swap a one-time Turnstile token for a "verified" pass that
+// the browser keeps for the session (2 hours), so later sign-ups skip Turnstile.
+
+const HUMAN = '#human'; // signed instead of an email; can't clash (emails must contain "@")
+
+async function verifyRoute(request: Request, env: Env): Promise<Response> {
+  if (request.method !== 'POST') return json({ ok: false, error: 'method' }, 405, { Allow: 'POST' });
+  const origin = request.headers.get('Origin');
+  const sameHost = (() => { try { return !!origin && new URL(origin).host === new URL(request.url).host; } catch { return false; } })();
+  if (origin && !sameHost && !ALLOWED_ORIGINS.some((r) => r.test(origin))) return json({ ok: false, error: 'origin' }, 403);
+  if (await limited(env, request, 'verify')) return json({ ok: false, error: 'rate' }, 429);
+  let body: Record<string, unknown> = {};
+  try { body = (await request.json()) as Record<string, unknown>; } catch {}
+  const secret = tokenSecret(env);
+  if (!secret) return json({ ok: false, error: 'server' }, 503);
+  if (!(await turnstileOk(env, clean(body.turnstile, 4096), request.headers.get('CF-Connecting-IP')))) return json({ ok: false, error: 'turnstile' }, 400);
+  return json({ ok: true, pass: await signToken(secret, HUMAN) });
+}
+
+// ---------------------------------------------------------------------------
 // POST /api/subscribe (site forms)
 
 async function subscribeRoute(request: Request, env: Env): Promise<Response> {
@@ -167,7 +188,10 @@ async function subscribeRoute(request: Request, env: Env): Promise<Response> {
   }
 
   // Step 1: the email. Captured right away (double opt-in), even if the visitor stops here.
-  if (!(await turnstileOk(env, clean(body.turnstile, 4096), request.headers.get('CF-Connecting-IP')))) return json({ ok: false, error: 'turnstile' }, 400);
+  // Spam check: the session "verified" pass from /api/verify, or a raw Turnstile token.
+  const pass = clean(body.pass, 200);
+  const human = pass && secret ? await verifyToken(secret, HUMAN, pass) : await turnstileOk(env, clean(body.turnstile, 4096), request.headers.get('CF-Connecting-IP'));
+  if (!human) return json({ ok: false, error: 'turnstile' }, 400);
   try {
     const signup = parseSignup(body, clean(body.page, 60) || clean(body.location, 30));
     // Keep only real trip ids, so the Brevo TRIPS attribute stays clean for segments.
