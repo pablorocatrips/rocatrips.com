@@ -5,7 +5,7 @@ translationKey: plan
 title: Plan a Climbing Trip to Tenerife | Crags, Guides & Tips
 h1: Plan your climbing trip to Tenerife
 description: Plan a climbing trip to Tenerife. Every crag with permits and topos, season and climate, grades, gear, getting around, where to stay, and in-depth guides.
-navLabel: Plan your trip
+navLabel: Tenerife guide
 template: plan-hub
 order: 3
 updated: 2026-11-18

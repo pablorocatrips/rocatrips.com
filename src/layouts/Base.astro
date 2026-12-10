@@ -57,7 +57,7 @@ const headerCta =
     ? { href: entry.collection === 'trips' || d.translationKey === 'trips' ? '#get-dates' : (tripsHub?.data.path ?? '#'), label: t.getDates, external: false }
     : { href: bookUrl, label: t.book, external: true };
 // Newsletter popup: trips section and travel-planning content only (areas,
-// guides, Plan your trip), never on Tenerife booking pages, legal or contact.
+// guides, the Tenerife guide hub), never on Tenerife booking pages, legal or contact.
 const planHub = await byKey('plan', lang);
 const noindex = entry.collection === 'pages' && entry.data.noindex;
 // Each menu item is coloured by the offer it belongs to: the trips item (and its
