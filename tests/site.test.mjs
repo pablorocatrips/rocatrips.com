@@ -283,7 +283,7 @@ test('analytics: pages expose their key and type for events', () => {
 });
 
 test('analytics: CTA locations come from the documented list', () => {
-  const allowed = new Set(['header', 'hero', 'experience-body', 'cta-band', 'home-promo', 'float', 'footer', 'content', 'trip-signup', 'popup', 'trips-band', 'trips-to-tenerife']);
+  const allowed = new Set(['header', 'hero', 'experience-body', 'cta-band', 'home-promo', 'float', 'footer', 'content', 'trip-signup', 'popup', 'trips-band', 'trips-note', 'trips-to-tenerife']);
   for (const f of contentPages) {
     for (const [, name] of read(f).matchAll(/data-cta="([^"]+)"/g)) assert.ok(allowed.has(name), `${url(f)}: unknown data-cta "${name}" (add it to docs/analytics.md and this list)`);
   }

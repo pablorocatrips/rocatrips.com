@@ -36,7 +36,7 @@ While `gtmId` is empty, the site ships no tracking code, no cookie banner and no
 | `newsletter_whatsapp` | Step 3 saved: WhatsApp number given with consent | `cta_location`, page params |
 | `consent_update` | Visitor makes a choice | `consent_analytics`, `consent_ads` |
 
-`cta_location`: `header`, `hero`, `experience-body`, `cta-band`, `home-promo`, `float` (WhatsApp button), `footer`, `content`, plus for the trips section: `trip-signup` (sign-up form on trip pages and the trips hub), `popup` (newsletter popup), `trips-band` ("climbing trips" band on home and Tenerife experience pages), `trips-to-tenerife` ("meanwhile, climb in Tenerife" block on trip pages). Add `data-cta="name"` to any element to label the links inside it.
+`cta_location`: `header`, `hero`, `experience-body`, `cta-band`, `home-promo`, `float` (WhatsApp button), `footer`, `content`, plus for the trips section: `trip-signup` (sign-up form on trip pages and the trips hub), `popup` (newsletter popup), `trips-band` ("climbing trips" band on home and Tenerife experience pages), `trips-note` (one-line "trips beyond Tenerife" note at the end of Tenerife guide pages and guides), `trips-to-tenerife` ("meanwhile, climb in Tenerife" block on trip pages). Add `data-cta="name"` to any element to label the links inside it.
 
 ### Attribution passed on
 
