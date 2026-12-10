@@ -1,0 +1,45 @@
+---
+lang: fr
+path: /fr/voyages-escalade/pedriza/
+translationKey: trip-pedriza
+title: Voyage d'escalade La Pedriza | Semaine encadrée | Rocatrips
+h1: "Voyage d'escalade : La Pedriza"
+navLabel: La Pedriza
+description: "Une semaine encadrée de couennes et de grandes voies : La Pedriza (Espagne). Programme, inclus et comment connaître les dates en premier."
+summary: Du granite dans la sierra de Madrid, célèbre pour ses dalles d'adhérence et ses fissures.
+country: Espagne
+region: Sierra de Guadarrama, Madrid
+destinationGroup: spain
+level: intermediate
+duration: 7 jours
+durationISO: P7D
+languages:
+  - Anglais
+  - Espagnol
+bestSeason: Printemps et automne
+image: crag-forest
+itinerary: []
+requirements:
+  - Un peu d'expérience en escalade sportive
+includes:
+  - L'encadrement en escalade pendant toute la semaine
+  - Conseils et aide pour la logistique d'hébergement et de transport
+notIncluded:
+  - Vols et transport jusqu’à la destination
+  - Hébergement
+departures: []
+related:
+  - trip-asturias
+  - trip-levante
+faq:
+  - q: Quel niveau faut-il pour le voyage La Pedriza ?
+    a: Ce voyage est destiné aux grimpeurs ayant un peu d'expérience en escalade sportive qui veulent passer aux grandes voies. Vous devez déjà grimper des voies sportives en falaise ; nous choisissons les voies selon le niveau du groupe et la météo.
+  - q: Qu'est-ce qui est inclus dans le prix ?
+    a: L'encadrement en escalade pendant toute la semaine et de l'aide pour organiser l'hébergement et le transport. Les vols et l'hébergement ne sont pas inclus.
+  - q: Quand sont les prochaines dates ?
+    a: Nous annonçons les nouvelles dates d'abord à notre liste e-mail et sur WhatsApp. Laissez votre e-mail sur cette page et vous serez le premier informé.
+  - q: Peut-on faire ce voyage en privé, à nos dates ?
+    a: "Oui. Nous organisons des voyages privés pour votre groupe sur demande : écrivez-nous sur WhatsApp avec vos dates et votre niveau."
+order: 6
+updated: 2026-12-10
+---

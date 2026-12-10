@@ -6,7 +6,7 @@ title: Climbing in Tenerife | Guided Days, Courses & Multi-Pitch | Rocatrips
 h1: Climbing experiences in Tenerife
 description: Guided rock climbing in Tenerife with local, safety-first guides. Beginner days, family sessions, courses, sport climbing, multi-pitch and private guiding.
 summary: Guided outdoor climbing for every level, from your first time on a rope to long multi-pitch walls. Choose by what you've climbed before. Every experience includes the equipment and a local guide who picks the right crag for you and that day's conditions.
-navLabel: Experiences
+navLabel: Climbing in Tenerife
 template: experiences-hub
 order: 1
 updated: 2026-11-17

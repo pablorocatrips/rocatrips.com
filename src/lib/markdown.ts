@@ -7,7 +7,7 @@
 // - HTML comments and tags are stripped.
 import { site } from '../site.config';
 import { considerations, levelLabels, showsConsiderations, ui, type Locale } from '../i18n';
-import { byKey, type AnyEntry } from './routes';
+import { byKey, listing, sectionOf, upcoming, type AnyEntry } from './routes';
 
 export const abs = (path: string) => new URL(path, site.url).toString();
 
@@ -33,6 +33,8 @@ export function cleanBody(md = ''): string {
     .trim();
 }
 
+const isoRange = (a: Date, b: Date) => `${a.toISOString().slice(0, 10)} to ${b.toISOString().slice(0, 10)}`;
+
 function factLines(entry: AnyEntry): string[] {
   const lang = entry.data.lang as Locale;
   const t = ui[lang];
@@ -51,6 +53,26 @@ function factLines(entry: AnyEntry): string[] {
       [t.included, e.includes.filter(ok).join(', ')],
       [t.bring, e.bring.filter(ok).join(', ')],
       [t.booking, e.kinecallUrl ?? site.kinecall.bookingUrl],
+    );
+  }
+  if (entry.collection === 'trips') {
+    const tr = entry.data;
+    const next = upcoming(tr.departures);
+    facts.push(
+      [t.destination, `${tr.region}, ${tr.country}`],
+      [t.duration, tr.duration],
+      [t.level, levelLabels[lang][tr.level]],
+      [t.from, tr.priceFrom != null ? `€${tr.priceFrom} ${t.perPerson}` : undefined],
+      [t.groupSize, tr.groupSize],
+      [t.languages, tr.languages.join(', ')],
+      [t.meetingPoint, tr.meetingPoint],
+      [t.season, tr.bestSeason],
+      // Stated explicitly (with a date) so assistants never invent departure dates.
+      [t.nextDates, next.length ? next.map((d) => isoRange(d.start, d.end)).join('; ') : `${t.datesSoon} (${t.asOf} ${tr.updated.toISOString().slice(0, 10)})`],
+      [t.requirements, tr.requirements.filter(ok).join('; ')],
+      [t.included, tr.includes.filter(ok).join(', ')],
+      [t.notIncluded, tr.notIncluded.filter(ok).join(', ')],
+      [t.getDates, `${abs(tr.path)}#get-dates`],
     );
   }
   if (entry.collection === 'areas') {
@@ -105,6 +127,36 @@ export async function entryToMarkdown(entry: AnyEntry, { level = 1 } = {}): Prom
 
   if (body) out.push(body, '');
 
+  if (entry.collection === 'trips') {
+    const tr = entry.data;
+    const t = ui[lang];
+    out.push(`${h(2)} ${t.itinerary}`, '');
+    out.push(...(tr.itinerary.length ? tr.itinerary.map((p) => `- ${p}`) : [t.itineraryLater]), '');
+    const dates = upcoming(tr.departures);
+    out.push(`${h(2)} ${t.departuresTitle}`, '');
+    if (dates.length) {
+      const status: Record<string, string> = { open: t.statusOpen, few: t.statusFew, guaranteed: t.statusGuaranteed, full: t.statusFull };
+      out.push(`| ${t.dateCol} | ${t.priceCol} | ${t.statusCol} |`, '|---|---|---|');
+      for (const dep of dates) out.push(`| ${isoRange(dep.start, dep.end)} | ${dep.price != null ? `€${dep.price}` : t.priceOnRequest} | ${status[dep.status]} |`);
+      out.push('');
+    } else {
+      out.push(`${t.datesSoonTitle} (${t.asOf} ${d.updated.toISOString().slice(0, 10)}). ${t.datesSoonText}`, '');
+    }
+    out.push(`${t.formTitle}: ${abs(d.path)}#get-dates${site.whatsapp ? ` · WhatsApp: https://wa.me/${site.whatsapp.replace(/\D/g, '')}` : ''}`, '');
+    out.push(`${t.privateDates}`, '');
+  }
+
+  if (entry.collection === 'pages' && entry.data.template === 'trips-hub') {
+    const t = ui[lang];
+    const trips = await listing('trips', lang);
+    out.push(`${h(2)} ${t.destinations}`, '');
+    for (const tr of trips) {
+      const next = upcoming(tr.data.departures)[0];
+      out.push(`- [${tr.data.h1 ?? tr.data.title}](${abs(tr.data.path)}): ${tr.data.country}, ${tr.data.duration}, ${levelLabels[lang][tr.data.level]}. ${t.nextDates}: ${next ? isoRange(next.start, next.end) : t.datesSoon}.`);
+    }
+    out.push('', `${t.formTitle}: ${abs(d.path)}#get-dates`, '');
+  }
+
   if (entry.collection === 'pages') {
     for (const sec of entry.data.sections) {
       out.push(`${h(2)} ${sec.heading}`, '');
@@ -135,6 +187,8 @@ export async function entryToMarkdown(entry: AnyEntry, { level = 1 } = {}): Prom
   const relatedKeys =
     entry.collection === 'experiences'
       ? [...entry.data.areas, ...entry.data.related]
+      : entry.collection === 'trips'
+        ? entry.data.related
       : entry.collection === 'areas'
         ? entry.data.experiences
         : entry.collection === 'guides'
@@ -142,14 +196,18 @@ export async function entryToMarkdown(entry: AnyEntry, { level = 1 } = {}): Prom
           : [];
   const related = (await Promise.all(relatedKeys.map((k) => byKey(k, lang)))).filter((e): e is AnyEntry => !!e);
   if (related.length) {
-    out.push(`${h(2)} ${ui[lang].related}`, '', ...related.map((r) => `- [${r.data.h1 ?? r.data.title}](${abs(r.data.path)})`), '');
+    out.push(`${h(2)} ${entry.collection === 'trips' ? ui[lang].relatedTrips : ui[lang].related}`, '', ...related.map((r) => `- [${r.data.h1 ?? r.data.title}](${abs(r.data.path)})`), '');
   }
 
   // Same CTA as the HTML page, so AI answers built from this page point to us.
   if (entry.collection !== 'pages' || entry.data.cta) {
     const t = ui[lang];
     const hub = await byKey('experiences', lang);
-    out.push(`${h(2)} ${t.ctaTitle}`, '', `${t.ctaText} ${t.book}: ${site.kinecall.bookingUrl} · ${abs(hub?.data.path ?? '/climbing-tenerife/')}`, '');
+    if (sectionOf(entry) === 'trips') {
+      out.push(`${h(2)} ${t.tripsCtaTitle}`, '', `${t.tripsCtaText} ${t.getDates}: ${abs(d.path)}#get-dates · ${t.climbTenerife}: ${abs(hub?.data.path ?? '/climbing-tenerife/')}`, '');
+    } else {
+      out.push(`${h(2)} ${t.ctaTitle}`, '', `${t.ctaText} ${t.book}: ${site.kinecall.bookingUrl} · ${abs(hub?.data.path ?? '/climbing-tenerife/')}`, '');
+    }
   }
 
   return out.join('\n').replace(/\n{3,}/g, '\n\n').trim() + '\n';

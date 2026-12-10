@@ -1,0 +1,29 @@
+---
+// "While we set the next trip dates, climb with us in Tenerife": the secondary
+// option on trip pages and the trips hub while no trip has upcoming dates.
+// Kept visually lighter than the sign-up form, which stays the main action.
+import { ui, type Locale } from '../i18n';
+import { byKey } from '../lib/routes';
+import Card from './Card.astro';
+
+interface Props { lang: Locale; }
+const { lang } = Astro.props;
+const t = ui[lang];
+const hub = await byKey('experiences', lang);
+const picks = (await Promise.all(['exp-sport', 'exp-multipitch', 'exp-private'].map((k) => byKey(k, lang)))).filter((e) => !!e);
+---
+
+<aside class="meanwhile" data-cta="trips-to-tenerife" aria-labelledby={`meanwhile-${lang}`}>
+  <h3 id={`meanwhile-${lang}`}>{t.meanwhileTitle}</h3>
+  <p>{t.meanwhileText}</p>
+  {picks.length > 0 && <ul class="cards">{picks.map((e) => <Card entry={e} />)}</ul>}
+  {hub && <p><a class="btn btn--ghost" href={hub.data.path}>{t.meanwhileButton}</a></p>}
+</aside>
+
+<style>
+  .meanwhile { margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--line); }
+  .meanwhile h3 { font-size: clamp(18px, 2vw, 22px); margin: 0 0 8px; }
+  .meanwhile > p { margin: 0 0 8px; max-width: 60ch; color: var(--muted); }
+  .meanwhile .cards { margin: 20px 0 24px; }
+  .meanwhile .btn--ghost { color: var(--ink); }
+</style>

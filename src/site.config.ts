@@ -24,6 +24,14 @@ export const site = {
   analytics: {
     gtmId: (import.meta.env.PUBLIC_GTM_ID as string | undefined) || 'GTM-WH4ZK62W',
   },
+  // Trips newsletter (see docs/newsletter.md). Forms post to the Worker in
+  // worker/index.ts, which adds the contact to Brevo with double opt-in.
+  // The Turnstile site key is public; leave it empty to skip the spam check
+  // (local dev). The secret and the Brevo API key are Worker secrets.
+  newsletter: {
+    endpoint: '/api/subscribe',
+    turnstileSiteKey: (import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | undefined) || '', // TODO: Cloudflare Turnstile site key
+  },
   kinecall: {
     // Experiences can override this with their own `kinecallUrl` deep link.
     bookingUrl: 'https://rocatrips-9-dtg.kinecall.com/',

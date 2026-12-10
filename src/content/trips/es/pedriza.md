@@ -1,0 +1,45 @@
+---
+lang: es
+path: /es/viajes-de-escalada/pedriza/
+translationKey: trip-pedriza
+title: Viaje de escalada a La Pedriza | Semana guiada | Rocatrips
+h1: "Viaje de escalada: La Pedriza"
+navLabel: La Pedriza
+description: Una semana guiada de escalada deportiva y de varios largos en La Pedriza (España). Programa, qué incluye y cómo conocer las fechas antes que nadie.
+summary: Granito en la sierra de Madrid, famoso por sus placas de adherencia y sus fisuras.
+country: España
+region: Sierra de Guadarrama, Madrid
+destinationGroup: spain
+level: intermediate
+duration: 7 días
+durationISO: P7D
+languages:
+  - Inglés
+  - Español
+bestSeason: Primavera y otoño
+image: crag-forest
+itinerary: []
+requirements:
+  - Cierta experiencia previa en escalada deportiva
+includes:
+  - El guiaje de escalada durante toda la semana
+  - Asesoramiento con la logística de alojamiento y transporte
+notIncluded:
+  - Vuelos y transporte hasta el destino
+  - Alojamiento
+departures: []
+related:
+  - trip-asturias
+  - trip-levante
+faq:
+  - q: ¿Qué nivel necesito para el viaje a La Pedriza?
+    a: Este viaje es para escaladores con cierta experiencia en deportiva que quieren dar el salto a los varios largos. Debes escalar ya vías de deportiva en roca; elegimos las vías según el nivel del grupo y el tiempo.
+  - q: ¿Qué incluye el precio?
+    a: El guiaje de escalada durante toda la semana y ayuda para organizar el alojamiento y el transporte. Los vuelos y el alojamiento no están incluidos.
+  - q: ¿Cuándo son las próximas fechas?
+    a: Anunciamos las nuevas fechas primero a nuestra lista de correo y por WhatsApp. Deja tu email en esta página y serás el primero en saberlo.
+  - q: ¿Podemos hacer el viaje en privado, en nuestras fechas?
+    a: "Sí. Organizamos viajes privados para tu grupo bajo petición: escríbenos por WhatsApp con tus fechas y tu nivel."
+order: 6
+updated: 2026-12-10
+---

@@ -103,7 +103,7 @@ const byKey: Record<string, string> = {
   'exp-sport': 'arico-climber-blue-sky',
   'exp-multipitch': 'taganana-coast-ridges',
   'exp-private': 'multipitch-belay-team',
-  'exp-trips': 'levante-abseil-sea',
+  trips: 'levante-abseil-sea',
   areas: 'teide-roques-sunset',
   'area-capricho': 'teide-portrait',
   'area-dws': 'natural-pool',
@@ -132,6 +132,7 @@ const byCollection: Record<string, string[]> = {
   areas: ['teide-roques-morning', 'basalt-wall', 'anaga-valley', 'teide-portrait', 'masca-road'],
   guides: ['teide-roques-morning', 'anaga-ridges', 'teide-portrait'],
   experiences: ['arico-climber-blue-sky', 'gorge-climber-belayer'],
+  trips: ['taghia-gorge-walls', 'levante-abseil-sea', 'gran-canaria-wall-road'],
   pages: ['anaga-valley', 'mountain-road-mist', 'anaga-coast-road', 'anaga-ridges', 'taganana-light'],
 };
 

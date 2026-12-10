@@ -138,7 +138,8 @@ test('home page renders its key sections', () => {
 });
 
 test('considerations box shows on home, hub, booking and every experience', () => {
-  const experiences = contentPages.filter((f) => /"@type":"TouristTrip"/.test(read(f))).map(url);
+  // Tenerife experiences only: multi-day trips are TouristTrips too, but the box is about Tenerife days.
+  const experiences = contentPages.filter((f) => /"@type":"TouristTrip"/.test(read(f)) && /data-section="tenerife"/.test(read(f))).map(url);
   assert.ok(experiences.length > 0, 'no experience pages found');
   for (const p of ['/', '/es/', '/climbing-tenerife/', '/es/escalada-tenerife/', '/book/', '/es/reservar/', ...experiences]) {
     const html = read(join(DIST, p, 'index.html'));
@@ -200,7 +201,7 @@ const mainNavLinks = (html) => {
 
 test('main nav merges areas and guides into Plan your trip; contact is in the footer', () => {
   const html = read(join(DIST, 'index.html'));
-  assert.deepEqual(mainNavLinks(html).map((l) => l.href), ['/climbing-tenerife/', '/plan-your-trip/', '/about/']);
+  assert.deepEqual(mainNavLinks(html).map((l) => l.href), ['/climbing-tenerife/', '/climbing-trips/', '/plan-your-trip/', '/about/']);
   const footer = html.match(/<footer class="site-footer">([\s\S]*?)<\/footer>/)?.[1] ?? '';
   assert.match(footer, /href="\/contact\/"/, 'footer links to contact');
   assert.match(footer, /href="mailto:/, 'footer shows email');
@@ -275,7 +276,7 @@ test('analytics: pages expose their key and type for events', () => {
 });
 
 test('analytics: CTA locations come from the documented list', () => {
-  const allowed = new Set(['header', 'hero', 'experience-body', 'cta-band', 'home-promo', 'float', 'footer', 'content']);
+  const allowed = new Set(['header', 'hero', 'experience-body', 'cta-band', 'home-promo', 'float', 'footer', 'content', 'trip-signup', 'popup', 'trips-band', 'trips-to-tenerife']);
   for (const f of contentPages) {
     for (const [, name] of read(f).matchAll(/data-cta="([^"]+)"/g)) assert.ok(allowed.has(name), `${url(f)}: unknown data-cta "${name}" (add it to docs/analytics.md and this list)`);
   }

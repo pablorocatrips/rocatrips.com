@@ -6,7 +6,7 @@ title: Escalada en Tenerife | Salidas guiadas, cursos y vías largas | Rocatrips
 h1: Actividades de escalada en Tenerife
 description: Escalada guiada en Tenerife con guías locales que priorizan la seguridad. Iniciación, familias, cursos, escalada deportiva, vías largas y guía privado.
 summary: Escalada guiada en roca para todos los niveles, desde tu primera vez con cuerda hasta grandes paredes de varios largos. Elige según lo que hayas escalado antes. Todas las actividades incluyen el material y un guía local que elige la zona adecuada para ti y para las condiciones del día.
-navLabel: Actividades
+navLabel: Escalada en Tenerife
 template: experiences-hub
 order: 1
 updated: 2026-11-17

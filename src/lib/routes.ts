@@ -1,10 +1,11 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { defaultLocale, hiddenLocales, type Locale } from '../i18n';
 
-export type Kind = 'pages' | 'experiences' | 'areas' | 'guides';
+export type Kind = 'pages' | 'experiences' | 'trips' | 'areas' | 'guides';
 export type AnyEntry =
   | CollectionEntry<'pages'>
   | CollectionEntry<'experiences'>
+  | CollectionEntry<'trips'>
   | CollectionEntry<'areas'>
   | CollectionEntry<'guides'>;
 
@@ -17,6 +18,7 @@ export async function allEntries(): Promise<AnyEntry[]> {
   const lists = await Promise.all([
     getCollection('pages', published),
     getCollection('experiences', published),
+    getCollection('trips', published),
     getCollection('areas', published),
     getCollection('guides', published),
   ]);
@@ -89,4 +91,24 @@ export function bookingUrl(entry: AnyEntry, fallback: string): string {
   u.searchParams.set('utm_medium', 'website');
   u.searchParams.set('utm_campaign', entry.data.translationKey);
   return u.toString();
+}
+
+/**
+ * Which business a page sells, so CTAs never mix them up:
+ * - tenerife: guided days, booked on Kinecall ("Book now")
+ * - trips: multi-day trips, lead capture ("Get the dates")
+ * - neutral: everything else (areas, guides, planning, about, legal…)
+ */
+export type Section = 'tenerife' | 'trips' | 'neutral';
+export function sectionOf(entry: AnyEntry): Section {
+  if (entry.collection === 'trips' || entry.data.translationKey === 'trips') return 'trips';
+  if (entry.collection === 'experiences' || ['home', 'experiences', 'book'].includes(entry.data.translationKey)) return 'tenerife';
+  return 'neutral';
+}
+
+type Departure = CollectionEntry<'trips'>['data']['departures'][number];
+/** Departures that haven't started yet, soonest first (evaluated at build time). */
+export function upcoming(departures: Departure[], now = new Date()): Departure[] {
+  const today = new Date(now.toISOString().slice(0, 10));
+  return departures.filter((d) => d.start >= today).sort((a, b) => +a.start - +b.start);
 }

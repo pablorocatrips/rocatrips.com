@@ -25,8 +25,9 @@ const pages = defineCollection({
     ...base,
     // Which listing (if any) the page renders under its body.
     summary: z.string().optional(), // optional lead paragraph shown under the h1
-    template: z.enum(['home', 'experiences-hub', 'areas-hub', 'plan-hub', 'basic']).default('basic'),
+    template: z.enum(['home', 'experiences-hub', 'trips-hub', 'areas-hub', 'plan-hub', 'basic']).default('basic'),
     cta: z.boolean().default(true), // show the "climb with Rocatrips" block
+    noindex: z.boolean().default(false), // utility pages (e.g. newsletter confirmed): noindex + left out of the sitemap
     image: z.string().optional(), // photo name in src/assets/photos (see src/lib/images.ts)
     // Home-style visual sections. Also emitted in the Markdown twin, so keep the
     // wording self-contained (no links inside `text`; use `href`).
@@ -73,6 +74,46 @@ const experiences = defineCollection({
   }),
 });
 
+// Multi-day climbing trips outside Tenerife (/climbing-trips/<id>/). Their job is
+// lead capture: no "Book now" until a departure with real dates exists.
+const trips = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/trips' }),
+  schema: z.object({
+    ...base,
+    summary: z.string(),
+    country: z.string(),
+    region: z.string(),
+    destinationGroup: z.enum(['morocco', 'spain', 'canaries']),
+    level: z.enum(['beginner', 'intermediate', 'advanced', 'intermediate-advanced', 'all']),
+    duration: z.string(),
+    durationISO: z.string().optional(),
+    priceFrom: z.number().nullable().default(null), // EUR per person; null = announced with the dates
+    groupSize: z.string().optional(),
+    languages: z.array(z.string()).default([]),
+    bestSeason: z.string().optional(),
+    meetingPoint: z.string().optional(),
+    image: z.string().optional(),
+    gallery: z.array(z.string()).default([]),
+    itinerary: z.array(z.string()).default([]), // one line per day
+    requirements: z.array(z.string()).default([]),
+    includes: z.array(z.string()).default([]),
+    notIncluded: z.array(z.string()).default([]),
+    // Only real, announced dates. Past ones are hidden at build time (weekly rebuild).
+    departures: z
+      .array(
+        z.object({
+          start: z.coerce.date(),
+          end: z.coerce.date(),
+          price: z.number().optional(), // EUR per person
+          status: z.enum(['open', 'few', 'guaranteed', 'full']).default('open'),
+          bookUrl: z.url().optional(), // "Reserve your spot" target; WhatsApp when missing
+        }),
+      )
+      .default([]),
+    related: z.array(z.string()).default([]), // trip translationKeys
+  }),
+});
+
 const areas = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/areas' }),
   schema: z.object({
@@ -107,4 +148,4 @@ const guides = defineCollection({
   }),
 });
 
-export const collections = { pages, experiences, areas, guides };
+export const collections = { pages, experiences, trips, areas, guides };

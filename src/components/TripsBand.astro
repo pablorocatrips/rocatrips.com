@@ -1,0 +1,38 @@
+---
+// Link-only band pointing to the climbing trips. On Tenerife pages it sits
+// below the booking content and has no form, so it never competes with "Book now".
+import { Image } from 'astro:assets';
+import { ui, type Locale } from '../i18n';
+import { byKey } from '../lib/routes';
+import { photo } from '../lib/images';
+
+interface Props { lang: Locale; variant?: 'home' | 'experience'; }
+const { lang, variant = 'home' } = Astro.props;
+const t = ui[lang];
+const hub = await byKey('trips', lang);
+const pic = photo('taghia-gorge-walls');
+const title = variant === 'experience' ? t.tenerifeTripsTitle : t.tripsBandTitle;
+const text = variant === 'experience' ? t.tenerifeTripsText : t.tripsBandText;
+---
+
+{hub && (
+  <aside class="tband" data-cta="trips-band" aria-label={title}>
+    <Image src={pic.src} alt={pic.alt} widths={[480, 800, 1200]} sizes="(max-width: 760px) 100vw, 40vw" class="tband__img" />
+    <div class="tband__text">
+      <p class="eyebrow">{t.destinations}: {t.groupMorocco} · {t.groupSpain} · {t.groupCanaries}</p>
+      <h2 class="display">{title}</h2>
+      <p>{text}</p>
+      <a class="btn" href={hub.data.path}>{t.tripsBandButton}</a>
+    </div>
+  </aside>
+)}
+
+<style>
+  .tband { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); margin: 56px 0; background: var(--ink); color: #e6e7ea; }
+  .tband__img { width: 100%; height: 100%; min-height: 260px; object-fit: cover; }
+  .tband__text { padding: clamp(24px, 4vw, 48px); align-self: center; }
+  .tband h2 { color: #fff; font-size: clamp(24px, 2.8vw, 36px); margin: 8px 0 12px; }
+  .tband p { margin: 0 0 22px; max-width: 52ch; }
+  .tband .eyebrow { margin: 0; }
+  @media (max-width: 760px) { .tband { grid-template-columns: 1fr; } .tband__img { max-height: 260px; } }
+</style>

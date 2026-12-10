@@ -6,7 +6,7 @@ title: Escalade à Tenerife | Sorties guidées, stages et grandes voies | Rocatr
 h1: Activités d'escalade à Tenerife
 description: Escalade guidée à Tenerife avec des guides locaux pour qui la sécurité passe avant tout. Initiation, familles, stages, escalade sportive, grandes voies et guide privé.
 summary: De l'escalade guidée en falaise pour tous les niveaux, de votre première fois encordé aux grandes voies. Choisissez selon ce que vous avez déjà grimpé. Chaque activité inclut le matériel et un guide local qui choisit le bon site pour vous et pour les conditions du jour.
-navLabel: Activités
+navLabel: Escalade à Tenerife
 template: experiences-hub
 order: 1
 updated: 2026-11-17

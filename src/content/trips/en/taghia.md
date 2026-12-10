@@ -1,0 +1,54 @@
+---
+lang: en
+path: /climbing-trips/taghia/
+translationKey: trip-taghia
+title: Taghia Climbing Trip | Guided Week | Rocatrips
+h1: "Climbing trip: Taghia"
+navLabel: "Morocco: Taghia"
+description: A guided week of sport and multi-pitch climbing in Taghia (Morocco). Day-by-day plan, what's included and how to get the dates first.
+summary: A multi-pitch paradise in the High Atlas, surrounded by huge limestone walls and Berber culture. For climbers with long-route experience who want to sharpen their skills in a remote, spectacular setting. If the weather doesn't cooperate, plan B is the Todra Gorge.
+country: Morocco
+region: High Atlas
+destinationGroup: morocco
+level: intermediate-advanced
+duration: 7 days
+durationISO: P7D
+languages:
+  - English
+  - Spanish
+bestSeason: Spring and autumn
+meetingPoint: Marrakech
+image: taghia-gorge-walls
+itinerary:
+  - "Day 1: meet in Marrakech and travel to the Taghia valley."
+  - "Day 2: acclimatisation on short routes, reviewing rope management, belay organisation and communication between climbers."
+  - "Day 3: first big route, chosen for the level of the group."
+  - 'Day 4: active rest with a 3-hour trek along "the Berber passage", scouting the approaches and descents of the walls.'
+  - "Day 5: second big route, on the Cascade Wall or at Les Sources."
+  - "Day 6: a last route on Taghia's limestone walls and a farewell dinner."
+  - "Day 7: back to Marrakech, with a possible stop at the Ouzoud waterfalls."
+requirements:
+  - Some previous sport climbing experience
+  - Multi-pitch experience
+includes:
+  - Climbing guiding for the whole week
+  - Advice and help with accommodation and transport logistics
+notIncluded:
+  - Flights and transport to the destination
+  - Accommodation
+departures: []
+related:
+  - trip-todra
+  - trip-levante
+faq:
+  - q: What level do I need for the Taghia trip?
+    a: This trip is for climbers with multi-pitch experience. You should already climb sport routes outdoors; we choose routes for the group's level and the weather.
+  - q: What's included in the price?
+    a: The climbing guiding for the whole week, and help organising accommodation and transport. Flights and accommodation are not included.
+  - q: When are the next dates?
+    a: We announce new dates to our mailing list and WhatsApp first. Leave your email on this page and you will be the first to know.
+  - q: Can we do this trip privately, on our own dates?
+    a: "Yes. Private trips for your own group are available on request: message us on WhatsApp with your dates and level."
+order: 1
+updated: 2026-12-10
+---

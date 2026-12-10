@@ -1,0 +1,53 @@
+---
+lang: es
+path: /es/viajes-de-escalada/todra/
+translationKey: trip-todra
+title: Viaje de escalada a Todra | Semana guiada | Rocatrips
+h1: "Viaje de escalada: Las gargantas del Todra"
+navLabel: "Marruecos: gargantas del Todra"
+description: Una semana guiada de escalada deportiva y de varios largos en las gargantas del Todra (Marruecos). Programa, qué incluye y cómo conocer las fechas antes que nadie.
+summary: Paredes de caliza de hasta 400 metros en el Alto Atlas, con vías para todos los niveles, desde la escalada deportiva hasta las grandes vías de varios largos. Además, una inmersión en la vida rural bereber, su hospitalidad y su cocina.
+country: Marruecos
+region: Alto Atlas
+destinationGroup: morocco
+level: intermediate
+duration: 7 días
+durationISO: P7D
+languages:
+  - Inglés
+  - Español
+bestSeason: De otoño a primavera
+meetingPoint: Marrakech
+image: climber-overhang
+itinerary:
+  - "Día 1: encuentro en Marrakech y llegada a las gargantas del Todra a través del Alto Atlas."
+  - "Día 2: toma de contacto con la caliza: técnica de pies y de movimiento en las vías de un largo más clásicas."
+  - "Día 3: técnicas de varios largos: doble cuerda, organización de la reunión, rápel autoasegurado, técnicas de aseguramiento y resolución de problemas en la pared."
+  - "Día 4: una vía corta de varios largos y noche en las dunas de Erg Chebbi, en el Sáhara."
+  - "Día 5: amanecer en el desierto, vuelta al Todra y día tranquilo o escalada deportiva opcional."
+  - "Día 6: el gran proyecto: una vía de varios largos más larga y exigente en las gargantas."
+  - "Día 7: regreso a Marrakech, con parada en el ksar de Ait Ben Haddou, Patrimonio de la Humanidad."
+requirements:
+  - Cierta experiencia previa en escalada deportiva
+includes:
+  - El guiaje de escalada durante toda la semana
+  - Asesoramiento con la logística de alojamiento y transporte
+notIncluded:
+  - Vuelos y transporte hasta el destino
+  - Alojamiento
+departures: []
+related:
+  - trip-taghia
+  - trip-gran-canaria
+faq:
+  - q: ¿Qué nivel necesito para el viaje a Las gargantas del Todra?
+    a: Este viaje es para escaladores con cierta experiencia en deportiva que quieren dar el salto a los varios largos. Debes escalar ya vías de deportiva en roca; elegimos las vías según el nivel del grupo y el tiempo.
+  - q: ¿Qué incluye el precio?
+    a: El guiaje de escalada durante toda la semana y ayuda para organizar el alojamiento y el transporte. Los vuelos y el alojamiento no están incluidos.
+  - q: ¿Cuándo son las próximas fechas?
+    a: Anunciamos las nuevas fechas primero a nuestra lista de correo y por WhatsApp. Deja tu email en esta página y serás el primero en saberlo.
+  - q: ¿Podemos hacer el viaje en privado, en nuestras fechas?
+    a: "Sí. Organizamos viajes privados para tu grupo bajo petición: escríbenos por WhatsApp con tus fechas y tu nivel."
+order: 2
+updated: 2026-12-10
+---

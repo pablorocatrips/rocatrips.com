@@ -1,0 +1,84 @@
+---
+// Trips newsletter popup. Only on pages marked data-popup="on" (trip pages,
+// trips hub, areas, guides, planning pages: see Base.astro), never on Tenerife
+// booking pages. Opens once, after 40 s, 50 % scroll or exit intent (desktop),
+// whichever comes first; not while the cookie banner is open; then stays away
+// for 30 days after a close, and for good after a sign-up (localStorage rt-nl).
+import { ui, type Locale } from '../i18n';
+import Icon from './Icon.astro';
+import LeadForm from './LeadForm.astro';
+
+interface Props { lang: Locale; }
+const { lang } = Astro.props;
+const t = ui[lang];
+---
+
+<dialog class="nl-pop" data-nl-popup aria-labelledby="nl-pop-title">
+  <button type="button" class="nl-pop__close" data-nl-close aria-label={t.popupClose}><Icon name="xmark" size="24px" /></button>
+  <p class="eyebrow">{t.destinations}: {t.groupMorocco} · {t.groupSpain} · {t.groupCanaries}</p>
+  <h2 class="display" id="nl-pop-title">{t.popupTitle}</h2>
+  <p class="nl-pop__lead">{t.popupText}</p>
+  <LeadForm lang={lang} location="popup" heading={false} />
+</dialog>
+
+<script>
+  const KEY = 'rt-nl';
+  const DAYS_30 = 30 * 864e5;
+  const state = (): { s?: string; ts?: number } => {
+    try { return JSON.parse(localStorage.getItem(KEY) ?? '{}'); } catch { return {}; }
+  };
+  const save = (s: string) => { try { localStorage.setItem(KEY, JSON.stringify({ s, ts: Date.now() })); } catch {} };
+  const suppressed = () => {
+    const st = state();
+    return st.s === 'subscribed' || (st.s === 'dismissed' && Date.now() - (st.ts ?? 0) < DAYS_30);
+  };
+  let cleanup: (() => void) | null = null;
+
+  document.addEventListener('astro:page-load', () => {
+    cleanup?.();
+    cleanup = null;
+    const dlg = document.querySelector<HTMLDialogElement>('[data-nl-popup]');
+    if (!dlg || dlg.open || document.documentElement.dataset.popup !== 'on' || suppressed()) return;
+    const ctrl = new AbortController();
+    const opts = { signal: ctrl.signal, passive: true } as const;
+    let timer = 0;
+    const open = () => {
+      if (dlg.open || suppressed() || document.documentElement.dataset.popup !== 'on') return;
+      const banner = document.querySelector<HTMLElement>('[data-consent-banner]');
+      if (banner && !banner.hidden) { timer = window.setTimeout(open, 10_000); return; } // retry once the cookie choice is made
+      cleanup?.();
+      dlg.showModal();
+    };
+    timer = window.setTimeout(open, 40_000);
+    addEventListener('scroll', () => {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      if (max > 0 && scrollY / max >= 0.5) open();
+    }, opts);
+    if (matchMedia('(pointer: fine)').matches)
+      document.addEventListener('mouseout', (e) => { if (!e.relatedTarget && e.clientY <= 0) open(); }, opts);
+    cleanup = () => { ctrl.abort(); clearTimeout(timer); };
+  });
+
+  // Close button, Esc and backdrop click all count as "not now" for 30 days.
+  document.addEventListener('click', (e) => {
+    const dlg = document.querySelector<HTMLDialogElement>('[data-nl-popup]');
+    if (!dlg?.open) return;
+    if ((e.target as Element).closest('[data-nl-close]') || e.target === dlg) dlg.close();
+  });
+  document.addEventListener('close', (e) => {
+    if ((e.target as Element).matches?.('[data-nl-popup]') && state().s !== 'subscribed') save('dismissed');
+  }, true);
+</script>
+
+<style>
+  .nl-pop { width: min(560px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); padding: clamp(24px, 4vw, 40px); border: 0; border-top: 6px solid var(--accent); background: var(--bg); color: var(--fg); box-shadow: 0 30px 80px rgb(0 0 0 / 0.4); overflow: auto; }
+  .nl-pop::backdrop { background: rgb(10 12 16 / 0.6); }
+  .nl-pop[open] { animation: nl-in 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+  .nl-pop h2 { font-size: clamp(24px, 3vw, 34px); margin: 8px 0 10px; }
+  .nl-pop .eyebrow { margin: 0; padding-right: 40px; }
+  .nl-pop__lead { margin: 0 0 18px; color: var(--muted); }
+  .nl-pop__close { position: absolute; top: 12px; right: 12px; padding: 6px; background: none; border: 0; color: var(--ink); cursor: pointer; }
+  .nl-pop :global(.lead) { padding: 0; border: 0; background: none; }
+  @keyframes nl-in { from { opacity: 0; transform: translateY(16px); } }
+  @media (prefers-reduced-motion: reduce) { .nl-pop[open] { animation: none; } }
+</style>
