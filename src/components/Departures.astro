@@ -17,7 +17,7 @@ const lang = d.lang as Locale;
 const t = ui[lang];
 const dates = upcoming(d.departures);
 const id = d.translationKey.replace(/^trip-/, '');
-const ask = await askUsLink(lang, d.translationKey);
+const ask = await askUsLink(lang, d.translationKey, d.navLabel ?? d.title);
 const fmt = new Intl.DateTimeFormat(lang, { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 const status: Record<string, string> = { open: t.statusOpen, few: t.statusFew, guaranteed: t.statusGuaranteed, full: t.statusFull };
 ---

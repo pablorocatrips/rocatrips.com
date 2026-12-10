@@ -413,3 +413,11 @@ test('AI-readable trip data: llms.txt, trips.json and Markdown twins', () => {
   assert.match(md, /#get-dates/);
   assert.match(read(join(DIST, 'llms-full.txt')), /# Climbing trip: Taghia/);
 });
+
+test('WhatsApp messages: trip pages ask about that trip, the hub about trips, Tenerife pages unchanged', () => {
+  const msg = (p) => decodeURIComponent(read(join(DIST, p, 'index.html')).match(/class="wa-float"[^>]*href="https:\/\/wa\.me\/\d+\?text=([^"]+)"/)?.[1] ?? read(join(DIST, p, 'index.html')).match(/href="https:\/\/wa\.me\/\d+\?text=([^"]+)"[^>]*class="wa-float"/)?.[1] ?? '');
+  assert.match(msg('climbing-trips/taghia/'), /climbing trip "Morocco: Taghia"/);
+  assert.match(msg('es/viajes-de-escalada/asturias/'), /viaje de escalada «Asturias»/);
+  assert.match(msg('climbing-trips/'), /your climbing trips/);
+  assert.match(msg('climbing-tenerife/beginners/'), /climbing in Tenerife/);
+});

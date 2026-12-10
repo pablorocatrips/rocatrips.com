@@ -8,13 +8,13 @@ import { photo } from '../lib/images';
 import Icon from './Icon.astro';
 import { askUsLink } from '../lib/contact';
 
-interface Props { lang: Locale; bookUrl: string; refKey?: string; section?: Section; }
-const { lang, bookUrl, refKey, section = 'neutral' } = Astro.props;
+interface Props { lang: Locale; bookUrl: string; refKey?: string; section?: Section; topic?: string; }
+const { lang, bookUrl, refKey, section = 'neutral', topic } = Astro.props;
 // Trips section: lead capture first ("Get the dates"), Tenerife as the fallback.
 const trips = section === 'trips';
 const t = ui[lang];
 const experiences = await byKey('experiences', lang);
-const ask = await askUsLink(lang, refKey);
+const ask = await askUsLink(lang, refKey, topic);
 const pic = photo('anaga-ridges');
 ---
 

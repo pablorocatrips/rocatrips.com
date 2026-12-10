@@ -4,7 +4,7 @@ path: /es/viajes-de-escalada/
 translationKey: trips
 title: Viajes de escalada | Una semana de deportiva y varios largos | Rocatrips
 h1: Viajes de escalada
-navLabel: Viajes de escalada
+navLabel: Viajes fuera de Tenerife
 description: "Viajes de escalada de una semana: deportiva y vías de varios largos en Marruecos (Taghia, Todra), el Levante, Gran Canaria, La Pedriza y Asturias."
 summary: Una semana de escalada, deportiva y de varios largos, para escaladores con cierta experiencia que quieren dar el salto a las vías de varios largos. Aprenderás a resolver los problemas que pueden surgir en la pared y trabajaremos la técnica para progresar de nivel en deportiva.
 template: trips-hub

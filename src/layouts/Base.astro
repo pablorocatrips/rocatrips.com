@@ -4,7 +4,7 @@ import { defaultLocale, localeNames, mainNav, footerNav, ui, type Locale } from 
 import { byKey, translations, breadcrumbs, listing, sectionOf, type AnyEntry } from '../lib/routes';
 import { organization, breadcrumbList } from '../lib/schema';
 import { mdPath } from '../lib/markdown';
-import { askUsLink } from '../lib/contact';
+import { askUsLink, askTopic } from '../lib/contact';
 import Icon from '../components/Icon.astro';
 import Lightbox from '../components/Lightbox.astro';
 import Analytics from '../components/Analytics.astro';
@@ -45,7 +45,7 @@ const current = (n: AnyEntry) =>
   d.path === n.data.path ? 'page' : d.path.startsWith(n.data.path) || n.data.translationKey === navSection ? 'true' : undefined;
 const phone = site.phone.replace(/\s/g, '');
 const whatsapp = site.whatsapp.replace(/\D/g, '');
-const ask = await askUsLink(lang, d.translationKey);
+const ask = await askUsLink(lang, d.translationKey, askTopic(entry));
 // Page facts read by the analytics script (see Analytics.astro).
 const pageType = entry.collection === 'pages' ? (entry.data.template === 'basic' ? 'page' : entry.data.template) : entry.collection;
 // Which business the page sells (see sectionOf): the header CTA follows it, so
@@ -183,7 +183,7 @@ const jsonLd = [organization(), ...(trail.length > 1 ? [breadcrumbList(trail)] :
       .menu .sub ul a { display: block; padding: 15px 0; border-bottom: 1px solid #26282c; }
       .menu .sub ul a:hover, .menu .sub ul a[aria-current] { color: var(--accent); border-bottom-color: #26282c; }
       .menu-toggle { display: none; }
-      @media (max-width: 960px) {
+      @media (max-width: 1180px) {
         .menu-toggle { display: block; margin-left: auto; }
         .menu-toggle summary { display: flex; align-items: center; gap: 8px; list-style: none; cursor: pointer; font: 900 12px/1 var(--font); font-stretch: 125%; letter-spacing: 0.1em; text-transform: uppercase; padding: 12px 0 12px 12px; }
         .menu-toggle summary::-webkit-details-marker { display: none; }
@@ -213,7 +213,19 @@ const jsonLd = [organization(), ...(trail.length > 1 ? [breadcrumbList(trail)] :
         .menu .sub ul a { padding: 16px 0; }
         .util .tag { display: none; }
       }
-      @media (min-width: 961px) { .menu-toggle { display: none !important; } }
+      @media (min-width: 1181px) { .menu-toggle { display: none !important; } }
+      /* Desktop menu: one line per item; tighter spacing until the screen is wide. */
+      @media (min-width: 1181px) {
+        .menu ul a { white-space: nowrap; }
+        .menu .btn { white-space: nowrap; }
+      }
+      @media (min-width: 1181px) and (max-width: 1380px) {
+        .site-header .wrap { gap: 20px; }
+        .menu { gap: 18px; }
+        .menu ul { gap: 16px; }
+        .menu ul a { font-size: 11.5px; letter-spacing: 0.06em; }
+        .menu .btn { padding: 11px 14px; }
+      }
       @keyframes sub-in { from { opacity: 0; transform: translateX(36px); } }
       @keyframes sub-back { from { opacity: 0; transform: translateX(-36px); } }
 
@@ -382,7 +394,7 @@ const jsonLd = [organization(), ...(trail.length > 1 ? [breadcrumbList(trail)] :
       </div>
     </footer>
     {ask?.external && (
-      <a class="wa-float" data-cta="float" href={ask.href} target="_blank" rel="noopener" aria-label={t.whatsappFloat} transition:persist={`wa-float-${lang}`}>
+      <a class="wa-float" data-cta="float" href={ask.href} target="_blank" rel="noopener" aria-label={t.whatsappFloat} transition:persist={section === 'trips' ? `wa-float-${lang}-${d.translationKey}` : `wa-float-${lang}`}>
         <Icon name="whatsapp" size="26px" /><span>WhatsApp</span>
       </a>
     )}
@@ -392,7 +404,7 @@ const jsonLd = [organization(), ...(trail.length > 1 ? [breadcrumbList(trail)] :
     <script>
       // Mobile submenu: tapping "Experiences" slides to its panel instead of
       // navigating (without JS, or on desktop, the link works as usual).
-      const mobile = matchMedia('(max-width: 960px)');
+      const mobile = matchMedia('(max-width: 1180px)'); // keep in sync with the CSS breakpoint
       const resetMenu = (menu: HTMLElement) => {
         delete menu.dataset.sub;
         menu.querySelectorAll<HTMLElement>('li[data-open]').forEach((li) => delete li.dataset.open);

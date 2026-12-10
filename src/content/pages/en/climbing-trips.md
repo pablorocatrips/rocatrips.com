@@ -4,7 +4,7 @@ path: /climbing-trips/
 translationKey: trips
 title: Climbing Trips | A Week of Sport and Multi-Pitch | Rocatrips
 h1: Climbing trips
-navLabel: Climbing trips
+navLabel: Trips beyond Tenerife
 description: "One-week climbing trips: sport and multi-pitch routes in Morocco (Taghia, Todra), the Levante, Gran Canaria, La Pedriza and Asturias."
 summary: A week of climbing, both sport and multi-pitch, for climbers with some experience who want to make the step up to multi-pitch routes. You'll learn how to solve the problems that can come up on the wall, and we'll work on technique to push your sport climbing grade.
 template: trips-hub

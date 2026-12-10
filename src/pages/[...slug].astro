@@ -20,7 +20,7 @@ import Meanwhile from '../components/Meanwhile.astro';
 import TripsBand from '../components/TripsBand.astro';
 import { Image } from 'astro:assets';
 import Icon from '../components/Icon.astro';
-import { askUsLink } from '../lib/contact';
+import { askUsLink, askTopic } from '../lib/contact';
 import { photoFor, photo, areaPhotos, galleryPhotos } from '../lib/images';
 import { allEntries, byKey, listing, bookingUrl, sectionOf, upcoming, type AnyEntry } from '../lib/routes';
 import { forEntry } from '../lib/schema';
@@ -86,7 +86,7 @@ const page = entry.collection === 'pages' ? entry.data : null;
 const section = (id: string) => page?.sections.find((s) => s.id === id);
 const tenerife = section('tenerife');
 const whyUs = section('why-us');
-const ask = isHome || trip || isTripsHub ? await askUsLink(lang, d.translationKey) : undefined;
+const ask = isHome || trip || isTripsHub ? await askUsLink(lang, d.translationKey, askTopic(entry)) : undefined;
 const promoPic = photo('gorge-belayer-blue-sky');
 const galleryNames = d.translationKey === 'gallery' ? galleryPhotos : trip ? trip.gallery : (areaPhotos[d.translationKey] ?? []);
 
@@ -275,7 +275,7 @@ const eyebrow = exp ? `${levelLabels[lang][exp.level]} · ${exp.duration}` : tri
 
     {related.length > 0 && (<><h2>{trip ? t.relatedTrips : t.related}</h2><ul class="cards">{related.map((e) => <Card entry={e} />)}</ul></>)}
   </article>
-  {showCta && <Cta slot="after" lang={lang} bookUrl={bookUrl} refKey={d.translationKey} section={pageSection} />}
+  {showCta && <Cta slot="after" lang={lang} bookUrl={bookUrl} refKey={d.translationKey} section={pageSection} topic={askTopic(entry)} />}
 </Base>
 
 <style>
