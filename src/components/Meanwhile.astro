@@ -13,7 +13,7 @@ const hub = await byKey('experiences', lang);
 const picks = (await Promise.all(['exp-sport', 'exp-multipitch', 'exp-private'].map((k) => byKey(k, lang)))).filter((e) => !!e);
 ---
 
-<aside class="meanwhile" data-cta="trips-to-tenerife" aria-labelledby={`meanwhile-${lang}`}>
+<aside class="meanwhile theme-tenerife" data-cta="trips-to-tenerife" aria-labelledby={`meanwhile-${lang}`}>
   <h3 id={`meanwhile-${lang}`}>{t.meanwhileTitle}</h3>
   <p>{t.meanwhileText}</p>
   {picks.length > 0 && <ul class="cards">{picks.map((e) => <Card entry={e} />)}</ul>}

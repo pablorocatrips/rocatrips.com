@@ -109,10 +109,16 @@ const jsonLd = [organization(), ...(trail.length > 1 ? [breadcrumbList(trail)] :
     <style is:global>
       :root {
         --ink: #0c0d0f; --fg: #16171a; --muted: #5d6066; --bg: #f5f4f1; --surface: #fff; --line: #dedbd4;
-        --accent: #d4521c; --accent-dark: #b2420f;
+        --accent: #d4521c; --accent-dark: #b2420f; --accent-soft: #fff4ec;
         --font: 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
         --wide: 1240px; --narrow: 760px; --gutter: clamp(16px, 4vw, 40px);
       }
+      /* Two colour themes, one per business: orange + black for guided days in
+         Tenerife, green for the climbing trips. The trips pages switch the whole
+         page; .theme-* classes recolour a single block (cross-links between the
+         sections, the sign-up form and popup) wherever it appears. */
+      html[data-section='trips'], .theme-trips { --accent: #1f7a4f; --accent-dark: #155c39; --accent-soft: #e7f3ec; }
+      .theme-tenerife { --accent: #d4521c; --accent-dark: #b2420f; --accent-soft: #fff4ec; }
       *, *::before, *::after { box-sizing: border-box; }
       html { overflow-x: clip; -webkit-text-size-adjust: 100%; }
       body { margin: 0; font: 400 17px/1.65 var(--font); color: var(--fg); background: var(--bg); -webkit-font-smoothing: antialiased; }

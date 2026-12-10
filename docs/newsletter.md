@@ -4,7 +4,12 @@ How the climbing trips section captures leads, and the manual routine behind it.
 
 ## How it works
 
-1. People sign up on a trip page, the trips hub, the footer or the popup (`src/components/LeadForm.astro`). They can also ask an AI assistant to sign them up through the MCP endpoint (`/mcp`).
+1. People sign up on a trip page, the trips hub, the footer or the popup (`src/components/LeadForm.astro`). The form has three short steps:
+   1. **Email** + email consent. Sent straight away, so the lead is kept even if they stop here.
+   2. **Where and when:** trips and season on one screen (optional, "Skip").
+   3. **WhatsApp number** with its own consent box (optional, last, "No thanks").
+
+   Steps 2 and 3 update the same contact, using a token that step 1 returns (signed with `SIGNUP_SECRET`, valid 2 hours), so nobody can attach details to someone else's email. People can also ask an AI assistant to sign them up through the MCP endpoint (`/mcp`).
 2. The form posts to `/api/subscribe`, a small Cloudflare Worker (`worker/index.ts`) that runs on the same deploy as the site. It checks the spam guard (Turnstile + honeypot + 5 sign-ups per minute per IP), validates the input, and sends the contact to Brevo with **double opt-in**.
 3. Brevo emails a confirmation link. Only people who click it join the list. They land on `/newsletter/confirmed/` (or its es/fr version).
 4. If they left a phone number **and** ticked the separate WhatsApp box, Brevo stores it in `WHATSAPP` with `WA_CONSENT = true`. The success screen asks them to save our number and send a "hi", because WhatsApp broadcasts only reach people who have our number saved.
@@ -34,7 +39,8 @@ A trip only shows "Reserve your spot" once it has a departure with real dates.
    | `SOURCE_PAGE` | Text (page key, or `mcp` for AI assistants) |
    | `WHATSAPP` | Text (E.164, e.g. `+34600123456`) |
    | `WA_CONSENT` | Boolean |
-   | `CONSENT_TS` | Text (ISO date-time) |
+   | `CONSENT_TS` | Text (ISO date-time of the email sign-up) |
+   | `WA_CONSENT_TS` | Text (ISO date-time of the WhatsApp consent) |
 
 3. **Contacts → Lists**: create one list per language ("Trips EN", "Trips ES", "Trips FR"). Note their IDs.
 4. **Campaigns → Templates**: create one **double opt-in confirmation** template per language (Brevo has a "Double opt-in" template type; it must contain the `{{ doubleoptin }}` link). Note their IDs.
@@ -56,9 +62,12 @@ Cloudflare dashboard → Turnstile → Add widget for `rocatrips.com` (mode: Man
   ```sh
   npx wrangler secret put BREVO_API_KEY
   npx wrangler secret put TURNSTILE_SECRET
+  npx wrangler secret put SIGNUP_SECRET   # any long random string; signs the step 2-3 tokens
   ```
 
 Until these are set, the form answers "something went wrong" (the Worker can't reach Brevo). With `TURNSTILE_SECRET` unset the spam check is skipped.
+
+**Check once Brevo is live:** steps 2-3 update the contact with `PUT /v3/contacts/{email}`. If Brevo keeps unconfirmed double opt-in contacts out of the contact base, that call returns 404 and the Worker repeats the double opt-in call with the full details instead, which sends a second confirmation email. Sign up with a test address and complete all three steps to see which happens.
 
 ### Local testing
 

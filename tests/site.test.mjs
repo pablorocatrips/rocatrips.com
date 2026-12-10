@@ -338,18 +338,27 @@ test('trip pages: key facts, dates block, schema, and no booking claims without 
   assert.match(en, /<a class="btn" href="#get-dates">Get the dates<\/a>/, 'header CTA is "Get the dates"');
 });
 
-test('sign-up forms: unticked consents, separate WhatsApp consent, privacy link in the page language', () => {
+test('sign-up forms: email first, then where/when, WhatsApp last; consents unticked; privacy link per language', () => {
   for (const [p, privacy] of [['climbing-trips/taghia/', '/legal/privacy/'], ['es/viajes-de-escalada/taghia/', '/es/legal/privacidad/'], ['fr/voyages-escalade/', '/fr/legal/confidentialite/']]) {
     const html = read(join(DIST, p, 'index.html'));
-    const forms = [...html.matchAll(/<form[^>]*data-lead-form[\s\S]*?<\/form>/g)].map((m) => m[0]);
-    assert.ok(forms.length >= 2, `${p}: page form + footer form`);
-    for (const form of forms) {
-      for (const [box] of form.matchAll(/<input[^>]*name="consent(Email|Whatsapp)"[^>]*>/g)) assert.doesNotMatch(box, /\bchecked\b/, `${p}: pre-ticked consent`);
-      assert.ok(form.includes(`href="${privacy}"`), `${p}: privacy link ${privacy}`);
-      assert.match(form, /action="\/api\/subscribe"/, `${p}: posts to the Worker`);
+    const leads = html.split(/<div class="lead /).slice(1).map((chunk) => chunk.slice(0, chunk.indexOf('data-lead-done')));
+    assert.ok(leads.length >= 2, `${p}: page form + footer form`);
+    for (const lead of leads) {
+      for (const [box] of lead.matchAll(/<input[^>]*name="consent(Email|Whatsapp)"[^>]*>/g)) assert.doesNotMatch(box, /\bchecked\b/, `${p}: pre-ticked consent`);
+      assert.match(lead, /data-endpoint="\/api\/subscribe"/, `${p}: posts to the Worker`);
+      const step1 = lead.match(/<form[^>]*data-step="1"[\s\S]*?<\/form>/)?.[0] ?? '';
+      assert.match(step1, /name="email"/, `${p}: step 1 asks for the email`);
+      assert.doesNotMatch(step1, /name="phone"|name="season"/, `${p}: step 1 asks only for the email`);
+      assert.ok(step1.includes(`href="${privacy}"`), `${p}: privacy link ${privacy}`);
+      assert.match(lead, /<form[^>]*data-step="2"[^>]*hidden[\s\S]*?name="trips"[\s\S]*?name="season"/, `${p}: step 2 = trips + season`);
+      assert.match(lead, /<form[^>]*data-step="3"[^>]*hidden[\s\S]*?name="phone"[\s\S]*?name="consentWhatsapp"/, `${p}: step 3 = WhatsApp`);
     }
-    assert.match(forms[0], /data-lead-wa hidden/, `${p}: WhatsApp consent hidden until a phone is typed`);
   }
+});
+
+test('trips use the green theme; Tenerife keeps orange', () => {
+  assert.match(read(join(DIST, 'climbing-trips/taghia/index.html')), /<aside class="meanwhile theme-tenerife"/, 'Tenerife block on trip pages stays orange');
+  assert.match(read(join(DIST, 'climbing-tenerife/beginners/index.html')), /<aside class="tband theme-trips"/, 'trips band on Tenerife pages is green');
 });
 
 test('newsletter popup only on trips and planning content, never on Tenerife booking or legal pages', () => {
@@ -369,10 +378,10 @@ test('Tenerife pages keep "Book now" and point to the trips with a link-only ban
   const html = read(join(DIST, 'climbing-tenerife/beginners/index.html'));
   assert.match(html, /data-section="tenerife"/);
   assert.match(html, />Book now</);
-  const band = html.match(/<aside class="tband"[\s\S]*?<\/aside>/)?.[0] ?? '';
+  const band = html.match(/<aside class="tband[^"]*"[\s\S]*?<\/aside>/)?.[0] ?? '';
   assert.match(band, /href="\/climbing-trips\/"/, 'trips band links to the hub');
   assert.doesNotMatch(band, /<form/, 'no form competing with booking');
-  assert.match(read(join(DIST, 'index.html')), /class="tband"/, 'home has the trips band');
+  assert.match(read(join(DIST, 'index.html')), /class="tband theme-trips"/, 'home has the trips band');
 });
 
 test('AI-readable trip data: llms.txt, trips.json and Markdown twins', () => {

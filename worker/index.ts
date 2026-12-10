@@ -17,13 +17,14 @@ interface Env {
   SIGNUP_LIMITER?: RateLimit;
   BREVO_API_KEY?: string; // secret
   TURNSTILE_SECRET?: string; // secret
+  SIGNUP_SECRET?: string; // secret: signs the step tokens (falls back to BREVO_API_KEY)
   BREVO_LISTS?: string; // JSON: {"en":3,"es":4,"fr":5}
   BREVO_DOI_TEMPLATES?: string; // JSON: {"en":7,"es":8,"fr":9}
   MCP_SIGNUP_ENABLED?: string; // "true" to let register_interest sign people up
   DRY_RUN?: string; // "1" in .dev.vars: accept sign-ups without calling Brevo
 }
 
-import { InputError, LANGS, clean, parseSignup, type Lang, type Signup } from './signup.ts';
+import { InputError, LANGS, clean, parseDetails, parseSignup, signToken, verifyToken, type Details, type Lang, type Signup } from './signup.ts';
 const SITE = 'https://rocatrips.com';
 // Where Brevo sends people after they click the confirmation link.
 const CONFIRMED: Record<Lang, string> = {
@@ -76,6 +77,31 @@ async function addContact(env: Env, s: Signup): Promise<void> {
   if (!res.ok) throw new Error(`brevo ${res.status}: ${(await res.text()).slice(0, 300)}`);
 }
 
+/** Steps 2-3: add interests / WhatsApp to the contact created in step 1. */
+async function updateContact(env: Env, email: string, lang: Lang, d: Details): Promise<void> {
+  const attributes: Record<string, string | boolean> = {};
+  if (d.trips) attributes.TRIPS = d.trips.join(',');
+  if (d.season !== undefined) attributes.SEASON = d.season;
+  if (d.phone) { attributes.WHATSAPP = d.phone; attributes.WA_CONSENT = true; attributes.WA_CONSENT_TS = new Date().toISOString(); }
+  if (!Object.keys(attributes).length) return;
+  if (env.DRY_RUN === '1') { console.log('DRY_RUN update', Object.keys(attributes)); return; }
+  if (!env.BREVO_API_KEY) throw new Error('newsletter not configured');
+  const res = await fetch(`https://api.brevo.com/v3/contacts/${encodeURIComponent(email)}?identifierType=email_id`, {
+    method: 'PUT',
+    headers: { 'api-key': env.BREVO_API_KEY, 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify({ attributes }),
+  });
+  if (res.ok) return;
+  // Not created yet (Brevo may keep unconfirmed double opt-in contacts out of the
+  // contact base): repeat the double opt-in call with the full details instead.
+  if (res.status === 404) {
+    return addContact(env, { email, firstName: '', trips: d.trips ?? ['any'], season: d.season ?? '', lang, phone: d.phone ?? '', whatsapp: !!d.phone, source: 'form-details' });
+  }
+  throw new Error(`brevo update ${res.status}: ${(await res.text()).slice(0, 300)}`);
+}
+
+const tokenSecret = (env: Env) => env.SIGNUP_SECRET || env.BREVO_API_KEY || (env.DRY_RUN === '1' ? 'dry-run' : '');
+
 async function limited(env: Env, request: Request, scope: string): Promise<boolean> {
   if (!env.SIGNUP_LIMITER) return false;
   const ip = request.headers.get('CF-Connecting-IP') ?? 'unknown';
@@ -119,15 +145,36 @@ async function subscribeRoute(request: Request, env: Env): Promise<Response> {
   // Honeypot filled in: pretend it worked, store nothing.
   if (clean(body.website, 200)) return json({ ok: true });
   if (await limited(env, request, 'form')) return json({ ok: false, error: 'rate' }, 429);
+  const secret = tokenSecret(env);
+  const known = await knownTrips(env, request);
+
+  // Steps 2-3: interests, then WhatsApp. Authorised by the token from step 1.
+  if (body.step === 'details') {
+    const email = clean(body.email, 254).toLowerCase();
+    if (!secret || !(await verifyToken(secret, email, clean(body.token, 200)))) return json({ ok: false, error: 'token' }, 403);
+    try {
+      const details = parseDetails(body);
+      if (details.trips && known) details.trips = details.trips.filter((t) => known.has(t));
+      if (details.trips && !details.trips.length) details.trips = ['any'];
+      const lang = (LANGS as readonly string[]).includes(String(body.lang)) ? (body.lang as Lang) : 'en';
+      await updateContact(env, email, lang, details);
+      return json({ ok: true });
+    } catch (e) {
+      if (e instanceof InputError) return json({ ok: false, error: e.message }, 400);
+      console.error('update failed', String(e));
+      return json({ ok: false, error: 'server' }, 502);
+    }
+  }
+
+  // Step 1: the email. Captured right away (double opt-in), even if the visitor stops here.
   if (!(await turnstileOk(env, clean(body.turnstile, 4096), request.headers.get('CF-Connecting-IP')))) return json({ ok: false, error: 'turnstile' }, 400);
   try {
     const signup = parseSignup(body, clean(body.page, 60) || clean(body.location, 30));
     // Keep only real trip ids, so the Brevo TRIPS attribute stays clean for segments.
-    const known = await knownTrips(env, request);
     if (known) signup.trips = signup.trips.filter((t) => known.has(t));
     if (!signup.trips.length) signup.trips = ['any'];
     await addContact(env, signup);
-    return json({ ok: true });
+    return json({ ok: true, token: secret ? await signToken(secret, signup.email) : null });
   } catch (e) {
     if (e instanceof InputError) return json({ ok: false, error: e.message }, 400);
     console.error('subscribe failed', String(e));

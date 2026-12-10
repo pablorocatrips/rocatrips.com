@@ -2,7 +2,7 @@
 // Node runs the TypeScript file directly (type stripping, Node 22.18+).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { e164, parseSignup, InputError } from '../worker/signup.ts';
+import { e164, parseSignup, parseDetails, signToken, verifyToken, InputError } from '../worker/signup.ts';
 
 test('phone numbers are normalised to E.164 and must be international', () => {
   assert.equal(e164('+34 600 12 34 56'), '+34600123456');
@@ -40,4 +40,21 @@ test('trip ids, season, language and names are sanitised', () => {
   assert.equal(s.season, '');
   assert.equal(s.lang, 'en');
   assert.equal(s.firstName, 'bAna/b');
+});
+
+test('steps 2-3 send only what changed; WhatsApp needs its own consent', () => {
+  assert.deepEqual(parseDetails({ trips: ['taghia', 'bad id!'], season: 'spring' }), { trips: ['taghia'], season: 'spring' });
+  assert.deepEqual(parseDetails({ trips: [] }), { trips: ['any'] });
+  assert.deepEqual(parseDetails({ phone: '+34 600 123 456', consentWhatsapp: true }), { phone: '+34600123456', whatsapp: true });
+  assert.deepEqual(parseDetails({ phone: '' }), {});
+  assert.throws(() => parseDetails({ phone: '+34600123456' }), /wa/);
+});
+
+test('step tokens are bound to the email and expire', async () => {
+  const tok = await signToken('s3cret', 'a@b.com', 1_000_000);
+  assert.equal(await verifyToken('s3cret', 'a@b.com', tok, 1_000_000 + 60_000), true);
+  assert.equal(await verifyToken('s3cret', 'other@b.com', tok, 1_000_000 + 60_000), false, 'other email');
+  assert.equal(await verifyToken('wrong', 'a@b.com', tok, 1_000_000 + 60_000), false, 'other secret');
+  assert.equal(await verifyToken('s3cret', 'a@b.com', tok, 1_000_000 + 3 * 3600_000), false, 'expired');
+  assert.equal(await verifyToken('s3cret', 'a@b.com', 'garbage'), false);
 });
