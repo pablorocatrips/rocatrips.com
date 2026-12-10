@@ -1,0 +1,41 @@
+---
+// "Quick check" popup for the sign-up forms: only opens when Cloudflare
+// Turnstile needs the visitor to click (see src/lib/human-check.ts). Most
+// visitors never see it: the check runs invisibly before they press the button.
+import { ui, type Locale } from '../i18n';
+import { askUsLink } from '../lib/contact';
+import Icon from './Icon.astro';
+
+interface Props { lang: Locale; }
+const { lang } = Astro.props;
+const t = ui[lang];
+const ask = await askUsLink(lang, 'verify', 'trips');
+---
+
+<dialog class="verify theme-trips" data-verify aria-labelledby="verify-title">
+  <form method="dialog" class="verify__close-form">
+    <button class="verify__close" aria-label={t.popupClose}><Icon name="xmark" size="22px" /></button>
+  </form>
+  <Icon name="shield-check" size="28px" class="verify__icon" />
+  <h2 class="display" id="verify-title">{t.verifyTitle}</h2>
+  <p>{t.verifyText}</p>
+  <div class="verify__box" data-verify-box></div>
+  <p class="verify__fail" role="alert" hidden data-verify-fail>
+    {t.verifyFail}
+    {ask && <> <a href={ask.href} {...(ask.external ? { target: '_blank', rel: 'noopener' } : {})}>{t.privateDatesLink}</a></>}
+  </p>
+  <button type="button" class="btn" hidden data-verify-retry>{t.verifyRetry}</button>
+</dialog>
+
+<style>
+  .verify { width: min(420px, calc(100vw - 24px)); padding: 28px 28px 24px; border: 0; border-top: 6px solid var(--accent); background: var(--bg); color: var(--fg); box-shadow: 0 30px 80px rgb(0 0 0 / 0.4); }
+  .verify::backdrop { background: rgb(10 12 16 / 0.55); }
+  .verify h2 { font-size: 22px; margin: 8px 0 8px; }
+  .verify p { margin: 0 0 16px; color: var(--muted); }
+  .verify :global(.verify__icon) { color: var(--accent); }
+  .verify__box { min-height: 70px; }
+  .verify [hidden] { display: none !important; } /* .btn sets display, which would beat [hidden] */
+  .verify__fail { color: #b2420f !important; font-weight: 700; }
+  .verify__close-form { position: absolute; top: 10px; right: 10px; margin: 0; }
+  .verify__close { padding: 6px; background: none; border: 0; color: var(--ink); cursor: pointer; }
+</style>

@@ -1,6 +1,6 @@
 ---
 lang: en
-path: /plan-your-trip/climbing-near-costa-adeje/
+path: /tenerife-guide/climbing-near-costa-adeje/
 translationKey: costa-adeje
 title: Rock Climbing near Costa Adeje & Los Cristianos, Tenerife
 h1: Rock climbing near Costa Adeje and Los Cristianos

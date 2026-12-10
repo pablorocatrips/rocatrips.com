@@ -31,9 +31,12 @@ While `gtmId` is empty, the site ships no tracking code, no cookie banner and no
 | `virtual_page_view` | Every page change after the first (the site uses Astro's ClientRouter, so pages swap without a full reload) | `page_location`, `page_title`, `page_referrer`, `page_key`, `page_type`, `page_lang` |
 | `book_click` | Click on any link to `*.kinecall.com` | `cta_location`, `link_url`, page params |
 | `generate_lead` | Click on WhatsApp, `tel:` or `mailto:` links, anywhere (including Markdown content) | `contact_method` (`whatsapp` / `phone` / `email`), `cta_location`, `link_url`, page params |
+| `generate_lead` (newsletter) | Step 1 of the trips sign-up accepted (the email). Pushed by `LeadForm.astro`; never includes the email or phone | `contact_method: newsletter`, `cta_location` (`trip-signup` / `popup` / `footer`), `trip` (pre-selected trip, if any), page params |
+| `newsletter_details` | Step 2 of the trips sign-up saved (trips and season) | `trip`, `season`, `cta_location`, page params |
+| `newsletter_whatsapp` | Step 3 saved: WhatsApp number given with consent | `cta_location`, page params |
 | `consent_update` | Visitor makes a choice | `consent_analytics`, `consent_ads` |
 
-`cta_location`: `header`, `hero`, `experience-body`, `cta-band`, `home-promo`, `float` (WhatsApp button), `footer`, `content`. Add `data-cta="name"` to any element to label the links inside it.
+`cta_location`: `header`, `hero`, `experience-body`, `cta-band`, `home-promo`, `float` (WhatsApp button), `footer`, `content`, plus for the trips section: `trip-signup` (sign-up form on trip pages and the trips hub), `popup` (newsletter popup), `trips-band` ("climbing trips" band on home and Tenerife experience pages), `trips-note` (one-line "trips beyond Tenerife" note at the end of Tenerife guide pages and guides), `trips-to-tenerife` ("meanwhile, climb in Tenerife" block on trip pages). Add `data-cta="name"` to any element to label the links inside it.
 
 ### Attribution passed on
 

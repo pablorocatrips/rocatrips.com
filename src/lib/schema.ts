@@ -1,6 +1,6 @@
 // JSON-LD builders (schema.org). Only emit facts that are true and visible on the page.
 import { site } from '../site.config';
-import type { AnyEntry } from './routes';
+import { upcoming, type AnyEntry } from './routes';
 
 const abs = (path: string) => new URL(path, site.url).toString();
 
@@ -21,7 +21,12 @@ export function organization() {
       addressCountry: site.address.country,
     },
     geo: { '@type': 'GeoCoordinates', latitude: site.geo.lat, longitude: site.geo.lng },
-    areaServed: { '@type': 'Place', name: 'Tenerife, Canary Islands, Spain' },
+    // Guided days in Tenerife; multi-day trips in Morocco and mainland Spain.
+    areaServed: [
+      { '@type': 'Place', name: 'Tenerife, Canary Islands, Spain' },
+      { '@type': 'Country', name: 'Spain' },
+      { '@type': 'Country', name: 'Morocco' },
+    ],
     ...(site.trust.foundedYear ? { foundingDate: String(site.trust.foundedYear) } : {}),
     sameAs: Object.values(site.social).filter(Boolean),
   };
@@ -43,9 +48,69 @@ export function faqPage(faq: { q: string; a: string }[]) {
   };
 }
 
-export function forEntry(entry: AnyEntry, bookUrl: string): object[] {
+const availability = { open: 'InStock', guaranteed: 'InStock', few: 'LimitedAvailability', full: 'SoldOut' } as const;
+
+/** `trips`: the trips listed on the trips hub (for its ItemList). */
+export function forEntry(entry: AnyEntry, bookUrl: string, trips: AnyEntry[] = []): object[] {
   const d = entry.data;
   const out: object[] = [];
+  if (entry.collection === 'trips') {
+    const tr = entry.data;
+    const name = d.h1 ?? d.title;
+    const dates = upcoming(tr.departures);
+    const offer = (dep: (typeof dates)[number]) => ({
+      '@type': 'Offer',
+      ...(dep.price != null || tr.priceFrom != null ? { price: dep.price ?? tr.priceFrom, priceCurrency: 'EUR' } : {}),
+      availability: `https://schema.org/${availability[dep.status]}`,
+      url: `${abs(d.path)}#get-dates`,
+    });
+    out.push({
+      '@context': 'https://schema.org',
+      '@type': 'TouristTrip',
+      name,
+      description: tr.summary,
+      url: abs(d.path),
+      inLanguage: d.lang,
+      touristType: tr.level,
+      provider: { '@id': `${site.url}/#org` },
+      ...(tr.durationISO ? { duration: tr.durationISO } : {}),
+      ...(tr.itinerary.length
+        ? {
+            itinerary: {
+              '@type': 'ItemList',
+              numberOfItems: tr.itinerary.length,
+              itemListElement: tr.itinerary.map((day, i) => ({ '@type': 'ListItem', position: i + 1, name: day })),
+            },
+          }
+        : {}),
+      // Only real, announced dates become offers: no availability is claimed for undated trips.
+      ...(dates.length ? { offers: dates.map(offer) } : {}),
+    });
+    for (const dep of dates) {
+      out.push({
+        '@context': 'https://schema.org',
+        '@type': 'Event',
+        name: `${name} (${dep.start.toISOString().slice(0, 10)})`,
+        description: tr.summary,
+        url: `${abs(d.path)}#get-dates`,
+        startDate: dep.start.toISOString().slice(0, 10),
+        endDate: dep.end.toISOString().slice(0, 10),
+        eventStatus: 'https://schema.org/EventScheduled',
+        eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+        location: { '@type': 'Place', name: `${tr.region}, ${tr.country}`, address: { '@type': 'PostalAddress', addressRegion: tr.region, addressCountry: tr.country } },
+        organizer: { '@id': `${site.url}/#org` },
+        offers: offer(dep),
+      });
+    }
+  }
+  if (trips.length) {
+    out.push({
+      '@context': 'https://schema.org',
+      '@type': 'ItemList',
+      name: d.h1 ?? d.title,
+      itemListElement: trips.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.data.h1 ?? t.data.title, url: abs(t.data.path) })),
+    });
+  }
   if (entry.collection === 'experiences') {
     const e = entry.data as Extract<AnyEntry, { collection: 'experiences' }>['data'];
     out.push({

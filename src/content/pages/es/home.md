@@ -50,14 +50,14 @@ sections:
         href: /es/sobre-nosotros/
       - title: Dos escaladores por guía, como máximo
         text: Tu guía revisa cada nudo y cada aseguramiento. Siempre con casco y con seguro.
-        href: /es/planifica-tu-viaje/seguridad-y-guias/
+        href: /es/guia-tenerife/seguridad-y-guias/
       - title: La zona adecuada, cada día
         text: Elegida según tu nivel, el sol, el viento y la gente.
       - title: Todo incluido
         text: Material, permisos cuando hacen falta y un plan.
       - title: Planifica todo tu viaje
         text: Información práctica sobre la mejor época, permisos, cómo llegar y dónde alojarse.
-        href: /es/planifica-tu-viaje/
+        href: /es/guia-tenerife/
     link:
       label: Conoce a tu guía
       href: /es/sobre-nosotros/

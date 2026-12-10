@@ -1,6 +1,6 @@
 ---
 lang: es
-path: /es/planifica-tu-viaje/donde-alojarse/
+path: /es/guia-tenerife/donde-alojarse/
 translationKey: where-to-stay
 title: Dónde alojarse para escalar en Tenerife | Albergues y bases para escaladores
 h1: Dónde alojarse para escalar en Tenerife

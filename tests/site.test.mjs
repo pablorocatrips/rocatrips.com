@@ -112,7 +112,10 @@ test('sitemap lists only pages that exist', () => {
   const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
   assert.ok(locs.length > 10, 'sitemap is nearly empty');
   for (const p of locs) assert.ok(resolves(p), `sitemap URL has no page: ${p}`);
-  assert.equal(locs.length, contentPages.length, 'every built page should be in the sitemap');
+  const indexable = contentPages.filter((f) => !/<meta name="robots" content="noindex"/.test(read(f)));
+  assert.equal(locs.length, indexable.length, 'every indexable page should be in the sitemap');
+  assert.ok(!locs.some((p) => p.includes('/newsletter/')), 'newsletter confirmation pages are not in the sitemap');
+  assert.match(xml, /<lastmod>\d{4}-\d{2}-\d{2}[^<]*<\/lastmod>/, 'pages carry lastmod');
 });
 
 test('redirect targets exist', () => {
@@ -138,7 +141,8 @@ test('home page renders its key sections', () => {
 });
 
 test('considerations box shows on home, hub, booking and every experience', () => {
-  const experiences = contentPages.filter((f) => /"@type":"TouristTrip"/.test(read(f))).map(url);
+  // Tenerife experiences only: multi-day trips are TouristTrips too, but the box is about Tenerife days.
+  const experiences = contentPages.filter((f) => /"@type":"TouristTrip"/.test(read(f)) && /data-section="tenerife"/.test(read(f))).map(url);
   assert.ok(experiences.length > 0, 'no experience pages found');
   for (const p of ['/', '/es/', '/climbing-tenerife/', '/es/escalada-tenerife/', '/book/', '/es/reservar/', ...experiences]) {
     const html = read(join(DIST, p, 'index.html'));
@@ -175,7 +179,7 @@ test('Iconoir icons render as inline SVG', () => {
 });
 
 test('Markdown tables are styled content, not raw pipes', () => {
-  const html = read(join(DIST, 'plan-your-trip/best-time-to-climb-tenerife/index.html'));
+  const html = read(join(DIST, 'tenerife-guide/best-time-to-climb-tenerife/index.html'));
   assert.match(html, /<div class="prose"[^>]*>[\s\S]*<table>[\s\S]*<thead>/, 'table rendered inside .prose');
   assert.doesNotMatch(html, /\|---\|/, 'unrendered Markdown table');
 });
@@ -200,7 +204,7 @@ const mainNavLinks = (html) => {
 
 test('main nav merges areas and guides into Plan your trip; contact is in the footer', () => {
   const html = read(join(DIST, 'index.html'));
-  assert.deepEqual(mainNavLinks(html).map((l) => l.href), ['/climbing-tenerife/', '/plan-your-trip/', '/about/']);
+  assert.deepEqual(mainNavLinks(html).map((l) => l.href), ['/climbing-tenerife/', '/tenerife-guide/', '/climbing-trips/', '/about/']);
   const footer = html.match(/<footer class="site-footer">([\s\S]*?)<\/footer>/)?.[1] ?? '';
   assert.match(footer, /href="\/contact\/"/, 'footer links to contact');
   assert.match(footer, /href="mailto:/, 'footer shows email');
@@ -217,18 +221,22 @@ test('Experiences has a submenu with "see all" and every experience', () => {
 });
 
 test('Plan your trip hub lists areas, planning topics and guides', () => {
-  const html = read(join(DIST, 'plan-your-trip/index.html'));
+  const html = read(join(DIST, 'tenerife-guide/index.html'));
   for (const id of ['areas', 'planning', 'guides'])
     assert.match(html, new RegExp(`<section[^>]*id="${id}"[^>]*>[\\s\\S]*?<ul class="cards"`), `#${id} section with cards`);
   assert.match(html, /href="\/climbing-areas\/"/, 'links to the crag table');
   assert.ok(!existsSync(join(DIST, 'guides/index.html')), '/guides/ hub removed');
-  assert.match(read(new URL('../public/_redirects', import.meta.url)), /^\/guides\/ \/plan-your-trip\/ 301$/m);
+  const redirects = read(new URL('../public/_redirects', import.meta.url));
+  assert.match(redirects, /^\/guides\/ \/tenerife-guide\/ 301$/m);
+  // The hub was renamed from "Plan your trip": old URLs keep working.
+  for (const [from, to] of [['/plan-your-trip/', '/tenerife-guide/'], ['/plan-your-trip/where-to-stay/', '/tenerife-guide/where-to-stay/'], ['/es/planifica-tu-viaje/', '/es/guia-tenerife/'], ['/fr/preparer-votre-voyage/', '/fr/guide-tenerife/']])
+    assert.ok(redirects.includes(`${from} ${to} 301`), `redirect ${from} → ${to}`);
 });
 
 test('area and guide pages highlight Plan your trip in the nav', () => {
   for (const p of ['climbing-areas/index.html', 'climbing-areas/arico/index.html', 'guides/climbing-in-tenerife/index.html']) {
     const current = mainNavLinks(read(join(DIST, p))).filter((l) => l.current).map((l) => l.href);
-    assert.deepEqual(current, ['/plan-your-trip/'], p);
+    assert.deepEqual(current, ['/tenerife-guide/'], p);
   }
 });
 
@@ -275,7 +283,7 @@ test('analytics: pages expose their key and type for events', () => {
 });
 
 test('analytics: CTA locations come from the documented list', () => {
-  const allowed = new Set(['header', 'hero', 'experience-body', 'cta-band', 'home-promo', 'float', 'footer', 'content']);
+  const allowed = new Set(['header', 'hero', 'experience-body', 'cta-band', 'home-promo', 'float', 'footer', 'content', 'trip-signup', 'popup', 'trips-band', 'trips-note', 'trips-to-tenerife']);
   for (const f of contentPages) {
     for (const [, name] of read(f).matchAll(/data-cta="([^"]+)"/g)) assert.ok(allowed.has(name), `${url(f)}: unknown data-cta "${name}" (add it to docs/analytics.md and this list)`);
   }
@@ -292,5 +300,133 @@ test('cookie policy describes the analytics cookies in every language', () => {
     const html = read(join(DIST, p, 'index.html'));
     assert.match(html, /_ga/, `${p}: lists _ga`);
     assert.match(html, /rt-consent/, `${p}: lists rt-consent`);
+  }
+});
+
+// ---------------------------------------------------------------------------
+// Climbing trips section: lead capture, never "Book now" without dates.
+
+const tripPages = contentPages.filter((f) => /data-page-type="trips"/.test(read(f)));
+const tripIds = ['taghia', 'todra', 'gran-canaria', 'asturias', 'levante', 'pedriza'];
+
+test('every trip has a page in en, es and fr, linked from its hub', () => {
+  for (const [hub, base] of [['climbing-trips', 'climbing-trips'], ['es/viajes-de-escalada', 'es/viajes-de-escalada'], ['fr/voyages-escalade', 'fr/voyages-escalade']]) {
+    const html = read(join(DIST, hub, 'index.html'));
+    for (const id of tripIds) {
+      assert.ok(existsSync(join(DIST, base, id, 'index.html')), `${base}/${id}/ missing`);
+      assert.match(html, new RegExp(`href="/${base}/${id}/"`), `${hub}: links to ${id}`);
+    }
+    assert.match(html, /"@type":"ItemList"/, `${hub}: ItemList JSON-LD`);
+  }
+  assert.equal(tripPages.length, tripIds.length * 3);
+});
+
+test('trip pages: key facts, dates block, schema, and no booking claims without dates', () => {
+  for (const f of tripPages) {
+    const html = read(f);
+    const where = url(f);
+    assert.match(html, /<dl class="facts/, `${where}: key facts`);
+    assert.match(html, /id="get-dates"/, `${where}: #get-dates block`);
+    assert.match(html, /"@type":"TouristTrip"/, `${where}: TouristTrip`);
+    assert.match(html, /"@type":"BreadcrumbList"/, `${where}: breadcrumbs`);
+    assert.match(html, /data-section="trips"/, `${where}: trips section`);
+    if (!/class="badge/.test(html)) {
+      // No announced dates: no offers, no Kinecall booking, and the Tenerife alternative is shown.
+      assert.doesNotMatch(html, /"@type":"Offer"/, `${where}: Offer without dates`);
+      assert.doesNotMatch(html, /href="https:\/\/[^"]*kinecall\.com/, `${where}: booking link on an undated trip`);
+      assert.match(html, /data-cta="trips-to-tenerife"/, `${where}: "meanwhile, climb in Tenerife" block`);
+    }
+  }
+  const en = read(join(DIST, 'climbing-trips/taghia/index.html'));
+  assert.doesNotMatch(en, />Book now</, 'no "Book now" on an undated trip');
+  assert.match(en, /<a class="btn theme-trips" href="#get-dates">Get the dates<\/a>/, 'header CTA is a green "Get the dates"');
+});
+
+test('sign-up forms: email first, then where/when, WhatsApp last; consents unticked; privacy link per language', () => {
+  for (const [p, privacy] of [['climbing-trips/taghia/', '/legal/privacy/'], ['es/viajes-de-escalada/taghia/', '/es/legal/privacidad/'], ['fr/voyages-escalade/', '/fr/legal/confidentialite/']]) {
+    const html = read(join(DIST, p, 'index.html'));
+    const leads = html.split(/<div class="lead /).slice(1).map((chunk) => chunk.slice(0, chunk.indexOf('data-lead-done')));
+    assert.ok(leads.length >= 2, `${p}: page form + footer form`);
+    for (const lead of leads) {
+      for (const [box] of lead.matchAll(/<input[^>]*name="consent(Email|Whatsapp)"[^>]*>/g)) assert.doesNotMatch(box, /\bchecked\b/, `${p}: pre-ticked consent`);
+      assert.match(lead, /data-endpoint="\/api\/subscribe"/, `${p}: posts to the Worker`);
+      const step1 = lead.match(/<form[^>]*data-step="1"[\s\S]*?<\/form>/)?.[0] ?? '';
+      assert.match(step1, /name="email"/, `${p}: step 1 asks for the email`);
+      assert.doesNotMatch(step1, /name="phone"|name="season"/, `${p}: step 1 asks only for the email`);
+      assert.ok(step1.includes(`href="${privacy}"`), `${p}: privacy link ${privacy}`);
+      assert.match(lead, /<form[^>]*data-step="2"[^>]*hidden[\s\S]*?name="trips"[\s\S]*?name="season"/, `${p}: step 2 = trips + season`);
+      assert.match(lead, /<form[^>]*data-step="3"[^>]*hidden[\s\S]*?name="phone"[\s\S]*?name="consentWhatsapp"/, `${p}: step 3 = WhatsApp`);
+    }
+  }
+});
+
+test('main nav is the same on trips pages; the trips item is green', () => {
+  for (const p of ['climbing-trips/', 'climbing-trips/taghia/']) {
+    const html = read(join(DIST, p, 'index.html'));
+    assert.deepEqual(mainNavLinks(html).map((l) => l.href), ['/climbing-tenerife/', '/tenerife-guide/', '/climbing-trips/', '/about/'], p);
+    assert.match(html, /<li class="has-sub theme-trips"[^>]*>\s*<a href="\/climbing-trips\/"/, `${p}: trips item themed green`);
+  }
+});
+
+test('trips use the green theme; Tenerife keeps orange', () => {
+  assert.match(read(join(DIST, 'climbing-trips/taghia/index.html')), /<aside class="meanwhile theme-tenerife"/, 'Tenerife block on trip pages stays orange');
+  assert.match(read(join(DIST, 'climbing-tenerife/beginners/index.html')), /<aside class="tband theme-trips"/, 'trips band on Tenerife pages is green');
+});
+
+test('newsletter popup only on trips and planning content, never on Tenerife booking or legal pages', () => {
+  for (const p of ['', 'climbing-tenerife/', 'climbing-tenerife/beginners/', 'book/', 'legal/privacy/', 'contact/', 'newsletter/confirmed/']) {
+    const html = read(join(DIST, p, 'index.html'));
+    assert.match(html, /data-popup="off"/, `/${p}: popup flag`);
+    assert.doesNotMatch(html, /<dialog[^>]*data-nl-popup/, `/${p}: popup markup`);
+  }
+  for (const p of ['climbing-trips/', 'climbing-trips/asturias/', 'climbing-areas/arico/', 'tenerife-guide/']) {
+    const html = read(join(DIST, p, 'index.html'));
+    assert.match(html, /data-popup="on"/, `/${p}: popup flag`);
+    assert.equal((html.match(/<dialog[^>]*data-nl-popup/g) ?? []).length, 1, `/${p}: one popup`);
+  }
+});
+
+test('Tenerife pages keep "Book now" and point to the trips with a link-only band', () => {
+  const html = read(join(DIST, 'climbing-tenerife/beginners/index.html'));
+  assert.match(html, /data-section="tenerife"/);
+  assert.match(html, />Book now</);
+  const band = html.match(/<aside class="tband[^"]*"[\s\S]*?<\/aside>/)?.[0] ?? '';
+  assert.match(band, /href="\/climbing-trips\/"/, 'trips band links to the hub');
+  assert.doesNotMatch(band, /<form/, 'no form competing with booking');
+  assert.match(read(join(DIST, 'index.html')), /class="tband theme-trips"/, 'home has the trips band');
+});
+
+test('AI-readable trip data: llms.txt, trips.json and Markdown twins', () => {
+  const llms = read(join(DIST, 'llms.txt'));
+  for (const id of tripIds) assert.ok(llms.includes(`https://rocatrips.com/climbing-trips/${id}/`), `llms.txt lists ${id}`);
+  assert.match(llms, /Do not guess dates or prices/);
+  assert.match(llms, /https:\/\/rocatrips\.com\/mcp/);
+  const feed = JSON.parse(read(join(DIST, 'trips.json')));
+  assert.deepEqual(feed.trips.map((t) => t.id).sort(), [...tripIds].sort());
+  for (const t of feed.trips) {
+    assert.deepEqual(Object.keys(t.url).sort(), ['en', 'es', 'fr'], `${t.id}: URLs per language`);
+    assert.equal(t.datesAnnounced, t.departures.length > 0);
+    assert.match(t.signupUrl, /#get-dates$/);
+  }
+  const md = read(join(DIST, 'climbing-trips/taghia/index.md'));
+  assert.match(md, /## Day by day/);
+  assert.match(md, /#get-dates/);
+  assert.match(read(join(DIST, 'llms-full.txt')), /# Climbing trip: Taghia/);
+});
+
+test('WhatsApp messages: trip pages ask about that trip, the hub about trips, Tenerife pages unchanged', () => {
+  const msg = (p) => decodeURIComponent(read(join(DIST, p, 'index.html')).match(/class="wa-float"[^>]*href="https:\/\/wa\.me\/\d+\?text=([^"]+)"/)?.[1] ?? read(join(DIST, p, 'index.html')).match(/href="https:\/\/wa\.me\/\d+\?text=([^"]+)"[^>]*class="wa-float"/)?.[1] ?? '');
+  assert.match(msg('climbing-trips/taghia/'), /climbing trip "Morocco: Taghia"/);
+  assert.match(msg('es/viajes-de-escalada/asturias/'), /viaje de escalada «Asturias»/);
+  assert.match(msg('climbing-trips/'), /your climbing trips/);
+  assert.match(msg('climbing-tenerife/beginners/'), /climbing in Tenerife/);
+});
+
+test('spam check: one quick-check popup per page with a form, and the forms bypass the page router', () => {
+  for (const p of ['climbing-trips/taghia/', 'climbing-tenerife/beginners/', 'es/']) {
+    const html = read(join(DIST, p, 'index.html'));
+    assert.equal((html.match(/<dialog[^>]*data-verify/g) ?? []).length, 1, `${p}: one verify dialog`);
+    for (const [form] of html.matchAll(/<form[^>]*data-step="\d"[^>]*>/g)) assert.match(form, /data-astro-reload/, `${p}: ClientRouter must not post the form`);
+    assert.match(html, /data-turnstile="[^"]+"/, `${p}: Turnstile site key on the forms`);
   }
 });

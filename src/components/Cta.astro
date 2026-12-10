@@ -3,27 +3,38 @@
 // page (except booking/legal), so every resource page ends with the CTA.
 import { Image } from 'astro:assets';
 import { ui, type Locale } from '../i18n';
-import { byKey } from '../lib/routes';
+import { byKey, type Section } from '../lib/routes';
 import { photo } from '../lib/images';
 import Icon from './Icon.astro';
 import { askUsLink } from '../lib/contact';
 
-interface Props { lang: Locale; bookUrl: string; refKey?: string; }
-const { lang, bookUrl, refKey } = Astro.props;
+interface Props { lang: Locale; bookUrl: string; refKey?: string; section?: Section; topic?: string; }
+const { lang, bookUrl, refKey, section = 'neutral', topic } = Astro.props;
+// Trips section: lead capture first ("Get the dates"), Tenerife as the fallback.
+const trips = section === 'trips';
 const t = ui[lang];
 const experiences = await byKey('experiences', lang);
-const ask = await askUsLink(lang, refKey);
+const ask = await askUsLink(lang, refKey, topic);
 const pic = photo('anaga-ridges');
 ---
 
 <aside class="cta" data-cta="cta-band" aria-label={t.ctaTitle}>
   <Image src={pic.src} alt="" widths={[640, 1024, 1600, 2200]} sizes="100vw" class="cta__img" />
   <div class="cta__inner">
-    <h2 class="display">{t.ctaTitle}</h2>
-    <p>{t.ctaText}</p>
+    <h2 class="display">{trips ? t.tripsCtaTitle : t.ctaTitle}</h2>
+    <p>{trips ? t.tripsCtaText : t.ctaText}</p>
     <div class="cta__actions">
-      <a class="btn" href={bookUrl} rel="noopener" target="_blank">{t.book}</a>
-      {experiences && <a class="btn btn--light" href={experiences.data.path}>{t.ctaButton}</a>}
+      {trips ? (
+        <>
+          <a class="btn" href="#get-dates">{t.getDates}</a>
+          {experiences && <a class="btn btn--light" href={experiences.data.path}>{t.climbTenerife}</a>}
+        </>
+      ) : (
+        <>
+          <a class="btn" href={bookUrl} rel="noopener" target="_blank">{t.book}</a>
+          {experiences && <a class="btn btn--light" href={experiences.data.path}>{t.ctaButton}</a>}
+        </>
+      )}
       {ask && (
         <a class="cta__link" href={ask.href} {...(ask.external ? { target: '_blank', rel: 'noopener' } : {})}>
           {ask.external && <Icon name="whatsapp" size="20px" />}{t.ctaContact} <Icon name="arrow-right" size="18px" />

@@ -1,0 +1,75 @@
+---
+// Dates & prices for one trip (id="get-dates", the target of every "Get the
+// dates" button). With announced dates: a table with status badges. Without:
+// the sign-up form, then the lighter "meanwhile, climb in Tenerife" block.
+import type { CollectionEntry } from 'astro:content';
+import { ui, type Locale } from '../i18n';
+import { upcoming } from '../lib/routes';
+import { askUsLink } from '../lib/contact';
+import LeadForm from './LeadForm.astro';
+import Meanwhile from './Meanwhile.astro';
+import Icon from './Icon.astro';
+
+interface Props { trip: CollectionEntry<'trips'>; }
+const { trip } = Astro.props;
+const d = trip.data;
+const lang = d.lang as Locale;
+const t = ui[lang];
+const dates = upcoming(d.departures);
+const id = d.translationKey.replace(/^trip-/, '');
+const ask = await askUsLink(lang, d.translationKey, d.navLabel ?? d.title);
+const fmt = new Intl.DateTimeFormat(lang, { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+const status: Record<string, string> = { open: t.statusOpen, few: t.statusFew, guaranteed: t.statusGuaranteed, full: t.statusFull };
+---
+
+<section class="departures" id="get-dates">
+  <h2>{t.departuresTitle}</h2>
+  {dates.length > 0 ? (
+    <>
+      <div class="prose">
+        <table>
+          <thead><tr><th>{t.dateCol}</th><th>{t.priceCol}</th><th>{t.statusCol}</th><th><span class="sr">{t.reserveSpot}</span></th></tr></thead>
+          <tbody>
+            {dates.map((dep) => (
+              <tr>
+                <td>{fmt.formatRange(dep.start, dep.end)}</td>
+                <td>{dep.price != null ? `€${dep.price}` : (d.priceFrom != null ? `${t.from} €${d.priceFrom}` : t.priceOnRequest)}</td>
+                <td><span class:list={['badge', `badge--${dep.status}`]}>{status[dep.status]}</span></td>
+                <td>
+                  {dep.status === 'full'
+                    ? <a href="#signup">{t.joinWaitlist}</a>
+                    : <a href={dep.bookUrl ?? ask?.href} rel="noopener" target="_blank">{t.reserveSpot}</a>}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div id="signup"><LeadForm lang={lang} location="trip-signup" trip={id} /></div>
+    </>
+  ) : (
+    <>
+      <p class="departures__soon"><Icon name="calendar" size="22px" /><strong>{t.datesSoonTitle}.</strong> {t.datesSoonText}</p>
+      <div id="signup"><LeadForm lang={lang} location="trip-signup" trip={id} /></div>
+    </>
+  )}
+  {ask && (
+    <p class="departures__private">
+      {t.privateDates} <a href={ask.href} {...(ask.external ? { target: '_blank', rel: 'noopener' } : {})}>{t.privateDatesLink}</a>
+    </p>
+  )}
+  {dates.length === 0 && <Meanwhile lang={lang} />}
+</section>
+
+<style>
+  .departures { margin: 56px 0; }
+  .departures h2 { margin-top: 0; }
+  .departures__soon { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0 0 20px; max-width: var(--narrow); }
+  .departures__soon :global(.icon) { color: var(--accent); }
+  .departures__private { margin: 18px 0 0; color: var(--muted); }
+  .badge { display: inline-block; padding: 4px 8px; font: 800 11px/1.2 var(--font); letter-spacing: 0.08em; text-transform: uppercase; background: #e9f6ee; color: #1d6b3a; }
+  .badge--few { background: #fff4ec; color: var(--accent-dark); }
+  .badge--guaranteed { background: var(--ink); color: #fff; }
+  .badge--full { background: #ececec; color: var(--muted); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+</style>

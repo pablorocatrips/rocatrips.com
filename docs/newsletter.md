@@ -1,0 +1,142 @@
+# Trips newsletter and WhatsApp updates
+
+How the climbing trips section captures leads, and the manual routine behind it. Cost: €0 (Brevo free plan, Cloudflare Workers free plan, Turnstile, WhatsApp Business app).
+
+## How it works
+
+1. People sign up on a trip page, the trips hub, the footer or the popup (`src/components/LeadForm.astro`). The form has three short steps:
+   1. **Email** + email consent. Sent straight away, so the lead is kept even if they stop here.
+   2. **Where and when:** trips and season on one screen (optional, "Skip").
+   3. **WhatsApp number** with its own consent box (optional, last, "No thanks").
+
+   Steps 2 and 3 update the same contact, using a token that step 1 returns (signed with `SIGNUP_SECRET`, valid 2 hours), so nobody can attach details to someone else's email. People can also ask an AI assistant to sign them up through the MCP endpoint (`/mcp`).
+2. The form posts to `/api/subscribe`, a small Cloudflare Worker (`worker/index.ts`) that runs on the same deploy as the site. It checks the spam guard (Turnstile + honeypot + 5 sign-ups per minute per IP), validates the input, and sends the contact to Brevo with **double opt-in**.
+3. Brevo emails a confirmation link. Only people who click it join the list. They land on `/newsletter/confirmed/` (or its es/fr version).
+4. If they left a phone number **and** ticked the separate WhatsApp box, Brevo stores it in `WHATSAPP` with `WA_CONSENT = true`. The success screen asks them to save our number and send a "hi", because WhatsApp broadcasts only reach people who have our number saved.
+
+Two sections, two jobs (see `sectionOf()` in `src/lib/routes.ts`):
+
+| | Tenerife guiding | Climbing trips |
+|---|---|---|
+| Main button | "Book now" → Kinecall | "Get the dates" → sign-up form |
+| Popup | never | yes (also on areas, guides, Plan your trip) |
+| Conversion | `book_click` | `generate_lead` with `contact_method: newsletter` |
+
+A trip only shows "Reserve your spot" once it has a departure with real dates.
+
+## One-time set-up
+
+### Brevo (free plan)
+
+1. Create an account at brevo.com.
+2. **Contacts → Settings → Contact attributes**: create these attributes (`FIRSTNAME` already exists, and so may `WHATSAPP`):
+
+   | Attribute | Type |
+   |---|---|
+   | `LANG` | Text |
+   | `TRIPS` | Text (comma-separated trip ids, e.g. `taghia,asturias`) |
+   | `SEASON` | Text |
+   | `SOURCE_PAGE` | Text (page key, or `mcp` for AI assistants) |
+   | `WHATSAPP` | Text (E.164, e.g. `+34600123456`) |
+   | `WA_CONSENT` | Boolean |
+   | `CONSENT_TS` | Text (ISO date-time of the email sign-up) |
+   | `WA_CONSENT_TS` | Text (ISO date-time of the WhatsApp consent) |
+
+3. **Contacts → Lists**: create one list per language ("Trips EN", "Trips ES", "Trips FR"). Note their IDs.
+4. **Campaigns → Templates**: create one **double opt-in confirmation** template per language (Brevo has a "Double opt-in" template type; it must contain the `{{ doubleoptin }}` link). Note their IDs.
+5. **SMTP & API → API keys**: create a key.
+6. Verify the sender domain (rocatrips.com) so emails don't go to spam.
+
+### Cloudflare Turnstile (spam check)
+
+Widget for `rocatrips.com` (mode: Managed). The **site key** is in `src/site.config.ts`; the **secret key** is a Worker secret (below).
+
+How it works for visitors (`src/lib/human-check.ts`):
+1. When a sign-up form comes near the screen, Turnstile runs invisibly and its token is swapped at `/api/verify` for a signed "verified" pass (2 hours).
+2. The pass is kept in `sessionStorage` (`rt-human`): every sign-up in the session uses it, so submitting is instant and Turnstile isn't loaded again.
+3. Only if Cloudflare wants a click does a small "Quick check" popup open (`VerifyDialog.astro`); the sign-up continues by itself once it's solved.
+
+### Wire it up
+
+- `src/site.config.ts` → `newsletter.turnstileSiteKey`: the public site key.
+- `wrangler.jsonc` → `vars`:
+  - `BREVO_LISTS`: `{"en":3,"es":4,"fr":5}` (your list IDs)
+  - `BREVO_DOI_TEMPLATES`: `{"en":7,"es":8,"fr":9}` (your template IDs)
+- Secrets (once, from a machine logged in to Cloudflare):
+
+  ```sh
+  npx wrangler secret put BREVO_API_KEY
+  npx wrangler secret put TURNSTILE_SECRET
+  npx wrangler secret put SIGNUP_SECRET   # any long random string; signs the step 2-3 tokens
+  ```
+
+Until these are set, the form answers "something went wrong" (the Worker can't reach Brevo). With `TURNSTILE_SECRET` unset the spam check is skipped.
+
+**Check once Brevo is live:** steps 2-3 update the contact with `PUT /v3/contacts/{email}`. If Brevo keeps unconfirmed double opt-in contacts out of the contact base, that call returns 404 and the Worker repeats the double opt-in call with the full details instead, which sends a second confirmation email. Sign up with a test address and complete all three steps to see which happens.
+
+### Local testing
+
+The real Turnstile key refuses `localhost`, so build with Cloudflare's test keys:
+
+```sh
+PUBLIC_TURNSTILE_SITE_KEY=1x00000000000000000000AA npm run build   # always passes, invisible
+# or 3x00000000000000000000FF to force the "Quick check" popup
+printf 'DRY_RUN=1\nTURNSTILE_SECRET=1x0000000000000000000000000000000AA\n' > .dev.vars
+npx wrangler dev                                                    # http://localhost:8787
+```
+
+`DRY_RUN=1` accepts sign-ups without calling Brevo.
+
+MCP: `npx @modelcontextprotocol/inspector` → Streamable HTTP → `http://localhost:8787/mcp`.
+
+## Routine (by hand)
+
+### Weekly: WhatsApp opt-ins
+
+1. In Brevo, filter contacts with `WA_CONSENT` is true, added since last week.
+2. Save each number on the business phone (name it e.g. "Ana · Taghia").
+3. Add it to the WhatsApp Business **broadcast list** for that destination or interest (max 256 per list; make "Morocco", "Spain", "Canaries", "Any").
+4. Anyone who replies "STOP" / "BAJA": remove them from the lists and set `WA_CONSENT` to false in Brevo.
+
+### After each Tenerife guiding day
+
+Past clients are the best trip leads: send them the trips page link (`/climbing-trips/`) with a short "want to hear about our trips?" message. Never add them to the list yourself; they sign up on the site.
+
+### When dates are decided
+
+1. Add the departure to the trip's file in `src/content/trips/{en,es,fr}/<id>.md` (all three languages):
+
+   ```yaml
+   departures:
+     - start: 2027-04-10
+       end: 2027-04-16
+       price: 950            # optional, EUR per person
+       status: open          # open | few | guaranteed | full
+       bookUrl: https://...  # optional; WhatsApp is used when missing
+   ```
+
+   Also set `priceFrom` if there is one, and update `updated:`.
+2. Deploy (push to `main`). The page, the hub card, the JSON-LD, `llms.txt` and `trips.json` all update. Past departures disappear automatically (the site rebuilds every Monday).
+3. Brevo: send a campaign to the matching segment (`TRIPS` contains the trip id, or `any`), in each language list. Send it a few days before posting on social media, so the list really hears first.
+4. WhatsApp: send the same news to the matching broadcast list.
+
+### When a departure is confirmed
+
+Create a WhatsApp group with the people booked, for logistics. Delete it after the trip.
+
+## Writing rules for trip content
+
+These keep AI assistants (and Google) from making things up:
+
+- State facts plainly: "Accommodation is not included", "Some previous sport climbing experience".
+- Only real dates go in `departures`. No placeholder or "approximate" dates.
+- Availability always comes with a date ("as of 2026-12-10" is printed automatically from `updated`).
+- Best seasons in the trip files are general climbing-season knowledge: confirm them.
+
+## Files
+
+- `src/content/trips/`: one file per trip and language
+- `src/components/LeadForm.astro`, `NewsletterPopup.astro`, `Departures.astro`, `Meanwhile.astro`, `TripsBand.astro`
+- `worker/index.ts` (routes, Brevo, MCP), `worker/signup.ts` (validation, unit-tested in `tests/worker.test.mjs`)
+- `src/lib/trips-feed.ts` → `/trips.json`, also read by the MCP tools
+- Privacy and cookie pages: `src/content/pages/*/legal/`

@@ -1,0 +1,53 @@
+---
+lang: fr
+path: /fr/voyages-escalade/todra/
+translationKey: trip-todra
+title: Voyage d'escalade Todra | Semaine encadrée | Rocatrips
+h1: "Voyage d'escalade : Gorges du Todra"
+navLabel: "Maroc : gorges du Todra"
+description: "Une semaine encadrée de couennes et de grandes voies : Gorges du Todra (Maroc). Programme, inclus et comment connaître les dates en premier."
+summary: Des parois calcaires jusqu'à 400 mètres dans le Haut Atlas, avec des voies pour tous les niveaux, de l'escalade sportive aux grandes voies. Et une immersion dans la vie rurale berbère, son hospitalité et sa cuisine.
+country: Maroc
+region: Haut Atlas
+destinationGroup: morocco
+level: intermediate
+duration: 7 jours
+durationISO: P7D
+languages:
+  - Anglais
+  - Espagnol
+bestSeason: De l'automne au printemps
+meetingPoint: Marrakech
+image: climber-overhang
+itinerary:
+  - "Jour 1 : rendez-vous à Marrakech et traversée du Haut Atlas jusqu'aux gorges du Todra."
+  - "Jour 2 : premier contact avec le calcaire : travail des pieds et du mouvement sur les couennes les plus classiques."
+  - "Jour 3 : techniques de grande voie : corde à double, organisation du relais, rappel auto-assuré, techniques d'assurage et résolution de problèmes en paroi."
+  - "Jour 4 : une courte grande voie, puis une nuit dans les dunes de l'Erg Chebbi, au Sahara."
+  - "Jour 5 : lever de soleil dans le désert, retour au Todra et journée tranquille ou couennes en option."
+  - "Jour 6 : le grand projet : une grande voie plus longue et plus exigeante dans les gorges."
+  - "Jour 7 : retour à Marrakech, avec un arrêt au ksar d'Aït-Ben-Haddou, classé au patrimoine mondial de l'UNESCO."
+requirements:
+  - Un peu d'expérience en escalade sportive
+includes:
+  - L'encadrement en escalade pendant toute la semaine
+  - Conseils et aide pour la logistique d'hébergement et de transport
+notIncluded:
+  - Vols et transport jusqu’à la destination
+  - Hébergement
+departures: []
+related:
+  - trip-taghia
+  - trip-gran-canaria
+faq:
+  - q: Quel niveau faut-il pour le voyage Gorges du Todra ?
+    a: Ce voyage est destiné aux grimpeurs ayant un peu d'expérience en escalade sportive qui veulent passer aux grandes voies. Vous devez déjà grimper des voies sportives en falaise ; nous choisissons les voies selon le niveau du groupe et la météo.
+  - q: Qu'est-ce qui est inclus dans le prix ?
+    a: L'encadrement en escalade pendant toute la semaine et de l'aide pour organiser l'hébergement et le transport. Les vols et l'hébergement ne sont pas inclus.
+  - q: Quand sont les prochaines dates ?
+    a: Nous annonçons les nouvelles dates d'abord à notre liste e-mail et sur WhatsApp. Laissez votre e-mail sur cette page et vous serez le premier informé.
+  - q: Peut-on faire ce voyage en privé, à nos dates ?
+    a: "Oui. Nous organisons des voyages privés pour votre groupe sur demande : écrivez-nous sur WhatsApp avec vos dates et votre niveau."
+order: 2
+updated: 2026-12-10
+---

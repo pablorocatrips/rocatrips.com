@@ -41,7 +41,7 @@ updated: 2026-11-17
 
 ## Crash pads and topos
 
-You don't need to fly with a pad. The Roxtar shop in Villa de Arico rents crash pads by the day or week (see [shops and gear rental](/plan-your-trip/climbing-shops-and-gear-rental/)). Free topo PDFs for Arico Nuevo and Arico Ortiz are linked from Roxtar's climbing info page, and TheTopo has digital topos for every area.
+You don't need to fly with a pad. The Roxtar shop in Villa de Arico rents crash pads by the day or week (see [shops and gear rental](/tenerife-guide/climbing-shops-and-gear-rental/)). Free topo PDFs for Arico Nuevo and Arico Ortiz are linked from Roxtar's climbing info page, and TheTopo has digital topos for every area.
 
 ## Combine with roped climbing
 

@@ -1,0 +1,29 @@
+---
+// One quiet line pointing to the climbing trips, at the end of Tenerife planning
+// pages (guide hub, its pages, long-form guides). Sits below the content so it
+// never competes with the hero's "Book" button.
+import { ui, type Locale } from '../i18n';
+import { byKey } from '../lib/routes';
+import Icon from './Icon.astro';
+
+interface Props { lang: Locale; }
+const { lang } = Astro.props;
+const t = ui[lang];
+const hub = await byKey('trips', lang);
+---
+
+{hub && (
+  <aside class="tnote theme-trips" data-cta="trips-note">
+    <p>{t.tripsNoteText}</p>
+    <a href={hub.data.path}>{t.tripsBandButton}<Icon name="arrow-right" size="18px" /></a>
+  </aside>
+)}
+
+<style>
+  .tnote { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; margin: 48px 0 0; padding: 18px 22px; background: var(--accent-soft); border-left: 4px solid var(--accent); }
+  .tnote p { margin: 0; max-width: 62ch; line-height: 1.5; }
+  .tnote a { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--accent-dark); white-space: nowrap; text-decoration: none; }
+  .tnote a:hover { text-decoration: underline; }
+  .tnote a :global(.icon) { transition: transform 0.2s ease; }
+  .tnote a:hover :global(.icon) { transform: translateX(4px); }
+</style>

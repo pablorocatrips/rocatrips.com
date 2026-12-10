@@ -6,7 +6,7 @@ title: Escalade à Tenerife | Sorties guidées, stages et grandes voies | Rocatr
 h1: Activités d'escalade à Tenerife
 description: Escalade guidée à Tenerife avec des guides locaux pour qui la sécurité passe avant tout. Initiation, familles, stages, escalade sportive, grandes voies et guide privé.
 summary: De l'escalade guidée en falaise pour tous les niveaux, de votre première fois encordé aux grandes voies. Choisissez selon ce que vous avez déjà grimpé. Chaque activité inclut le matériel et un guide local qui choisit le bon site pour vous et pour les conditions du jour.
-navLabel: Activités
+navLabel: Escalade à Tenerife
 template: experiences-hub
 order: 1
 updated: 2026-11-17
@@ -35,11 +35,11 @@ Si vous grimpez déjà, la sensation est différente mais tout aussi bonne. Vous
 
 1. **Un guide au plus haut niveau de qualification, avec 12 ans d'expérience.** Rocatrips est dirigé par Pablo Vicens, Técnico Deportivo Superior en Escalada (TD3), le plus haut niveau du diplôme officiel espagnol de guide d'escalade. Il guide professionnellement depuis 12 ans à Tenerife et en Espagne continentale, et a grimpé des voies d'aventure et des big walls du Kirghizistan à Yosemite en passant par le Maroc. C'est cette expérience qui rend Tenerife facile. Il sait quelles parois ont de l'ombre le matin, quels secteurs restent à l'abri des alizés et où la roche est instable. Faites sa connaissance dans [notre histoire](/fr/a-propos/).
 2. **Jamais plus de deux grimpeurs par guide.** La plupart des prestataires travaillent en groupes plus grands. Avec nous, votre guide est toujours à portée de main, vérifie chaque baudrier, nœud et assurage, et vous grimpez plus en attendant moins. Chaque grimpeur porte un casque, notre matériel est contrôlé et réformé selon un calendrier, et nos décisions sur la météo et les conditions sont prudentes.
-3. **Assurés, agréés et diplômés.** Nous sommes une entreprise de tourisme actif agréée aux Canaries, avec une assurance responsabilité civile et accidents à jour, et notre guide détient un certificat de premiers secours valide. Lisez nos [normes de sécurité](/fr/preparer-votre-voyage/securite-et-guides/).
+3. **Assurés, agréés et diplômés.** Nous sommes une entreprise de tourisme actif agréée aux Canaries, avec une assurance responsabilité civile et accidents à jour, et notre guide détient un certificat de premiers secours valide. Lisez nos [normes de sécurité](/fr/guide-tenerife/securite-et-guides/).
 4. **Le bon site, chaque jour.** Nous ne travaillons pas toujours au même endroit. Nous choisissons le site selon votre niveau, le soleil, le vent et l'affluence, pour que les débutants aient des voies faciles, bien équipées, avec un pied de voie sûr, et que les grimpeurs expérimentés aient les plus belles lignes en bonnes conditions.
 5. **Votre journée, votre rythme.** Chaque sortie part de votre expérience et de vos objectifs, pas d'un programme figé. Débutants stressés, enfants, grimpeurs de salle et grimpeurs en quête d'un projet vivent chacun une journée différente.
 6. **Transparents sur ce qui est inclus.** L'encadrement, les cordes, le baudrier, le casque et le matériel de sécurité sont inclus dans chaque activité, avec les autorisations si nécessaire. Chaque page d'activité indique précisément ce qui est inclus et ce qu'il faut apporter.
-7. **À vos côtés avant et après votre journée.** Nos guides gratuits sur les [sites d'escalade](/fr/sites-escalade/), [la meilleure période pour grimper](/fr/preparer-votre-voyage/meilleure-periode-escalade-tenerife/) et [les autorisations](/fr/preparer-votre-voyage/regles-et-acces/) vous aident à préparer tout le voyage, et nous vous laissons repartir avec une liste de sites pour les jours où vous grimpez seul.
+7. **À vos côtés avant et après votre journée.** Nos guides gratuits sur les [sites d'escalade](/fr/sites-escalade/), [la meilleure période pour grimper](/fr/guide-tenerife/meilleure-periode-escalade-tenerife/) et [les autorisations](/fr/guide-tenerife/regles-et-acces/) vous aident à préparer tout le voyage, et nous vous laissons repartir avec une liste de sites pour les jours où vous grimpez seul.
 
 ## Pourquoi le choix du guide compte
 
@@ -58,8 +58,8 @@ Quel que soit votre prestataire, ces questions en disent long :
 5. **Comment choisissez-vous le site, et que se passe-t-il si la météo tourne ?**
 6. **Vous occupez-vous des autorisations** pour les espaces protégés comme Guaria ?
 
-Vous trouverez nos réponses dans [sécurité et nos guides](/fr/preparer-votre-voyage/securite-et-guides/). Si quelque chose n'est pas clair, [posez-nous la question](/fr/contact/) avant de réserver.
+Vous trouverez nos réponses dans [sécurité et nos guides](/fr/guide-tenerife/securite-et-guides/). Si quelque chose n'est pas clair, [posez-nous la question](/fr/contact/) avant de réserver.
 
 ## Vous hésitez entre plusieurs activités ?
 
-L'**initiation** et les sorties **en famille** ne demandent aucune expérience. Les **stages** transforment les grimpeurs de salle en grimpeurs autonomes en falaise. L'**escalade sportive guidée** et les **grandes voies** s'adressent à ceux qui grimpent déjà, et le **guide privé** est construit autour de vous. Consultez [cotations et niveaux](/fr/preparer-votre-voyage/cotations-et-niveaux/) ou [posez-nous la question](/fr/contact/).
+L'**initiation** et les sorties **en famille** ne demandent aucune expérience. Les **stages** transforment les grimpeurs de salle en grimpeurs autonomes en falaise. L'**escalade sportive guidée** et les **grandes voies** s'adressent à ceux qui grimpent déjà, et le **guide privé** est construit autour de vous. Consultez [cotations et niveaux](/fr/guide-tenerife/cotations-et-niveaux/) ou [posez-nous la question](/fr/contact/).

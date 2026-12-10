@@ -14,11 +14,16 @@ import Reasons from '../components/Reasons.astro';
 import Considerations from '../components/Considerations.astro';
 import Courses from '../components/Courses.astro';
 import Gallery from '../components/Gallery.astro';
+import Departures from '../components/Departures.astro';
+import LeadForm from '../components/LeadForm.astro';
+import Meanwhile from '../components/Meanwhile.astro';
+import TripsBand from '../components/TripsBand.astro';
+import TripsNote from '../components/TripsNote.astro';
 import { Image } from 'astro:assets';
 import Icon from '../components/Icon.astro';
-import { askUsLink } from '../lib/contact';
+import { askUsLink, askTopic } from '../lib/contact';
 import { photoFor, photo, areaPhotos, galleryPhotos } from '../lib/images';
-import { allEntries, byKey, listing, bookingUrl, type AnyEntry } from '../lib/routes';
+import { allEntries, byKey, listing, bookingUrl, sectionOf, upcoming, type AnyEntry } from '../lib/routes';
 import { forEntry } from '../lib/schema';
 import { site } from '../site.config';
 import { ui, levelLabels, showsConsiderations, type Locale } from '../i18n';
@@ -37,11 +42,15 @@ const lang = d.lang as Locale;
 const t = ui[lang];
 const { Content } = await render(entry);
 const bookUrl = bookingUrl(entry, site.kinecall.bookingUrl);
-const schema = forEntry(entry, bookUrl);
+const pageSection = sectionOf(entry);
+const trip = entry.collection === 'trips' ? entry.data : null;
+const isTripsHub = entry.collection === 'pages' && entry.data.template === 'trips-hub';
+const tripList = isTripsHub ? await listing('trips', lang) : [];
+const schema = forEntry(entry, bookUrl, tripList);
 
 const template = entry.collection === 'pages' ? entry.data.template : entry.collection;
 const showCta = entry.collection !== 'pages' || entry.data.cta;
-const showTrust = entry.collection === 'experiences' || template === 'experiences-hub' || d.translationKey === 'about';
+const showTrust = entry.collection === 'experiences' || entry.collection === 'trips' || template === 'experiences-hub' || template === 'trips-hub' || d.translationKey === 'about';
 const showConsiderations = showsConsiderations(entry.collection, d.translationKey);
 // On the experiences hub the cards come first, so the "why us" body doesn't push them down.
 const cardsFirst = template === 'experiences-hub';
@@ -50,12 +59,22 @@ const cardsFirst = template === 'experiences-hub';
 const faqGroups = [...Map.groupBy(d.faq, (f) => f.group ?? '')];
 const exp = entry.collection === 'experiences' ? entry.data : null;
 const area = entry.collection === 'areas' ? entry.data : null;
+// Trips hub: cards grouped by destination; "meanwhile" block while no trip has dates.
+const groupLabel: Record<string, string> = { morocco: t.groupMorocco, spain: t.groupSpain, canaries: t.groupCanaries };
+const tripGroups = [...Map.groupBy(tripList, (e) => e.data.destinationGroup)];
+const anyDates = tripList.some((e) => upcoming(e.data.departures).length > 0);
+const nextDep = trip ? upcoming(trip.departures)[0] : undefined;
+const dateFmt = new Intl.DateTimeFormat(lang, { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 
 // Listings for hub templates
 const experiences = ['home', 'experiences-hub'].includes(template) ? await listing('experiences', lang) : [];
 const isPlanHub = template === 'plan-hub';
 const areas = template === 'areas-hub' || isPlanHub ? await listing('areas', lang) : [];
 const guides = isPlanHub ? await listing('guides', lang) : [];
+// Tenerife guide pages (the hub, the pages under it, the long-form guides) and climbing areas.
+const planHub = await byKey('plan', lang);
+const isPlanPage = entry.collection === 'guides' || (!!planHub && d.path.startsWith(planHub.data.path));
+const isGuidePage = isPlanPage || entry.collection === 'areas';
 const planPages =
   template === 'plan-hub'
     ? (await listing('pages', lang)).filter((p) => p.data.path !== d.path && p.data.path.startsWith(d.path))
@@ -63,7 +82,7 @@ const planPages =
 
 const resolve = async (keys: string[]) =>
   (await Promise.all(keys.map((k) => byKey(k, lang)))).filter((e): e is AnyEntry => !!e);
-const relatedKeys = exp?.related ?? (entry.collection === 'guides' ? entry.data.related : []);
+const relatedKeys = exp?.related ?? trip?.related ?? (entry.collection === 'guides' ? entry.data.related : []);
 const related = await resolve(relatedKeys);
 const linkedAreas = await resolve(exp?.areas ?? []);
 const linkedExperiences = await resolve(area?.experiences ?? []);
@@ -72,9 +91,9 @@ const page = entry.collection === 'pages' ? entry.data : null;
 const section = (id: string) => page?.sections.find((s) => s.id === id);
 const tenerife = section('tenerife');
 const whyUs = section('why-us');
-const ask = isHome ? await askUsLink(lang, d.translationKey) : undefined;
+const ask = isHome || trip || isTripsHub ? await askUsLink(lang, d.translationKey, askTopic(entry)) : undefined;
 const promoPic = photo('gorge-belayer-blue-sky');
-const galleryNames = d.translationKey === 'gallery' ? galleryPhotos : (areaPhotos[d.translationKey] ?? []);
+const galleryNames = d.translationKey === 'gallery' ? galleryPhotos : trip ? trip.gallery : (areaPhotos[d.translationKey] ?? []);
 
 // Fact grids: [Iconoir icon, label, value]; empty values are skipped.
 type Fact = [string, string, string | undefined | null];
@@ -88,6 +107,19 @@ const facts: Fact[] = exp
       ['map-pin', t.meetingPoint, exp.meetingPoint],
       ['calendar', t.season, exp.season],
     ]
+  : trip
+    ? [
+        ['position', t.destination, `${trip.region}, ${trip.country}`],
+        ['clock', t.duration, trip.duration],
+        ['graph-up', t.level, levelLabels[lang][trip.level]],
+        ['euro', t.from, trip.priceFrom != null ? `€${trip.priceFrom}` : undefined],
+        ['group', t.groupSize, trip.groupSize],
+        ['translate', t.languages, trip.languages.join(', ')],
+        ['map-pin', t.meetingPoint, trip.meetingPoint],
+        ['calendar', t.season, trip.bestSeason],
+        ['bell', t.nextDates, nextDep ? dateFmt.format(nextDep.start) : `${t.datesSoon} (${t.asOf} ${d.updated.toISOString().slice(0, 10)})`],
+        ['airplane', t.notIncluded, trip.notIncluded.join(', ')],
+      ]
   : area
     ? [
         ['position', t.region, area.region],
@@ -104,13 +136,18 @@ const facts: Fact[] = exp
 const shownFacts = facts.filter(([, , v]) => v);
 const areasHub = isHome || isPlanHub ? await byKey('areas', lang) : undefined;
 const lead = 'summary' in d && d.summary ? d.summary : isHome ? d.description : undefined;
-const eyebrow = exp ? `${levelLabels[lang][exp.level]} · ${exp.duration}` : area ? area.region : undefined;
+const eyebrow = exp ? `${levelLabels[lang][exp.level]} · ${exp.duration}` : trip ? `${trip.country} · ${trip.duration}` : area ? area.region : undefined;
 ---
 
 <Base entry={entry} bookUrl={bookUrl} schema={schema}>
   <Hero slot="hero" photo={photoFor(entry)} title={d.h1 ?? d.title} lead={lead} eyebrow={eyebrow} size={isHome ? 'full' : 'page'}>
     {(isHome || exp) && <a class="btn" data-cta="hero" href={bookUrl} rel="noopener" target="_blank">{t.book}</a>}
+    {isGuidePage && <a class="btn" data-cta="hero" href={bookUrl} rel="noopener" target="_blank">{t.bookExperience}</a>}
     {isHome && experiences.length > 0 && <a class="btn btn--light" href="#experiences">{t.ctaButton}</a>}
+    {(trip || isTripsHub) && <a class="btn" data-cta="hero" href="#get-dates">{t.getDates}</a>}
+    {(trip || isTripsHub) && ask && (
+      <a class="btn btn--light" data-cta="hero" href={ask.href} {...(ask.external ? { target: '_blank', rel: 'noopener' } : {})}>{ask.external && <Icon name="whatsapp" size="18px" />}{t.ctaContact}</a>
+    )}
   </Hero>
   {page && page.stats.length > 0 && <Stats slot="hero" stats={page.stats} />}
   <article>
@@ -132,9 +169,37 @@ const eyebrow = exp ? `${levelLabels[lang][exp.level]} · ${exp.duration}` : are
 
 
     {exp && exp.courses.length > 0 && <Courses courses={exp.courses} lang={lang} heading={exp.coursesHeading} />}
+    {isTripsHub && tripGroups.length > 0 && (
+      <section class="hub" id="destinations">
+        <h2>{t.destinations}</h2>
+        {tripGroups.map(([g, list]) => (<><h3>{groupLabel[g]}</h3><ul class="cards">{list.map((e) => <Card entry={e} />)}</ul></>))}
+      </section>
+    )}
     <div class:list={['prose', { 'home-intro': isHome }]}><Content /></div>
-    {galleryNames.length > 0 && <Gallery names={galleryNames} lang={lang} heading={area || exp ? t.photos : undefined} />}
+    {trip && (
+      <section class="itinerary">
+        <h2>{t.itinerary}</h2>
+        {trip.itinerary.length > 0
+          ? <ol>{trip.itinerary.map((p) => <li>{p}</li>)}</ol>
+          : <p>{t.itineraryLater}</p>}
+      </section>
+    )}
+    {trip && <Departures trip={entry as Extract<AnyEntry, { collection: 'trips' }>} />}
+    {isTripsHub && (
+      <section class="hub" id="get-dates">
+        <div id="signup"><LeadForm lang={lang} location="trip-signup" /></div>
+        {!anyDates && <Meanwhile lang={lang} />}
+      </section>
+    )}
+    {galleryNames.length > 0 && <Gallery names={galleryNames} lang={lang} heading={area || exp || trip ? t.photos : undefined} />}
 
+    {trip && (trip.requirements.length > 0 || trip.includes.length > 0 || trip.notIncluded.length > 0) && (
+      <div class="lists">
+        {trip.includes.length > 0 && <section><h2>{t.included}</h2><ul>{trip.includes.map((i) => <li><Icon name="check-circle" size="20px" />{i}</li>)}</ul></section>}
+        {trip.notIncluded.length > 0 && <section><h2>{t.notIncluded}</h2><ul>{trip.notIncluded.map((i) => <li><Icon name="xmark-circle" size="20px" />{i}</li>)}</ul></section>}
+        {trip.requirements.length > 0 && <section><h2>{t.requirements}</h2><ul>{trip.requirements.map((i) => <li><Icon name="warning-circle" size="20px" />{i}</li>)}</ul></section>}
+      </div>
+    )}
     {exp && (exp.requirements.length > 0 || exp.includes.length > 0 || exp.bring.length > 0) && (
       <div class="lists">
         {exp.requirements.length > 0 && <section><h2>{t.requirements}</h2><ul>{exp.requirements.map((i) => <li><Icon name="warning-circle" size="20px" />{i}</li>)}</ul></section>}
@@ -144,6 +209,7 @@ const eyebrow = exp ? `${levelLabels[lang][exp.level]} · ${exp.duration}` : are
     )}
     {showConsiderations && !isHome && <Considerations lang={lang} />}
     {exp && <p><a class="btn" data-cta="experience-body" href={bookUrl} rel="noopener" target="_blank">{t.book}</a></p>}
+    {exp && <TripsBand lang={lang} variant="experience" />}
     {linkedAreas.length > 0 && (<><h2>{t.where}</h2><ul class="cards">{linkedAreas.map((e) => <Card entry={e} />)}</ul></>)}
 
     {area && area.links.length > 0 && (
@@ -170,6 +236,7 @@ const eyebrow = exp ? `${levelLabels[lang][exp.level]} · ${exp.duration}` : are
     )}
     {tenerife && <Tiles heading={tenerife.heading} items={tenerife.items} />}
     {whyUs && <Reasons heading={whyUs.heading} items={whyUs.items} link={whyUs.link} photo={photo('pablo-vicens')} badge={{ title: t.aegmTitle, text: `${t.aegmText} ${site.trust.association.memberNumber}`, href: site.trust.association.url, logo: site.trust.association.logo }} />}
+    {isHome && <TripsBand lang={lang} />}
     {isHome && <Considerations lang={lang} />}
     {isHome && areasHub && (
       <Banner photo={photo('teide-roques-sunset')} title={t.bannerTitle} text={t.bannerText} href={areasHub.data.path} label={t.bannerButton} />
@@ -212,13 +279,19 @@ const eyebrow = exp ? `${levelLabels[lang][exp.level]} · ${exp.duration}` : are
       </section>
     )}
 
-    {related.length > 0 && (<><h2>{t.related}</h2><ul class="cards">{related.map((e) => <Card entry={e} />)}</ul></>)}
+    {related.length > 0 && (<><h2>{trip ? t.relatedTrips : t.related}</h2><ul class="cards">{related.map((e) => <Card entry={e} />)}</ul></>)}
+    {isPlanPage && <TripsNote lang={lang} />}
   </article>
-  {showCta && <Cta slot="after" lang={lang} bookUrl={bookUrl} refKey={d.translationKey} />}
+  {showCta && <Cta slot="after" lang={lang} bookUrl={bookUrl} refKey={d.translationKey} section={pageSection} topic={askTopic(entry)} />}
 </Base>
 
 <style>
   .hub { margin-top: 56px; }
+  .hub h3 { margin-top: 28px; }
+  .itinerary { max-width: var(--narrow); }
+  .itinerary ol { margin: 0; padding: 0; list-style: none; counter-reset: day; }
+  .itinerary li { position: relative; padding: 14px 0 14px 56px; border-bottom: 1px solid var(--line); counter-increment: day; line-height: 1.5; }
+  .itinerary li::before { content: counter(day); position: absolute; left: 0; top: 12px; width: 38px; height: 38px; display: grid; place-items: center; background: var(--ink); color: #fff; font: 900 15px/1 var(--font); font-stretch: 125%; }
   .hub > p { margin-top: 8px; }
   .lists { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 0 40px; margin: 16px 0 32px; }
   .lists h2 { font-size: 18px; margin: 32px 0 12px; padding-bottom: 10px; border-bottom: 3px solid var(--ink); }

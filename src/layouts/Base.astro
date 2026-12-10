@@ -1,14 +1,17 @@
 ---
 import { site } from '../site.config';
 import { defaultLocale, localeNames, mainNav, footerNav, ui, type Locale } from '../i18n';
-import { byKey, translations, breadcrumbs, listing, type AnyEntry } from '../lib/routes';
+import { byKey, translations, breadcrumbs, listing, sectionOf, type AnyEntry } from '../lib/routes';
 import { organization, breadcrumbList } from '../lib/schema';
 import { mdPath } from '../lib/markdown';
-import { askUsLink } from '../lib/contact';
+import { askUsLink, askTopic } from '../lib/contact';
 import Icon from '../components/Icon.astro';
 import Lightbox from '../components/Lightbox.astro';
 import Analytics from '../components/Analytics.astro';
 import ConsentBanner from '../components/ConsentBanner.astro';
+import LeadForm from '../components/LeadForm.astro';
+import NewsletterPopup from '../components/NewsletterPopup.astro';
+import VerifyDialog from '../components/VerifyDialog.astro';
 import { ClientRouter, fade } from 'astro:transitions';
 
 // Page transition (Astro ClientRouter): a plain opacity crossfade, no movement.
@@ -33,24 +36,47 @@ const resolveNav = async (keys: readonly string[]) =>
   (await Promise.all(keys.map((k) => byKey(k, lang)))).filter((e): e is AnyEntry => !!e);
 const nav = await resolveNav(mainNav);
 // Submenus under main nav items, keyed by translationKey.
-const subNav: Record<string, AnyEntry[]> = { experiences: await listing('experiences', lang) };
+const subNav: Record<string, AnyEntry[]> = { experiences: await listing('experiences', lang), trips: await listing('trips', lang) };
+const seeAll: Record<string, string> = { experiences: t.seeAllExperiences, trips: t.seeAllTrips };
 const footer = await resolveNav(footerNav);
 const homePath = lang === defaultLocale ? '/' : `/${lang}/`;
-// Areas and guides live outside /plan-your-trip/ but belong to that nav section.
+// Areas and guides live outside /tenerife-guide/ but belong to that nav section.
 const navSection = entry.collection === 'areas' || entry.collection === 'guides' || d.translationKey === 'areas' ? 'plan' : null;
 const current = (n: AnyEntry) =>
   d.path === n.data.path ? 'page' : d.path.startsWith(n.data.path) || n.data.translationKey === navSection ? 'true' : undefined;
 const phone = site.phone.replace(/\s/g, '');
 const whatsapp = site.whatsapp.replace(/\D/g, '');
-const ask = await askUsLink(lang, d.translationKey);
+const ask = await askUsLink(lang, d.translationKey, askTopic(entry));
 // Page facts read by the analytics script (see Analytics.astro).
 const pageType = entry.collection === 'pages' ? (entry.data.template === 'basic' ? 'page' : entry.data.template) : entry.collection;
+// Which business the page sells (see sectionOf): the header CTA follows it, so
+// trip pages never say "Book now" and Tenerife pages keep it.
+const section = sectionOf(entry);
+const tripsHub = await byKey('trips', lang);
+const headerCta =
+  section === 'trips'
+    ? { href: entry.collection === 'trips' || d.translationKey === 'trips' ? '#get-dates' : (tripsHub?.data.path ?? '#'), label: t.getDates, external: false }
+    : { href: bookUrl, label: t.book, external: true };
+// Newsletter popup: trips section and travel-planning content only (areas,
+// guides, the Tenerife guide hub), never on Tenerife booking pages, legal or contact.
+const planHub = await byKey('plan', lang);
+const noindex = entry.collection === 'pages' && entry.data.noindex;
+// Each menu item is coloured by the offer it belongs to: the trips item (and its
+// submenu) in green, everything Tenerife in the brand orange.
+const navTheme = (n: AnyEntry) => (n.data.translationKey === 'trips' ? 'theme-trips' : undefined);
+const popup =
+  !noindex &&
+  (section === 'trips' ||
+    entry.collection === 'areas' ||
+    entry.collection === 'guides' ||
+    d.translationKey === 'areas' ||
+    (!!planHub && d.path.startsWith(planHub.data.path)));
 
 const jsonLd = [organization(), ...(trail.length > 1 ? [breadcrumbList(trail)] : []), ...schema];
 ---
 
 <!doctype html>
-<html lang={lang} data-page-key={d.translationKey} data-page-type={pageType} transition:animate={pageAnim}>
+<html lang={lang} data-page-key={d.translationKey} data-page-type={pageType} data-section={section} data-popup={popup ? 'on' : 'off'} transition:animate={pageAnim}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -61,10 +87,11 @@ const jsonLd = [organization(), ...(trail.length > 1 ? [breadcrumbList(trail)] :
     <link rel="canonical" href={canonical} />
     {alternates.map((a) => <link rel="alternate" hreflang={a.data.lang} href={new URL(a.data.path, site.url).toString()} />)}
     {xDefault && <link rel="alternate" hreflang="x-default" href={new URL(xDefault.data.path, site.url).toString()} />}
-    {d.draft ? <meta name="robots" content="noindex" /> : <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />}
+    {d.draft || noindex ? <meta name="robots" content="noindex" /> : <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />}
     {/* AI-readable versions of this page and of the whole site */}
     <link rel="alternate" type="text/markdown" href={mdPath(d.path)} title="Markdown version" />
     <link rel="help" type="text/plain" href="/llms.txt" title="llms.txt" />
+    {section === 'trips' && <link rel="alternate" type="application/json" href="/trips.json" title="Climbing trips (JSON)" />}
 
     <meta property="og:type" content={entry.collection === 'guides' ? 'article' : 'website'} />
     <meta property="og:site_name" content={site.name} />
@@ -86,10 +113,16 @@ const jsonLd = [organization(), ...(trail.length > 1 ? [breadcrumbList(trail)] :
     <style is:global>
       :root {
         --ink: #0c0d0f; --fg: #16171a; --muted: #5d6066; --bg: #f5f4f1; --surface: #fff; --line: #dedbd4;
-        --accent: #d4521c; --accent-dark: #b2420f;
+        --accent: #d4521c; --accent-dark: #b2420f; --accent-soft: #fff4ec;
         --font: 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
         --wide: 1240px; --narrow: 760px; --gutter: clamp(16px, 4vw, 40px);
       }
+      /* Two colour themes, one per business: orange + black for guided days in
+         Tenerife, green for the climbing trips. The trips pages switch the whole
+         page; .theme-* classes recolour a single block (cross-links between the
+         sections, the sign-up form and popup) wherever it appears. */
+      html[data-section='trips'], .theme-trips { --accent: #1f7a4f; --accent-dark: #155c39; --accent-soft: #e7f3ec; }
+      .theme-tenerife { --accent: #d4521c; --accent-dark: #b2420f; --accent-soft: #fff4ec; }
       *, *::before, *::after { box-sizing: border-box; }
       html { overflow-x: clip; -webkit-text-size-adjust: 100%; }
       body { margin: 0; font: 400 17px/1.65 var(--font); color: var(--fg); background: var(--bg); -webkit-font-smoothing: antialiased; }
@@ -122,6 +155,8 @@ const jsonLd = [organization(), ...(trail.length > 1 ? [breadcrumbList(trail)] :
       .util a { color: var(--muted); text-decoration: none; }
       .util a:hover { color: var(--ink); }
       .util strong { font-weight: 700; }
+      /* Header in the brand orange; the trips menu item and the trips CTA button are green. */
+      .site-header { --accent: #d4521c; --accent-dark: #b2420f; }
       .site-header { position: sticky; top: 0; z-index: 50; background: var(--ink); color: #fff; }
       .site-header .wrap { display: flex; align-items: center; gap: 28px; min-height: 64px; }
       .brand { display: inline-flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font: 900 20px/1 var(--font); font-stretch: 112%; letter-spacing: -0.01em; }
@@ -149,7 +184,7 @@ const jsonLd = [organization(), ...(trail.length > 1 ? [breadcrumbList(trail)] :
       .menu .sub ul a { display: block; padding: 15px 0; border-bottom: 1px solid #26282c; }
       .menu .sub ul a:hover, .menu .sub ul a[aria-current] { color: var(--accent); border-bottom-color: #26282c; }
       .menu-toggle { display: none; }
-      @media (max-width: 960px) {
+      @media (max-width: 1180px) {
         .menu-toggle { display: block; margin-left: auto; }
         .menu-toggle summary { display: flex; align-items: center; gap: 8px; list-style: none; cursor: pointer; font: 900 12px/1 var(--font); font-stretch: 125%; letter-spacing: 0.1em; text-transform: uppercase; padding: 12px 0 12px 12px; }
         .menu-toggle summary::-webkit-details-marker { display: none; }
@@ -179,7 +214,19 @@ const jsonLd = [organization(), ...(trail.length > 1 ? [breadcrumbList(trail)] :
         .menu .sub ul a { padding: 16px 0; }
         .util .tag { display: none; }
       }
-      @media (min-width: 961px) { .menu-toggle { display: none !important; } }
+      @media (min-width: 1181px) { .menu-toggle { display: none !important; } }
+      /* Desktop menu: one line per item; tighter spacing until the screen is wide. */
+      @media (min-width: 1181px) {
+        .menu ul a { white-space: nowrap; }
+        .menu .btn { white-space: nowrap; }
+      }
+      @media (min-width: 1181px) and (max-width: 1380px) {
+        .site-header .wrap { gap: 20px; }
+        .menu { gap: 18px; }
+        .menu ul { gap: 16px; }
+        .menu ul a { font-size: 11.5px; letter-spacing: 0.06em; }
+        .menu .btn { padding: 11px 14px; }
+      }
       @keyframes sub-in { from { opacity: 0; transform: translateX(36px); } }
       @keyframes sub-back { from { opacity: 0; transform: translateX(-36px); } }
 
@@ -245,6 +292,7 @@ const jsonLd = [organization(), ...(trail.length > 1 ? [breadcrumbList(trail)] :
       .site-footer a:hover { color: #fff; text-decoration: underline; }
       .site-footer .contact { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 16px 0 0; }
       .site-footer .contact a { display: inline-flex; align-items: center; gap: 8px; }
+      .site-footer .footer-news { margin: 32px 0 0; padding: 28px 0 0; border-top: 1px solid #26282c; }
       .site-footer .legal { border-top: 1px solid #26282c; padding-top: 20px; margin: 0; font-size: 13px; }
       .site-footer .linklike { padding: 0; background: none; border: 0; color: #e6e7ea; font: inherit; cursor: pointer; }
       .site-footer .linklike:hover { color: #fff; text-decoration: underline; }
@@ -292,10 +340,10 @@ const jsonLd = [organization(), ...(trail.length > 1 ? [breadcrumbList(trail)] :
             {nav.map((n) => {
               const label = n.data.navLabel ?? n.data.title;
               const sub = subNav[n.data.translationKey];
-              if (!sub?.length) return <li><a href={n.data.path} aria-current={current(n)}>{label}</a></li>;
+              if (!sub?.length) return <li class={navTheme(n)}><a href={n.data.path} aria-current={current(n)}>{label}</a></li>;
               const id = `sub-${n.data.translationKey}`;
               return (
-                <li class="has-sub">
+                <li class:list={['has-sub', navTheme(n)]}>
                   <a href={n.data.path} aria-current={current(n)} class="sub-trigger" aria-controls={id}>
                     {label}<Icon name="nav-arrow-right" size="20px" class="sub-chevron" />
                   </a>
@@ -304,13 +352,13 @@ const jsonLd = [organization(), ...(trail.length > 1 ? [breadcrumbList(trail)] :
                     <ul>
                       {sub.map((s) => <li><a href={s.data.path} aria-current={d.path === s.data.path ? 'page' : undefined}>{s.data.navLabel ?? s.data.title}</a></li>)}
                     </ul>
-                    <a class="sub-all" href={n.data.path}>{t.seeAllExperiences}<Icon name="arrow-right" size="18px" /></a>
+                    <a class="sub-all" href={n.data.path}>{seeAll[n.data.translationKey]}<Icon name="arrow-right" size="18px" /></a>
                   </div>
                 </li>
               );
             })}
           </ul>
-          <a class="btn" href={bookUrl} rel="noopener" target="_blank">{t.book}</a>
+          <a class:list={['btn', { 'theme-trips': section === 'trips' }]} href={headerCta.href} {...(headerCta.external ? { rel: 'noopener', target: '_blank' } : {})}>{headerCta.label}</a>
         </nav>
       </div>
     </header>
@@ -341,21 +389,24 @@ const jsonLd = [organization(), ...(trail.length > 1 ? [breadcrumbList(trail)] :
           {phone && <a href={`tel:${phone}`}><Icon name="phone" size="18px" />{t.callUs}: {site.phone}</a>}
           {whatsapp && <a href={ask?.external ? ask.href : `https://wa.me/${whatsapp}`} rel="noopener"><Icon name="whatsapp" size="18px" />WhatsApp</a>}
         </p>
+        {!noindex && <div class="footer-news"><LeadForm lang={lang} location="footer" variant="compact" /></div>}
         <nav aria-label="Footer">{footer.map((n) => <a href={n.data.path}>{n.data.navLabel ?? n.data.title}</a>)}</nav>
         <p class="legal">© {new Date().getFullYear()} {site.name} · {site.address.locality}, Tenerife{site.analytics.gtmId && <> · <button type="button" class="linklike" data-consent="open">{t.consentSettings}</button></>}</p>
       </div>
     </footer>
     {ask?.external && (
-      <a class="wa-float" data-cta="float" href={ask.href} target="_blank" rel="noopener" aria-label={t.whatsappFloat} transition:persist={`wa-float-${lang}`}>
+      <a class="wa-float" data-cta="float" href={ask.href} target="_blank" rel="noopener" aria-label={t.whatsappFloat} transition:persist={section === 'trips' ? `wa-float-${lang}-${d.translationKey}` : `wa-float-${lang}`}>
         <Icon name="whatsapp" size="26px" /><span>WhatsApp</span>
       </a>
     )}
+    {popup && <NewsletterPopup lang={lang} />}
+    {!noindex && <VerifyDialog lang={lang} />}
     <ConsentBanner lang={lang} />
     <Lightbox lang={lang} />
     <script>
       // Mobile submenu: tapping "Experiences" slides to its panel instead of
       // navigating (without JS, or on desktop, the link works as usual).
-      const mobile = matchMedia('(max-width: 960px)');
+      const mobile = matchMedia('(max-width: 1180px)'); // keep in sync with the CSS breakpoint
       const resetMenu = (menu: HTMLElement) => {
         delete menu.dataset.sub;
         menu.querySelectorAll<HTMLElement>('li[data-open]').forEach((li) => delete li.dataset.open);

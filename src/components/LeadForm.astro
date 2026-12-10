@@ -1,0 +1,310 @@
+---
+// "Be first to get the dates": a three-step sign-up for trip news.
+//   1. Email + consent. Sent at once (Brevo double opt-in), so the lead is kept
+//      even if the visitor stops here.
+//   2. Where and when: trips + season, on one screen (optional).
+//   3. WhatsApp number with its own consent (optional, last).
+// Steps 2-3 update the same contact, authorised by a token returned by step 1
+// (see worker/index.ts). Consent boxes are never pre-ticked. docs/newsletter.md.
+import { ui, type Locale } from '../i18n';
+import { byKey, listing } from '../lib/routes';
+import { site } from '../site.config';
+import Icon from './Icon.astro';
+
+interface Props {
+  lang: Locale;
+  /** Where the form sits; sent as cta_location and kept in Brevo (SOURCE_PAGE context). */
+  location: 'trip-signup' | 'popup' | 'footer';
+  /** inline: light card · compact: on the dark footer. */
+  variant?: 'inline' | 'compact';
+  /** Trip id (e.g. "taghia") to pre-select as an interest. */
+  trip?: string;
+  heading?: boolean;
+}
+const { lang, location, variant = 'inline', trip, heading = true } = Astro.props;
+const t = ui[lang];
+const trips = await listing('trips', lang);
+const privacy = await byKey('privacy', lang);
+const whatsapp = site.whatsapp.replace(/\D/g, '');
+const compact = variant === 'compact';
+const seasons = [['', t.seasonAny], ['spring', t.seasonSpring], ['summer', t.seasonSummer], ['autumn', t.seasonAutumn], ['winter', t.seasonWinter]];
+---
+
+<div
+  class:list={['lead', 'theme-trips', `lead--${variant}`]}
+  data-lead
+  data-cta={location}
+  data-endpoint={site.newsletter.endpoint}
+  data-lang={lang}
+  data-location={location}
+  data-turnstile={site.newsletter.turnstileSiteKey || undefined}
+  data-wa-number={whatsapp || undefined}
+  data-wa-text={t.waOptinMessage}
+  data-msg-error={t.formError}
+  data-msg-email={t.formEmailInvalid}
+  data-msg-consent={t.formConsentRequired}
+  data-msg-wa={t.formWaRequired}
+  data-msg-phone={t.formPhoneInvalid}
+  data-msg-verify={t.formVerifyFailed}
+>
+  {/* Step 1: email */}
+  <form action={site.newsletter.endpoint} method="post" novalidate data-step="1" data-astro-reload>
+    {heading && (
+      <div class="lead__head">
+        <h2 class="display">{compact ? t.footerNewsTitle : t.formTitle}</h2>
+        {!compact && <p>{t.formText}</p>}
+      </div>
+    )}
+    {/* Honeypot: hidden from people, tempting for bots. */}
+    <div class="lead__hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
+    {trip && <input type="hidden" name="trips" value={trip} />}
+    <div class="lead__inline">
+      <label class="lead__field">
+        <span>{t.formEmail}</span>
+        <input type="email" name="email" required autocomplete="email" inputmode="email" />
+      </label>
+      <button class="btn" type="submit" data-label={t.formSubmit} data-sending={t.formSending}>{t.formSubmit}</button>
+    </div>
+    <label class="lead__consent">
+      <input type="checkbox" name="consentEmail" value="yes" required />
+      <span>{t.consentEmail}</span>
+    </label>
+    <p class="lead__privacy">
+      {t.privacyNotice}{privacy && <> <a href={privacy.data.path}>{t.privacyLink}</a>.</>}
+    </p>
+    <p class="lead__error" role="alert" hidden data-lead-error></p>
+    <noscript><p class="lead__privacy">{t.noscriptForm}</p></noscript>
+  </form>
+
+  {/* Step 2: where and when */}
+  <form novalidate data-step="2" hidden tabindex="-1" data-astro-reload>
+    <p class="lead__ok"><Icon name="check-circle" size="20px" />{t.formStepSent}</p>
+    <p class="lead__progress">{t.formStep} 2/3</p>
+    <h3 class="display">{t.formWhereWhen}</h3>
+    <fieldset class="lead__trips">
+      <legend>{t.formTrips}</legend>
+      {trips.map((e) => {
+        const id = e.data.translationKey.replace(/^trip-/, '');
+        return <label class="chip"><input type="checkbox" name="trips" value={id} checked={id === trip} /><span>{e.data.navLabel ?? e.data.title}</span></label>;
+      })}
+      <label class="chip"><input type="checkbox" name="trips" value="any" /><span>{t.formAny}</span></label>
+    </fieldset>
+    <fieldset class="lead__trips">
+      <legend>{t.formSeason}</legend>
+      {seasons.map(([v, l]) => <label class="chip"><input type="radio" name="season" value={v} checked={v === ''} /><span>{l}</span></label>)}
+    </fieldset>
+    <p class="lead__error" role="alert" hidden data-lead-error></p>
+    <div class="lead__actions">
+      <button class="btn" type="submit" data-label={t.formNext} data-sending={t.formSending}>{t.formNext}</button>
+      <button class="lead__skip" type="button" data-skip>{t.formSkip}</button>
+    </div>
+  </form>
+
+  {/* Step 3: WhatsApp (optional, last) */}
+  <form novalidate data-step="3" hidden tabindex="-1" data-astro-reload>
+    <p class="lead__progress">{t.formStep} 3/3</p>
+    <h3 class="display">{t.formWaAsk}</h3>
+    <p class="lead__sub">{t.formWaAskText}</p>
+    <label class="lead__field">
+      <span>{t.formPhone}</span>
+      <input type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder={t.formPhoneHint} maxlength="25" />
+    </label>
+    <label class="lead__consent">
+      <input type="checkbox" name="consentWhatsapp" value="yes" />
+      <span>{t.consentWhatsapp}</span>
+    </label>
+    <p class="lead__error" role="alert" hidden data-lead-error></p>
+    <div class="lead__actions">
+      <button class="btn" type="submit" data-label={t.formFinish} data-sending={t.formSending}>{t.formFinish}</button>
+      <button class="lead__skip" type="button" data-skip>{t.formNoThanks}</button>
+    </div>
+  </form>
+
+  <div class="lead__done" hidden data-lead-done tabindex="-1">
+    <Icon name="mail" size="32px" />
+    <h3 class="display">{t.formSuccessTitle}</h3>
+    <p>{t.formSuccessText}</p>
+    {whatsapp && (
+      <div class="lead__wa" hidden data-lead-wa-done>
+        <h3>{t.formWaTitle}</h3>
+        <p>{t.formWaText}</p>
+        <a class="btn btn--wa" href={`https://wa.me/${whatsapp}`} target="_blank" rel="noopener" data-lead-wa-link><Icon name="whatsapp" size="18px" />{t.formWaButton}</a>
+      </div>
+    )}
+  </div>
+</div>
+
+<script>
+  // One delegated set of listeners for every sign-up form (page, footer, popup),
+  // so it survives ClientRouter page swaps without re-binding.
+  import { humanPass, resetBackground, warmUp } from '../lib/human-check';
+  type DL = Record<string, unknown>[];
+  const w = window as unknown as { dataLayer?: DL };
+
+  // Spam check: start it invisibly as soon as a form gets near the screen (or
+  // someone focuses one), so it's done before they press the button.
+  let io: IntersectionObserver | null = null;
+  document.addEventListener('astro:page-load', () => {
+    io?.disconnect();
+    io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) { io?.disconnect(); warmUp(); }
+    }, { rootMargin: '600px 0px' });
+    document.querySelectorAll('[data-lead]').forEach((el) => io!.observe(el));
+  });
+  document.addEventListener('astro:before-swap', resetBackground);
+  document.addEventListener('focusin', (e) => { if ((e.target as Element).closest?.('[data-lead]')) warmUp(); });
+
+  const show = (root: HTMLElement, step: string) => {
+    root.querySelectorAll<HTMLElement>('form[data-step], [data-lead-done]').forEach((el) => (el.hidden = true));
+    const next = step === 'done' ? root.querySelector<HTMLElement>('[data-lead-done]')! : root.querySelector<HTMLElement>(`form[data-step="${step}"]`)!;
+    next.hidden = false;
+    next.focus({ preventScroll: true });
+    if (next.getBoundingClientRect().top < 0) next.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  };
+  const finish = (root: HTMLElement, wa: boolean) => {
+    const waDone = root.querySelector<HTMLElement>('[data-lead-wa-done]');
+    if (waDone && wa) {
+      waDone.hidden = false;
+      waDone.querySelector<HTMLAnchorElement>('[data-lead-wa-link]')!.href = `https://wa.me/${root.dataset.waNumber}?text=${encodeURIComponent(root.dataset.waText ?? '')}`;
+    }
+    show(root, 'done');
+  };
+  const post = async (root: HTMLElement, body: Record<string, unknown>) => {
+    const res = await fetch(root.dataset.endpoint!, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ lang: root.dataset.lang, location: root.dataset.location, page: document.documentElement.dataset.pageKey, ...body }),
+    });
+    const out = (await res.json().catch(() => ({}))) as { ok?: boolean; token?: string; error?: string };
+    if (!res.ok || !out.ok) throw new Error(out.error || String(res.status));
+    return out;
+  };
+  // Analytics: never send the email or phone, only what happened.
+  const track = (root: HTMLElement, extra: Record<string, unknown>) => {
+    const h = document.documentElement;
+    (w.dataLayer ??= []).push({ contact_method: 'newsletter', cta_location: root.dataset.location, page_key: h.dataset.pageKey, page_type: h.dataset.pageType, page_lang: h.lang, ...extra });
+  };
+
+  document.addEventListener('click', (e) => {
+    const skip = (e.target as Element).closest?.<HTMLButtonElement>('[data-lead] [data-skip]');
+    if (!skip) return;
+    const root = skip.closest<HTMLElement>('[data-lead]')!;
+    const step = skip.closest('form')!.dataset.step;
+    if (step === '2') show(root, '3');
+    else finish(root, false);
+  });
+
+  // Capture phase + data-astro-reload: Astro's ClientRouter would otherwise post
+  // the form itself and navigate to /api/subscribe.
+  document.addEventListener('submit', async (e) => {
+    const form = e.target as HTMLFormElement;
+    const root = form.closest?.<HTMLElement>('[data-lead]');
+    if (!root || !form.dataset.step) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const err = form.querySelector<HTMLElement>('[data-lead-error]')!;
+    const btn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+    const fail = (key: string) => {
+      err.textContent = root.dataset[`msg${key[0].toUpperCase()}${key.slice(1)}`] ?? root.dataset.msgError ?? '';
+      err.hidden = false;
+    };
+    err.hidden = true;
+    const fd = new FormData(form);
+    const step = form.dataset.step;
+    let body: Record<string, unknown>;
+    if (step === '1') {
+      const email = String(fd.get('email') ?? '').trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return fail('email');
+      if (!fd.get('consentEmail')) return fail('consent');
+      body = { email, consentEmail: true, trips: fd.getAll('trips').map(String), website: fd.get('website') };
+    } else if (step === '2') {
+      body = { step: 'details', email: root.dataset.email, token: root.dataset.token, trips: fd.getAll('trips').map(String), season: String(fd.get('season') ?? '') };
+    } else {
+      const phone = String(fd.get('phone') ?? '').trim();
+      if (!phone) return finish(root, false);
+      if (!fd.get('consentWhatsapp')) return fail('wa');
+      if (!/^\+?[\d\s().-]{8,}$/.test(phone)) return fail('phone');
+      body = { step: 'details', email: root.dataset.email, token: root.dataset.token, phone, consentWhatsapp: true };
+    }
+    btn.disabled = true;
+    btn.textContent = btn.dataset.sending ?? '…';
+    try {
+      // Step 1 carries the "verified" pass (usually ready already; otherwise the quick-check popup).
+      if (step === '1') {
+        try { body.pass = await humanPass(); } catch { throw new Error('verify'); }
+      }
+      const out = await post(root, body);
+      if (step === '1') {
+        root.dataset.email = String(body.email);
+        root.dataset.token = out.token ?? '';
+        try { localStorage.setItem('rt-nl', JSON.stringify({ s: 'subscribed', ts: Date.now() })); } catch {}
+        track(root, { event: 'generate_lead', trip: (body.trips as string[]).join(',') });
+        document.dispatchEvent(new CustomEvent('rt:subscribed'));
+        show(root, '2');
+      } else if (step === '2') {
+        track(root, { event: 'newsletter_details', trip: (body.trips as string[]).join(','), season: body.season });
+        show(root, '3');
+      } else {
+        track(root, { event: 'newsletter_whatsapp' });
+        finish(root, true);
+      }
+    } catch (x) {
+      const code = String((x as Error).message);
+      if (code === 'turnstile') { try { sessionStorage.removeItem('rt-human'); } catch {} } // pass rejected: get a fresh one next time
+      fail(code === 'phone' ? 'phone' : code === 'verify' || code === 'turnstile' ? 'verify' : 'error');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = btn.dataset.label ?? '';
+    }
+  }, true);
+</script>
+
+<style>
+  .lead { background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--accent); padding: clamp(22px, 3vw, 36px); }
+  .lead h2 { font-size: clamp(22px, 2.4vw, 30px); margin: 0 0 10px; }
+  .lead h3 { font-size: clamp(18px, 2vw, 22px); margin: 0; }
+  .lead__head p { margin: 0 0 4px; color: var(--muted); max-width: 60ch; }
+  .lead form, .lead__done { display: grid; gap: 16px; outline: none; }
+  .lead form[hidden], .lead__done[hidden] { display: none; }
+  .lead__inline { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: end; max-width: 620px; }
+  .lead__field { display: grid; gap: 6px; font: 800 12px/1.3 var(--font); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); max-width: 620px; }
+  .lead input[type='email'], .lead input[type='tel'] { width: 100%; padding: 12px 14px; border: 1px solid #bdb9b0; background: #fff; color: var(--fg); font: 400 16px/1.3 var(--font); letter-spacing: 0; text-transform: none; border-radius: 0; }
+  .lead input:focus-visible { outline: 3px solid var(--accent); outline-offset: 0; border-color: var(--accent); }
+  .lead__trips { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .lead__trips legend { padding: 0; margin-bottom: 8px; font: 800 12px/1.3 var(--font); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); }
+  .chip { position: relative; cursor: pointer; }
+  .chip input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+  .chip span { display: inline-block; padding: 9px 13px; border: 1px solid #bdb9b0; background: #fff; font-size: 14px; line-height: 1.2; }
+  .chip input:checked + span { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .chip input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .lead__consent { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; line-height: 1.45; cursor: pointer; }
+  .lead__consent input { flex: none; width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--accent); }
+  .lead__privacy { margin: 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
+  .lead__error { margin: 0; padding: 10px 12px; background: #fff4ec; color: #b2420f; font-weight: 700; font-size: 15px; }
+  .lead__hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .lead .btn:disabled { opacity: 0.6; cursor: progress; }
+  .lead__ok { display: flex; align-items: center; gap: 8px; margin: 0; font-weight: 700; color: var(--accent-dark); }
+  .lead__progress { margin: 0; font: 800 11px/1.3 var(--font); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+  .lead__sub { margin: -8px 0 0; color: var(--muted); max-width: 60ch; }
+  .lead__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+  .lead__skip { padding: 6px 0; background: none; border: 0; color: var(--muted); font: 600 15px/1.3 var(--font); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .lead__skip:hover { color: var(--ink); }
+  .lead__done > :global(.icon) { color: var(--accent); }
+  .lead__done p { margin: 0; max-width: 60ch; }
+  .lead__wa { display: grid; gap: 10px; padding-top: 16px; border-top: 1px solid var(--line); }
+  .lead__wa h3 { margin: 0; }
+  .lead__wa .btn { justify-self: start; }
+  .btn--wa { background: #25d366; border-color: #25d366; }
+  .btn--wa:hover { background: #1ebe5b; border-color: #1ebe5b; }
+  @media (max-width: 520px) { .lead__inline { grid-template-columns: 1fr; } .lead__inline .btn { justify-self: start; } }
+  /* Compact (footer): on the dark background. */
+  .lead--compact { background: transparent; border: 0; padding: 0; color: #e6e7ea; }
+  .lead--compact h2, .lead--compact h3 { color: #fff; }
+  .lead--compact h2 { font-size: 18px; }
+  .lead--compact .lead__field, .lead--compact legend { color: #fff; }
+  .lead--compact .lead__privacy, .lead--compact .lead__progress, .lead--compact .lead__sub, .lead--compact .lead__skip { color: #9a9ea6; }
+  .lead--compact .lead__privacy a { color: #e6e7ea; }
+  .lead--compact .lead__ok { color: #7fd1a3; }
+  .lead--compact .chip span { background: transparent; color: #e6e7ea; border-color: #4a4d53; }
+  .lead--compact .chip input:checked + span { background: var(--accent); border-color: var(--accent); color: #fff; }
+</style>

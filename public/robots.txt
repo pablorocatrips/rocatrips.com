@@ -4,6 +4,8 @@
 
 User-agent: *
 Allow: /
+# Form and MCP endpoints (POST only): nothing to crawl.
+Disallow: /api/
 
 User-agent: GPTBot
 Allow: /

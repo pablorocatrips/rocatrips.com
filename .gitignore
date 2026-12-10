@@ -4,3 +4,6 @@ dist/
 .wrangler/
 .DS_Store
 .env
+
+# Local Worker secrets (wrangler dev)
+.dev.vars*

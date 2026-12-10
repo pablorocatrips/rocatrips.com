@@ -20,7 +20,7 @@ Tenerife has **over 2,000 routes and boulder problems in about 30 areas**, most 
 
 ## All Tenerife crags at a glance
 
-Route counts are from [TheTopo](https://thetopo.com/areas/tenerife). For full topos see [theCrag](https://www.thecrag.com/en/climbing/spain/tenerife) or our [topos and guidebooks](/plan-your-trip/topos-and-guidebooks/) page.
+Route counts are from [TheTopo](https://thetopo.com/areas/tenerife). For full topos see [theCrag](https://www.thecrag.com/en/climbing/spain/tenerife) or our [topos and guidebooks](/tenerife-guide/topos-and-guidebooks/) page.
 
 | Crag | Style | Routes | Notes |
 |---|---|---|---|
@@ -45,6 +45,6 @@ Route counts are from [TheTopo](https://thetopo.com/areas/tenerife). For full to
 | [Bouldering areas](/climbing-areas/bouldering-tenerife/) | Boulder | 700+ | Arico Nuevo, Arico Ortiz, El Porís |
 | [Deep water soloing](/climbing-areas/deep-water-soloing/) | DWS | 13 | La Cala, Teno; May–Aug |
 
-**Closed to climbing:** Los Gigantes (protected area) and Martiánez (permanently closed). See [rules and access](/plan-your-trip/climbing-rules-and-access/).
+**Closed to climbing:** Los Gigantes (protected area) and Martiánez (permanently closed). See [rules and access](/tenerife-guide/climbing-rules-and-access/).
 
 ## Area guides

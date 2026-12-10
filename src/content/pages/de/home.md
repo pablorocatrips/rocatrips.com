@@ -50,14 +50,14 @@ sections:
         href: /de/ueber-uns/
       - title: Maximal zwei Kletterer pro Guide
         text: Dein Guide prüft jeden Knoten und jede Sicherung. Immer mit Helm, voll versichert.
-        href: /de/reiseplanung/sicherheit-und-guides/
+        href: /de/teneriffa-guide/sicherheit-und-guides/
       - title: Jeden Tag der richtige Fels
         text: Ausgewählt nach deinem Niveau, Sonne, Wind und Andrang.
       - title: Alles inklusive
         text: Ausrüstung, Genehmigungen wo nötig, und ein Plan.
       - title: Plane deine ganze Reise
         text: Praktische Infos zu bester Reisezeit, Genehmigungen, Anreise und Unterkünften.
-        href: /de/reiseplanung/
+        href: /de/teneriffa-guide/
     link:
       label: Lerne deinen Guide kennen
       href: /de/ueber-uns/

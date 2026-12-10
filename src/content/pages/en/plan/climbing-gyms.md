@@ -1,6 +1,6 @@
 ---
 lang: en
-path: /plan-your-trip/climbing-gyms/
+path: /tenerife-guide/climbing-gyms/
 translationKey: gyms
 title: Climbing Gyms in Tenerife (Rocódromos) | Bouldering Walls
 h1: Climbing gyms in Tenerife

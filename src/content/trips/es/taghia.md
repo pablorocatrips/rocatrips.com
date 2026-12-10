@@ -1,0 +1,54 @@
+---
+lang: es
+path: /es/viajes-de-escalada/taghia/
+translationKey: trip-taghia
+title: Viaje de escalada a Taghia | Semana guiada | Rocatrips
+h1: "Viaje de escalada: Taghia"
+navLabel: "Marruecos: Taghia"
+description: Una semana guiada de escalada deportiva y de varios largos en Taghia (Marruecos). Programa, qué incluye y cómo conocer las fechas antes que nadie.
+summary: Un paraíso de la escalada de varios largos en el Alto Atlas, rodeado de grandes paredes de caliza y de la cultura bereber. Para escaladores con experiencia en vías largas que quieren mejorar sus habilidades en un entorno remoto y espectacular. Si el tiempo no acompaña, el plan B son las gargantas del Todra.
+country: Marruecos
+region: Alto Atlas
+destinationGroup: morocco
+level: intermediate-advanced
+duration: 7 días
+durationISO: P7D
+languages:
+  - Inglés
+  - Español
+bestSeason: Primavera y otoño
+meetingPoint: Marrakech
+image: taghia-gorge-walls
+itinerary:
+  - "Día 1: encuentro en Marrakech y llegada al valle de Taghia."
+  - "Día 2: aclimatación en vías cortas, repasando la gestión de la cuerda, la organización de las reuniones y la comunicación entre cordadas."
+  - "Día 3: primera gran vía, elegida según el nivel del grupo."
+  - "Día 4: descanso activo con un trekking de unas 3 horas por «El pasaje bereber», reconociendo accesos y descensos de las paredes."
+  - "Día 5: segunda gran vía, en la Pared de la Cascada o en Las Sources."
+  - "Día 6: última vía en las paredes de caliza de Taghia y cena de despedida."
+  - "Día 7: regreso a Marrakech, con posible parada en las cascadas de Ouzoud."
+requirements:
+  - Cierta experiencia previa en escalada deportiva
+  - Experiencia en vías de varios largos
+includes:
+  - El guiaje de escalada durante toda la semana
+  - Asesoramiento con la logística de alojamiento y transporte
+notIncluded:
+  - Vuelos y transporte hasta el destino
+  - Alojamiento
+departures: []
+related:
+  - trip-todra
+  - trip-levante
+faq:
+  - q: ¿Qué nivel necesito para el viaje a Taghia?
+    a: Este viaje es para escaladores con experiencia en vías de varios largos. Debes escalar ya vías de deportiva en roca; elegimos las vías según el nivel del grupo y el tiempo.
+  - q: ¿Qué incluye el precio?
+    a: El guiaje de escalada durante toda la semana y ayuda para organizar el alojamiento y el transporte. Los vuelos y el alojamiento no están incluidos.
+  - q: ¿Cuándo son las próximas fechas?
+    a: Anunciamos las nuevas fechas primero a nuestra lista de correo y por WhatsApp. Deja tu email en esta página y serás el primero en saberlo.
+  - q: ¿Podemos hacer el viaje en privado, en nuestras fechas?
+    a: "Sí. Organizamos viajes privados para tu grupo bajo petición: escríbenos por WhatsApp con tus fechas y tu nivel."
+order: 1
+updated: 2026-12-10
+---

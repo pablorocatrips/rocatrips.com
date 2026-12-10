@@ -1,6 +1,6 @@
 ---
 lang: de
-path: /de/reiseplanung/klettern-bei-costa-adeje/
+path: /de/teneriffa-guide/klettern-bei-costa-adeje/
 translationKey: costa-adeje
 title: Felsklettern bei Costa Adeje & Los Cristianos, Teneriffa
 h1: Felsklettern bei Costa Adeje und Los Cristianos

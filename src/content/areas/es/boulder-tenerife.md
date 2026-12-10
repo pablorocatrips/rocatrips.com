@@ -41,7 +41,7 @@ updated: 2026-11-17
 
 ## Crash pads y reseñas
 
-No hace falta volar con un crash pad. La tienda Roxtar, en Villa de Arico, alquila crash pads por días o por semanas (consulta [tiendas y alquiler de material](/es/planifica-tu-viaje/tiendas-y-alquiler-de-material/)). Desde la página de información de escalada de Roxtar se enlazan reseñas gratuitas en PDF de Arico Nuevo y Arico Ortiz, y TheTopo tiene reseñas digitales de todas las zonas.
+No hace falta volar con un crash pad. La tienda Roxtar, en Villa de Arico, alquila crash pads por días o por semanas (consulta [tiendas y alquiler de material](/es/guia-tenerife/tiendas-y-alquiler-de-material/)). Desde la página de información de escalada de Roxtar se enlazan reseñas gratuitas en PDF de Arico Nuevo y Arico Ortiz, y TheTopo tiene reseñas digitales de todas las zonas.
 
 ## Combínalo con la escalada con cuerda
 

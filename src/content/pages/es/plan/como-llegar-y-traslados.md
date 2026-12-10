@@ -1,6 +1,6 @@
 ---
 lang: es
-path: /es/planifica-tu-viaje/como-llegar-y-traslados/
+path: /es/guia-tenerife/como-llegar-y-traslados/
 translationKey: getting-there
 title: Cómo llegar a las zonas de escalada de Tenerife | Aeropuertos, coche, aparcamiento
 h1: Cómo llegar a las zonas de escalada de Tenerife
@@ -37,4 +37,4 @@ Para Guaria (Guía de Isora), Costa Adeje es la zona turística más cercana. Pa
 
 ## Cómo llegar a un día guiado
 
-Te enviamos el punto de encuentro tras la reserva. Si te alojas en Costa Adeje o Los Cristianos y no tienes coche, dínoslo al reservar y te ayudamos a encontrar la forma más fácil de venir. Consulta también [escalada cerca de Costa Adeje](/es/planifica-tu-viaje/escalada-cerca-de-costa-adeje/).
+Te enviamos el punto de encuentro tras la reserva. Si te alojas en Costa Adeje o Los Cristianos y no tienes coche, dínoslo al reservar y te ayudamos a encontrar la forma más fácil de venir. Consulta también [escalada cerca de Costa Adeje](/es/guia-tenerife/escalada-cerca-de-costa-adeje/).

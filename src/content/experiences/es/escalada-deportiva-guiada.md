@@ -57,4 +57,4 @@ Deportistas con algo de experiencia previa en escalada que quieren dar el salto 
 
 ## ¿Grados austriacos, alemanes o británicos?
 
-La mayoría de reseñas de Tenerife usan la graduación francesa. Consulta nuestra [tabla de equivalencias de grados](/es/planifica-tu-viaje/grados-y-niveles/) para ver UIAA, UK y YDS.
+La mayoría de reseñas de Tenerife usan la graduación francesa. Consulta nuestra [tabla de equivalencias de grados](/es/guia-tenerife/grados-y-niveles/) para ver UIAA, UK y YDS.

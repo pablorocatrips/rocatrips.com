@@ -57,4 +57,4 @@ Les grimpeurs à l'aise dans le 5+/6a qui veulent profiter au maximum de leurs q
 
 ## Cotations autrichiennes, allemandes ou britanniques ?
 
-La plupart des topos de Tenerife utilisent la cotation française. Consultez notre [tableau de conversion des cotations](/fr/preparer-votre-voyage/cotations-et-niveaux/) pour les équivalences UIAA, UK et YDS.
+La plupart des topos de Tenerife utilisent la cotation française. Consultez notre [tableau de conversion des cotations](/fr/guide-tenerife/cotations-et-niveaux/) pour les équivalences UIAA, UK et YDS.

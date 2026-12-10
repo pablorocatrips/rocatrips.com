@@ -7,7 +7,7 @@ h1: Política de privacidad
 description: Cómo recoge, usa y protege Rocatrips los datos personales, conforme al Reglamento General de Protección de Datos de la UE (RGPD).
 navLabel: Privacidad
 order: 30
-updated: 2026-12-07
+updated: 2026-12-10
 cta: false
 ---
 
@@ -32,6 +32,14 @@ Con nuestro socio de reservas, que gestiona las reservas en nuestro nombre, y co
 ## Cuánto tiempo los conservamos
 
 Solo el tiempo necesario para la finalidad indicada, o el que exija la normativa fiscal y contable.
+
+## Noticias de viajes y avisos por WhatsApp
+
+- **Qué datos recogemos cuando te suscribes a las noticias de viajes:** tu email; de forma opcional, tu nombre, los viajes y la época que te interesan y, solo si marcas la casilla de WhatsApp (independiente), tu número de teléfono; además, tu idioma, la página desde la que te suscribiste y la fecha y hora de tu consentimiento. Si pides a un asistente de IA que te suscriba, solo recibimos tu email, tu idioma y los viajes.
+- **Para qué:** para avisarte de nuevos viajes de escalada y fechas por email y, si lo eliges, por WhatsApp. **Base legal:** tu consentimiento (art. 6.1.a del RGPD y art. 21 de la LSSI). El email y WhatsApp son opciones separadas, y no te enviamos nada hasta que confirmas tu email con el enlace que te mandamos (doble confirmación).
+- **Quién los trata por nuestra cuenta:** Brevo (Sendinblue SAS, Francia, datos alojados en la UE) guarda la lista y envía los emails; Cloudflare gestiona el formulario y su control antispam (Turnstile); WhatsApp Ireland Ltd. (Meta) transmite los mensajes de WhatsApp.
+- **Cuánto tiempo:** hasta que te des de baja. Entonces borramos tu número de nuestras listas de WhatsApp y solo conservamos un registro de tu consentimiento y de su retirada, como prueba.
+- **Date de baja cuando quieras:** con el enlace al final de cualquier email, o respondiendo «BAJA» por WhatsApp.
 
 ## Tus derechos
 

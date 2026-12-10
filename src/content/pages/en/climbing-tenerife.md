@@ -6,7 +6,7 @@ title: Climbing in Tenerife | Guided Days, Courses & Multi-Pitch | Rocatrips
 h1: Climbing experiences in Tenerife
 description: Guided rock climbing in Tenerife with local, safety-first guides. Beginner days, family sessions, courses, sport climbing, multi-pitch and private guiding.
 summary: Guided outdoor climbing for every level, from your first time on a rope to long multi-pitch walls. Choose by what you've climbed before. Every experience includes the equipment and a local guide who picks the right crag for you and that day's conditions.
-navLabel: Experiences
+navLabel: Climbing in Tenerife
 template: experiences-hub
 order: 1
 updated: 2026-11-17
@@ -35,11 +35,11 @@ If you already climb, the feeling is different but just as good. You don't spend
 
 1. **A top-qualified guide with 12 years of experience.** Rocatrips is led by Pablo Vicens, a Técnico Deportivo Superior en Escalada (TD3), the highest level of Spain's official climbing-guide qualification. He has guided professionally in Tenerife and mainland Spain for 12 years, and has climbed adventure routes and big walls from Kyrgyzstan to Yosemite by way of Morocco. That experience is what lets him make Tenerife feel easy. He knows which walls get morning shade, which sectors stay sheltered from the trade winds, and where the rock is loose. Meet him in [our story](/about/).
 2. **Never more than two climbers per guide.** Most activity providers run bigger groups. With us your guide is always within arm's reach, checks every harness, knot and belay, and you climb more and wait less. Every climber wears a helmet, our equipment is inspected and retired on schedule, and we make conservative decisions about weather and conditions.
-3. **Insured, registered and certified.** We're a registered active-tourism company in the Canary Islands, with up-to-date civil liability and accident insurance, and our guide holds a current first-aid certificate. Read our [safety standards](/plan-your-trip/safety-and-guides/).
+3. **Insured, registered and certified.** We're a registered active-tourism company in the Canary Islands, with up-to-date civil liability and accident insurance, and our guide holds a current first-aid certificate. Read our [safety standards](/tenerife-guide/safety-and-guides/).
 4. **The right crag, every day.** We don't work from one fixed spot. We choose the crag for your level, the sun, the wind and the crowds, so beginners get easy, well-bolted routes with a safe base and experienced climbers get the best lines in good conditions.
 5. **Your day, your pace.** Every outing starts with your experience and goals, not a fixed script. Nervous first-timers, kids, indoor climbers and climbers chasing a project all get a different day.
 6. **Clear about what's included.** Guiding, ropes, harness, helmet and safety equipment are included in every experience, with permits where needed. Each experience page lists exactly what's included and what to bring.
-7. **With you before and after your day.** Our free guides to [climbing areas](/climbing-areas/), [the best time to climb](/plan-your-trip/best-time-to-climb-tenerife/) and [permits](/plan-your-trip/climbing-rules-and-access/) help you plan the whole trip, and we send you off with a list of crags for the days you climb on your own.
+7. **With you before and after your day.** Our free guides to [climbing areas](/climbing-areas/), [the best time to climb](/tenerife-guide/best-time-to-climb-tenerife/) and [permits](/tenerife-guide/climbing-rules-and-access/) help you plan the whole trip, and we send you off with a list of crags for the days you climb on your own.
 
 ## Why it matters who you climb with
 
@@ -58,8 +58,8 @@ Whoever you book with, these questions tell you a lot:
 5. **How do you choose the crag, and what happens if the weather turns?**
 6. **Do you handle permits** for protected areas such as Guaria?
 
-You'll find our answers in [safety and our guides](/plan-your-trip/safety-and-guides/). If anything is unclear, [ask us](/contact/) before you book.
+You'll find our answers in [safety and our guides](/tenerife-guide/safety-and-guides/). If anything is unclear, [ask us](/contact/) before you book.
 
 ## Not sure which experience?
 
-**Beginner** and **family** sessions need no experience at all. **Courses** turn indoor climbers into independent outdoor climbers. **Guided sport climbing** and **multi-pitch** are for people who already climb, and **private guiding** is built around you. Check [grades and levels](/plan-your-trip/grades-and-levels/) or [ask us](/contact/).
+**Beginner** and **family** sessions need no experience at all. **Courses** turn indoor climbers into independent outdoor climbers. **Guided sport climbing** and **multi-pitch** are for people who already climb, and **private guiding** is built around you. Check [grades and levels](/tenerife-guide/grades-and-levels/) or [ask us](/contact/).

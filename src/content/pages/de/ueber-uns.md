@@ -47,7 +47,7 @@ Wir klettern das ganze Jahr auf Teneriffa und führen auf Englisch und Spanisch.
 
 <p class="todo">TODO: add Pablo's favourite route in Tenerife and one personal line. Add a profile for any other guide.</p>
 
-Wir nehmen nie mehr als zwei Kletterer pro Guide mit, sind ein registrierter Aktivtourismus-Anbieter auf den Kanaren und haben eine Haftpflicht- und Unfallversicherung. Lies unsere [Sicherheitsstandards](/de/reiseplanung/sicherheit-und-guides/) und [was Kletterer sagen](/de/bewertungen/).
+Wir nehmen nie mehr als zwei Kletterer pro Guide mit, sind ein registrierter Aktivtourismus-Anbieter auf den Kanaren und haben eine Haftpflicht- und Unfallversicherung. Lies unsere [Sicherheitsstandards](/de/teneriffa-guide/sicherheit-und-guides/) und [was Kletterer sagen](/de/bewertungen/).
 
 ## Fotos
 

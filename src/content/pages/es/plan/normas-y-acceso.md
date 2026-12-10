@@ -1,6 +1,6 @@
 ---
 lang: es
-path: /es/planifica-tu-viaje/normas-y-acceso/
+path: /es/guia-tenerife/normas-y-acceso/
 translationKey: access
 title: Permisos y normas de escalada en Tenerife | Guaria, Teide, Los Gigantes
 h1: Permisos, normas y acceso para escalar en Tenerife

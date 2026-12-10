@@ -1,6 +1,6 @@
 ---
 lang: es
-path: /es/planifica-tu-viaje/rocodromos/
+path: /es/guia-tenerife/rocodromos/
 translationKey: gyms
 title: Rocódromos en Tenerife | Muros de búlder
 h1: Rocódromos en Tenerife

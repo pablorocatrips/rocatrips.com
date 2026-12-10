@@ -1,6 +1,6 @@
 ---
 lang: en
-path: /plan-your-trip/grades-and-levels/
+path: /tenerife-guide/grades-and-levels/
 translationKey: grades
 title: Climbing Grades Conversion (French, UIAA, UK, YDS) | Rocatrips
 h1: Climbing grades and which experience fits you

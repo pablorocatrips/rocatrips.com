@@ -1,6 +1,6 @@
 ---
 lang: de
-path: /de/reiseplanung/regeln-und-zugang/
+path: /de/teneriffa-guide/regeln-und-zugang/
 translationKey: access
 title: Klettergenehmigungen & Regeln auf Teneriffa | Guaria, Teide, Los Gigantes
 h1: Genehmigungen, Regeln und Zugang zum Klettern auf Teneriffa

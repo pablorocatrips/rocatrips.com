@@ -7,7 +7,7 @@ h1: Privacy policy
 description: How Rocatrips collects, uses and protects personal data, in line with the EU General Data Protection Regulation (GDPR).
 navLabel: Privacy
 order: 30
-updated: 2026-12-07
+updated: 2026-12-10
 cta: false
 ---
 
@@ -32,6 +32,14 @@ Our booking partner, which processes bookings on our behalf, and Google Ireland 
 ## How long we keep it
 
 Only as long as needed for the purpose above, or as required by tax and accounting law.
+
+## Trip newsletter and WhatsApp updates
+
+- **What we collect when you sign up for trip news:** your email; optionally your first name, the trips and season you're interested in and, only if you tick the separate WhatsApp box, your phone number; plus your language, the page you signed up on, and the date and time of your consent. If you ask an AI assistant to sign you up for you, we receive only your email, language and trips.
+- **Why:** to tell you about new climbing trips and dates by email and, if you chose it, on WhatsApp. **Legal basis:** your consent (GDPR art. 6.1.a and art. 21 of the Spanish LSSI). Email and WhatsApp are separate choices, and nothing happens until you confirm your email address with the link we send you (double opt-in).
+- **Who processes it for us:** Brevo (Sendinblue SAS, France, data stored in the EU) stores the list and sends the emails; Cloudflare runs the sign-up form and its spam check (Turnstile); WhatsApp Ireland Ltd. (Meta) carries the WhatsApp messages.
+- **How long:** until you unsubscribe. We then delete your phone number from our WhatsApp lists and keep only a record of your consent and its withdrawal, as proof.
+- **Unsubscribe at any time:** use the link at the bottom of any email, or reply "STOP" on WhatsApp.
 
 ## Your rights
 

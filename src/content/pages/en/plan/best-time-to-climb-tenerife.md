@@ -1,6 +1,6 @@
 ---
 lang: en
-path: /plan-your-trip/best-time-to-climb-tenerife/
+path: /tenerife-guide/best-time-to-climb-tenerife/
 translationKey: best-time
 title: Best Time to Climb in Tenerife | Month-by-Month Climate Guide
 h1: Best time to climb in Tenerife

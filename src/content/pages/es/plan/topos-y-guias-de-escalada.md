@@ -1,6 +1,6 @@
 ---
 lang: es
-path: /es/planifica-tu-viaje/topos-y-guias-de-escalada/
+path: /es/guia-tenerife/topos-y-guias-de-escalada/
 translationKey: topos
 title: Reseñas y guías de escalada de Tenerife | theCrag, TheTopo
 h1: Reseñas y guías de escalada de Tenerife

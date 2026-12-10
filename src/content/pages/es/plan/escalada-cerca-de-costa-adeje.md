@@ -1,6 +1,6 @@
 ---
 lang: es
-path: /es/planifica-tu-viaje/escalada-cerca-de-costa-adeje/
+path: /es/guia-tenerife/escalada-cerca-de-costa-adeje/
 translationKey: costa-adeje
 title: Escalada cerca de Costa Adeje y Los Cristianos, Tenerife
 h1: Escalada en roca cerca de Costa Adeje y Los Cristianos

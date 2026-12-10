@@ -1,6 +1,6 @@
 ---
 lang: fr
-path: /fr/preparer-votre-voyage/acces-et-transferts/
+path: /fr/guide-tenerife/acces-et-transferts/
 translationKey: getting-there
 title: Se rendre aux sites d'escalade de Tenerife | Aéroports, voiture, parking
 h1: Se rendre aux sites d'escalade de Tenerife
@@ -37,4 +37,4 @@ Pour Guaria (Guía de Isora), Costa Adeje est la station la plus proche. Pour le
 
 ## Rejoindre une journée guidée
 
-Nous vous envoyons le point de rendez-vous après la réservation. Si vous logez à Costa Adeje ou à Los Cristianos sans voiture, dites-le-nous à la réservation et nous vous aiderons à trouver le moyen le plus simple de nous rejoindre. Voir aussi [escalade près de Costa Adeje](/fr/preparer-votre-voyage/escalade-pres-de-costa-adeje/).
+Nous vous envoyons le point de rendez-vous après la réservation. Si vous logez à Costa Adeje ou à Los Cristianos sans voiture, dites-le-nous à la réservation et nous vous aiderons à trouver le moyen le plus simple de nous rejoindre. Voir aussi [escalade près de Costa Adeje](/fr/guide-tenerife/escalade-pres-de-costa-adeje/).

@@ -1,6 +1,6 @@
 ---
 lang: en
-path: /plan-your-trip/safety-and-guides/
+path: /tenerife-guide/safety-and-guides/
 translationKey: safety
 title: Climbing Safety in Tenerife | Guides, Ratios, Insurance | Rocatrips
 h1: Safety and our guides

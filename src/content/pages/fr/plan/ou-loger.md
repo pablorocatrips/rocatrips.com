@@ -1,6 +1,6 @@
 ---
 lang: fr
-path: /fr/preparer-votre-voyage/ou-loger/
+path: /fr/guide-tenerife/ou-loger/
 translationKey: where-to-stay
 title: Où loger pour grimper à Tenerife | Auberges et bases pour grimpeurs
 h1: Où loger pour un séjour d'escalade à Tenerife

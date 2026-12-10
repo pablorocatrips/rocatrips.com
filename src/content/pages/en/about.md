@@ -47,7 +47,7 @@ We climb in Tenerife all year, and we guide in English and Spanish.
 
 <p class="todo">TODO: add Pablo's favourite route in Tenerife and one personal line. Add a profile for any other guide.</p>
 
-We never take more than two climbers per guide, we're a registered active-tourism company in the Canary Islands, and we hold civil liability and accident insurance. Read our [safety standards](/plan-your-trip/safety-and-guides/) and [what climbers say](/reviews/).
+We never take more than two climbers per guide, we're a registered active-tourism company in the Canary Islands, and we hold civil liability and accident insurance. Read our [safety standards](/tenerife-guide/safety-and-guides/) and [what climbers say](/reviews/).
 
 ## Photos
 

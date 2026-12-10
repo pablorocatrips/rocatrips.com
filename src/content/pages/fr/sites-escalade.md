@@ -20,7 +20,7 @@ Tenerife compte **plus de 2 000 voies et blocs répartis sur une trentaine de si
 
 ## Tous les sites de Tenerife en un coup d'œil
 
-Le nombre de voies provient de [TheTopo](https://thetopo.com/areas/tenerife). Pour les topos complets, voir [theCrag](https://www.thecrag.com/en/climbing/spain/tenerife) ou notre page [topos et guides](/fr/preparer-votre-voyage/topos-et-guides/).
+Le nombre de voies provient de [TheTopo](https://thetopo.com/areas/tenerife). Pour les topos complets, voir [theCrag](https://www.thecrag.com/en/climbing/spain/tenerife) ou notre page [topos et guides](/fr/guide-tenerife/topos-et-guides/).
 
 | Site | Style | Voies | Remarques |
 |---|---|---|---|
@@ -47,6 +47,6 @@ Le nombre de voies provient de [TheTopo](https://thetopo.com/areas/tenerife). Po
 
 TA = terrain d'aventure (protection amovible).
 
-**Interdits à l'escalade :** Los Gigantes (espace protégé) et Martiánez (fermé définitivement). Voir [règles et accès](/fr/preparer-votre-voyage/regles-et-acces/).
+**Interdits à l'escalade :** Los Gigantes (espace protégé) et Martiánez (fermé définitivement). Voir [règles et accès](/fr/guide-tenerife/regles-et-acces/).
 
 ## Guides des sites

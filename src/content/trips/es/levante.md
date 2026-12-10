@@ -1,0 +1,48 @@
+---
+lang: es
+path: /es/viajes-de-escalada/levante/
+translationKey: trip-levante
+title: Viaje de escalada al Levante | Semana guiada | Rocatrips
+h1: "Viaje de escalada: El Levante"
+navLabel: El Levante
+description: Una semana guiada de escalada deportiva y de varios largos en el Levante (España). Programa, qué incluye y cómo conocer las fechas antes que nadie.
+summary: Caliza y sol junto al Mediterráneo, con mucha escalada deportiva y vías de varios largos.
+country: España
+region: Costa mediterránea, este de España
+destinationGroup: spain
+level: intermediate
+duration: 7 días
+durationISO: P7D
+languages:
+  - Inglés
+  - Español
+bestSeason: De otoño a primavera
+image: levante-sea-cliff-belay
+gallery:
+  - levante-ifach-path
+  - levante-limestone-crack
+itinerary: []
+requirements:
+  - Cierta experiencia previa en escalada deportiva
+includes:
+  - El guiaje de escalada durante toda la semana
+  - Asesoramiento con la logística de alojamiento y transporte
+notIncluded:
+  - Vuelos y transporte hasta el destino
+  - Alojamiento
+departures: []
+related:
+  - trip-asturias
+  - trip-gran-canaria
+faq:
+  - q: ¿Qué nivel necesito para el viaje a El Levante?
+    a: Este viaje es para escaladores con cierta experiencia en deportiva que quieren dar el salto a los varios largos. Debes escalar ya vías de deportiva en roca; elegimos las vías según el nivel del grupo y el tiempo.
+  - q: ¿Qué incluye el precio?
+    a: El guiaje de escalada durante toda la semana y ayuda para organizar el alojamiento y el transporte. Los vuelos y el alojamiento no están incluidos.
+  - q: ¿Cuándo son las próximas fechas?
+    a: Anunciamos las nuevas fechas primero a nuestra lista de correo y por WhatsApp. Deja tu email en esta página y serás el primero en saberlo.
+  - q: ¿Podemos hacer el viaje en privado, en nuestras fechas?
+    a: "Sí. Organizamos viajes privados para tu grupo bajo petición: escríbenos por WhatsApp con tus fechas y tu nivel."
+order: 5
+updated: 2026-12-10
+---

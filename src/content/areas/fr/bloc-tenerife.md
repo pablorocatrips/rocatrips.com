@@ -41,7 +41,7 @@ updated: 2026-11-17
 
 ## Crash pads et topos
 
-Inutile de prendre l'avion avec un crash pad. Le magasin Roxtar à Villa de Arico loue des crash pads à la journée ou à la semaine (voir [magasins et location de matériel](/fr/preparer-votre-voyage/magasins-et-location/)). Des topos PDF gratuits d'Arico Nuevo et d'Arico Ortiz sont proposés sur la page d'infos escalade de Roxtar, et TheTopo a des topos numériques pour chaque secteur.
+Inutile de prendre l'avion avec un crash pad. Le magasin Roxtar à Villa de Arico loue des crash pads à la journée ou à la semaine (voir [magasins et location de matériel](/fr/guide-tenerife/magasins-et-location/)). Des topos PDF gratuits d'Arico Nuevo et d'Arico Ortiz sont proposés sur la page d'infos escalade de Roxtar, et TheTopo a des topos numériques pour chaque secteur.
 
 ## À combiner avec l'escalade encordée
 
