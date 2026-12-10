@@ -70,9 +70,14 @@ const experiences = ['home', 'experiences-hub'].includes(template) ? await listi
 const isPlanHub = template === 'plan-hub';
 const areas = template === 'areas-hub' || isPlanHub ? await listing('areas', lang) : [];
 const guides = isPlanHub ? await listing('guides', lang) : [];
-// Tenerife guide pages: the hub, the pages under it, the long-form guides and the climbing areas.
+// Tenerife guide pages (the hub, the pages under it, the long-form guides) and climbing areas.
 const planHub = await byKey('plan', lang);
 const isGuidePage = entry.collection === 'guides' || entry.collection === 'areas' || (!!planHub && d.path.startsWith(planHub.data.path));
+// Their hero CTA books a private guide (that experience's Kinecall link, tagged with this page).
+const privateExp = isGuidePage ? await byKey('exp-private', lang) : undefined;
+const privateBookUrl = privateExp
+  ? bookingUrl({ ...privateExp, data: { ...privateExp.data, translationKey: d.translationKey } } as AnyEntry, site.kinecall.bookingUrl)
+  : undefined;
 const planPages =
   template === 'plan-hub'
     ? (await listing('pages', lang)).filter((p) => p.data.path !== d.path && p.data.path.startsWith(d.path))
@@ -139,7 +144,8 @@ const eyebrow = exp ? `${levelLabels[lang][exp.level]} · ${exp.duration}` : tri
 
 <Base entry={entry} bookUrl={bookUrl} schema={schema}>
   <Hero slot="hero" photo={photoFor(entry)} title={d.h1 ?? d.title} lead={lead} eyebrow={eyebrow} size={isHome ? 'full' : 'page'}>
-    {(isHome || exp || isGuidePage) && <a class="btn" data-cta="hero" href={bookUrl} rel="noopener" target="_blank">{t.book}</a>}
+    {(isHome || exp) && <a class="btn" data-cta="hero" href={bookUrl} rel="noopener" target="_blank">{t.book}</a>}
+    {privateBookUrl && <a class="btn" data-cta="hero" href={privateBookUrl} rel="noopener" target="_blank">{t.bookPrivate}</a>}
     {isHome && experiences.length > 0 && <a class="btn btn--light" href="#experiences">{t.ctaButton}</a>}
     {(trip || isTripsHub) && <a class="btn" data-cta="hero" href="#get-dates">{t.getDates}</a>}
     {(trip || isTripsHub) && ask && (
@@ -148,7 +154,6 @@ const eyebrow = exp ? `${levelLabels[lang][exp.level]} · ${exp.duration}` : tri
   </Hero>
   {page && page.stats.length > 0 && <Stats slot="hero" stats={page.stats} />}
   <article>
-    {isGuidePage && <TripsBand lang={lang} variant="guide" askRef={d.translationKey} />}
 
     {shownFacts.length > 0 && (
       <dl class:list={['facts', { 'facts--warn': area?.permit }]}>
