@@ -1,28 +1,41 @@
 ---
 // Link-only band pointing to the climbing trips. On Tenerife pages it sits
 // below the booking content and has no form, so it never competes with "Book now".
+// On Tenerife guide pages (variant "guide") it opens the page, with a contact button.
 import { Image } from 'astro:assets';
 import { ui, type Locale } from '../i18n';
 import { byKey } from '../lib/routes';
 import { photo } from '../lib/images';
+import { askUsLink } from '../lib/contact';
+import Icon from './Icon.astro';
 
-interface Props { lang: Locale; variant?: 'home' | 'experience'; }
-const { lang, variant = 'home' } = Astro.props;
+interface Props { lang: Locale; variant?: 'home' | 'experience' | 'guide'; askRef?: string; }
+const { lang, variant = 'home', askRef } = Astro.props;
 const t = ui[lang];
 const hub = await byKey('trips', lang);
 const pic = photo('taghia-gorge-walls');
-const title = variant === 'experience' ? t.tenerifeTripsTitle : t.tripsBandTitle;
-const text = variant === 'experience' ? t.tenerifeTripsText : t.tripsBandText;
+const copy = {
+  home: [t.tripsBandTitle, t.tripsBandText],
+  experience: [t.tenerifeTripsTitle, t.tenerifeTripsText],
+  guide: [t.guideTripsTitle, t.guideTripsText],
+} as const;
+const [title, text] = copy[variant];
+const ask = variant === 'guide' ? await askUsLink(lang, askRef, 'trips') : undefined;
 ---
 
 {hub && (
-  <aside class="tband theme-trips" data-cta="trips-band" aria-label={title}>
+  <aside class:list={['tband theme-trips', { 'tband--top': variant === 'guide' }]} data-cta="trips-band" aria-label={title}>
     <Image src={pic.src} alt={pic.alt} widths={[480, 800, 1200]} sizes="(max-width: 760px) 100vw, 40vw" class="tband__img" />
     <div class="tband__text">
       <p class="eyebrow">{t.destinations}: {t.groupMorocco} · {t.groupSpain} · {t.groupCanaries}</p>
       <h2 class="display">{title}</h2>
       <p>{text}</p>
-      <a class="btn" href={hub.data.path}>{t.tripsBandButton}</a>
+      <div class="tband__actions">
+        <a class="btn" href={hub.data.path}>{t.tripsBandButton}</a>
+        {ask && (
+          <a class="btn btn--light" href={ask.href} {...(ask.external ? { target: '_blank', rel: 'noopener' } : {})}>{ask.external && <Icon name="whatsapp" size="18px" />}{t.ctaContact}</a>
+        )}
+      </div>
     </div>
   </aside>
 )}
@@ -32,6 +45,10 @@ const text = variant === 'experience' ? t.tenerifeTripsText : t.tripsBandText;
   .tband .eyebrow { color: #9fe0b9; }
   .tband .btn { background: #fff; border-color: #fff; color: #0f3a28; }
   .tband .btn:hover { background: transparent; color: #fff; }
+  .tband--top { margin: 0 0 48px; }
+  .tband__actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .tband .btn--light { background: transparent; border-color: #fff; color: #fff; }
+  .tband .btn--light:hover { background: #fff; color: #0f3a28; }
   .tband__img { width: 100%; height: 100%; min-height: 260px; object-fit: cover; }
   .tband__text { padding: clamp(24px, 4vw, 48px); align-self: center; }
   .tband h2 { color: #fff; font-size: clamp(24px, 2.8vw, 36px); margin: 8px 0 12px; }

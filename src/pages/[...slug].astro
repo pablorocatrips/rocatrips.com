@@ -70,6 +70,9 @@ const experiences = ['home', 'experiences-hub'].includes(template) ? await listi
 const isPlanHub = template === 'plan-hub';
 const areas = template === 'areas-hub' || isPlanHub ? await listing('areas', lang) : [];
 const guides = isPlanHub ? await listing('guides', lang) : [];
+// Tenerife guide pages: the hub, the pages under it and the long-form guides.
+const planHub = await byKey('plan', lang);
+const isGuidePage = entry.collection === 'guides' || (!!planHub && d.path.startsWith(planHub.data.path));
 const planPages =
   template === 'plan-hub'
     ? (await listing('pages', lang)).filter((p) => p.data.path !== d.path && p.data.path.startsWith(d.path))
@@ -145,6 +148,7 @@ const eyebrow = exp ? `${levelLabels[lang][exp.level]} · ${exp.duration}` : tri
   </Hero>
   {page && page.stats.length > 0 && <Stats slot="hero" stats={page.stats} />}
   <article>
+    {isGuidePage && <TripsBand lang={lang} variant="guide" askRef={d.translationKey} />}
 
     {shownFacts.length > 0 && (
       <dl class:list={['facts', { 'facts--warn': area?.permit }]}>
