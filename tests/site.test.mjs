@@ -204,7 +204,7 @@ const mainNavLinks = (html) => {
 
 test('main nav merges areas and guides into Plan your trip; contact is in the footer', () => {
   const html = read(join(DIST, 'index.html'));
-  assert.deepEqual(mainNavLinks(html).map((l) => l.href), ['/climbing-tenerife/', '/climbing-trips/', '/plan-your-trip/', '/about/']);
+  assert.deepEqual(mainNavLinks(html).map((l) => l.href), ['/climbing-tenerife/', '/plan-your-trip/', '/climbing-trips/', '/about/']);
   const footer = html.match(/<footer class="site-footer">([\s\S]*?)<\/footer>/)?.[1] ?? '';
   assert.match(footer, /href="\/contact\/"/, 'footer links to contact');
   assert.match(footer, /href="mailto:/, 'footer shows email');
@@ -356,11 +356,11 @@ test('sign-up forms: email first, then where/when, WhatsApp last; consents untic
   }
 });
 
-test('trips pages hide "Plan your trip" from the main nav', () => {
-  for (const p of ['climbing-trips/', 'climbing-trips/taghia/', 'es/viajes-de-escalada/taghia/']) {
-    const links = mainNavLinks(read(join(DIST, p, 'index.html'))).map((l) => l.href);
-    assert.ok(!links.some((h) => /plan|planifica|preparer/.test(h)), `${p}: ${links.join(', ')}`);
-    assert.ok(links.length >= 3, `${p}: nav still has Tenerife, trips and about`);
+test('main nav is the same on trips pages; the trips item is green', () => {
+  for (const p of ['climbing-trips/', 'climbing-trips/taghia/']) {
+    const html = read(join(DIST, p, 'index.html'));
+    assert.deepEqual(mainNavLinks(html).map((l) => l.href), ['/climbing-tenerife/', '/plan-your-trip/', '/climbing-trips/', '/about/'], p);
+    assert.match(html, /<li class="has-sub theme-trips"[^>]*>\s*<a href="\/climbing-trips\/"/, `${p}: trips item themed green`);
   }
 });
 

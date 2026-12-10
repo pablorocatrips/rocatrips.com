@@ -60,9 +60,9 @@ const headerCta =
 // guides, Plan your trip), never on Tenerife booking pages, legal or contact.
 const planHub = await byKey('plan', lang);
 const noindex = entry.collection === 'pages' && entry.data.noindex;
-// Trips pages hide "Plan your trip": it's about planning a Tenerife visit and
-// would blur the two offers.
-const navShown = section === 'trips' ? nav.filter((n) => n.data.translationKey !== 'plan') : nav;
+// Each menu item is coloured by the offer it belongs to: the trips item (and its
+// submenu) in green, everything Tenerife in the brand orange.
+const navTheme = (n: AnyEntry) => (n.data.translationKey === 'trips' ? 'theme-trips' : undefined);
 const popup =
   !noindex &&
   (section === 'trips' ||
@@ -154,7 +154,7 @@ const jsonLd = [organization(), ...(trail.length > 1 ? [breadcrumbList(trail)] :
       .util a { color: var(--muted); text-decoration: none; }
       .util a:hover { color: var(--ink); }
       .util strong { font-weight: 700; }
-      /* The header keeps the brand orange on every page; only the trips CTA button is green. */
+      /* Header in the brand orange; the trips menu item and the trips CTA button are green. */
       .site-header { --accent: #d4521c; --accent-dark: #b2420f; }
       .site-header { position: sticky; top: 0; z-index: 50; background: var(--ink); color: #fff; }
       .site-header .wrap { display: flex; align-items: center; gap: 28px; min-height: 64px; }
@@ -324,13 +324,13 @@ const jsonLd = [organization(), ...(trail.length > 1 ? [breadcrumbList(trail)] :
         <details class="menu-toggle"><summary>{t.menu}<Icon name="menu" size="22px" class="i-open" /><Icon name="xmark" size="22px" class="i-close" /></summary></details>
         <nav class="menu" aria-label="Main">
           <ul>
-            {navShown.map((n) => {
+            {nav.map((n) => {
               const label = n.data.navLabel ?? n.data.title;
               const sub = subNav[n.data.translationKey];
-              if (!sub?.length) return <li><a href={n.data.path} aria-current={current(n)}>{label}</a></li>;
+              if (!sub?.length) return <li class={navTheme(n)}><a href={n.data.path} aria-current={current(n)}>{label}</a></li>;
               const id = `sub-${n.data.translationKey}`;
               return (
-                <li class="has-sub">
+                <li class:list={['has-sub', navTheme(n)]}>
                   <a href={n.data.path} aria-current={current(n)} class="sub-trigger" aria-controls={id}>
                     {label}<Icon name="nav-arrow-right" size="20px" class="sub-chevron" />
                   </a>

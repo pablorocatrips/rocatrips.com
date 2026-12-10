@@ -671,5 +671,6 @@ export const levelLabels: Record<Locale, Record<string, string>> = {
 
 // Main navigation, by translationKey. Links resolve to the page with that key in
 // the current language (falls back to English if it isn't translated yet).
-export const mainNav = ['experiences', 'trips', 'plan', 'about'] as const;
+// Tenerife items first (Climbing in Tenerife, Plan your trip), then the trips, then About.
+export const mainNav = ['experiences', 'plan', 'trips', 'about'] as const;
 export const footerNav = ['contact', 'where-to-stay', 'shops', 'topos', 'access', 'costa-adeje', 'faq', 'reviews', 'gallery', 'book', 'privacy', 'terms', 'cancellation', 'cookies', 'legal-notice'] as const;
