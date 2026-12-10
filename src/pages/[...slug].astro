@@ -70,9 +70,9 @@ const experiences = ['home', 'experiences-hub'].includes(template) ? await listi
 const isPlanHub = template === 'plan-hub';
 const areas = template === 'areas-hub' || isPlanHub ? await listing('areas', lang) : [];
 const guides = isPlanHub ? await listing('guides', lang) : [];
-// Tenerife guide pages: the hub, the pages under it and the long-form guides.
+// Tenerife guide pages: the hub, the pages under it, the long-form guides and the climbing areas.
 const planHub = await byKey('plan', lang);
-const isGuidePage = entry.collection === 'guides' || (!!planHub && d.path.startsWith(planHub.data.path));
+const isGuidePage = entry.collection === 'guides' || entry.collection === 'areas' || (!!planHub && d.path.startsWith(planHub.data.path));
 const planPages =
   template === 'plan-hub'
     ? (await listing('pages', lang)).filter((p) => p.data.path !== d.path && p.data.path.startsWith(d.path))
