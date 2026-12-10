@@ -78,4 +78,6 @@ One-time setup:
 
 Deploys only happen from GitHub Actions. There is no local deploy command: to ship a change, push it to `main`.
 
+The deploy also ships a small Worker (`worker/index.ts`) for the trips newsletter sign-up (`/api/subscribe`) and the MCP endpoint for AI assistants (`/mcp`). Only those routes run Worker code; every other request is a free static-asset request. The site also rebuilds every Monday so past trip departures drop off. Brevo, Turnstile and the Worker secrets are set up as described in [docs/newsletter.md](docs/newsletter.md).
+
 `public/_headers` and `public/_redirects` hold the header and redirect rules; Workers static assets applies them the same way Pages did.

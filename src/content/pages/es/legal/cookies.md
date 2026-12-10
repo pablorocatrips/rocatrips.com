@@ -7,7 +7,7 @@ h1: Política de cookies
 description: rocatrips.com usa cookies de Google Analytics y Google Ads solo con tu consentimiento. Qué hace cada cookie y cómo cambiar tu elección.
 navLabel: Cookies
 order: 33
-updated: 2026-12-07
+updated: 2026-12-10
 cta: false
 ---
 
@@ -18,6 +18,8 @@ Solo usamos cookies de medición o de publicidad **si las aceptas** en el aviso 
 | Nombre | Proveedor | Finalidad | Duración |
 |---|---|---|---|
 | `rt-consent` (almacenamiento local) | Rocatrips | Recuerda tu elección sobre cookies | 12 meses |
+| `rt-nl` (almacenamiento local) | Rocatrips | Recuerda que cerraste la ventana de noticias de viajes (para no mostrarla durante 30 días) o que ya te suscribiste | Hasta que lo borres |
+| Cloudflare Turnstile | Cloudflare | Control antispam, solo cuando empiezas a rellenar un formulario de suscripción. Necesario por seguridad; sin publicidad ni seguimiento | Sesión |
 | `_ga`, `_ga_*` | Google Analytics | **Analítica** (con consentimiento): cuenta las visitas y nos dice qué páginas son útiles, sin identificarte | 14 meses |
 | `_gcl_au`, `_gcl_aw` | Google Ads | **Publicidad** (con consentimiento): nos dice si una visita o una reserva vino de uno de nuestros anuncios de Google | 90 días |
 | `rt-landing` (almacenamiento de sesión) | Rocatrips | **Publicidad** (con consentimiento): conserva el anuncio o la campaña por la que llegaste hasta que reservas | Hasta que cierras la pestaña |

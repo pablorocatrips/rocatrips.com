@@ -20,7 +20,7 @@ export async function tripsFeed() {
     return {
       id,
       name: by((x) => x.data.h1 ?? x.data.title),
-      summary: by((x) => ('summary' in x.data ? x.data.summary : x.data.description)),
+      summary: by((x) => (x.collection === 'trips' ? x.data.summary : x.data.description)),
       url: by((x) => abs(x.data.path)),
       country: d.country,
       region: d.region,

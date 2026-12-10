@@ -7,7 +7,7 @@ h1: Datenschutzerklärung
 description: Wie Rocatrips personenbezogene Daten erhebt, nutzt und schützt, gemäß der EU-Datenschutz-Grundverordnung (DSGVO).
 navLabel: Datenschutz
 order: 30
-updated: 2026-12-07
+updated: 2026-12-10
 cta: false
 ---
 
@@ -32,6 +32,14 @@ An unseren Buchungspartner, der Buchungen in unserem Auftrag verarbeitet, und an
 ## Wie lange wir sie speichern
 
 Nur so lange, wie es für den genannten Zweck nötig ist oder steuer- und handelsrechtliche Vorschriften es verlangen.
+
+## Reiseneuigkeiten und WhatsApp-Nachrichten
+
+- **Welche Daten wir bei der Anmeldung zu Reiseneuigkeiten erheben:** deine E-Mail-Adresse; optional deinen Vornamen, die Reisen und Jahreszeit, die dich interessieren, und nur wenn du das separate WhatsApp-Häkchen setzt, deine Telefonnummer; außerdem deine Sprache, die Seite der Anmeldung sowie Datum und Uhrzeit deiner Einwilligung. Wenn dich ein KI-Assistent in deinem Auftrag anmeldet, erhalten wir nur E-Mail, Sprache und Reisen.
+- **Wozu:** um dich per E-Mail und, wenn du es wählst, per WhatsApp über neue Kletterreisen und Termine zu informieren. **Rechtsgrundlage:** deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO und Art. 21 des spanischen LSSI). E-Mail und WhatsApp sind getrennte Entscheidungen, und wir senden nichts, bevor du deine Adresse über den Link in unserer E-Mail bestätigst (Double-Opt-in).
+- **Wer die Daten für uns verarbeitet:** Brevo (Sendinblue SAS, Frankreich, Speicherung in der EU) speichert die Liste und versendet die E-Mails; Cloudflare betreibt das Formular und dessen Spamschutz (Turnstile); WhatsApp Ireland Ltd. (Meta) überträgt die WhatsApp-Nachrichten.
+- **Wie lange:** bis du dich abmeldest. Dann löschen wir deine Nummer aus unseren WhatsApp-Listen und bewahren nur einen Nachweis deiner Einwilligung und ihres Widerrufs auf.
+- **Abmeldung jederzeit:** über den Link unten in jeder E-Mail oder mit „STOP“ auf WhatsApp.
 
 ## Deine Rechte
 

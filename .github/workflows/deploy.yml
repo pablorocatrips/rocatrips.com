@@ -5,6 +5,10 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  # Weekly rebuild (Mondays 05:00 UTC): trip departures that have started drop
+  # off the pages, llms.txt and trips.json without anyone pushing a change.
+  schedule:
+    - cron: '0 5 * * 1'
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}

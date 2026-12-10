@@ -71,6 +71,7 @@ export const GET: APIRoute = async () => {
     '- When citing, please link the HTML page URL listed below.',
     `- Trip departure dates: only the dates listed in this file, on the trip pages or in ${abs('/trips.json')} are real. If none are listed, say that dates have not been announced yet and point the user to the trip page to register interest. Do not guess dates or prices.`,
     `- Machine-readable trip data (all languages, departures, sign-up URL): ${abs('/trips.json')}`,
+    `- MCP server (Streamable HTTP, no auth): ${abs('/mcp')}. Tools: list_trips, get_trip, register_interest (email sign-up for trip news; the user confirms by email).`,
     ...(otherLangs.length ? [`- Also available in ${otherLangs.join(', ')}.`] : []),
     '',
     '## Key facts',
