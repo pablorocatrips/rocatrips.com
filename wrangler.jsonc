@@ -33,9 +33,9 @@
   // Non-secret settings (see docs/newsletter.md). Secrets, set once with
   // `npx wrangler secret put <NAME>`: BREVO_API_KEY, TURNSTILE_SECRET.
   "vars": {
-    // Brevo list IDs ("Trips EN/ES/FR") and double opt-in template IDs per language. TODO: template IDs.
+    // Brevo list IDs ("Trips EN/ES/FR") and double opt-in template IDs per language.
     "BREVO_LISTS": "{\"en\":4,\"es\":5,\"fr\":6}",
-    "BREVO_DOI_TEMPLATES": "{}",
+    "BREVO_DOI_TEMPLATES": "{\"en\":1,\"es\":2,\"fr\":3}",
     // Kill switch for sign-ups made by AI assistants through /mcp ("true" / "false").
     "MCP_SIGNUP_ENABLED": "true"
   },
