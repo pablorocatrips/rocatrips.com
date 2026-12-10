@@ -15,7 +15,7 @@ export const GET: APIRoute = async () => {
     listing('pages', 'en'),
   ]);
   const legal = (p: (typeof pages)[number]) => p.data.path.startsWith('/legal/');
-  const plan = pages.filter((p) => p.data.path.startsWith('/plan-your-trip/'));
+  const plan = pages.filter((p) => p.data.path.startsWith('/tenerife-guide/'));
   const rest = pages.filter((p) => !plan.includes(p) && !legal(p));
   const ordered = [...rest.filter((p) => p.data.path === '/'), ...experiences, ...trips, ...areas, ...plan, ...guides, ...rest.filter((p) => p.data.path !== '/')];
 

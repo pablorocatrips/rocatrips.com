@@ -38,7 +38,7 @@ Der Basalt ist hier wunderbar vielseitig. Löcher, Risse, Verschneidungen und Pl
 
 Das Klettern teilt sich in **Arico Arriba** (oben) und **Arico Abajo** (unten), jeweils mit vielen Untersektoren wie *Escuela* und *Peña del Lunes*. Die Routen in Arico Abajo sind meist länger, und dort konzentrieren sich die schwersten Linien der Insel. Arico Arriba hat eine hohe Dichte an mittelschweren Routen und ist deshalb ein toller erster Stopp.
 
-Für Topos Sektor für Sektor nutze [theCrag](https://www.thecrag.com/en/climbing/spain/tenerife/arico) oder den gedruckten Kletterführer *Escalada en Tenerife* (siehe [Topos und Kletterführer](/de/reiseplanung/topos-und-kletterfuehrer/)).
+Für Topos Sektor für Sektor nutze [theCrag](https://www.thecrag.com/en/climbing/spain/tenerife/arico) oder den gedruckten Kletterführer *Escalada en Tenerife* (siehe [Topos und Kletterführer](/de/teneriffa-guide/topos-und-kletterfuehrer/)).
 
 ## Bedingungen
 
@@ -52,7 +52,7 @@ Villa de Arico liegt etwa eine halbe Stunde Fahrt vom Flughafen Teneriffa Süd �
 
 - **Tamadaya**: leichte, familienfreundliche Schlucht gleich um die Ecke ([Guide](/de/klettergebiete/tamadaya/))
 - **Bouldern**: Arico Nuevo und Arico Ortiz sind Teneriffas wichtigste Bouldergebiete ([Guide](/de/klettergebiete/bouldern-teneriffa/))
-- **Shop und Verleih**: Roxtar in Villa de Arico ([Klettershops und Materialverleih](/de/reiseplanung/klettershops-und-verleih/))
+- **Shop und Verleih**: Roxtar in Villa de Arico ([Klettershops und Materialverleih](/de/teneriffa-guide/klettershops-und-verleih/))
 
 ## Arico mit Guide klettern
 

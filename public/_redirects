@@ -1,18 +1,92 @@
 # Cloudflare redirects (Workers static assets). Format: /from /to 301
 # Short marketing URLs
 /book-now /book/ 301
-# Guides hub merged into Plan your trip (guide articles keep their URLs)
-/guides /plan-your-trip/ 301
-/guides/ /plan-your-trip/ 301
+# Guides hub merged into the Tenerife guide hub (guide articles keep their URLs)
+/guides /tenerife-guide/ 301
+/guides/ /tenerife-guide/ 301
 # Language homes without the trailing slash
 /es /es/ 301
 /fr /fr/ 301
 # Translated guide folders have no hub of their own (same as /guides/)
-/es/guias /es/planifica-tu-viaje/ 301
-/es/guias/ /es/planifica-tu-viaje/ 301
-/fr/guides /fr/preparer-votre-voyage/ 301
-/fr/guides/ /fr/preparer-votre-voyage/ 301
+/es/guias /es/guia-tenerife/ 301
+/es/guias/ /es/guia-tenerife/ 301
+/fr/guides /fr/guide-tenerife/ 301
+/fr/guides/ /fr/guide-tenerife/ 301
 # German is hidden for now (hiddenLocales in src/i18n.ts): send old German links
 # to the English site. Temporary (302) so it can come back.
 /de / 302
 /de/* / 302
+
+# Planning hub renamed to "Tenerife guide" (Dec 2026): old URLs, all languages
+/es/planifica-tu-viaje /es/guia-tenerife/ 301
+/es/planifica-tu-viaje/ /es/guia-tenerife/ 301
+/es/planifica-tu-viaje/como-llegar-y-traslados /es/guia-tenerife/como-llegar-y-traslados/ 301
+/es/planifica-tu-viaje/como-llegar-y-traslados/ /es/guia-tenerife/como-llegar-y-traslados/ 301
+/es/planifica-tu-viaje/donde-alojarse /es/guia-tenerife/donde-alojarse/ 301
+/es/planifica-tu-viaje/donde-alojarse/ /es/guia-tenerife/donde-alojarse/ 301
+/es/planifica-tu-viaje/escalada-cerca-de-costa-adeje /es/guia-tenerife/escalada-cerca-de-costa-adeje/ 301
+/es/planifica-tu-viaje/escalada-cerca-de-costa-adeje/ /es/guia-tenerife/escalada-cerca-de-costa-adeje/ 301
+/es/planifica-tu-viaje/grados-y-niveles /es/guia-tenerife/grados-y-niveles/ 301
+/es/planifica-tu-viaje/grados-y-niveles/ /es/guia-tenerife/grados-y-niveles/ 301
+/es/planifica-tu-viaje/mejor-epoca-para-escalar-tenerife /es/guia-tenerife/mejor-epoca-para-escalar-tenerife/ 301
+/es/planifica-tu-viaje/mejor-epoca-para-escalar-tenerife/ /es/guia-tenerife/mejor-epoca-para-escalar-tenerife/ 301
+/es/planifica-tu-viaje/normas-y-acceso /es/guia-tenerife/normas-y-acceso/ 301
+/es/planifica-tu-viaje/normas-y-acceso/ /es/guia-tenerife/normas-y-acceso/ 301
+/es/planifica-tu-viaje/que-llevar /es/guia-tenerife/que-llevar/ 301
+/es/planifica-tu-viaje/que-llevar/ /es/guia-tenerife/que-llevar/ 301
+/es/planifica-tu-viaje/rocodromos /es/guia-tenerife/rocodromos/ 301
+/es/planifica-tu-viaje/rocodromos/ /es/guia-tenerife/rocodromos/ 301
+/es/planifica-tu-viaje/seguridad-y-guias /es/guia-tenerife/seguridad-y-guias/ 301
+/es/planifica-tu-viaje/seguridad-y-guias/ /es/guia-tenerife/seguridad-y-guias/ 301
+/es/planifica-tu-viaje/tiendas-y-alquiler-de-material /es/guia-tenerife/tiendas-y-alquiler-de-material/ 301
+/es/planifica-tu-viaje/tiendas-y-alquiler-de-material/ /es/guia-tenerife/tiendas-y-alquiler-de-material/ 301
+/es/planifica-tu-viaje/topos-y-guias-de-escalada /es/guia-tenerife/topos-y-guias-de-escalada/ 301
+/es/planifica-tu-viaje/topos-y-guias-de-escalada/ /es/guia-tenerife/topos-y-guias-de-escalada/ 301
+/fr/preparer-votre-voyage /fr/guide-tenerife/ 301
+/fr/preparer-votre-voyage/ /fr/guide-tenerife/ 301
+/fr/preparer-votre-voyage/acces-et-transferts /fr/guide-tenerife/acces-et-transferts/ 301
+/fr/preparer-votre-voyage/acces-et-transferts/ /fr/guide-tenerife/acces-et-transferts/ 301
+/fr/preparer-votre-voyage/cotations-et-niveaux /fr/guide-tenerife/cotations-et-niveaux/ 301
+/fr/preparer-votre-voyage/cotations-et-niveaux/ /fr/guide-tenerife/cotations-et-niveaux/ 301
+/fr/preparer-votre-voyage/escalade-pres-de-costa-adeje /fr/guide-tenerife/escalade-pres-de-costa-adeje/ 301
+/fr/preparer-votre-voyage/escalade-pres-de-costa-adeje/ /fr/guide-tenerife/escalade-pres-de-costa-adeje/ 301
+/fr/preparer-votre-voyage/magasins-et-location /fr/guide-tenerife/magasins-et-location/ 301
+/fr/preparer-votre-voyage/magasins-et-location/ /fr/guide-tenerife/magasins-et-location/ 301
+/fr/preparer-votre-voyage/meilleure-periode-escalade-tenerife /fr/guide-tenerife/meilleure-periode-escalade-tenerife/ 301
+/fr/preparer-votre-voyage/meilleure-periode-escalade-tenerife/ /fr/guide-tenerife/meilleure-periode-escalade-tenerife/ 301
+/fr/preparer-votre-voyage/ou-loger /fr/guide-tenerife/ou-loger/ 301
+/fr/preparer-votre-voyage/ou-loger/ /fr/guide-tenerife/ou-loger/ 301
+/fr/preparer-votre-voyage/quoi-emporter /fr/guide-tenerife/quoi-emporter/ 301
+/fr/preparer-votre-voyage/quoi-emporter/ /fr/guide-tenerife/quoi-emporter/ 301
+/fr/preparer-votre-voyage/regles-et-acces /fr/guide-tenerife/regles-et-acces/ 301
+/fr/preparer-votre-voyage/regles-et-acces/ /fr/guide-tenerife/regles-et-acces/ 301
+/fr/preparer-votre-voyage/salles-d-escalade /fr/guide-tenerife/salles-d-escalade/ 301
+/fr/preparer-votre-voyage/salles-d-escalade/ /fr/guide-tenerife/salles-d-escalade/ 301
+/fr/preparer-votre-voyage/securite-et-guides /fr/guide-tenerife/securite-et-guides/ 301
+/fr/preparer-votre-voyage/securite-et-guides/ /fr/guide-tenerife/securite-et-guides/ 301
+/fr/preparer-votre-voyage/topos-et-guides /fr/guide-tenerife/topos-et-guides/ 301
+/fr/preparer-votre-voyage/topos-et-guides/ /fr/guide-tenerife/topos-et-guides/ 301
+/plan-your-trip /tenerife-guide/ 301
+/plan-your-trip/ /tenerife-guide/ 301
+/plan-your-trip/best-time-to-climb-tenerife /tenerife-guide/best-time-to-climb-tenerife/ 301
+/plan-your-trip/best-time-to-climb-tenerife/ /tenerife-guide/best-time-to-climb-tenerife/ 301
+/plan-your-trip/climbing-gyms /tenerife-guide/climbing-gyms/ 301
+/plan-your-trip/climbing-gyms/ /tenerife-guide/climbing-gyms/ 301
+/plan-your-trip/climbing-near-costa-adeje /tenerife-guide/climbing-near-costa-adeje/ 301
+/plan-your-trip/climbing-near-costa-adeje/ /tenerife-guide/climbing-near-costa-adeje/ 301
+/plan-your-trip/climbing-rules-and-access /tenerife-guide/climbing-rules-and-access/ 301
+/plan-your-trip/climbing-rules-and-access/ /tenerife-guide/climbing-rules-and-access/ 301
+/plan-your-trip/climbing-shops-and-gear-rental /tenerife-guide/climbing-shops-and-gear-rental/ 301
+/plan-your-trip/climbing-shops-and-gear-rental/ /tenerife-guide/climbing-shops-and-gear-rental/ 301
+/plan-your-trip/getting-there-and-transfers /tenerife-guide/getting-there-and-transfers/ 301
+/plan-your-trip/getting-there-and-transfers/ /tenerife-guide/getting-there-and-transfers/ 301
+/plan-your-trip/grades-and-levels /tenerife-guide/grades-and-levels/ 301
+/plan-your-trip/grades-and-levels/ /tenerife-guide/grades-and-levels/ 301
+/plan-your-trip/safety-and-guides /tenerife-guide/safety-and-guides/ 301
+/plan-your-trip/safety-and-guides/ /tenerife-guide/safety-and-guides/ 301
+/plan-your-trip/topos-and-guidebooks /tenerife-guide/topos-and-guidebooks/ 301
+/plan-your-trip/topos-and-guidebooks/ /tenerife-guide/topos-and-guidebooks/ 301
+/plan-your-trip/what-to-bring /tenerife-guide/what-to-bring/ 301
+/plan-your-trip/what-to-bring/ /tenerife-guide/what-to-bring/ 301
+/plan-your-trip/where-to-stay /tenerife-guide/where-to-stay/ 301
+/plan-your-trip/where-to-stay/ /tenerife-guide/where-to-stay/ 301

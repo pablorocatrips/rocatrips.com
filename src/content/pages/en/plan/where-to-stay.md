@@ -1,6 +1,6 @@
 ---
 lang: en
-path: /plan-your-trip/where-to-stay/
+path: /tenerife-guide/where-to-stay/
 translationKey: where-to-stay
 title: Where to Stay for Climbing in Tenerife | Climbers' Hostels & Bases
 h1: Where to stay for climbing in Tenerife

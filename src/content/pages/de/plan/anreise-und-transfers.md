@@ -1,6 +1,6 @@
 ---
 lang: de
-path: /de/reiseplanung/anreise-und-transfers/
+path: /de/teneriffa-guide/anreise-und-transfers/
 translationKey: getting-there
 title: Anreise zu den Klettergebieten auf Teneriffa | Flughafen, Mietwagen, Parken
 h1: So kommst du zu den Felsen auf Teneriffa
@@ -37,4 +37,4 @@ Für Guaria (Guía de Isora) ist Costa Adeje der nächstgelegene Urlaubsort. Fü
 
 ## Anreise zu einem geführten Tag
 
-Den Treffpunkt schicken wir dir nach der Buchung. Wenn du in Costa Adeje oder Los Cristianos wohnst und kein Auto hast, sag es uns bei der Buchung, und wir helfen dir, den einfachsten Weg zu finden. Siehe auch [Klettern bei Costa Adeje](/de/reiseplanung/klettern-bei-costa-adeje/).
+Den Treffpunkt schicken wir dir nach der Buchung. Wenn du in Costa Adeje oder Los Cristianos wohnst und kein Auto hast, sag es uns bei der Buchung, und wir helfen dir, den einfachsten Weg zu finden. Siehe auch [Klettern bei Costa Adeje](/de/teneriffa-guide/klettern-bei-costa-adeje/).

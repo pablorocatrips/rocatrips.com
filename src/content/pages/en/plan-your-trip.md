@@ -1,6 +1,6 @@
 ---
 lang: en
-path: /plan-your-trip/
+path: /tenerife-guide/
 translationKey: plan
 title: Plan a Climbing Trip to Tenerife | Crags, Guides & Tips
 h1: Plan your climbing trip to Tenerife

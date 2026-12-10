@@ -1,6 +1,6 @@
 ---
 lang: es
-path: /es/planifica-tu-viaje/que-llevar/
+path: /es/guia-tenerife/que-llevar/
 translationKey: what-to-bring
 title: Qué llevar para escalar en Tenerife | Lista de equipaje | Rocatrips
 h1: Qué llevar para escalar en Tenerife
@@ -30,8 +30,8 @@ updated: 2026-11-17
 - Aparato de aseguramiento, mosquetones de seguridad, un cordino o anillo y un cabo de anclaje para descolgarte
 - Casco: en la roca volcánica caen piedras
 - Un pequeño juego de friends y fisureros si piensas hacer clásica (Las Vegas, Guaria)
-- Crash pad para el búlder, o alquílalo aquí (consulta [tiendas y alquiler de material](/es/planifica-tu-viaje/tiendas-y-alquiler-de-material/))
-- Guía o app (consulta [reseñas y guías de escalada](/es/planifica-tu-viaje/topos-y-guias-de-escalada/))
+- Crash pad para el búlder, o alquílalo aquí (consulta [tiendas y alquiler de material](/es/guia-tenerife/tiendas-y-alquiler-de-material/))
+- Guía o app (consulta [reseñas y guías de escalada](/es/guia-tenerife/topos-y-guias-de-escalada/))
 
 ## Ropa para el clima de Tenerife
 

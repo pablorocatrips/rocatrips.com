@@ -1,6 +1,6 @@
 ---
 lang: de
-path: /de/reiseplanung/klettershops-und-verleih/
+path: /de/teneriffa-guide/klettershops-und-verleih/
 translationKey: shops
 title: Klettershops & Materialverleih auf Teneriffa | Roxtar, Crashpads
 h1: Klettershops und Materialverleih auf Teneriffa

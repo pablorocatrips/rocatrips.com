@@ -38,7 +38,7 @@ El basalto aquí es maravillosamente variado. Agujeros, fisuras, diedros y placa
 
 La escalada se divide en **Arico Arriba** y **Arico Abajo**, cada uno con muchos subsectores como *Escuela* y *Peña del Lunes*. Las vías de Arico Abajo suelen ser más largas, y allí se concentran las líneas más difíciles de la isla. Arico Arriba tiene una gran densidad de vías de dificultad moderada, lo que lo convierte en una gran primera parada.
 
-Para reseñas sector a sector, usa [theCrag](https://www.thecrag.com/en/climbing/spain/tenerife/arico) o la guía impresa *Escalada en Tenerife* (consulta [reseñas y guías de escalada](/es/planifica-tu-viaje/topos-y-guias-de-escalada/)).
+Para reseñas sector a sector, usa [theCrag](https://www.thecrag.com/en/climbing/spain/tenerife/arico) o la guía impresa *Escalada en Tenerife* (consulta [reseñas y guías de escalada](/es/guia-tenerife/topos-y-guias-de-escalada/)).
 
 ## Condiciones
 
@@ -52,7 +52,7 @@ Villa de Arico está a una media hora en coche del aeropuerto de Tenerife Sur po
 
 - **Tamadaya**: barranco fácil y familiar justo al lado ([guía](/es/zonas-de-escalada/tamadaya/))
 - **Búlder**: Arico Nuevo y Arico Ortiz son las principales zonas de bloque de Tenerife ([guía](/es/zonas-de-escalada/boulder-tenerife/))
-- **Tienda y alquiler**: Roxtar, en Villa de Arico ([tiendas y alquiler de material](/es/planifica-tu-viaje/tiendas-y-alquiler-de-material/))
+- **Tienda y alquiler**: Roxtar, en Villa de Arico ([tiendas y alquiler de material](/es/guia-tenerife/tiendas-y-alquiler-de-material/))
 
 ## Escala en Arico con un guía
 

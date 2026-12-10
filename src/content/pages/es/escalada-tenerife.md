@@ -35,11 +35,11 @@ Si ya escalas, la sensación es distinta pero igual de buena. No pasas el día b
 
 1. **Un guía con la máxima titulación y 12 años de experiencia.** Rocatrips está dirigido por Pablo Vicens, Técnico Deportivo Superior en Escalada (TD3), el nivel más alto de la titulación oficial española de guía de escalada. Lleva 12 años guiando profesionalmente en Tenerife y en la Península, y ha escalado vías de aventura y big walls de Kirguistán a Yosemite pasando por Marruecos. Esa experiencia es lo que le permite hacer que Tenerife parezca fácil. Sabe qué paredes tienen sombra por la mañana, qué sectores quedan resguardados del alisio y dónde la roca está suelta. Conócelo en [nuestra historia](/es/sobre-nosotros/).
 2. **Nunca más de dos escaladores por guía.** La mayoría de empresas de actividades trabajan con grupos más grandes. Con nosotros tu guía está siempre a tu alcance, revisa cada arnés, nudo y aseguramiento, y tú escalas más y esperas menos. Todos los escaladores llevan casco, nuestro material se revisa y se retira según calendario, y tomamos decisiones conservadoras sobre el tiempo y las condiciones.
-3. **Con seguro, registrados y titulados.** Somos una empresa de turismo activo registrada en Canarias, con seguro de responsabilidad civil y de accidentes al día, y nuestro guía tiene un certificado de primeros auxilios vigente. Lee nuestros [estándares de seguridad](/es/planifica-tu-viaje/seguridad-y-guias/).
+3. **Con seguro, registrados y titulados.** Somos una empresa de turismo activo registrada en Canarias, con seguro de responsabilidad civil y de accidentes al día, y nuestro guía tiene un certificado de primeros auxilios vigente. Lee nuestros [estándares de seguridad](/es/guia-tenerife/seguridad-y-guias/).
 4. **La zona adecuada, cada día.** No trabajamos siempre en el mismo sitio. Elegimos la zona según tu nivel, el sol, el viento y la gente, para que quien empieza tenga vías fáciles, bien equipadas y con un pie de vía seguro, y quien ya escala tenga las mejores líneas en buenas condiciones.
 5. **Tu día, tu ritmo.** Cada salida parte de tu experiencia y tus objetivos, no de un guion fijo. Quien llega nervioso por primera vez, los niños, quien viene del rocódromo y quien persigue un proyecto tienen cada uno un día distinto.
 6. **Claros con lo que incluye.** El guiado, las cuerdas, el arnés, el casco y el material de seguridad están incluidos en todas las actividades, con permisos cuando hacen falta. Cada actividad indica exactamente qué incluye y qué llevar.
-7. **Contigo antes y después de tu día.** Nuestras guías gratuitas sobre [zonas de escalada](/es/zonas-de-escalada/), [la mejor época para escalar](/es/planifica-tu-viaje/mejor-epoca-para-escalar-tenerife/) y [permisos](/es/planifica-tu-viaje/normas-y-acceso/) te ayudan a planificar todo el viaje, y te despedimos con una lista de zonas para los días que escales por tu cuenta.
+7. **Contigo antes y después de tu día.** Nuestras guías gratuitas sobre [zonas de escalada](/es/zonas-de-escalada/), [la mejor época para escalar](/es/guia-tenerife/mejor-epoca-para-escalar-tenerife/) y [permisos](/es/guia-tenerife/normas-y-acceso/) te ayudan a planificar todo el viaje, y te despedimos con una lista de zonas para los días que escales por tu cuenta.
 
 ## Por qué importa con quién escalas
 
@@ -58,8 +58,8 @@ Reserves con quien reserves, estas preguntas dicen mucho:
 5. **¿Cómo elegís la zona y qué pasa si cambia el tiempo?**
 6. **¿Os encargáis de los permisos** de espacios protegidos como Guaria?
 
-Encontrarás nuestras respuestas en [seguridad y nuestros guías](/es/planifica-tu-viaje/seguridad-y-guias/). Si algo no está claro, [pregúntanos](/es/contacto/) antes de reservar.
+Encontrarás nuestras respuestas en [seguridad y nuestros guías](/es/guia-tenerife/seguridad-y-guias/). Si algo no está claro, [pregúntanos](/es/contacto/) antes de reservar.
 
 ## ¿No sabes qué actividad elegir?
 
-Las sesiones de **iniciación** y en **familia** no requieren ninguna experiencia. Los **cursos** convierten a escaladores de rocódromo en escaladores autónomos en roca. La **escalada deportiva guiada** y las **vías largas** son para quien ya escala, y el **guía privado** se adapta a ti. Consulta [grados y niveles](/es/planifica-tu-viaje/grados-y-niveles/) o [pregúntanos](/es/contacto/).
+Las sesiones de **iniciación** y en **familia** no requieren ninguna experiencia. Los **cursos** convierten a escaladores de rocódromo en escaladores autónomos en roca. La **escalada deportiva guiada** y las **vías largas** son para quien ya escala, y el **guía privado** se adapta a ti. Consulta [grados y niveles](/es/guia-tenerife/grados-y-niveles/) o [pregúntanos](/es/contacto/).

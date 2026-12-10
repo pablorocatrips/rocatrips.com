@@ -47,7 +47,7 @@ Nous grimpons à Tenerife toute l'année et guidons en anglais et en espagnol.
 
 <p class="todo">TODO: add Pablo's favourite route in Tenerife and one personal line. Add a profile for any other guide.</p>
 
-Nous ne prenons jamais plus de deux grimpeurs par guide, nous sommes une entreprise de tourisme actif agréée aux Canaries et nous avons une assurance responsabilité civile et accidents. Lisez nos [normes de sécurité](/fr/preparer-votre-voyage/securite-et-guides/) et [ce qu'en disent les grimpeurs](/fr/avis/).
+Nous ne prenons jamais plus de deux grimpeurs par guide, nous sommes une entreprise de tourisme actif agréée aux Canaries et nous avons une assurance responsabilité civile et accidents. Lisez nos [normes de sécurité](/fr/guide-tenerife/securite-et-guides/) et [ce qu'en disent les grimpeurs](/fr/avis/).
 
 ## Photos
 

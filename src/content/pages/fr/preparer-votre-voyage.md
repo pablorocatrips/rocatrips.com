@@ -1,6 +1,6 @@
 ---
 lang: fr
-path: /fr/preparer-votre-voyage/
+path: /fr/guide-tenerife/
 translationKey: plan
 title: Préparer un séjour escalade à Tenerife | Sites, guides et conseils
 h1: Préparez votre séjour d'escalade à Tenerife

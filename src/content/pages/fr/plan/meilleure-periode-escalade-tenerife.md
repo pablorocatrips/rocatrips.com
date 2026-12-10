@@ -1,6 +1,6 @@
 ---
 lang: fr
-path: /fr/preparer-votre-voyage/meilleure-periode-escalade-tenerife/
+path: /fr/guide-tenerife/meilleure-periode-escalade-tenerife/
 translationKey: best-time
 title: Meilleure période pour grimper à Tenerife | Climat mois par mois
 h1: La meilleure période pour grimper à Tenerife

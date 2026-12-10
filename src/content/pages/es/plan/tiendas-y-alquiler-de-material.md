@@ -1,6 +1,6 @@
 ---
 lang: es
-path: /es/planifica-tu-viaje/tiendas-y-alquiler-de-material/
+path: /es/guia-tenerife/tiendas-y-alquiler-de-material/
 translationKey: shops
 title: Tiendas de escalada y alquiler de material en Tenerife | Roxtar, crash pads
 h1: Tiendas de escalada y alquiler de material en Tenerife

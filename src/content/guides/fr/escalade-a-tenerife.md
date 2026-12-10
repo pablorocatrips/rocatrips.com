@@ -41,31 +41,31 @@ Voir le tableau complet sur la page des [sites d'escalade](/fr/sites-escalade/).
 
 ## Quand partir
 
-D'octobre à mai, c'est idéal sur les sites de la côte sud, et de novembre à mars, c'est la haute saison. L'été, il fait chaud sur la côte : grimpez à l'aube, à l'ombre ou en altitude dans le parc national du Teide. Tous les détails : [la meilleure période pour grimper à Tenerife](/fr/preparer-votre-voyage/meilleure-periode-escalade-tenerife/).
+D'octobre à mai, c'est idéal sur les sites de la côte sud, et de novembre à mars, c'est la haute saison. L'été, il fait chaud sur la côte : grimpez à l'aube, à l'ombre ou en altitude dans le parc national du Teide. Tous les détails : [la meilleure période pour grimper à Tenerife](/fr/guide-tenerife/meilleure-periode-escalade-tenerife/).
 
 ## Cotations
 
-Cotation sportive française. Les grimpeurs habitués à l'UIAA peuvent convertir avec notre [tableau des cotations](/fr/preparer-votre-voyage/cotations-et-niveaux/). Il y a beaucoup de voies entre 5 et 6b, et un bon choix de 7 et de 8, surtout à Arico Abajo et à Guaria.
+Cotation sportive française. Les grimpeurs habitués à l'UIAA peuvent convertir avec notre [tableau des cotations](/fr/guide-tenerife/cotations-et-niveaux/). Il y a beaucoup de voies entre 5 et 6b, et un bon choix de 7 et de 8, surtout à Arico Abajo et à Guaria.
 
 ## Autorisations et règles
 
-La plupart des sites sont en accès libre. **Guaria** et **El Roquito de Jama** exigent une autorisation journalière gratuite, et la **Cañada del Capricho** une réservation. **Los Gigantes** et **Martiánez** sont interdits à l'escalade. Détails : [règles et accès](/fr/preparer-votre-voyage/regles-et-acces/).
+La plupart des sites sont en accès libre. **Guaria** et **El Roquito de Jama** exigent une autorisation journalière gratuite, et la **Cañada del Capricho** une réservation. **Los Gigantes** et **Martiánez** sont interdits à l'escalade. Détails : [règles et accès](/fr/guide-tenerife/regles-et-acces/).
 
 ## Topos
 
-Le topo local *Escalada en Tenerife* (en vente chez Roxtar à Arico), le *Tenerife Sport Climbing* de Desnivel, et les bases de données en ligne [theCrag](https://www.thecrag.com/en/climbing/spain/tenerife) et [TheTopo](https://thetopo.com/areas/tenerife). Voir [topos et guides](/fr/preparer-votre-voyage/topos-et-guides/).
+Le topo local *Escalada en Tenerife* (en vente chez Roxtar à Arico), le *Tenerife Sport Climbing* de Desnivel, et les bases de données en ligne [theCrag](https://www.thecrag.com/en/climbing/spain/tenerife) et [TheTopo](https://thetopo.com/areas/tenerife). Voir [topos et guides](/fr/guide-tenerife/topos-et-guides/).
 
 ## Matériel, magasins et location
 
-Apportez une corde de 70 m et 12 à 14 dégaines, ou louez sur place chez Roxtar à Villa de Arico, qui loue aussi des crash pads. Voir [qu'emporter](/fr/preparer-votre-voyage/quoi-emporter/) et [magasins et location de matériel](/fr/preparer-votre-voyage/magasins-et-location/).
+Apportez une corde de 70 m et 12 à 14 dégaines, ou louez sur place chez Roxtar à Villa de Arico, qui loue aussi des crash pads. Voir [qu'emporter](/fr/guide-tenerife/quoi-emporter/) et [magasins et location de matériel](/fr/guide-tenerife/magasins-et-location/).
 
 ## Déplacements et hébergement
 
-Atterrissez à Tenerife Sud (TFS) et louez une voiture, car les transports en commun ne desservent pas les sites. Logez à Villa de Arico (par ex. à Tenerife Climbing House) pour un séjour 100 % escalade, ou dans les stations pour des vacances mixtes. Voir [accès et transferts](/fr/preparer-votre-voyage/acces-et-transferts/) et [où loger](/fr/preparer-votre-voyage/ou-loger/).
+Atterrissez à Tenerife Sud (TFS) et louez une voiture, car les transports en commun ne desservent pas les sites. Logez à Villa de Arico (par ex. à Tenerife Climbing House) pour un séjour 100 % escalade, ou dans les stations pour des vacances mixtes. Voir [accès et transferts](/fr/guide-tenerife/acces-et-transferts/) et [où loger](/fr/guide-tenerife/ou-loger/).
 
 ## Jours de repos
 
-Randonnez dans le parc national du Teide ou le massif d'Anaga, baignez-vous dans l'Atlantique, ou visitez la vieille ville de La Laguna et ses [salles d'escalade](/fr/preparer-votre-voyage/salles-d-escalade/).
+Randonnez dans le parc national du Teide ou le massif d'Anaga, baignez-vous dans l'Atlantique, ou visitez la vieille ville de La Laguna et ses [salles d'escalade](/fr/guide-tenerife/salles-d-escalade/).
 
 ## Grimper avec un guide
 

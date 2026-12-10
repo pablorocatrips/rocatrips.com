@@ -1,6 +1,6 @@
 ---
 lang: es
-path: /es/planifica-tu-viaje/
+path: /es/guia-tenerife/
 translationKey: plan
 title: Planifica un viaje de escalada a Tenerife | Zonas, guías y consejos
 h1: Planifica tu viaje de escalada a Tenerife

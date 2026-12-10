@@ -1,6 +1,6 @@
 ---
 lang: fr
-path: /fr/preparer-votre-voyage/cotations-et-niveaux/
+path: /fr/guide-tenerife/cotations-et-niveaux/
 translationKey: grades
 title: Conversion des cotations d'escalade (française, UIAA, UK, YDS) | Rocatrips
 h1: Les cotations d'escalade et l'activité qui vous convient

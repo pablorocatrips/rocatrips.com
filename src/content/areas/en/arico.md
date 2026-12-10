@@ -38,7 +38,7 @@ The basalt here is wonderfully varied. Pockets, cracks, corners and slabs make A
 
 The climbing is split into **Arico Arriba** (upper) and **Arico Abajo** (lower), each with many sub-sectors such as *Escuela* and *Peña del Lunes*. Routes in Arico Abajo are generally longer, and the hardest lines on the island are concentrated there. Arico Arriba has a high density of moderate routes, which makes it a great first stop.
 
-For sector-by-sector topos use [theCrag](https://www.thecrag.com/en/climbing/spain/tenerife/arico) or the printed guidebook *Escalada en Tenerife* (see [topos and guidebooks](/plan-your-trip/topos-and-guidebooks/)).
+For sector-by-sector topos use [theCrag](https://www.thecrag.com/en/climbing/spain/tenerife/arico) or the printed guidebook *Escalada en Tenerife* (see [topos and guidebooks](/tenerife-guide/topos-and-guidebooks/)).
 
 ## Conditions
 
@@ -52,7 +52,7 @@ Villa de Arico is about half an hour's drive from Tenerife South airport via the
 
 - **Tamadaya**: easy, family-friendly gorge just down the road ([guide](/climbing-areas/tamadaya/))
 - **Bouldering**: Arico Nuevo and Arico Ortiz are Tenerife's main boulder fields ([guide](/climbing-areas/bouldering-tenerife/))
-- **Shop and rentals**: Roxtar in Villa de Arico ([shops and gear rental](/plan-your-trip/climbing-shops-and-gear-rental/))
+- **Shop and rentals**: Roxtar in Villa de Arico ([shops and gear rental](/tenerife-guide/climbing-shops-and-gear-rental/))
 
 ## Climb Arico with a guide
 

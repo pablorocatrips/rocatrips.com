@@ -47,7 +47,7 @@ Escalamos en Tenerife todo el año y guiamos en inglés y en español.
 
 <p class="todo">TODO: add Pablo's favourite route in Tenerife and one personal line. Add a profile for any other guide.</p>
 
-Nunca llevamos más de dos escaladores por guía, somos una empresa de turismo activo registrada en Canarias y tenemos seguro de responsabilidad civil y de accidentes. Lee nuestros [estándares de seguridad](/es/planifica-tu-viaje/seguridad-y-guias/) y [lo que dicen los escaladores](/es/opiniones/).
+Nunca llevamos más de dos escaladores por guía, somos una empresa de turismo activo registrada en Canarias y tenemos seguro de responsabilidad civil y de accidentes. Lee nuestros [estándares de seguridad](/es/guia-tenerife/seguridad-y-guias/) y [lo que dicen los escaladores](/es/opiniones/).
 
 ## Fotos
 

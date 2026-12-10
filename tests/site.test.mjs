@@ -179,7 +179,7 @@ test('Iconoir icons render as inline SVG', () => {
 });
 
 test('Markdown tables are styled content, not raw pipes', () => {
-  const html = read(join(DIST, 'plan-your-trip/best-time-to-climb-tenerife/index.html'));
+  const html = read(join(DIST, 'tenerife-guide/best-time-to-climb-tenerife/index.html'));
   assert.match(html, /<div class="prose"[^>]*>[\s\S]*<table>[\s\S]*<thead>/, 'table rendered inside .prose');
   assert.doesNotMatch(html, /\|---\|/, 'unrendered Markdown table');
 });
@@ -204,7 +204,7 @@ const mainNavLinks = (html) => {
 
 test('main nav merges areas and guides into Plan your trip; contact is in the footer', () => {
   const html = read(join(DIST, 'index.html'));
-  assert.deepEqual(mainNavLinks(html).map((l) => l.href), ['/climbing-tenerife/', '/plan-your-trip/', '/climbing-trips/', '/about/']);
+  assert.deepEqual(mainNavLinks(html).map((l) => l.href), ['/climbing-tenerife/', '/tenerife-guide/', '/climbing-trips/', '/about/']);
   const footer = html.match(/<footer class="site-footer">([\s\S]*?)<\/footer>/)?.[1] ?? '';
   assert.match(footer, /href="\/contact\/"/, 'footer links to contact');
   assert.match(footer, /href="mailto:/, 'footer shows email');
@@ -221,18 +221,22 @@ test('Experiences has a submenu with "see all" and every experience', () => {
 });
 
 test('Plan your trip hub lists areas, planning topics and guides', () => {
-  const html = read(join(DIST, 'plan-your-trip/index.html'));
+  const html = read(join(DIST, 'tenerife-guide/index.html'));
   for (const id of ['areas', 'planning', 'guides'])
     assert.match(html, new RegExp(`<section[^>]*id="${id}"[^>]*>[\\s\\S]*?<ul class="cards"`), `#${id} section with cards`);
   assert.match(html, /href="\/climbing-areas\/"/, 'links to the crag table');
   assert.ok(!existsSync(join(DIST, 'guides/index.html')), '/guides/ hub removed');
-  assert.match(read(new URL('../public/_redirects', import.meta.url)), /^\/guides\/ \/plan-your-trip\/ 301$/m);
+  const redirects = read(new URL('../public/_redirects', import.meta.url));
+  assert.match(redirects, /^\/guides\/ \/tenerife-guide\/ 301$/m);
+  // The hub was renamed from "Plan your trip": old URLs keep working.
+  for (const [from, to] of [['/plan-your-trip/', '/tenerife-guide/'], ['/plan-your-trip/where-to-stay/', '/tenerife-guide/where-to-stay/'], ['/es/planifica-tu-viaje/', '/es/guia-tenerife/'], ['/fr/preparer-votre-voyage/', '/fr/guide-tenerife/']])
+    assert.ok(redirects.includes(`${from} ${to} 301`), `redirect ${from} → ${to}`);
 });
 
 test('area and guide pages highlight Plan your trip in the nav', () => {
   for (const p of ['climbing-areas/index.html', 'climbing-areas/arico/index.html', 'guides/climbing-in-tenerife/index.html']) {
     const current = mainNavLinks(read(join(DIST, p))).filter((l) => l.current).map((l) => l.href);
-    assert.deepEqual(current, ['/plan-your-trip/'], p);
+    assert.deepEqual(current, ['/tenerife-guide/'], p);
   }
 });
 
@@ -359,7 +363,7 @@ test('sign-up forms: email first, then where/when, WhatsApp last; consents untic
 test('main nav is the same on trips pages; the trips item is green', () => {
   for (const p of ['climbing-trips/', 'climbing-trips/taghia/']) {
     const html = read(join(DIST, p, 'index.html'));
-    assert.deepEqual(mainNavLinks(html).map((l) => l.href), ['/climbing-tenerife/', '/plan-your-trip/', '/climbing-trips/', '/about/'], p);
+    assert.deepEqual(mainNavLinks(html).map((l) => l.href), ['/climbing-tenerife/', '/tenerife-guide/', '/climbing-trips/', '/about/'], p);
     assert.match(html, /<li class="has-sub theme-trips"[^>]*>\s*<a href="\/climbing-trips\/"/, `${p}: trips item themed green`);
   }
 });
@@ -375,7 +379,7 @@ test('newsletter popup only on trips and planning content, never on Tenerife boo
     assert.match(html, /data-popup="off"/, `/${p}: popup flag`);
     assert.doesNotMatch(html, /<dialog[^>]*data-nl-popup/, `/${p}: popup markup`);
   }
-  for (const p of ['climbing-trips/', 'climbing-trips/asturias/', 'climbing-areas/arico/', 'plan-your-trip/']) {
+  for (const p of ['climbing-trips/', 'climbing-trips/asturias/', 'climbing-areas/arico/', 'tenerife-guide/']) {
     const html = read(join(DIST, p, 'index.html'));
     assert.match(html, /data-popup="on"/, `/${p}: popup flag`);
     assert.equal((html.match(/<dialog[^>]*data-nl-popup/g) ?? []).length, 1, `/${p}: one popup`);

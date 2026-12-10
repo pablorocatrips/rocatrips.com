@@ -1,6 +1,6 @@
 ---
 lang: fr
-path: /fr/preparer-votre-voyage/quoi-emporter/
+path: /fr/guide-tenerife/quoi-emporter/
 translationKey: what-to-bring
 title: Qu'emporter pour grimper à Tenerife | Liste de matériel | Rocatrips
 h1: Qu'emporter pour grimper à Tenerife
@@ -30,8 +30,8 @@ updated: 2026-11-17
 - Système d'assurage, mousquetons à vis, une sangle et une longe pour la manip de relais
 - Casque : les chutes de pierres existent sur la roche volcanique
 - Un petit jeu de friends et de coinceurs si vous prévoyez du terrain d'aventure (Las Vegas, Guaria)
-- Crash pad pour le bloc, ou louez-en un sur place (voir [magasins et location de matériel](/fr/preparer-votre-voyage/magasins-et-location/))
-- Topo ou application (voir [topos et guides](/fr/preparer-votre-voyage/topos-et-guides/))
+- Crash pad pour le bloc, ou louez-en un sur place (voir [magasins et location de matériel](/fr/guide-tenerife/magasins-et-location/))
+- Topo ou application (voir [topos et guides](/fr/guide-tenerife/topos-et-guides/))
 
 ## Des vêtements adaptés au climat de Tenerife
 

@@ -35,11 +35,11 @@ Wenn du schon kletterst, ist das Gefühl ein anderes, aber genauso gut. Du verbr
 
 1. **Ein Guide mit Top-Qualifikation und 12 Jahren Erfahrung.** Rocatrips wird von Pablo Vicens geleitet, Técnico Deportivo Superior en Escalada (TD3), der höchsten Stufe der offiziellen spanischen Kletterführer-Ausbildung. Er führt seit 12 Jahren professionell auf Teneriffa und auf dem spanischen Festland und hat Abenteuerrouten und Big Walls von Kirgistan bis Yosemite, über Marokko, geklettert. Diese Erfahrung lässt Teneriffa leicht wirken. Er weiß, welche Wände morgens Schatten haben, welche Sektoren vor dem Passat geschützt sind und wo der Fels brüchig ist. Lerne ihn in [unserer Geschichte](/de/ueber-uns/) kennen.
 2. **Nie mehr als zwei Kletterer pro Guide.** Die meisten Anbieter arbeiten mit größeren Gruppen. Bei uns ist dein Guide immer in Reichweite, prüft jeden Gurt, Knoten und jede Sicherung, und du kletterst mehr und wartest weniger. Jeder Kletterer trägt Helm, unser Material wird nach Plan geprüft und ausgemustert, und wir entscheiden bei Wetter und Bedingungen vorsichtig.
-3. **Versichert, registriert und zertifiziert.** Wir sind ein registrierter Aktivtourismus-Anbieter auf den Kanaren, mit aktueller Haftpflicht- und Unfallversicherung, und unser Guide hat ein gültiges Erste-Hilfe-Zertifikat. Lies unsere [Sicherheitsstandards](/de/reiseplanung/sicherheit-und-guides/).
+3. **Versichert, registriert und zertifiziert.** Wir sind ein registrierter Aktivtourismus-Anbieter auf den Kanaren, mit aktueller Haftpflicht- und Unfallversicherung, und unser Guide hat ein gültiges Erste-Hilfe-Zertifikat. Lies unsere [Sicherheitsstandards](/de/teneriffa-guide/sicherheit-und-guides/).
 4. **Jeden Tag der richtige Fels.** Wir arbeiten nicht immer am selben Ort. Wir wählen den Fels nach deinem Niveau, Sonne, Wind und Andrang, damit Anfänger leichte, gut abgesicherte Routen mit sicherem Wandfuß bekommen und erfahrene Kletterer die besten Linien bei guten Bedingungen.
 5. **Dein Tag, dein Tempo.** Jeder Ausflug beginnt mit deiner Erfahrung und deinen Zielen, nicht mit einem festen Programm. Nervöse Erstkletterer, Kinder, Hallenkletterer und Kletterer mit Projekt bekommen jeweils einen anderen Tag.
 6. **Klar, was inklusive ist.** Führung, Seile, Gurt, Helm und Sicherungsmaterial sind bei jedem Angebot inklusive, Genehmigungen wo nötig. Jede Angebotsseite listet genau auf, was inklusive ist und was du mitbringen solltest.
-7. **Vor und nach deinem Tag für dich da.** Unsere kostenlosen Guides zu [Klettergebieten](/de/klettergebiete/), [der besten Reisezeit](/de/reiseplanung/beste-reisezeit-klettern-teneriffa/) und [Genehmigungen](/de/reiseplanung/regeln-und-zugang/) helfen dir, die ganze Reise zu planen, und zum Abschied bekommst du eine Liste mit Gebieten für die Tage, an denen du allein kletterst.
+7. **Vor und nach deinem Tag für dich da.** Unsere kostenlosen Guides zu [Klettergebieten](/de/klettergebiete/), [der besten Reisezeit](/de/teneriffa-guide/beste-reisezeit-klettern-teneriffa/) und [Genehmigungen](/de/teneriffa-guide/regeln-und-zugang/) helfen dir, die ganze Reise zu planen, und zum Abschied bekommst du eine Liste mit Gebieten für die Tage, an denen du allein kletterst.
 
 ## Warum es wichtig ist, mit wem du kletterst
 
@@ -58,8 +58,8 @@ Egal bei wem du buchst, diese Fragen verraten viel:
 5. **Wie wählt ihr den Fels, und was passiert, wenn das Wetter umschlägt?**
 6. **Kümmert ihr euch um Genehmigungen** für Schutzgebiete wie Guaria?
 
-Unsere Antworten findest du unter [Sicherheit und unsere Guides](/de/reiseplanung/sicherheit-und-guides/). Wenn etwas unklar ist, [frag uns](/de/kontakt/) vor der Buchung.
+Unsere Antworten findest du unter [Sicherheit und unsere Guides](/de/teneriffa-guide/sicherheit-und-guides/). Wenn etwas unklar ist, [frag uns](/de/kontakt/) vor der Buchung.
 
 ## Unsicher, welches Angebot passt?
 
-**Schnupperklettern** und **Familien**-Sessions brauchen keinerlei Erfahrung. **Kurse** machen aus Hallenkletterern selbstständige Felskletterer. **Geführtes Sportklettern** und **Mehrseillängen** sind für alle, die schon klettern, und der **Privatguide** richtet sich ganz nach dir. Sieh dir [Schwierigkeitsgrade und Niveaus](/de/reiseplanung/schwierigkeitsgrade/) an oder [frag uns](/de/kontakt/).
+**Schnupperklettern** und **Familien**-Sessions brauchen keinerlei Erfahrung. **Kurse** machen aus Hallenkletterern selbstständige Felskletterer. **Geführtes Sportklettern** und **Mehrseillängen** sind für alle, die schon klettern, und der **Privatguide** richtet sich ganz nach dir. Sieh dir [Schwierigkeitsgrade und Niveaus](/de/teneriffa-guide/schwierigkeitsgrade/) an oder [frag uns](/de/kontakt/).

@@ -1,6 +1,6 @@
 ---
 lang: de
-path: /de/reiseplanung/kletterhallen/
+path: /de/teneriffa-guide/kletterhallen/
 translationKey: gyms
 title: Kletterhallen auf Teneriffa (Rocódromos) | Boulderhallen
 h1: Kletterhallen auf Teneriffa

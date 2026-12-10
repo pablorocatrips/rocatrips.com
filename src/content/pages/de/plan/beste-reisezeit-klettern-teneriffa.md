@@ -1,6 +1,6 @@
 ---
 lang: de
-path: /de/reiseplanung/beste-reisezeit-klettern-teneriffa/
+path: /de/teneriffa-guide/beste-reisezeit-klettern-teneriffa/
 translationKey: best-time
 title: Beste Reisezeit zum Klettern auf Teneriffa | Klima nach Monaten
 h1: Die beste Reisezeit zum Klettern auf Teneriffa

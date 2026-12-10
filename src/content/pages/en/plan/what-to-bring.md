@@ -1,6 +1,6 @@
 ---
 lang: en
-path: /plan-your-trip/what-to-bring/
+path: /tenerife-guide/what-to-bring/
 translationKey: what-to-bring
 title: What to Bring Climbing in Tenerife | Packing List | Rocatrips
 h1: What to bring for climbing in Tenerife
@@ -30,8 +30,8 @@ updated: 2026-11-17
 - Belay device, screwgate carabiners, a sling and a personal anchor for lowering off
 - Helmet: rockfall happens on volcanic rock
 - Small rack of cams and nuts if you plan trad (Las Vegas, Guaria)
-- Crash pad for bouldering, or rent one locally (see [shops and gear rental](/plan-your-trip/climbing-shops-and-gear-rental/))
-- Guidebook or app (see [topos and guidebooks](/plan-your-trip/topos-and-guidebooks/))
+- Crash pad for bouldering, or rent one locally (see [shops and gear rental](/tenerife-guide/climbing-shops-and-gear-rental/))
+- Guidebook or app (see [topos and guidebooks](/tenerife-guide/topos-and-guidebooks/))
 
 ## Clothing for Tenerife's climate
 

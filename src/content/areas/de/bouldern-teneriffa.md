@@ -41,7 +41,7 @@ updated: 2026-11-17
 
 ## Crashpads und Topos
 
-Du musst kein Pad im Flieger mitnehmen. Der Roxtar-Shop in Villa de Arico verleiht Crashpads tage- oder wochenweise (siehe [Klettershops und Materialverleih](/de/reiseplanung/klettershops-und-verleih/)). Kostenlose Topo-PDFs für Arico Nuevo und Arico Ortiz sind auf Roxtars Kletterinfo-Seite verlinkt, und TheTopo hat digitale Topos für jedes Gebiet.
+Du musst kein Pad im Flieger mitnehmen. Der Roxtar-Shop in Villa de Arico verleiht Crashpads tage- oder wochenweise (siehe [Klettershops und Materialverleih](/de/teneriffa-guide/klettershops-und-verleih/)). Kostenlose Topo-PDFs für Arico Nuevo und Arico Ortiz sind auf Roxtars Kletterinfo-Seite verlinkt, und TheTopo hat digitale Topos für jedes Gebiet.
 
 ## Mit Seilklettern kombinieren
 

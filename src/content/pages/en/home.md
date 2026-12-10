@@ -50,14 +50,14 @@ sections:
         href: /about/
       - title: Two climbers per guide, max
         text: Your guide checks every knot and belay. Helmets on, fully insured.
-        href: /plan-your-trip/safety-and-guides/
+        href: /tenerife-guide/safety-and-guides/
       - title: The right crag, every day
         text: Picked for your level, the sun, the wind and the crowds.
       - title: Everything included
         text: Gear, permits where needed, and a plan.
       - title: Plan your whole trip
         text: Practical info on the best time to climb, permits, getting here and where to stay.
-        href: /plan-your-trip/
+        href: /tenerife-guide/
     link:
       label: Meet your guide
       href: /about/

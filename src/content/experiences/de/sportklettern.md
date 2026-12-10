@@ -57,4 +57,4 @@ Kletterer, die im Grad 5+/6a sicher unterwegs sind und die knappe Urlaubszeit au
 
 ## Österreichische, deutsche oder britische Grade?
 
-Die meisten Topos auf Teneriffa verwenden französische Grade. In unserer [Umrechnungstabelle](/de/reiseplanung/schwierigkeitsgrade/) findest du die Entsprechungen für UIAA, UK und YDS.
+Die meisten Topos auf Teneriffa verwenden französische Grade. In unserer [Umrechnungstabelle](/de/teneriffa-guide/schwierigkeitsgrade/) findest du die Entsprechungen für UIAA, UK und YDS.

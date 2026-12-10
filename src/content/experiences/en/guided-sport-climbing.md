@@ -56,4 +56,4 @@ Climbers comfortable on grade 5+/6a who want to make the most of limited holiday
 
 ## Austrian, German or UK grades?
 
-Most Tenerife topos use French grades. See our [grade conversion table](/plan-your-trip/grades-and-levels/) for UIAA, UK and YDS equivalents.
+Most Tenerife topos use French grades. See our [grade conversion table](/tenerife-guide/grades-and-levels/) for UIAA, UK and YDS equivalents.

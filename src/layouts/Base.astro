@@ -39,7 +39,7 @@ const subNav: Record<string, AnyEntry[]> = { experiences: await listing('experie
 const seeAll: Record<string, string> = { experiences: t.seeAllExperiences, trips: t.seeAllTrips };
 const footer = await resolveNav(footerNav);
 const homePath = lang === defaultLocale ? '/' : `/${lang}/`;
-// Areas and guides live outside /plan-your-trip/ but belong to that nav section.
+// Areas and guides live outside /tenerife-guide/ but belong to that nav section.
 const navSection = entry.collection === 'areas' || entry.collection === 'guides' || d.translationKey === 'areas' ? 'plan' : null;
 const current = (n: AnyEntry) =>
   d.path === n.data.path ? 'page' : d.path.startsWith(n.data.path) || n.data.translationKey === navSection ? 'true' : undefined;

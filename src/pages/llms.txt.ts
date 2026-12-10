@@ -26,7 +26,7 @@ export const GET: APIRoute = async () => {
   ]);
   const page = (key: string) => pages.find((p) => p.data.translationKey === key);
   const pick = (...keys: string[]) => keys.map(page).filter((e): e is NonNullable<typeof e> => !!e);
-  const plan = pages.filter((p) => p.data.path.startsWith('/plan-your-trip/') && p.data.path !== '/plan-your-trip/');
+  const plan = pages.filter((p) => p.data.path.startsWith('/tenerife-guide/') && p.data.path !== '/tenerife-guide/');
   const otherLangs = [es.length && 'Spanish (/es/)', de.length && 'German (/de/)', fr.length && 'French (/fr/)'].filter(Boolean);
 
   // Key facts, only those that are confirmed (no TODO, not empty).

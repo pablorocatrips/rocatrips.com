@@ -1,6 +1,6 @@
 ---
 lang: fr
-path: /fr/preparer-votre-voyage/regles-et-acces/
+path: /fr/guide-tenerife/regles-et-acces/
 translationKey: access
 title: Autorisations et règles d'escalade à Tenerife | Guaria, Teide, Los Gigantes
 h1: Autorisations, règles et accès pour grimper à Tenerife

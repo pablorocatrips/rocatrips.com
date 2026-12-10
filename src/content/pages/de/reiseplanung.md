@@ -1,6 +1,6 @@
 ---
 lang: de
-path: /de/reiseplanung/
+path: /de/teneriffa-guide/
 translationKey: plan
 title: Kletterreise nach Teneriffa planen | Gebiete, Guides & Tipps
 h1: Plane deine Kletterreise nach Teneriffa

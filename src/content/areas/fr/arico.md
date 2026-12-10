@@ -38,7 +38,7 @@ Le basalte y est merveilleusement varié. Trous, fissures, dièdres et dalles fo
 
 L'escalade se répartit entre **Arico Arriba** (le haut) et **Arico Abajo** (le bas), chacun avec de nombreux sous-secteurs comme *Escuela* et *Peña del Lunes*. Les voies d'Arico Abajo sont généralement plus longues, et c'est là que se concentrent les lignes les plus dures de l'île. Arico Arriba offre une forte densité de voies moyennes, ce qui en fait une excellente première étape.
 
-Pour les topos secteur par secteur, utilisez [theCrag](https://www.thecrag.com/en/climbing/spain/tenerife/arico) ou le topo papier *Escalada en Tenerife* (voir [topos et guides](/fr/preparer-votre-voyage/topos-et-guides/)).
+Pour les topos secteur par secteur, utilisez [theCrag](https://www.thecrag.com/en/climbing/spain/tenerife/arico) ou le topo papier *Escalada en Tenerife* (voir [topos et guides](/fr/guide-tenerife/topos-et-guides/)).
 
 ## Conditions
 
@@ -52,7 +52,7 @@ Villa de Arico est à environ une demi-heure de route de l'aéroport de Tenerife
 
 - **Tamadaya** : une gorge facile et familiale juste à côté ([guide](/fr/sites-escalade/tamadaya/))
 - **Bloc** : Arico Nuevo et Arico Ortiz sont les principaux secteurs de bloc de Tenerife ([guide](/fr/sites-escalade/bloc-tenerife/))
-- **Magasin et location** : Roxtar à Villa de Arico ([magasins et location de matériel](/fr/preparer-votre-voyage/magasins-et-location/))
+- **Magasin et location** : Roxtar à Villa de Arico ([magasins et location de matériel](/fr/guide-tenerife/magasins-et-location/))
 
 ## Grimper à Arico avec un guide
 
