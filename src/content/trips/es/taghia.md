@@ -19,6 +19,18 @@ languages:
 bestSeason: Primavera y otoño
 meetingPoint: Marrakech
 image: taghia-gorge-walls
+gallery:
+  - taghia-summit-pair-valley
+  - taghia-lead-crack-orange
+  - taghia-belay-selfie-pair
+  - taghia-group-ropes
+  - taghia-approach-thumbs-up
+  - taghia-valley-stream-walls
+  - taghia-peak-yellow-flowers
+  - taghia-pink-hills-peak
+  - taghia-peak-garden
+  - taghia-window-gorge-view
+  - taghia-terrace-rest
 itinerary:
   - "Día 1: encuentro en Marrakech y llegada al valle de Taghia."
   - "Día 2: aclimatación en vías cortas, repasando la gestión de la cuerda, la organización de las reuniones y la comunicación entre cordadas."

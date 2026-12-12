@@ -19,6 +19,18 @@ languages:
 bestSeason: Spring and autumn
 meetingPoint: Marrakech
 image: taghia-gorge-walls
+gallery:
+  - taghia-summit-pair-valley
+  - taghia-lead-crack-orange
+  - taghia-belay-selfie-pair
+  - taghia-group-ropes
+  - taghia-approach-thumbs-up
+  - taghia-valley-stream-walls
+  - taghia-peak-yellow-flowers
+  - taghia-pink-hills-peak
+  - taghia-peak-garden
+  - taghia-window-gorge-view
+  - taghia-terrace-rest
 itinerary:
   - "Day 1: meet in Marrakech and travel to the Taghia valley."
   - "Day 2: acclimatisation on short routes, reviewing rope management, belay organisation and communication between climbers."

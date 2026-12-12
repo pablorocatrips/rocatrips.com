@@ -68,6 +68,18 @@ const alts: Record<string, string> = {
   'gran-canaria-group-crag': 'Group of climbers relaxing at the foot of a red volcanic wall with palm trees in Gran Canaria',
   'gran-canaria-summit-guide': 'Guide carrying a rope pointing out a route on a rock pinnacle in the summits of Gran Canaria, on a cloudy day',
   'taghia-gorge-walls': 'Huge orange limestone walls and a deep narrow gorge in Taghia, in the High Atlas of Morocco',
+  // Rocatrips trips to Taghia (Morocco)
+  'taghia-lead-crack-orange': 'Climber with a rack of cams leading a crack on orange limestone in Taghia, seen from below, with the two ropes running down the wall',
+  'taghia-belay-selfie-pair': 'Two climbers in helmets taking a selfie at a belay on a big wall in Taghia, with the gorge far below',
+  'taghia-summit-pair-valley': 'Two climbers celebrating at the top of a route in Taghia, with the huge walls and green valley of the High Atlas behind',
+  'taghia-group-ropes': 'Group of climbers carrying ropes with a local Berber host, smiling below the walls of Taghia',
+  'taghia-approach-thumbs-up': 'Climber with a rope and trekking pole giving a thumbs up on the approach, below the big pink walls of Taghia',
+  'taghia-valley-stream-walls': 'Rocky stream bed, green fields and pink slopes below the towering limestone walls of Taghia under a cloudy sky',
+  'taghia-pink-hills-peak': 'Pink and purple hillsides and a dirt track below a huge limestone peak in Taghia',
+  'taghia-peak-yellow-flowers': 'Yellow wildflowers in front of the pink slopes and a huge limestone peak in Taghia',
+  'taghia-peak-garden': 'Sunlit limestone peak above a green garden of poplars, cypresses and a vine pergola in Taghia',
+  'taghia-window-gorge-view': 'View from a bed through a guesthouse window onto the limestone towers of the Taghia gorge',
+  'taghia-terrace-rest': 'Two climbers relaxing on a sunny guesthouse terrace in Taghia, feet up, below the big limestone walls',
   // Rocatrips trips to the Todra Gorge (Morocco)
   'todra-window-village-view': 'Todra village and its red cliffs at sunset, seen through a coloured window marked Sahara, Todra and Atlas',
   'todra-oleander-river': 'Pink oleander, a kasbah and the Todra river below sunlit red cliffs at dusk',
@@ -174,6 +186,11 @@ export const areaPhotos: Record<string, string[]> = {
     'sport-belayer-lead', 'sport-gorge-cardones', 'sport-lowering-off-smiles', 'arico-lead-pockets'],
   'exp-courses': ['course-slab-gorge-pines', 'gorge-slab-clipping', 'gorge-belayer-blue-sky', 'gorge-climber-belayer', 'sport-group-partner-check'],
   'exp-beginners': ['gorge-slab-clipping', 'arico-scramble', 'gorge-young-belayer', 'sport-lowering-off-smiles'],
+  // Taghia climbing guide: photos from our trips there.
+  'guide-taghia': ['taghia-summit-pair-valley', 'taghia-lead-crack-orange', 'taghia-belay-selfie-pair', 'taghia-approach-thumbs-up',
+    'taghia-valley-stream-walls', 'taghia-group-ropes', 'taghia-peak-yellow-flowers', 'taghia-pink-hills-peak', 'taghia-window-gorge-view'],
+  'taghia-routes': ['taghia-lead-crack-orange', 'taghia-belay-selfie-pair', 'taghia-summit-pair-valley', 'taghia-approach-thumbs-up', 'taghia-pink-hills-peak'],
+  'taghia-travel': ['taghia-window-gorge-view', 'taghia-terrace-rest', 'taghia-peak-garden', 'taghia-group-ropes'],
   // Todra Gorge climbing guide: photos from our trips there.
   'guide-todra': ['todra-belay-selfie', 'todra-lead-canyon-walls', 'todra-belay-pair-gorge', 'todra-sport-wall-oleander', 'todra-summit-rope-valley',
     'todra-guide-rope-above-road', 'todra-sport-climber-wall', 'todra-belayer-smiling-gorge', 'todra-window-village-view'],
