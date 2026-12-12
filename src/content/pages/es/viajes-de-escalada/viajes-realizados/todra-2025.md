@@ -1,6 +1,6 @@
 ---
 lang: es
-path: /es/viajes-de-escalada/viajes-realizados/todra/
+path: /es/viajes-de-escalada/viajes-realizados/todra-2025/
 translationKey: report-todra
 title: "Crónica: nuestro viaje de escalada al Todra | Rocatrips"
 h1: "Así fue nuestro último viaje de escalada al Todra"
@@ -8,6 +8,7 @@ navLabel: "Crónica: gargantas del Todra"
 description: "Crónica de nuestro último viaje de escalada a las gargantas del Todra (Marruecos): reuniones, vías de varios largos, una noche en Merzouga y La Classique."
 summary: "Una semana en las gargantas del Todra con Sandra, Yu y Dion: deportiva para tomar contacto, varios largos por la mañana, una noche bajo las estrellas en las dunas de Merzouga y, para cerrar, La Classique al Pilier du Couchant."
 trip: trip-todra
+tripDate: "octubre de 2025"
 image: todra-guide-rope-above-road
 order: 10
 updated: 2026-12-12

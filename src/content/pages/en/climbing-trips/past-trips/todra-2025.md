@@ -1,6 +1,6 @@
 ---
 lang: en
-path: /climbing-trips/past-trips/todra/
+path: /climbing-trips/past-trips/todra-2025/
 translationKey: report-todra
 title: "Trip Report: Our Climbing Trip to the Todra Gorge | Rocatrips"
 h1: "How our last climbing trip to the Todra Gorge went"
@@ -8,6 +8,7 @@ navLabel: "Trip report: Todra Gorge"
 description: "Report from our last climbing trip to the Todra Gorge, Morocco: building belays, multi-pitch mornings, a night in the Merzouga dunes and La Classique."
 summary: "A week in the Todra Gorge with Sandra, Yu and Dion: sport climbing to get started, multi-pitch mornings, a night under the stars in the Merzouga dunes and, to finish, La Classique on the Pilier du Couchant."
 trip: trip-todra
+tripDate: "October 2025"
 image: todra-guide-rope-above-road
 order: 10
 updated: 2026-12-12

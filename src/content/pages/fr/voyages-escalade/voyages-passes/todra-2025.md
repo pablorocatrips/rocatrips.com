@@ -1,6 +1,6 @@
 ---
 lang: fr
-path: /fr/voyages-escalade/voyages-passes/todra/
+path: /fr/voyages-escalade/voyages-passes/todra-2025/
 translationKey: report-todra
 title: "Récit : notre voyage d'escalade dans les gorges du Todra"
 h1: "Notre dernier voyage d'escalade dans les gorges du Todra"
@@ -8,6 +8,7 @@ navLabel: "Récit : gorges du Todra"
 description: "Récit de notre dernier voyage d'escalade dans les gorges du Todra (Maroc) : relais, grandes voies le matin, une nuit dans les dunes de Merzouga et La Classique."
 summary: "Une semaine dans les gorges du Todra avec Sandra, Yu et Dion : de la couenne pour prendre ses marques, des grandes voies le matin, une nuit à la belle étoile dans les dunes de Merzouga et, pour finir, La Classique au Pilier du Couchant."
 trip: trip-todra
+tripDate: "octobre 2025"
 image: todra-guide-rope-above-road
 order: 10
 updated: 2026-12-12
