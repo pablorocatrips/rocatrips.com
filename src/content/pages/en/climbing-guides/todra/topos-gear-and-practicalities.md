@@ -6,7 +6,7 @@ title: Todra Gorge Topos, Gear and Practical Tips | Guide
 h1: Todra Gorge topos, gear and practical tips
 navLabel: Topos, gear and practicalities
 description: "Todra Gorge guidebooks (Oxford Alpine Club, Aventures Verticales), online topos, which ropes and rack to bring, water, money, rest days and the via ferrata."
-image: climber-overhang
+image: todra-belayer-rope-gorge
 order: 4
 updated: 2026-12-12
 faq:

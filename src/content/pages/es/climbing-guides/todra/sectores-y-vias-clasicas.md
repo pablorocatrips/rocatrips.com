@@ -6,7 +6,7 @@ title: Sectores y vías clásicas del Todra | Grados
 h1: Sectores y vías clásicas de la garganta del Todra
 navLabel: Sectores y vías clásicas
 description: "Los principales sectores de escalada del Todra (Pilier du Couchant, Mansour, Paroi du Levant, Petite Gorge…) y sus vías clásicas de deportiva y varios largos, con grados."
-image: climber-overhang
+image: todra-belay-pair-gorge
 order: 2
 updated: 2026-12-12
 faq:

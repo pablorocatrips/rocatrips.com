@@ -6,7 +6,7 @@ title: Secteurs et voies classiques du Todra | Cotations
 h1: Secteurs et voies classiques des gorges du Todra
 navLabel: Secteurs et voies classiques
 description: "Les principaux secteurs d'escalade du Todra (Pilier du Couchant, Mansour, Paroi du Levant, Petite Gorge…) et leurs voies classiques, en couenne et grande voie."
-image: climber-overhang
+image: todra-belay-pair-gorge
 order: 2
 updated: 2026-12-12
 faq:

@@ -6,7 +6,7 @@ title: "Todra: reseñas, material y consejos prácticos | Guía"
 h1: "Garganta del Todra: reseñas, material y consejos prácticos"
 navLabel: Reseñas, material y consejos
 description: "Guías de escalada del Todra (Oxford Alpine Club, Aventures Verticales), reseñas online, qué cuerdas y material llevar, agua, dinero, días de descanso y la vía ferrata."
-image: climber-overhang
+image: todra-belayer-rope-gorge
 order: 4
 updated: 2026-12-12
 faq:

@@ -6,7 +6,7 @@ title: Todra Gorge Sectors and Classic Routes | Grades
 h1: Todra Gorge sectors and classic routes
 navLabel: Sectors and classic routes
 description: "The main climbing sectors of the Todra Gorge (Pilier du Couchant, Mansour, Paroi du Levant, Petite Gorge…) and classic sport and multi-pitch routes with grades."
-image: climber-overhang
+image: todra-belay-pair-gorge
 order: 2
 updated: 2026-12-12
 faq:

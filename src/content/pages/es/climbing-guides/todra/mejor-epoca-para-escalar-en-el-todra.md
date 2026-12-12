@@ -6,7 +6,7 @@ title: Mejor época para escalar en el Todra | Temporada
 h1: Mejor época para escalar en la garganta del Todra
 navLabel: Mejor época para escalar
 description: "Cuándo escalar en la garganta del Todra (Marruecos): septiembre–noviembre y marzo–mayo. Condiciones mes a mes, paredes al sol en invierno y sombra en días de calor."
-image: climber-overhang
+image: todra-oleander-river
 order: 1
 updated: 2026-12-12
 faq:

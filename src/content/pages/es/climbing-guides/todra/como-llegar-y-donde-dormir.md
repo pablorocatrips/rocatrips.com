@@ -6,7 +6,7 @@ title: Cómo llegar al Todra y dónde dormir | Guía de escalada
 h1: Cómo llegar a la garganta del Todra y dónde dormir
 navLabel: Cómo llegar y dónde dormir
 description: "Cómo llegar a la garganta del Todra: vuelos a Ouarzazate o Marrakech, coche, autobuses y grands taxis hasta Tinghir, y alojamiento y campings para escaladores."
-image: climber-overhang
+image: todra-window-village-view
 order: 3
 updated: 2026-12-12
 faq:

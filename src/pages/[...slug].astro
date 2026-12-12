@@ -223,7 +223,7 @@ const eyebrow = exp ? `${levelLabels[lang][exp.level]} · ${exp.duration}` : tri
         {!anyDates && <Meanwhile lang={lang} />}
       </section>
     )}
-    {galleryNames.length > 0 && <Gallery names={galleryNames} lang={lang} heading={area || exp || trip ? t.photos : undefined} />}
+    {galleryNames.length > 0 && <Gallery names={galleryNames} lang={lang} heading={d.translationKey !== 'gallery' ? t.photos : undefined} />}
 
     {trip && (trip.requirements.length > 0 || trip.includes.length > 0 || trip.notIncluded.length > 0) && (
       <div class="lists">

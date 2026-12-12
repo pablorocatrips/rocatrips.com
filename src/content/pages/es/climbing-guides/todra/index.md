@@ -9,7 +9,7 @@ description: "Escalada en la garganta del Todra, Marruecos: más de 400 vías eq
 summary: La garganta del Todra, a 12–14 km de Tinghir en la vertiente sur del Alto Atlas, tiene más de 400 vías equipadas en una caliza muy adherente, desde deportiva de un largo hasta vías de varios largos de hasta 400 metros. Se escala de otoño a primavera, con sol en las paredes orientadas al sur incluso en pleno invierno.
 template: destination-hub
 destination: todra
-image: climber-overhang
+image: todra-belay-gorge-panorama
 order: 15
 updated: 2026-12-12
 faq:

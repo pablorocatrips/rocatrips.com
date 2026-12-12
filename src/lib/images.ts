@@ -68,6 +68,23 @@ const alts: Record<string, string> = {
   'gran-canaria-group-crag': 'Group of climbers relaxing at the foot of a red volcanic wall with palm trees in Gran Canaria',
   'gran-canaria-summit-guide': 'Guide carrying a rope pointing out a route on a rock pinnacle in the summits of Gran Canaria, on a cloudy day',
   'taghia-gorge-walls': 'Huge orange limestone walls and a deep narrow gorge in Taghia, in the High Atlas of Morocco',
+  // Rocatrips trips to the Todra Gorge (Morocco)
+  'todra-window-village-view': 'Todra village and its red cliffs at sunset, seen through a coloured window marked Sahara, Todra and Atlas',
+  'todra-oleander-river': 'Pink oleander, a kasbah and the Todra river below sunlit red cliffs at dusk',
+  'todra-sport-wall-oleander': 'Climber high on a single-pitch limestone route in the Todra Gorge, with the belayer and a dog at the foot of the wall',
+  'todra-sport-climber-wall': 'Climber in red trousers on a tall single-pitch limestone wall in the Todra Gorge',
+  'todra-guide-rope-above-road': 'Rocatrips guide in a helmet coiling the rope at a belay, high above the road and parked cars in the Todra Gorge',
+  'todra-guide-pointing-wall': 'Rocatrips guide in a helmet pointing up the route from a belay, with the red walls of the Todra Gorge behind',
+  'todra-guide-pointing-silhouette': 'Guide pointing across the valley from the top of a route, above the road through the Todra Gorge',
+  'todra-summit-rope-valley': 'Guide carrying the rope at the top of a multi-pitch route, looking down the Todra valley and its palm oasis',
+  'todra-multipitch-above-road': 'Climber on a multi-pitch route seen from the belay, with the gorge road and a guesthouse far below',
+  'todra-belay-pair-gorge': 'Two climbers in blue helmets at a belay high above the Todra Gorge, with the oasis and the road far below',
+  'todra-belay-selfie': 'Rocatrips guide taking a selfie with two happy climbers at a belay on a multi-pitch route in the Todra Gorge',
+  'todra-belay-gorge-oasis': 'Climber belaying on a rocky ledge high above the Todra Gorge, its oasis and the canyon walls',
+  'todra-belay-gorge-panorama': 'Climber smiling at a belay on top of a multi-pitch route, with the Todra Gorge, its huge walls and the oasis below',
+  'todra-belayer-rope-gorge': 'Climber with a rack of quickdraws handling the ropes at a belay, looking down into the Todra Gorge',
+  'todra-belayer-pointing-gorge': 'Climber pointing up from a belay high on a multi-pitch route above the Todra Gorge and its palm oasis',
+  'todra-belayer-smiling-gorge': 'Smiling climber at a belay with ropes and packs, above a big limestone tower in the Todra Gorge',
   'multipitch-hanging-belay': 'Climber smiling at a hanging belay on an orange wall above a pine-covered gorge in Tenerife',
   'beginner-lowering-off': 'Climber in a helmet being lowered from the top of a brown volcanic wall in a gorge with cacti',
   'family-kids-crag': 'Parent in an orange helmet handling the rope while children and adults get ready to climb at a volcanic crag',
@@ -152,6 +169,10 @@ export const areaPhotos: Record<string, string[]> = {
     'sport-belayer-lead', 'sport-gorge-cardones', 'sport-lowering-off-smiles', 'arico-lead-pockets'],
   'exp-courses': ['course-slab-gorge-pines', 'gorge-slab-clipping', 'gorge-belayer-blue-sky', 'gorge-climber-belayer', 'sport-group-partner-check'],
   'exp-beginners': ['gorge-slab-clipping', 'arico-scramble', 'gorge-young-belayer', 'sport-lowering-off-smiles'],
+  // Todra Gorge climbing guide: photos from our trips there.
+  'guide-todra': ['todra-belay-selfie', 'todra-belay-pair-gorge', 'todra-sport-wall-oleander', 'todra-summit-rope-valley',
+    'todra-guide-rope-above-road', 'todra-sport-climber-wall', 'todra-belayer-smiling-gorge', 'todra-window-village-view'],
+  'todra-routes': ['todra-sport-climber-wall', 'todra-sport-wall-oleander', 'todra-multipitch-above-road', 'todra-guide-pointing-wall', 'todra-belay-gorge-oasis'],
   'exp-families': ['family-kids-crag', 'tamadaya-parent-belaying-kids', 'tamadaya-family-group', 'tamadaya-family-break', 'tamadaya-families-crag', 'tamadaya-belay-glasses'],
 };
 export const galleryPhotos = [
@@ -181,6 +202,10 @@ const positions: Record<string, string> = {
   'taganana-coast-ridges': 'center 22%',
   'levante-abseil-sea': 'center 38%',
   'course-slab-gorge-pines': 'center 60%',
+  'todra-belay-pair-gorge': 'center 62%',
+  'todra-belayer-rope-gorge': 'center 62%',
+  'todra-belayer-pointing-gorge': 'center 60%',
+  'todra-belay-gorge-panorama': 'center 55%',
 };
 
 // Unknown names fail the build, so a renamed or deleted photo can't slip through.

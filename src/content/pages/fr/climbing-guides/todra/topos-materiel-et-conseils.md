@@ -6,7 +6,7 @@ title: "Todra : topos, matériel et conseils pratiques | Guide"
 h1: "Gorges du Todra : topos, matériel et conseils pratiques"
 navLabel: Topos, matériel et conseils
 description: "Les topos du Todra (Oxford Alpine Club, Aventures Verticales), les topos en ligne, quelles cordes et quel matériel emporter, eau, argent, jours de repos et via ferrata."
-image: climber-overhang
+image: todra-belayer-rope-gorge
 order: 4
 updated: 2026-12-12
 faq:

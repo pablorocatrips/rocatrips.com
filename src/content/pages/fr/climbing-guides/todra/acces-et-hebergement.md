@@ -6,7 +6,7 @@ title: Aller aux gorges du Todra et où dormir | Guide
 h1: Aller aux gorges du Todra et où dormir
 navLabel: Accès et hébergement
 description: "Comment aller aux gorges du Todra : vols vers Ouarzazate ou Marrakech, voiture, bus et grands taxis jusqu'à Tinghir, maisons d'hôtes et campings pour grimpeurs."
-image: climber-overhang
+image: todra-window-village-view
 order: 3
 updated: 2026-12-12
 faq:

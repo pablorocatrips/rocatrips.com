@@ -18,7 +18,23 @@ languages:
   - Spanish
 bestSeason: Autumn to spring
 meetingPoint: Marrakech
-image: climber-overhang
+image: todra-belayer-pointing-gorge
+gallery:
+  - todra-belay-selfie
+  - todra-guide-rope-above-road
+  - todra-belay-pair-gorge
+  - todra-belay-gorge-panorama
+  - todra-sport-wall-oleander
+  - todra-sport-climber-wall
+  - todra-guide-pointing-wall
+  - todra-summit-rope-valley
+  - todra-multipitch-above-road
+  - todra-guide-pointing-silhouette
+  - todra-belay-gorge-oasis
+  - todra-belayer-rope-gorge
+  - todra-belayer-smiling-gorge
+  - todra-oleander-river
+  - todra-window-village-view
 itinerary:
   - "Day 1: meet in Marrakech and cross the High Atlas to the Todra Gorge."
   - "Day 2: first contact with the limestone: footwork and movement on the classic single-pitch routes."

@@ -9,7 +9,7 @@ description: "Escalade dans les gorges du Todra, Maroc : plus de 400 voies équi
 summary: Les gorges du Todra, à 12–14 km de Tinghir sur le versant sud du Haut Atlas marocain, comptent plus de 400 voies équipées sur un calcaire très adhérent, des couennes aux grandes voies de 400 mètres. On y grimpe de l'automne au printemps, avec du soleil sur les parois exposées au sud même en plein hiver.
 template: destination-hub
 destination: todra
-image: climber-overhang
+image: todra-belay-gorge-panorama
 order: 15
 updated: 2026-12-12
 faq:

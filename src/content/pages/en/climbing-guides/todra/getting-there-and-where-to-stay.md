@@ -6,7 +6,7 @@ title: How to Get to the Todra Gorge and Where to Stay | Guide
 h1: Getting to the Todra Gorge and where to stay
 navLabel: Getting there and where to stay
 description: "How to get to the Todra Gorge: flights to Ouarzazate or Marrakech, driving, buses and grand taxis to Tinghir, and climbers' guesthouses and campsites by the gorge."
-image: climber-overhang
+image: todra-window-village-view
 order: 3
 updated: 2026-12-12
 faq:

@@ -9,7 +9,7 @@ description: "Rock climbing in the Todra Gorge, Morocco: 400+ bolted limestone r
 summary: The Todra Gorge, 12–14 km from Tinghir on the south side of Morocco's High Atlas, has more than 400 bolted routes on sticky limestone, from single-pitch sport to multi-pitch climbs up to 400 metres. It's climbable from autumn to spring, with sun on the south-facing walls even in midwinter.
 template: destination-hub
 destination: todra
-image: climber-overhang
+image: todra-belay-gorge-panorama
 order: 15
 updated: 2026-12-12
 faq:

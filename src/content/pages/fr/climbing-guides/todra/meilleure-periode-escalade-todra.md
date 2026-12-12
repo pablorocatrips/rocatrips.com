@@ -6,7 +6,7 @@ title: Meilleure période pour grimper au Todra | Saison
 h1: Meilleure période pour grimper dans les gorges du Todra
 navLabel: Meilleure période
 description: "Quand grimper dans les gorges du Todra (Maroc) : septembre–novembre et mars–mai. Conditions mois par mois, parois au soleil l'hiver, ombre par temps chaud."
-image: climber-overhang
+image: todra-oleander-river
 order: 1
 updated: 2026-12-12
 faq:

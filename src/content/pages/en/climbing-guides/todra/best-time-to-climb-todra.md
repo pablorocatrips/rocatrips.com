@@ -6,7 +6,7 @@ title: Best Time to Climb in the Todra Gorge | Season Guide
 h1: Best time to climb in the Todra Gorge
 navLabel: Best time to climb
 description: "When to climb in the Todra Gorge, Morocco: September–November and March–May. Month-by-month conditions, sunny walls for winter, shade for warm days."
-image: climber-overhang
+image: todra-oleander-river
 order: 1
 updated: 2026-12-12
 faq:
