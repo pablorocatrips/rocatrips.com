@@ -32,14 +32,14 @@ faq:
 | | |
 |---|---|
 | **Dónde** | Islas Canarias; escalada en la cumbre y por toda la isla |
-| **Roca** | Volcánica: basalto y otras rocas volcánicas |
-| **Estilo** | Vías largas clásicas y equipadas (Ayacata, Roque Nublo), deportiva, búlder |
+| **Roca** | Basalto |
+| **Estilo** | Vías de varios largos semiequipadas, escalada deportiva y búlder |
 | **Vías** | Más de 650 de deportiva en 14 zonas, y cientos de vías largas en Ayacata |
 | **Grados** | Del 4 al 8c+ |
 | **Altura** | Deportiva de unos 15–30 m; vías largas de hasta unos 150–200 m |
 | **Mejores meses** | Octubre–mayo; se puede escalar todo el año |
 | **Aeropuerto** | Gran Canaria (LPA), en la costa este |
-| **Base** | Ayacata o Tejeda en la cumbre; la costa sur para la deportiva |
+| **Base** | Ayacata, Tejeda y alrededores |
 | **Espacio protegido** | Roque Nublo: reserva obligatoria de 9:00 a 17:00 desde 2025 |
 
 ## Por qué escalar en Gran Canaria

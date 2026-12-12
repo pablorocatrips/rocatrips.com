@@ -32,14 +32,14 @@ faq:
 | | |
 |---|---|
 | **Where** | Canary Islands, Spain; climbing in the central highlands and around the island |
-| **Rock** | Volcanic: basalt and other volcanic rock |
-| **Style** | Trad and bolted multi-pitch (Ayacata, Roque Nublo), sport climbing, bouldering |
+| **Rock** | Basalt |
+| **Style** | Partly bolted multi-pitch routes, sport climbing and bouldering |
 | **Routes** | Over 650 sport routes at 14 areas, plus hundreds of multi-pitch routes around Ayacata |
 | **Grades** | From 4 to 8c+ |
 | **Wall height** | Sport routes of about 15–30 m; multi-pitch up to about 150–200 m |
 | **Best months** | October–May; climbable all year |
 | **Airport** | Gran Canaria (LPA), on the east coast |
-| **Base** | Ayacata or Tejeda in the centre; the south coast for sport crags |
+| **Base** | Ayacata, Tejeda and the surrounding area |
 | **Protected area** | Roque Nublo: booking needed 9:00–17:00 since 2025 |
 
 ## Why climb in Gran Canaria

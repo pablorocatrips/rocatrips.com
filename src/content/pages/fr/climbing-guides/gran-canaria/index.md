@@ -32,14 +32,14 @@ faq:
 | | |
 |---|---|
 | **Où** | Îles Canaries, Espagne ; escalade au centre de l'île et tout autour |
-| **Rocher** | Volcanique : basalte et autres roches volcaniques |
-| **Style** | Grandes voies en terrain d'aventure et équipées (Ayacata, Roque Nublo), couennes, bloc |
+| **Rocher** | Basalte |
+| **Style** | Grandes voies semi-équipées, escalade sportive et bloc |
 | **Voies** | Plus de 650 voies sportives sur 14 sites, et des centaines de grandes voies autour d'Ayacata |
 | **Cotations** | Du 4 au 8c+ |
 | **Hauteur** | Couennes d'environ 15–30 m ; grandes voies jusqu'à environ 150–200 m |
 | **Meilleurs mois** | Octobre–mai ; grimpable toute l'année |
 | **Aéroport** | Gran Canaria (LPA), sur la côte est |
-| **Base** | Ayacata ou Tejeda au centre ; la côte sud pour les sites sportifs |
+| **Base** | Ayacata, Tejeda et les environs |
 | **Espace protégé** | Roque Nublo : réservation obligatoire de 9 h à 17 h depuis 2025 |
 
 ## Pourquoi grimper à Gran Canaria
