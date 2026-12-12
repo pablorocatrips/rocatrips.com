@@ -126,6 +126,16 @@ test('redirect targets exist', () => {
   }
 });
 
+// Cloudflare counts every rule from the first dynamic one (* or :placeholder)
+// onwards as dynamic and refuses the deploy past 100 of those.
+test('_redirects keeps wildcard rules last (Cloudflare dynamic-rule limit)', () => {
+  const froms = read(join(DIST, '_redirects')).split('\n').filter((l) => l.trim() && !l.startsWith('#')).map((l) => l.trim().split(/\s+/)[0]);
+  const first = froms.findIndex((f) => /[*:]/.test(f));
+  const dynamic = first === -1 ? 0 : froms.length - first;
+  assert.ok(dynamic <= 100, `${dynamic} rules count as dynamic (limit 100): move ${froms[first]} and other wildcard rules to the end`);
+  assert.ok(froms.length <= 2000, `${froms.length} redirect rules (limit 2000)`);
+});
+
 test('home page renders its key sections', () => {
   const html = read(join(DIST, 'index.html'));
   assert.match(html, /class="hero hero--full/, 'hero');
