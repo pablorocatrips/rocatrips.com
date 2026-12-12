@@ -22,13 +22,19 @@ image: taghia-gorge-walls
 gallery:
   - taghia-summit-pair-valley
   - taghia-lead-crack-orange
+  - taghia-second-from-above
+  - taghia-terrace-team-ropes
+  - taghia-belay-juniper-wall
   - taghia-belay-selfie-pair
   - taghia-group-ropes
+  - taghia-crag-group-selfie
+  - taghia-ledge-selfie-ropes
   - taghia-approach-thumbs-up
   - taghia-valley-stream-walls
   - taghia-peak-yellow-flowers
   - taghia-pink-hills-peak
   - taghia-peak-garden
+  - taghia-kasbah-peak
   - taghia-window-gorge-view
   - taghia-terrace-rest
 itinerary:

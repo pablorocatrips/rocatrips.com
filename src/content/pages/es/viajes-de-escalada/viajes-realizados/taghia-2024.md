@@ -13,7 +13,13 @@ image: taghia-approach-thumbs-up
 order: -202404
 updated: 2026-12-12
 gallery:
+  - taghia-belay-juniper-close
+  - taghia-lead-crack-orange
   - taghia-belay-selfie-pair
+  - taghia-ledge-selfie-ropes
+  - taghia-crag-group-selfie
+  - taghia-summit-pair-valley
+  - taghia-pink-hills-peak
   - taghia-peak-yellow-flowers
   - taghia-peak-garden
   - taghia-terrace-rest
@@ -25,7 +31,7 @@ Taghia es un lugar mágico que no deja indiferente a nadie. Un pueblito bereber 
 
 Nos reunimos en Marrakech con Caty, Sebastián y Erick. Después de aterrizar y pasar una noche en la ciudad, dedicamos toda la mañana a conducir directos hacia Zaouiat Ahansal, donde Mohamed nos esperaba en su gîte.
 
-![Laderas rosas y moradas y una pista de tierra bajo un gran pico de caliza en el Alto Atlas](../../../../../assets/photos/taghia-pink-hills-peak.jpg)
+![Antigua kasbah de tierra y piedra con torres bajo un pico de caliza y campos verdes en el Alto Atlas](../../../../../assets/photos/taghia-kasbah-peak.jpg)
 
 ## Una vía de varios largos y la aproximación a Taghia
 
@@ -49,11 +55,11 @@ Taghia es también un lugar donde queremos implicarnos con la gente del pueblo. 
 
 El resto de la semana fue escalar y escalar en diferentes paredes, como la [Paroi des Sources, la Paroi de la Cascade y Oujdad](/es/guias-de-escalada/taghia/paredes-y-vias-clasicas/).
 
-![Escalador con un juego de friends abriendo de primero una fisura en caliza naranja en Taghia, visto desde abajo](../../../../../assets/photos/taghia-lead-crack-orange.jpg)
+![Escaladora con casco rojo y mochila subiendo de segunda una placa de caliza naranja en Taghia, vista desde la reunión, con la pedrera muy abajo](../../../../../assets/photos/taghia-second-from-above.jpg)
 
 Después de metros y metros de escalada, volvimos a Marrakech con las manos hinchadas y el corazón contento.
 
-![Dos escaladores celebrando en lo alto de una vía en Taghia, con las grandes paredes y el valle verde del Alto Atlas detrás](../../../../../assets/photos/taghia-summit-pair-valley.jpg)
+![Cuatro escaladores con cuerdas y mochilas en la terraza del gîte, con las torres de caliza de la garganta de Taghia detrás](../../../../../assets/photos/taghia-terrace-team-ropes.jpg)
 
 ## Lo que nos llevamos para el próximo viaje
 

@@ -13,7 +13,13 @@ image: taghia-approach-thumbs-up
 order: -202404
 updated: 2026-12-12
 gallery:
+  - taghia-belay-juniper-close
+  - taghia-lead-crack-orange
   - taghia-belay-selfie-pair
+  - taghia-ledge-selfie-ropes
+  - taghia-crag-group-selfie
+  - taghia-summit-pair-valley
+  - taghia-pink-hills-peak
   - taghia-peak-yellow-flowers
   - taghia-peak-garden
   - taghia-terrace-rest
@@ -25,7 +31,7 @@ Taghia is a magical place that leaves no one indifferent. A remote Berber villag
 
 We met Caty, Sebastián and Erick in Marrakech. After landing and a night in the city, we spent the whole morning driving straight to Zaouiat Ahansal, where Mohamed was waiting for us at his gîte.
 
-![Pink and purple hillsides and a dirt track below a huge limestone peak in the High Atlas](../../../../../assets/photos/taghia-pink-hills-peak.jpg)
+![Old earth-and-stone kasbah with towers below a limestone peak and green fields in the High Atlas](../../../../../assets/photos/taghia-kasbah-peak.jpg)
 
 ## A multi-pitch route and the walk in to Taghia
 
@@ -49,11 +55,11 @@ Taghia is also a place where we want to get involved with the people who live th
 
 The rest of the week was climbing and more climbing on different walls, such as the [Paroi des Sources, the Paroi de la Cascade and Oujdad](/climbing-guides/taghia/walls-and-classic-routes/).
 
-![Climber with a rack of cams leading a crack on orange limestone in Taghia, seen from below](../../../../../assets/photos/taghia-lead-crack-orange.jpg)
+![Climber in a red helmet and pack seconding an orange limestone slab in Taghia, seen from the belay, with the scree far below](../../../../../assets/photos/taghia-second-from-above.jpg)
 
 After metre after metre of climbing, we headed back to Marrakech with swollen hands and happy hearts.
 
-![Two climbers celebrating at the top of a route in Taghia, with the big walls and green valley of the High Atlas behind](../../../../../assets/photos/taghia-summit-pair-valley.jpg)
+![Four climbers with ropes and packs on the gîte terrace, with the limestone towers of the Taghia gorge behind](../../../../../assets/photos/taghia-terrace-team-ropes.jpg)
 
 ## What we're taking to the next trip
 

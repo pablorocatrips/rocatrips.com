@@ -13,7 +13,13 @@ image: taghia-approach-thumbs-up
 order: -202404
 updated: 2026-12-12
 gallery:
+  - taghia-belay-juniper-close
+  - taghia-lead-crack-orange
   - taghia-belay-selfie-pair
+  - taghia-ledge-selfie-ropes
+  - taghia-crag-group-selfie
+  - taghia-summit-pair-valley
+  - taghia-pink-hills-peak
   - taghia-peak-yellow-flowers
   - taghia-peak-garden
   - taghia-terrace-rest
@@ -25,7 +31,7 @@ Taghia est un endroit magique qui ne laisse personne indifférent. Un village be
 
 Nous avons retrouvé Caty, Sebastián et Erick à Marrakech. Après l'atterrissage et une nuit en ville, nous avons passé toute la matinée à rouler directement vers Zaouiat Ahansal, où Mohamed nous attendait dans son gîte.
 
-![Pentes roses et violettes et une piste sous un grand sommet calcaire du Haut Atlas](../../../../../assets/photos/taghia-pink-hills-peak.jpg)
+![Ancienne kasbah en terre et pierre avec ses tours, sous un sommet calcaire et des champs verts du Haut Atlas](../../../../../assets/photos/taghia-kasbah-peak.jpg)
 
 ## Une grande voie et la marche d'approche vers Taghia
 
@@ -49,11 +55,11 @@ Taghia est aussi un endroit où nous voulons nous impliquer auprès des habitant
 
 Le reste de la semaine, nous avons grimpé encore et encore sur différentes parois, comme la [Paroi des Sources, la Paroi de la Cascade et Oujdad](/fr/guides-escalade/taghia/parois-et-voies-classiques/).
 
-![Grimpeur avec un jeu de friends en tête dans une fissure de calcaire orange à Taghia, vu d'en bas](../../../../../assets/photos/taghia-lead-crack-orange.jpg)
+![Grimpeuse au casque rouge et sac à dos en second sur une dalle de calcaire orange à Taghia, vue du relais, avec l’éboulis tout en bas](../../../../../assets/photos/taghia-second-from-above.jpg)
 
 Après des mètres et des mètres d'escalade, nous sommes rentrés à Marrakech les mains gonflées et le cœur content.
 
-![Deux grimpeurs fêtant le sommet d'une voie à Taghia, avec les grandes parois et la vallée verte du Haut Atlas derrière](../../../../../assets/photos/taghia-summit-pair-valley.jpg)
+![Quatre grimpeurs avec cordes et sacs sur la terrasse du gîte, avec les tours calcaires des gorges de Taghia derrière](../../../../../assets/photos/taghia-terrace-team-ropes.jpg)
 
 ## Ce que nous retenons pour le prochain voyage
 
