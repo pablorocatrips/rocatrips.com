@@ -167,10 +167,3 @@
 /es/opiniones/ /es/sobre-nosotros/ 302
 /fr/avis /fr/a-propos/ 302
 /fr/avis/ /fr/a-propos/ 302
-
-# German is hidden for now (hiddenLocales in src/i18n.ts): send old German links
-# to the English site. Temporary (302) so it can come back.
-# Keep wildcard rules LAST: Cloudflare counts every rule after the first
-# dynamic (* or :placeholder) rule as dynamic, and allows only 100 of those.
-/de / 302
-/de/* / 302
