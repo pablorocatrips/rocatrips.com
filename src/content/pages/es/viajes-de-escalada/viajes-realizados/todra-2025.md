@@ -13,6 +13,9 @@ image: todra-guide-rope-above-road
 order: -202510
 updated: 2026-12-12
 gallery:
+  - merzouga-dunes-sunburst
+  - todra-belay-selfie-pair
+  - todra-lead-clipping-wall
   - todra-belay-gorge-panorama
   - todra-belayer-pointing-gorge
   - todra-sport-climber-wall
@@ -20,6 +23,8 @@ gallery:
   - todra-belay-gorge-oasis
   - todra-belayer-smiling-gorge
   - todra-multipitch-above-road
+  - todra-sport-wall-oleander
+  - todra-oleander-river
 ---
 
 Siempre que vas a Marruecos tienes que ir con la mente abierta, ser flexible con los planes y armarte de paciencia, porque nunca sabes qué te va a traer el día. Allí dicen que «la prisa mata», y en este destino hay que interiorizarlo bien. Nuestro último viaje al Todra fue un buen ejemplo.
@@ -34,7 +39,7 @@ Cruzamos el Atlas desde Marrakech y llegamos al [Riad La Fleur](https://www.book
 
 A la mañana siguiente, un desayuno maravilloso en la azotea y a escalar. El primer día fue de toma de contacto con el lugar: escalada deportiva en las vías de un largo para conocer la caliza del Todra, y práctica de montaje de reuniones y de organización en la reunión, que es lo que luego da soltura en las vías largas.
 
-![Escaladora en una vía deportiva de un largo en las gargantas del Todra, con la aseguradora y un perro al pie de la pared](../../../../../assets/photos/todra-sport-wall-oleander.jpg)
+![Escalada de primera al pie de las gargantas del Todra, con las paredes rojas del cañón y el cielo azul detrás](../../../../../assets/photos/todra-lead-canyon-walls.jpg)
 
 ## Dos días de varios largos
 
@@ -46,9 +51,9 @@ Los dos días siguientes seguimos el mismo ritmo: vías de varios largos por la 
 
 Tocaba un merecido descanso, así que pasamos la noche en el desierto de Merzouga para desconectar y disfrutar de una noche mágica a la luz de las estrellas. Al día siguiente, un amanecer mágico sobre las dunas y vuelta al Todra.
 
-En el camino de vuelta perdimos la matrícula del coche. Gracias a la hospitalidad de la gente del lugar, conseguimos arreglarlo como es debido y seguir viaje. Es la otra cara de Marruecos: cuando algo se tuerce, siempre aparece alguien dispuesto a ayudar.
+![Amanecer sobre las dunas de Merzouga, con los pies descalzos en la arena](../../../../../assets/photos/merzouga-dunes-sunrise.jpg)
 
-![Flores de adelfa, una kasbah y el río del Todra bajo las paredes rojas al anochecer](../../../../../assets/photos/todra-oleander-river.jpg)
+En el camino de vuelta perdimos la matrícula del coche. Gracias a la hospitalidad de la gente del lugar, conseguimos arreglarlo como es debido y seguir viaje. Es la otra cara de Marruecos: cuando algo se tuerce, siempre aparece alguien dispuesto a ayudar.
 
 ## Último día: La Classique al Pilier du Couchant
 

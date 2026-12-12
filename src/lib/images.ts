@@ -84,6 +84,11 @@ const alts: Record<string, string> = {
   'todra-belay-gorge-panorama': 'Climber smiling at a belay on top of a multi-pitch route, with the Todra Gorge, its huge walls and the oasis below',
   'todra-belayer-rope-gorge': 'Climber with a rack of quickdraws handling the ropes at a belay, looking down into the Todra Gorge',
   'todra-belayer-pointing-gorge': 'Climber pointing up from a belay high on a multi-pitch route above the Todra Gorge and its palm oasis',
+  'todra-lead-clipping-wall': 'Climber in a helmet leading a pocketed red limestone wall in the Todra Gorge, seen from below, with the green rope clipped to a quickdraw',
+  'todra-lead-canyon-walls': 'Climber with a pack leading a route at the foot of the Todra Gorge, with the huge red canyon walls, the road and a blue sky behind',
+  'todra-belay-selfie-pair': 'Two smiling climbers in helmets taking a selfie at a belay high on a wall, with the Todra Gorge road and river far below',
+  'merzouga-dunes-sunrise': 'Sunrise over the Erg Chebbi dunes at Merzouga, with bare feet in the sand in the foreground',
+  'merzouga-dunes-sunburst': 'The sun bursting over the Merzouga dunes at sunrise, with bare feet resting on the sand',
   'todra-belayer-smiling-gorge': 'Smiling climber at a belay with ropes and packs, above a big limestone tower in the Todra Gorge',
   'multipitch-hanging-belay': 'Climber smiling at a hanging belay on an orange wall above a pine-covered gorge in Tenerife',
   'beginner-lowering-off': 'Climber in a helmet being lowered from the top of a brown volcanic wall in a gorge with cacti',
@@ -170,9 +175,9 @@ export const areaPhotos: Record<string, string[]> = {
   'exp-courses': ['course-slab-gorge-pines', 'gorge-slab-clipping', 'gorge-belayer-blue-sky', 'gorge-climber-belayer', 'sport-group-partner-check'],
   'exp-beginners': ['gorge-slab-clipping', 'arico-scramble', 'gorge-young-belayer', 'sport-lowering-off-smiles'],
   // Todra Gorge climbing guide: photos from our trips there.
-  'guide-todra': ['todra-belay-selfie', 'todra-belay-pair-gorge', 'todra-sport-wall-oleander', 'todra-summit-rope-valley',
+  'guide-todra': ['todra-belay-selfie', 'todra-lead-canyon-walls', 'todra-belay-pair-gorge', 'todra-sport-wall-oleander', 'todra-summit-rope-valley',
     'todra-guide-rope-above-road', 'todra-sport-climber-wall', 'todra-belayer-smiling-gorge', 'todra-window-village-view'],
-  'todra-routes': ['todra-sport-climber-wall', 'todra-sport-wall-oleander', 'todra-multipitch-above-road', 'todra-guide-pointing-wall', 'todra-belay-gorge-oasis'],
+  'todra-routes': ['todra-lead-clipping-wall', 'todra-sport-climber-wall', 'todra-sport-wall-oleander', 'todra-multipitch-above-road', 'todra-guide-pointing-wall', 'todra-belay-gorge-oasis'],
   'exp-families': ['family-kids-crag', 'tamadaya-parent-belaying-kids', 'tamadaya-family-group', 'tamadaya-family-break', 'tamadaya-families-crag', 'tamadaya-belay-glasses'],
 };
 export const galleryPhotos = [

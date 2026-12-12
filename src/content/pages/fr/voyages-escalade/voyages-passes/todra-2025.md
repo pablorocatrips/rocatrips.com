@@ -13,6 +13,9 @@ image: todra-guide-rope-above-road
 order: -202510
 updated: 2026-12-12
 gallery:
+  - merzouga-dunes-sunburst
+  - todra-belay-selfie-pair
+  - todra-lead-clipping-wall
   - todra-belay-gorge-panorama
   - todra-belayer-pointing-gorge
   - todra-sport-climber-wall
@@ -20,6 +23,8 @@ gallery:
   - todra-belay-gorge-oasis
   - todra-belayer-smiling-gorge
   - todra-multipitch-above-road
+  - todra-sport-wall-oleander
+  - todra-oleander-river
 ---
 
 Quand on part au Maroc, il faut avoir l'esprit ouvert, rester souple sur le programme et s'armer de patience, car on ne sait jamais ce que la journée nous réserve. En espagnol, on dit *la prisa mata*, « la hâte tue » : ici, mieux vaut l'avoir bien intégré. Notre dernier voyage au Todra en est un bon exemple.
@@ -34,7 +39,7 @@ Nous avons traversé le Haut Atlas depuis Marrakech et sommes arrivés au [Riad 
 
 Le lendemain matin, un merveilleux petit-déjeuner sur la terrasse, puis direction le rocher. Le premier jour, prise de contact avec les lieux : des voies d'une longueur pour découvrir le calcaire du Todra, et des exercices de montage de relais et d'organisation au relais, ce qui fait ensuite toute la différence en grande voie.
 
-![Grimpeuse dans une voie d'une longueur dans les gorges du Todra, avec l'assureuse et un chien au pied de la paroi](../../../../../assets/photos/todra-sport-wall-oleander.jpg)
+![Escalade en tête au pied des gorges du Todra, avec les parois rouges du canyon et le ciel bleu derrière](../../../../../assets/photos/todra-lead-canyon-walls.jpg)
 
 ## Deux jours de grandes voies
 
@@ -46,9 +51,9 @@ Les deux jours suivants ont suivi le même rythme : grandes voies le matin, avec
 
 Un repos bien mérité s'imposait : nous avons passé la nuit dans le désert de Merzouga pour déconnecter et profiter d'une nuit magique à la lumière des étoiles, puis d'un lever de soleil magique sur les dunes avant de rentrer au Todra.
 
-Sur la route du retour, nous avons perdu la plaque d'immatriculation de la voiture. Grâce à l'hospitalité des gens du coin, nous avons pu tout régler correctement et repartir. C'est l'autre visage du Maroc : quand quelque chose tourne mal, il y a toujours quelqu'un pour aider.
+![Lever de soleil sur les dunes de Merzouga, pieds nus dans le sable](../../../../../assets/photos/merzouga-dunes-sunrise.jpg)
 
-![Lauriers-roses, une kasbah et la rivière du Todra sous les falaises rouges au crépuscule](../../../../../assets/photos/todra-oleander-river.jpg)
+Sur la route du retour, nous avons perdu la plaque d'immatriculation de la voiture. Grâce à l'hospitalité des gens du coin, nous avons pu tout régler correctement et repartir. C'est l'autre visage du Maroc : quand quelque chose tourne mal, il y a toujours quelqu'un pour aider.
 
 ## Dernier jour : La Classique au Pilier du Couchant
 

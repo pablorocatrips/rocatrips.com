@@ -21,6 +21,10 @@ meetingPoint: Marrakech
 image: todra-belayer-pointing-gorge
 gallery:
   - todra-belay-selfie
+  - todra-lead-canyon-walls
+  - merzouga-dunes-sunrise
+  - todra-lead-clipping-wall
+  - todra-belay-selfie-pair
   - todra-guide-rope-above-road
   - todra-belay-pair-gorge
   - todra-belay-gorge-panorama

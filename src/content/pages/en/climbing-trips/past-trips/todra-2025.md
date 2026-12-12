@@ -13,6 +13,9 @@ image: todra-guide-rope-above-road
 order: -202510
 updated: 2026-12-12
 gallery:
+  - merzouga-dunes-sunburst
+  - todra-belay-selfie-pair
+  - todra-lead-clipping-wall
   - todra-belay-gorge-panorama
   - todra-belayer-pointing-gorge
   - todra-sport-climber-wall
@@ -20,6 +23,8 @@ gallery:
   - todra-belay-gorge-oasis
   - todra-belayer-smiling-gorge
   - todra-multipitch-above-road
+  - todra-sport-wall-oleander
+  - todra-oleander-river
 ---
 
 Whenever you go to Morocco, you need an open mind, flexible plans and plenty of patience, because you never know what the day will bring. The Spanish saying *la prisa mata*, "hurry kills", is one to take to heart here. Our last trip to the Todra Gorge was a good example.
@@ -34,7 +39,7 @@ We crossed the High Atlas from Marrakech and reached the [Riad La Fleur](https:/
 
 The next morning started with a wonderful breakfast on the roof terrace, then off to climb. The first day was about getting to know the place: single-pitch sport routes to get a feel for the Todra limestone, and practice building belays and keeping the stance organised, which is what makes long routes run smoothly later.
 
-![Climber on a single-pitch route in the Todra Gorge, with the belayer and a dog at the foot of the wall](../../../../../assets/photos/todra-sport-wall-oleander.jpg)
+![Climber leading a route at the foot of the Todra Gorge, with the red canyon walls and a blue sky behind](../../../../../assets/photos/todra-lead-canyon-walls.jpg)
 
 ## Two days of multi-pitch
 
@@ -46,9 +51,9 @@ The next two days followed the same rhythm: multi-pitch routes in the morning, w
 
 We'd earned a rest, so we spent a night in the desert at Merzouga to switch off and enjoy a magical night under the stars, followed by a magical sunrise over the dunes and the drive back to Todra.
 
-On the way back we lost the car's number plate. Thanks to the hospitality of the locals, we got it properly sorted and carried on. That's the other side of Morocco: when something goes wrong, someone always turns up ready to help.
+![Sunrise over the Merzouga dunes, with bare feet in the sand](../../../../../assets/photos/merzouga-dunes-sunrise.jpg)
 
-![Pink oleander, a kasbah and the Todra river below red cliffs at dusk](../../../../../assets/photos/todra-oleander-river.jpg)
+On the way back we lost the car's number plate. Thanks to the hospitality of the locals, we got it properly sorted and carried on. That's the other side of Morocco: when something goes wrong, someone always turns up ready to help.
 
 ## Last day: La Classique on the Pilier du Couchant
 
