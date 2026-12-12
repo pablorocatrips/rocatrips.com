@@ -110,7 +110,7 @@ const isReportsHub = template === 'reports-hub';
 const allReports = (await listing('pages', lang)).filter((p) => p.data.trip);
 const reportsFor = trip ? d.translationKey : isPlanHub ? guideTrip?.data.translationKey : undefined;
 const reports = isReportsHub || isTripsHub ? allReports : reportsFor ? allReports.filter((p) => p.data.trip === reportsFor) : [];
-// Trip page: a small link to its latest report under "Next dates".
+// Trip page: "We ran this trip in October 2025" next to Dates & prices.
 const lastReport = trip ? reports[0] : undefined;
 const reportsHub = reports.length > 0 && !isReportsHub ? await byKey('past-trips', lang) : undefined;
 const section = (id: string) => page?.sections.find((s) => s.id === id);
@@ -186,9 +186,6 @@ const eyebrow = page?.tripDate ? page.tripDate : exp ? `${levelLabels[lang][exp.
             <Icon name={icon} size="24px" />
             <dt>{label}</dt>
             <dd>{value}</dd>
-            {icon === 'bell' && lastReport?.data.tripDate && (
-              <a class="facts__report" href={lastReport.data.path}>{t.lastTrip} <span>{lastReport.data.tripDate}&nbsp;→</span></a>
-            )}
           </div>
         ))}
       </dl>
@@ -230,7 +227,7 @@ const eyebrow = page?.tripDate ? page.tripDate : exp ? `${levelLabels[lang][exp.
           : <p>{t.itineraryLater}</p>}
       </section>
     )}
-    {trip && <Departures trip={entry as Extract<AnyEntry, { collection: 'trips' }>} />}
+    {trip && <Departures trip={entry as Extract<AnyEntry, { collection: 'trips' }>} lastReport={lastReport?.data.tripDate ? { path: lastReport.data.path, tripDate: lastReport.data.tripDate } : undefined} />}
     {isTripsHub && (
       <section class="hub" id="get-dates">
         <div id="signup"><LeadForm lang={lang} location="trip-signup" /></div>
@@ -341,8 +338,6 @@ const eyebrow = page?.tripDate ? page.tripDate : exp ? `${levelLabels[lang][exp.
 </Base>
 
 <style>
-  .facts__report { display: block; margin-top: 6px; font-size: 13px; font-weight: 700; color: var(--accent); }
-  .facts__report span { white-space: nowrap; }
   .hub { margin-top: 56px; }
   .hub h3 { margin-top: 28px; }
   .itinerary { max-width: var(--narrow); }
