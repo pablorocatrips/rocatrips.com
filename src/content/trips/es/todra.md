@@ -68,6 +68,6 @@ faq:
     a: Anunciamos las nuevas fechas primero a nuestra lista de correo y por WhatsApp. Deja tu email en esta página y serás el primero en saberlo.
   - q: ¿Podemos hacer el viaje en privado, en nuestras fechas?
     a: "Sí. Organizamos viajes privados para tu grupo bajo petición: escríbenos por WhatsApp con tus fechas y tu nivel."
-order: 2
+order: 1
 updated: 2026-12-10
 ---

@@ -10,7 +10,7 @@ summary: La garganta del Todra, a 12–14 km de Tinghir en la vertiente sur del 
 template: destination-hub
 destination: todra
 image: todra-belay-gorge-panorama
-order: 15
+order: 1
 updated: 2026-12-12
 faq:
   - q: ¿Es buena la garganta del Todra para escalar?

@@ -10,7 +10,7 @@ summary: The Todra Gorge, 12–14 km from Tinghir on the south side of Morocco's
 template: destination-hub
 destination: todra
 image: todra-belay-gorge-panorama
-order: 15
+order: 1
 updated: 2026-12-12
 faq:
   - q: Is the Todra Gorge good for climbing?

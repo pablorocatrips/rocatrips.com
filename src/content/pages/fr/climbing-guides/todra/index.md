@@ -10,7 +10,7 @@ summary: Les gorges du Todra, à 12–14 km de Tinghir sur le versant sud du Hau
 template: destination-hub
 destination: todra
 image: todra-belay-gorge-panorama
-order: 15
+order: 1
 updated: 2026-12-12
 faq:
   - q: Les gorges du Todra sont-elles un bon site d'escalade ?

@@ -49,6 +49,6 @@ faq:
     a: We announce new dates to our mailing list and WhatsApp first. Leave your email on this page and you will be the first to know.
   - q: Can we do this trip privately, on our own dates?
     a: "Yes. Private trips for your own group are available on request: message us on WhatsApp with your dates and level."
-order: 1
+order: 2
 updated: 2026-12-10
 ---
