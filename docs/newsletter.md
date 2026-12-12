@@ -62,7 +62,7 @@ How it works for visitors (`src/lib/human-check.ts`):
 - `wrangler.jsonc` → `vars`:
   - `BREVO_LISTS`: `{"en":3,"es":4,"fr":5}` (your list IDs)
   - `BREVO_DOI_TEMPLATES`: `{"en":7,"es":8,"fr":9}` (your template IDs)
-- Secrets (once, from a machine logged in to Cloudflare):
+- Secrets (once), in the Cloudflare account that GitHub Actions deploys to (the one serving rocatrips.com). Check with `npx wrangler whoami` first: secrets put into another account land on a different `rocatrips` Worker and the live site keeps failing (the "Quick check" says it couldn't complete even though Turnstile shows Success). From the dashboard instead: Workers & Pages → rocatrips → Settings → Variables and Secrets.
 
   ```sh
   npx wrangler secret put BREVO_API_KEY
