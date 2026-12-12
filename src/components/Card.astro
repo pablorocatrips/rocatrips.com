@@ -28,6 +28,7 @@ const fmt = new Intl.DateTimeFormat(lang, { month: 'short', year: 'numeric', tim
       <p class="eyebrow">{levelLabels[lang][entry.data.level]} · {entry.data.duration}</p>
     )}
     {trip && <p class="eyebrow">{trip.country} · {trip.duration}</p>}
+    {entry.collection === 'pages' && entry.data.tripDate && <p class="eyebrow">{entry.data.tripDate}</p>}
     {entry.collection === 'areas' && <p class="eyebrow">{entry.data.region}{entry.data.grades && <> · {entry.data.grades}</>}</p>}
     <h3><a href={d.path}>{d.navLabel ?? d.h1 ?? d.title}</a></h3>
     <span class="card__more" aria-hidden="true">{ui[lang].readMore} <Icon name="arrow-right" size="16px" /></span>

@@ -140,6 +140,7 @@ export function bookingUrl(entry: AnyEntry, fallback: string): string {
 export type Section = 'tenerife' | 'trips' | 'neutral';
 export function sectionOf(entry: AnyEntry): Section {
   if (entry.collection === 'trips' || entry.data.translationKey === 'trips') return 'trips';
+  if (entry.collection === 'pages' && (entry.data.trip || entry.data.template === 'reports-hub')) return 'trips';
   const dest = destinationOf(entry);
   if (dest && dest !== 'tenerife') return 'trips';
   if (entry.collection === 'experiences' || ['home', 'experiences', 'book'].includes(entry.data.translationKey)) return 'tenerife';

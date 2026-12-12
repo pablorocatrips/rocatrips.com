@@ -84,8 +84,12 @@ const planPages = isPlanHub
   ? (await listing('pages', lang)).filter((p) => p.data.path !== d.path && p.data.path.startsWith(d.path))
   : [];
 // Guides to trip destinations sell that trip: banners, form and sticky bar instead of "Book".
-const guideTrip = isGuidePage ? await tripFor(destination, lang) : undefined;
-const placeHub = guideTrip && destination ? await guideHub(destination, lang) : undefined;
+// Trip reports (pages with `trip`) sell the trip they tell about, the same way.
+const page = entry.collection === 'pages' ? entry.data : null;
+const reportDest = page?.trip ? destinationOfTrip(page.trip) : undefined;
+const guideTrip = isGuidePage ? await tripFor(destination, lang) : reportDest ? await tripFor(reportDest, lang) : undefined;
+const placeDest = destination ?? reportDest;
+const placeHub = guideTrip && placeDest ? await guideHub(placeDest, lang) : undefined;
 const place = placeHub ? (placeHub.data.navLabel ?? placeHub.data.title) : undefined;
 // /climbing-guides/: one card per place, grouped like the trips hub.
 const isGuidesHub = template === 'guides-hub';
@@ -101,13 +105,18 @@ const related = await resolve(relatedKeys);
 const linkedAreas = await resolve(exp?.areas ?? []);
 const linkedExperiences = await resolve(area?.experiences ?? []);
 const isHome = template === 'home';
-const page = entry.collection === 'pages' ? entry.data : null;
+// Past trips: every report on the hub and the trips hub; a trip page and its place's guide show their own.
+const isReportsHub = template === 'reports-hub';
+const allReports = (await listing('pages', lang)).filter((p) => p.data.trip);
+const reportsFor = trip ? d.translationKey : isPlanHub ? guideTrip?.data.translationKey : undefined;
+const reports = isReportsHub || isTripsHub ? allReports : reportsFor ? allReports.filter((p) => p.data.trip === reportsFor) : [];
+const reportsHub = reports.length > 0 && !isReportsHub ? await byKey('past-trips', lang) : undefined;
 const section = (id: string) => page?.sections.find((s) => s.id === id);
 const tenerife = section('tenerife');
 const whyUs = section('why-us');
 const ask = isHome || trip || isTripsHub ? await askUsLink(lang, d.translationKey, askTopic(entry)) : undefined;
 const promoPic = photo('gorge-belayer-blue-sky');
-const galleryNames = d.translationKey === 'gallery' ? galleryPhotos : trip ? trip.gallery : (areaPhotos[d.translationKey] ?? []);
+const galleryNames = d.translationKey === 'gallery' ? galleryPhotos : trip ? trip.gallery : page?.gallery.length ? page.gallery : (areaPhotos[d.translationKey] ?? []);
 
 // Fact grids: [Iconoir icon, label, value]; empty values are skipped.
 type Fact = [string, string, string | undefined | null];
@@ -150,7 +159,7 @@ const facts: Fact[] = exp
 const shownFacts = facts.filter(([, , v]) => v);
 const areasHub = isHome || isPlanHub ? await byKey('areas', lang) : undefined;
 const lead = 'summary' in d && d.summary ? d.summary : isHome ? d.description : undefined;
-const eyebrow = exp ? `${levelLabels[lang][exp.level]} · ${exp.duration}` : trip ? `${trip.country} · ${trip.duration}` : area ? area.region : undefined;
+const eyebrow = page?.tripDate ? page.tripDate : exp ? `${levelLabels[lang][exp.level]} · ${exp.duration}` : trip ? `${trip.country} · ${trip.duration}` : area ? area.region : undefined;
 ---
 
 <Base entry={entry} bookUrl={bookUrl} schema={schema}>
@@ -192,7 +201,7 @@ const eyebrow = exp ? `${levelLabels[lang][exp.level]} · ${exp.duration}` : tri
         {tripGroups.map(([g, list]) => (<><h3>{groupLabel[g]}</h3><ul class="cards">{list.map((e) => <Card entry={e} />)}</ul></>))}
       </section>
     )}
-    <div class:list={['prose', { 'home-intro': isHome }]}><Content /></div>
+    <div class:list={['prose', { 'home-intro': isHome, 'prose--report': page?.trip }]}><Content /></div>
     {tripGuide && (
       <aside class="trip-guide" data-cta="trip-guide">
         <div>
@@ -224,6 +233,13 @@ const eyebrow = exp ? `${levelLabels[lang][exp.level]} · ${exp.duration}` : tri
       </section>
     )}
     {galleryNames.length > 0 && <Gallery names={galleryNames} lang={lang} heading={d.translationKey !== 'gallery' ? t.photos : undefined} />}
+    {reports.length > 0 && (
+      <section class="hub" id="past-trips">
+        {!isReportsHub && <h2>{t.pastTrips}</h2>}
+        <ul class="cards">{reports.map((e) => <Card entry={e} />)}</ul>
+        {reportsHub && <p><a class="btn btn--ghost" href={reportsHub.data.path}>{t.pastTripsAll}</a></p>}
+      </section>
+    )}
 
     {trip && (trip.requirements.length > 0 || trip.includes.length > 0 || trip.notIncluded.length > 0) && (
       <div class="lists">

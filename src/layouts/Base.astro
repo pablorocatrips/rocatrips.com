@@ -69,7 +69,9 @@ const navTheme = (n: AnyEntry) => (n.data.translationKey === 'trips' ? 'theme-tr
 const popup = !noindex && (section === 'trips' || !!destination || d.translationKey === 'climbing-guides');
 // On a trip destination's guide (or its trip page) the popup names the place and
 // pre-selects that trip in the sign-up.
-const popupDest = destination ?? (entry.collection === 'trips' ? destinationOfTrip(d.translationKey) : undefined);
+const popupDest =
+  destination ??
+  (entry.collection === 'trips' ? destinationOfTrip(d.translationKey) : entry.collection === 'pages' && entry.data.trip ? destinationOfTrip(entry.data.trip) : undefined);
 const popupTrip = await tripFor(popupDest, lang);
 const popupHub = popupDest && popupTrip ? await guideHub(popupDest, lang) : undefined;
 const popupPlace = popupHub && popupTrip ? { name: popupHub.data.navLabel ?? popupHub.data.title, trip: popupTrip.data.translationKey.replace(/^trip-/, '') } : undefined;
@@ -242,6 +244,8 @@ const jsonLd = [organization(), ...(trail.length > 1 ? [breadcrumbList(trail)] :
       .prose li { margin: 6px 0; }
       .prose li::marker { color: var(--accent); }
       .prose p > img:only-child { width: min(100%, 320px); }
+      /* Trip reports tell the story in photos: big, portrait shots capped by the screen height. */
+      .prose--report p > img:only-child { width: auto; max-width: 100%; height: auto; max-height: 75vh; margin: 8px 0; }
       .guide-badge { display: flex; align-items: center; gap: 12px; width: min(100%, 320px); margin: -8px 0 24px; padding: 10px 14px 10px 10px; background: var(--surface); border: 1px solid var(--line); color: var(--ink); text-decoration: none; }
       .guide-badge img { width: 56px; height: auto; flex: none; }
       .guide-badge span { display: grid; gap: 2px; font-size: 13px; line-height: 1.35; color: var(--muted); }

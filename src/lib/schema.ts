@@ -195,6 +195,20 @@ export function forEntry(entry: AnyEntry, bookUrl: string, trips: AnyEntry[] = [
       });
     }
   }
+  // Trip reports: an article about a trip we ran.
+  if (entry.collection === 'pages' && entry.data.trip) {
+    out.push({
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      headline: d.h1 ?? d.title,
+      description: d.description,
+      dateModified: d.updated.toISOString(),
+      inLanguage: d.lang,
+      author: { '@id': `${site.url}/#org` },
+      publisher: { '@id': `${site.url}/#org` },
+      mainEntityOfPage: abs(d.path),
+    });
+  }
   if (d.faq.length) out.push(faqPage(d.faq));
   return out;
 }

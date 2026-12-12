@@ -31,11 +31,18 @@ const pages = defineCollection({
     summary: z.string().optional(), // optional lead paragraph shown under the h1
     // guides-hub: /climbing-guides/ (one card per destination guide);
     // destination-hub: one place's guide (Tenerife, Taghia…), listing the pages under its path.
-    template: z.enum(['home', 'experiences-hub', 'trips-hub', 'areas-hub', 'guides-hub', 'destination-hub', 'basic']).default('basic'),
+    // reports-hub: /climbing-trips/past-trips/, one card per trip report.
+    template: z.enum(['home', 'experiences-hub', 'trips-hub', 'areas-hub', 'guides-hub', 'destination-hub', 'reports-hub', 'basic']).default('basic'),
     destination: destination.optional(), // on destination hubs; pages under a hub's path inherit it
     cta: z.boolean().default(true), // show the "climb with Rocatrips" block
     noindex: z.boolean().default(false), // utility pages (e.g. newsletter confirmed): noindex + left out of the sitemap
     image: z.string().optional(), // photo name in src/assets/photos (see src/lib/images.ts)
+    gallery: z.array(z.string()).default([]), // photo grid under the body
+    // Trip reports (past trips): the trip's translationKey and when it ran ("May 2025").
+    // A report sells its trip like a guide page does, and is listed on the trip page,
+    // the place's climbing guide and the past trips hub.
+    trip: z.string().optional(),
+    tripDate: z.string().optional(),
     // Home-style visual sections. Also emitted in the Markdown twin, so keep the
     // wording self-contained (no links inside `text`; use `href`).
     stats: z.array(z.object({ value: z.string(), label: z.string() })).default([]),
