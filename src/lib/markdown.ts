@@ -7,7 +7,8 @@
 // - HTML comments and tags are stripped.
 import { site } from '../site.config';
 import { considerations, levelLabels, showsConsiderations, ui, type Locale } from '../i18n';
-import { byKey, listing, sectionOf, upcoming, type AnyEntry } from './routes';
+import { byKey, listing, sectionOf, upcoming, guideHub, guideHubs, type AnyEntry } from './routes';
+import { destinationOfTrip } from './destinations';
 
 export const abs = (path: string) => new URL(path, site.url).toString();
 
@@ -155,6 +156,21 @@ export async function entryToMarkdown(entry: AnyEntry, { level = 1 } = {}): Prom
       out.push(`- [${tr.data.h1 ?? tr.data.title}](${abs(tr.data.path)}): ${tr.data.country}, ${tr.data.duration}, ${levelLabels[lang][tr.data.level]}. ${t.nextDates}: ${next ? isoRange(next.start, next.end) : t.datesSoon}.`);
     }
     out.push('', `${t.formTitle}: ${abs(d.path)}#get-dates`, '');
+  }
+
+  // Climbing guides: the hub of hubs lists every place; a place's hub lists its pages.
+  if (entry.collection === 'pages' && entry.data.template === 'guides-hub') {
+    const hubs = await guideHubs(lang);
+    out.push(`${h(2)} ${ui[lang].hubGuidesList}`, '', ...hubs.map((g) => `- [${g.data.h1 ?? g.data.title}](${abs(g.data.path)}): ${g.data.summary ?? g.data.description}`), '');
+  }
+  if (entry.collection === 'pages' && entry.data.template === 'destination-hub') {
+    const sub = (await listing('pages', lang)).filter((p) => p.data.path !== d.path && p.data.path.startsWith(d.path));
+    if (sub.length) out.push(`${h(2)} ${ui[lang].hubPlan}`, '', ...sub.map((p) => `- [${p.data.h1 ?? p.data.title}](${abs(p.data.path)}): ${p.data.description}`), '');
+  }
+  if (entry.collection === 'trips') {
+    const dest = destinationOfTrip(d.translationKey);
+    const g = dest ? await guideHub(dest, lang) : undefined;
+    if (g) out.push(`${h(2)} ${ui[lang].tripGuideTitle}`, '', `[${g.data.h1 ?? g.data.title}](${abs(g.data.path)})`, '');
   }
 
   if (entry.collection === 'pages') {

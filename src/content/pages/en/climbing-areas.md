@@ -7,6 +7,7 @@ h1: Climbing areas in Tenerife
 description: Guide to every climbing area in Tenerife. Arico, El Río, Tamadaya, Guaria, Teide National Park, bouldering and more, with route counts, permits and links to topos.
 navLabel: Climbing areas
 template: areas-hub
+destination: tenerife
 order: 2
 updated: 2026-11-17
 faq:
@@ -20,7 +21,7 @@ Tenerife has **over 2,000 routes and boulder problems in about 30 areas**, most 
 
 ## All Tenerife crags at a glance
 
-Route counts are from [TheTopo](https://thetopo.com/areas/tenerife). For full topos see [theCrag](https://www.thecrag.com/en/climbing/spain/tenerife) or our [topos and guidebooks](/tenerife-guide/topos-and-guidebooks/) page.
+Route counts are from [TheTopo](https://thetopo.com/areas/tenerife). For full topos see [theCrag](https://www.thecrag.com/en/climbing/spain/tenerife) or our [topos and guidebooks](/climbing-guides/tenerife/topos-and-guidebooks/) page.
 
 | Crag | Style | Routes | Notes |
 |---|---|---|---|
@@ -45,6 +46,6 @@ Route counts are from [TheTopo](https://thetopo.com/areas/tenerife). For full to
 | [Bouldering areas](/climbing-areas/bouldering-tenerife/) | Boulder | 700+ | Arico Nuevo, Arico Ortiz, El Porís |
 | [Deep water soloing](/climbing-areas/deep-water-soloing/) | DWS | 13 | La Cala, Teno; May–Aug |
 
-**Closed to climbing:** Los Gigantes (protected area) and Martiánez (permanently closed). See [rules and access](/tenerife-guide/climbing-rules-and-access/).
+**Closed to climbing:** Los Gigantes (protected area) and Martiánez (permanently closed). See [rules and access](/climbing-guides/tenerife/climbing-rules-and-access/).
 
 ## Area guides

@@ -5,7 +5,7 @@ translationKey: trip-todra
 title: Viaje de escalada a Todra | Semana guiada | Rocatrips
 h1: "Viaje de escalada: Las gargantas del Todra"
 navLabel: "Marruecos: gargantas del Todra"
-description: Una semana guiada de escalada deportiva y de varios largos en las gargantas del Todra (Marruecos). Programa, qué incluye y cómo conocer las fechas antes que nadie.
+description: Una semana guiada de escalada deportiva y de varios largos en las gargantas del Todra (Marruecos). Programa, qué incluye y cómo ayudarnos a ponerle fecha.
 summary: Paredes de caliza de hasta 400 metros en el Alto Atlas, con vías para todos los niveles, desde la escalada deportiva hasta las grandes vías de varios largos. Además, una inmersión en la vida rural bereber, su hospitalidad y su cocina.
 country: Marruecos
 region: Alto Atlas
@@ -18,7 +18,27 @@ languages:
   - Español
 bestSeason: De otoño a primavera
 meetingPoint: Marrakech
-image: climber-overhang
+image: todra-belayer-pointing-gorge
+gallery:
+  - todra-belay-selfie
+  - todra-lead-canyon-walls
+  - merzouga-dunes-sunrise
+  - todra-lead-clipping-wall
+  - todra-belay-selfie-pair
+  - todra-guide-rope-above-road
+  - todra-belay-pair-gorge
+  - todra-belay-gorge-panorama
+  - todra-sport-wall-oleander
+  - todra-sport-climber-wall
+  - todra-guide-pointing-wall
+  - todra-summit-rope-valley
+  - todra-multipitch-above-road
+  - todra-guide-pointing-silhouette
+  - todra-belay-gorge-oasis
+  - todra-belayer-rope-gorge
+  - todra-belayer-smiling-gorge
+  - todra-oleander-river
+  - todra-window-village-view
 itinerary:
   - "Día 1: encuentro en Marrakech y llegada a las gargantas del Todra a través del Alto Atlas."
   - "Día 2: toma de contacto con la caliza: técnica de pies y de movimiento en las vías de un largo más clásicas."
@@ -48,6 +68,6 @@ faq:
     a: Anunciamos las nuevas fechas primero a nuestra lista de correo y por WhatsApp. Deja tu email en esta página y serás el primero en saberlo.
   - q: ¿Podemos hacer el viaje en privado, en nuestras fechas?
     a: "Sí. Organizamos viajes privados para tu grupo bajo petición: escríbenos por WhatsApp con tus fechas y tu nivel."
-order: 2
+order: 1
 updated: 2026-12-10
 ---

@@ -10,7 +10,7 @@ noindex: true
 updated: 2026-12-10
 ---
 
-Gracias por confirmar. Serás el primero en conocer los nuevos viajes de escalada y sus fechas, antes de que los publiquemos.
+Gracias por confirmar. Serás el primero en conocer los nuevos viajes de escalada y sus fechas, antes de que los publiquemos. Y tu interés cuenta: los viajes más pedidos son los primeros a los que ponemos fechas.
 
 - [Ver todos los viajes de escalada](/es/viajes-de-escalada/)
 - [¿No puedes esperar? Escala con nosotros en Tenerife](/es/escalada-tenerife/)

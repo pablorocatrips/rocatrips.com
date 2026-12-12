@@ -10,7 +10,7 @@ noindex: true
 updated: 2026-12-10
 ---
 
-Thanks for confirming. You'll be the first to hear about new climbing trips and dates, before we publish them.
+Thanks for confirming. You'll be the first to hear about new climbing trips and dates, before we publish them. Your sign-up counts, too: the trips with the most interest are the first we schedule.
 
 - [See all climbing trips](/climbing-trips/)
 - [Can't wait? Climb with us in Tenerife](/climbing-tenerife/)

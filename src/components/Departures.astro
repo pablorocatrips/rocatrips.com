@@ -10,11 +10,18 @@ import LeadForm from './LeadForm.astro';
 import Meanwhile from './Meanwhile.astro';
 import Icon from './Icon.astro';
 
-interface Props { trip: CollectionEntry<'trips'>; }
-const { trip } = Astro.props;
+// lastReport: for trust, our latest report on this trip ("We ran this trip in October 2025"),
+// or, with `place`, our latest trip anywhere ("Our last climbing trip: Todra Gorge, October 2025").
+interface Props { trip: CollectionEntry<'trips'>; lastReport?: { path: string; tripDate: string; place?: string }; }
+const { trip, lastReport } = Astro.props;
 const d = trip.data;
 const lang = d.lang as Locale;
 const t = ui[lang];
+const reportText = lastReport
+  ? lastReport.place
+    ? t.lastTripOther.replace('{place}', lastReport.place).replace('{date}', lastReport.tripDate)
+    : t.lastTrip.replace('{date}', lastReport.tripDate)
+  : '';
 const dates = upcoming(d.departures);
 const id = d.translationKey.replace(/^trip-/, '');
 const ask = await askUsLink(lang, d.translationKey, d.navLabel ?? d.title);
@@ -45,11 +52,13 @@ const status: Record<string, string> = { open: t.statusOpen, few: t.statusFew, g
           </tbody>
         </table>
       </div>
+      {lastReport && <p class="departures__report"><Icon name="check-circle" size="22px" /><span>{reportText} <a href={lastReport.path}>{t.lastTripLink}&nbsp;→</a></span></p>}
       <div id="signup"><LeadForm lang={lang} location="trip-signup" trip={id} /></div>
     </>
   ) : (
     <>
       <p class="departures__soon"><Icon name="calendar" size="22px" /><strong>{t.datesSoonTitle}.</strong> {t.datesSoonText}</p>
+      {lastReport && <p class="departures__report"><Icon name="check-circle" size="22px" /><span>{reportText} <a href={lastReport.path}>{t.lastTripLink}&nbsp;→</a></span></p>}
       <div id="signup"><LeadForm lang={lang} location="trip-signup" trip={id} /></div>
     </>
   )}
@@ -66,6 +75,9 @@ const status: Record<string, string> = { open: t.statusOpen, few: t.statusFew, g
   .departures h2 { margin-top: 0; }
   .departures__soon { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0 0 20px; max-width: var(--narrow); }
   .departures__soon :global(.icon) { color: var(--accent); }
+  .departures__report { display: flex; align-items: flex-start; gap: 10px; margin: -6px 0 20px; max-width: var(--narrow); padding: 12px 14px; background: #e9f6ee; }
+  .departures__report :global(.icon) { flex: none; color: #1d6b3a; }
+  .departures__report a { font-weight: 700; white-space: nowrap; }
   .departures__private { margin: 18px 0 0; color: var(--muted); }
   .badge { display: inline-block; padding: 4px 8px; font: 800 11px/1.2 var(--font); letter-spacing: 0.08em; text-transform: uppercase; background: #e9f6ee; color: #1d6b3a; }
   .badge--few { background: #fff4ec; color: var(--accent-dark); }

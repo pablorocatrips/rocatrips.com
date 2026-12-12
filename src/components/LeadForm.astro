@@ -1,5 +1,5 @@
 ---
-// "Be first to get the dates": a three-step sign-up for trip news.
+// "Your interest sets the dates": a three-step sign-up for trip news.
 //   1. Email + consent. Sent at once (Brevo double opt-in), so the lead is kept
 //      even if the visitor stops here.
 //   2. Where and when: trips + season, on one screen (optional).
@@ -14,14 +14,16 @@ import Icon from './Icon.astro';
 interface Props {
   lang: Locale;
   /** Where the form sits; sent as cta_location and kept in Brevo (SOURCE_PAGE context). */
-  location: 'trip-signup' | 'popup' | 'footer';
+  location: 'trip-signup' | 'guide-signup' | 'popup' | 'footer';
   /** inline: light card · compact: on the dark footer. */
   variant?: 'inline' | 'compact';
   /** Trip id (e.g. "taghia") to pre-select as an interest. */
   trip?: string;
   heading?: boolean;
+  /** Replaces the default heading (e.g. "Help us put Taghia on the calendar"). */
+  title?: string;
 }
-const { lang, location, variant = 'inline', trip, heading = true } = Astro.props;
+const { lang, location, variant = 'inline', trip, heading = true, title } = Astro.props;
 const t = ui[lang];
 const trips = await listing('trips', lang);
 const privacy = await byKey('privacy', lang);
@@ -51,7 +53,7 @@ const seasons = [['', t.seasonAny], ['spring', t.seasonSpring], ['summer', t.sea
   <form action={site.newsletter.endpoint} method="post" novalidate data-step="1" data-astro-reload>
     {heading && (
       <div class="lead__head">
-        <h2 class="display">{compact ? t.footerNewsTitle : t.formTitle}</h2>
+        <h2 class="display">{title ?? (compact ? t.footerNewsTitle : t.formTitle)}</h2>
         {!compact && <p>{t.formText}</p>}
       </div>
     )}

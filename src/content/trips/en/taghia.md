@@ -5,7 +5,7 @@ translationKey: trip-taghia
 title: Taghia Climbing Trip | Guided Week | Rocatrips
 h1: "Climbing trip: Taghia"
 navLabel: "Morocco: Taghia"
-description: A guided week of sport and multi-pitch climbing in Taghia (Morocco). Day-by-day plan, what's included and how to get the dates first.
+description: A guided week of sport and multi-pitch climbing in Taghia (Morocco). Day-by-day plan, what's included and how to help set the next dates.
 summary: A multi-pitch paradise in the High Atlas, surrounded by huge limestone walls and Berber culture. For climbers with long-route experience who want to sharpen their skills in a remote, spectacular setting. If the weather doesn't cooperate, plan B is the Todra Gorge.
 country: Morocco
 region: High Atlas
@@ -19,6 +19,24 @@ languages:
 bestSeason: Spring and autumn
 meetingPoint: Marrakech
 image: taghia-gorge-walls
+gallery:
+  - taghia-summit-pair-valley
+  - taghia-lead-crack-orange
+  - taghia-second-from-above
+  - taghia-terrace-team-ropes
+  - taghia-belay-juniper-wall
+  - taghia-belay-selfie-pair
+  - taghia-group-ropes
+  - taghia-crag-group-selfie
+  - taghia-ledge-selfie-ropes
+  - taghia-approach-thumbs-up
+  - taghia-valley-stream-walls
+  - taghia-peak-yellow-flowers
+  - taghia-pink-hills-peak
+  - taghia-peak-garden
+  - taghia-kasbah-peak
+  - taghia-window-gorge-view
+  - taghia-terrace-rest
 itinerary:
   - "Day 1: meet in Marrakech and travel to the Taghia valley."
   - "Day 2: acclimatisation on short routes, reviewing rope management, belay organisation and communication between climbers."
@@ -49,6 +67,6 @@ faq:
     a: We announce new dates to our mailing list and WhatsApp first. Leave your email on this page and you will be the first to know.
   - q: Can we do this trip privately, on our own dates?
     a: "Yes. Private trips for your own group are available on request: message us on WhatsApp with your dates and level."
-order: 1
+order: 2
 updated: 2026-12-10
 ---

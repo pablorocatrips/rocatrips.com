@@ -5,7 +5,7 @@ translationKey: trip-gran-canaria
 title: Voyage d'escalade Gran Canaria | Semaine encadrée | Rocatrips
 h1: "Voyage d'escalade : Gran Canaria"
 navLabel: Gran Canaria
-description: "Une semaine encadrée de couennes et de grandes voies : Gran Canaria (Espagne). Programme, inclus et comment connaître les dates en premier."
+description: "Une semaine encadrée de couennes et de grandes voies : Gran Canaria (Espagne). Programme, inclus et comment nous aider à fixer les dates."
 summary: De l'escalade autour du Roque Nublo, au centre de l'île, dans le paysage culturel de Risco Caído et des Montagnes sacrées, classé par l'UNESCO. Nous combinons couennes, premiers pas en grande voie et randonnée.
 country: Espagne
 region: Îles Canaries

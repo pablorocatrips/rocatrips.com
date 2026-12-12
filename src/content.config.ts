@@ -1,6 +1,10 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { destinations } from './lib/destinations';
+
+// Places with a climbing guide (see src/lib/destinations.ts).
+const destination = z.enum(destinations);
 
 // Every routable entry carries its own URL (`path`) and a `translationKey` that
 // links the same page across languages (used for hreflang + language switcher).
@@ -25,10 +29,20 @@ const pages = defineCollection({
     ...base,
     // Which listing (if any) the page renders under its body.
     summary: z.string().optional(), // optional lead paragraph shown under the h1
-    template: z.enum(['home', 'experiences-hub', 'trips-hub', 'areas-hub', 'plan-hub', 'basic']).default('basic'),
+    // guides-hub: /climbing-guides/ (one card per destination guide);
+    // destination-hub: one place's guide (Tenerife, Taghia…), listing the pages under its path.
+    // reports-hub: /climbing-trips/past-trips/, one card per trip report.
+    template: z.enum(['home', 'experiences-hub', 'trips-hub', 'areas-hub', 'guides-hub', 'destination-hub', 'reports-hub', 'basic']).default('basic'),
+    destination: destination.optional(), // on destination hubs; pages under a hub's path inherit it
     cta: z.boolean().default(true), // show the "climb with Rocatrips" block
     noindex: z.boolean().default(false), // utility pages (e.g. newsletter confirmed): noindex + left out of the sitemap
     image: z.string().optional(), // photo name in src/assets/photos (see src/lib/images.ts)
+    gallery: z.array(z.string()).default([]), // photo grid under the body
+    // Trip reports (past trips): the trip's translationKey and when it ran ("May 2025").
+    // A report sells its trip like a guide page does, and is listed on the trip page,
+    // the place's climbing guide and the past trips hub.
+    trip: z.string().optional(),
+    tripDate: z.string().optional(),
     // Home-style visual sections. Also emitted in the Markdown twin, so keep the
     // wording self-contained (no links inside `text`; use `href`).
     stats: z.array(z.object({ value: z.string(), label: z.string() })).default([]),
@@ -133,6 +147,7 @@ const areas = defineCollection({
     links: z.array(z.object({ label: z.string(), url: z.url() })).default([]),
     experiences: z.array(z.string()).default([]),
     image: z.string().optional(),
+    destination: destination.default('tenerife'),
   }),
 });
 
@@ -145,6 +160,7 @@ const guides = defineCollection({
     author: z.string().default('Rocatrips'),
     related: z.array(z.string()).default([]),
     image: z.string().optional(),
+    destination: destination.default('tenerife'),
   }),
 });
 

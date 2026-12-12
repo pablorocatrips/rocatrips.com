@@ -1,9 +1,10 @@
 // /llms-full.txt: every English page as Markdown in one file, so an assistant
 // can load the whole site in a single request. Order: experiences → trips → areas →
-// planning → guides → other pages (most useful first, in case of truncation).
+// climbing guides (every place) → long-form guides → other pages (most useful first, in case of truncation).
 import type { APIRoute } from 'astro';
-import { listing } from '../lib/routes';
+import { listing, destinationOf } from '../lib/routes';
 import { entryToMarkdown } from '../lib/markdown';
+import { destinations } from '../lib/destinations';
 import { site } from '../site.config';
 
 export const GET: APIRoute = async () => {
@@ -15,7 +16,9 @@ export const GET: APIRoute = async () => {
     listing('pages', 'en'),
   ]);
   const legal = (p: (typeof pages)[number]) => p.data.path.startsWith('/legal/');
-  const plan = pages.filter((p) => p.data.path.startsWith('/tenerife-guide/'));
+  // Climbing guide pages, grouped by place (destinations order), each hub first.
+  const rank = (p: (typeof pages)[number]) => destinations.indexOf(destinationOf(p)!) * 2 + (p.data.template === 'destination-hub' ? 0 : 1);
+  const plan = pages.filter((p) => !!destinationOf(p) && p.data.template !== 'areas-hub').sort((a, b) => rank(a) - rank(b));
   const rest = pages.filter((p) => !plan.includes(p) && !legal(p));
   const ordered = [...rest.filter((p) => p.data.path === '/'), ...experiences, ...trips, ...areas, ...plan, ...guides, ...rest.filter((p) => p.data.path !== '/')];
 

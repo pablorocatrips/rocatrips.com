@@ -1,6 +1,6 @@
 ---
 lang: en
-path: /tenerife-guide/getting-there-and-transfers/
+path: /climbing-guides/tenerife/getting-there-and-transfers/
 translationKey: getting-there
 title: Getting to Tenerife's Climbing Areas | Airports, Car Hire, Parking
 h1: Getting to the crags in Tenerife
@@ -37,4 +37,4 @@ For Guaria (Guía de Isora), Costa Adeje is the closest resort. For Teide Nation
 
 ## Getting to a guided day
 
-We send the meeting point after booking. If you're staying in Costa Adeje or Los Cristianos and don't have a car, tell us when you book and we'll help you find the easiest way to join. See also [climbing near Costa Adeje](/tenerife-guide/climbing-near-costa-adeje/).
+We send the meeting point after booking. If you're staying in Costa Adeje or Los Cristianos and don't have a car, tell us when you book and we'll help you find the easiest way to join. See also [climbing near Costa Adeje](/climbing-guides/tenerife/climbing-near-costa-adeje/).

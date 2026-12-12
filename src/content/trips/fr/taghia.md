@@ -5,7 +5,7 @@ translationKey: trip-taghia
 title: Voyage d'escalade Taghia | Semaine encadrée | Rocatrips
 h1: "Voyage d'escalade : Taghia"
 navLabel: "Maroc : Taghia"
-description: "Une semaine encadrée de couennes et de grandes voies : Taghia (Maroc). Programme, inclus et comment connaître les dates en premier."
+description: "Une semaine encadrée de couennes et de grandes voies : Taghia (Maroc). Programme, inclus et comment nous aider à fixer les dates."
 summary: Un paradis de la grande voie dans le Haut Atlas, entouré de grandes parois calcaires et de culture berbère. Pour des grimpeurs ayant de l'expérience en grande voie qui veulent progresser dans un cadre isolé et spectaculaire. Si la météo ne suit pas, le plan B est les gorges du Todra.
 country: Maroc
 region: Haut Atlas
@@ -19,6 +19,24 @@ languages:
 bestSeason: Printemps et automne
 meetingPoint: Marrakech
 image: taghia-gorge-walls
+gallery:
+  - taghia-summit-pair-valley
+  - taghia-lead-crack-orange
+  - taghia-second-from-above
+  - taghia-terrace-team-ropes
+  - taghia-belay-juniper-wall
+  - taghia-belay-selfie-pair
+  - taghia-group-ropes
+  - taghia-crag-group-selfie
+  - taghia-ledge-selfie-ropes
+  - taghia-approach-thumbs-up
+  - taghia-valley-stream-walls
+  - taghia-peak-yellow-flowers
+  - taghia-pink-hills-peak
+  - taghia-peak-garden
+  - taghia-kasbah-peak
+  - taghia-window-gorge-view
+  - taghia-terrace-rest
 itinerary:
   - "Jour 1 : rendez-vous à Marrakech et arrivée dans la vallée de Taghia."
   - "Jour 2 : acclimatation sur des voies courtes, en revoyant la gestion de la corde, l'organisation des relais et la communication dans la cordée."
@@ -49,6 +67,6 @@ faq:
     a: Nous annonçons les nouvelles dates d'abord à notre liste e-mail et sur WhatsApp. Laissez votre e-mail sur cette page et vous serez le premier informé.
   - q: Peut-on faire ce voyage en privé, à nos dates ?
     a: "Oui. Nous organisons des voyages privés pour votre groupe sur demande : écrivez-nous sur WhatsApp avec vos dates et votre niveau."
-order: 1
+order: 2
 updated: 2026-12-10
 ---

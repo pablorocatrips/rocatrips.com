@@ -18,7 +18,7 @@ Two sections, two jobs (see `sectionOf()` in `src/lib/routes.ts`):
 
 | | Tenerife guiding | Climbing trips |
 |---|---|---|
-| Main button | "Book now" → Kinecall | "Get the dates" → sign-up form |
+| Main button | "Book now" → Kinecall | "Notify me of the next trip" (header: "Notify me") → sign-up form. The copy says interest sets the dates: the more sign-ups a trip gets, the sooner we schedule it. |
 | Popup | never | yes (also on areas, guides, Plan your trip) |
 | Conversion | `book_click` | `generate_lead` with `contact_method: newsletter` |
 
@@ -62,7 +62,7 @@ How it works for visitors (`src/lib/human-check.ts`):
 - `wrangler.jsonc` → `vars`:
   - `BREVO_LISTS`: `{"en":3,"es":4,"fr":5}` (your list IDs)
   - `BREVO_DOI_TEMPLATES`: `{"en":7,"es":8,"fr":9}` (your template IDs)
-- Secrets (once, from a machine logged in to Cloudflare):
+- Secrets (once), in the Cloudflare account that GitHub Actions deploys to (the one serving rocatrips.com). Check with `npx wrangler whoami` first: secrets put into another account land on a different `rocatrips` Worker and the live site keeps failing (the "Quick check" says it couldn't complete even though Turnstile shows Success). From the dashboard instead: Workers & Pages → rocatrips → Settings → Variables and Secrets.
 
   ```sh
   npx wrangler secret put BREVO_API_KEY

@@ -1,6 +1,6 @@
 ---
 lang: en
-path: /tenerife-guide/climbing-shops-and-gear-rental/
+path: /climbing-guides/tenerife/climbing-shops-and-gear-rental/
 translationKey: shops
 title: Climbing Shops & Gear Rental in Tenerife | Roxtar, Crash Pads
 h1: Climbing shops and gear rental in Tenerife

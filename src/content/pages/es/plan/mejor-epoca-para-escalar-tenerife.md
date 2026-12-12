@@ -1,6 +1,6 @@
 ---
 lang: es
-path: /es/guia-tenerife/mejor-epoca-para-escalar-tenerife/
+path: /es/guias-de-escalada/tenerife/mejor-epoca-para-escalar-tenerife/
 translationKey: best-time
 title: Mejor época para escalar en Tenerife | Clima mes a mes
 h1: La mejor época para escalar en Tenerife

@@ -1,6 +1,6 @@
 ---
 lang: fr
-path: /fr/guide-tenerife/magasins-et-location/
+path: /fr/guides-escalade/tenerife/magasins-et-location/
 translationKey: shops
 title: Magasins d'escalade et location de matériel à Tenerife | Roxtar, crash pads
 h1: Magasins d'escalade et location de matériel à Tenerife

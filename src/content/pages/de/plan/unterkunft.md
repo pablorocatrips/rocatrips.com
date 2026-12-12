@@ -1,6 +1,6 @@
 ---
 lang: de
-path: /de/teneriffa-guide/unterkunft/
+path: /de/kletterfuehrer/teneriffa/unterkunft/
 translationKey: where-to-stay
 title: Unterkunft zum Klettern auf Teneriffa | Kletterer-Hostels & Standorte
 h1: Wo du für einen Kletterurlaub auf Teneriffa wohnst

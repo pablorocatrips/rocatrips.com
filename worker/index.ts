@@ -137,7 +137,12 @@ async function verifyRoute(request: Request, env: Env): Promise<Response> {
   let body: Record<string, unknown> = {};
   try { body = (await request.json()) as Record<string, unknown>; } catch {}
   const secret = tokenSecret(env);
-  if (!secret) return json({ ok: false, error: 'server' }, 503);
+  if (!secret) {
+    // Both secrets unset or empty (e.g. `wrangler secret put` fed an empty value):
+    // every visitor sees "We couldn't complete the check" even though Turnstile passed.
+    console.error('verify: SIGNUP_SECRET and BREVO_API_KEY are both empty; cannot sign the pass');
+    return json({ ok: false, error: 'server' }, 503);
+  }
   if (!(await turnstileOk(env, clean(body.turnstile, 4096), request.headers.get('CF-Connecting-IP')))) return json({ ok: false, error: 'turnstile' }, 400);
   return json({ ok: true, pass: await signToken(secret, HUMAN) });
 }

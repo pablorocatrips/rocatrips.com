@@ -1,6 +1,7 @@
 // JSON-LD builders (schema.org). Only emit facts that are true and visible on the page.
 import { site } from '../site.config';
-import { upcoming, type AnyEntry } from './routes';
+import { upcoming, destinationOf, type AnyEntry } from './routes';
+import { destinationPlace } from './destinations';
 
 const abs = (path: string) => new URL(path, site.url).toString();
 
@@ -21,9 +22,12 @@ export function organization() {
       addressCountry: site.address.country,
     },
     geo: { '@type': 'GeoCoordinates', latitude: site.geo.lat, longitude: site.geo.lng },
-    // Guided days in Tenerife; multi-day trips in Morocco and mainland Spain.
+    // Guided days in Tenerife; multi-day trips in Morocco, mainland Spain and Gran Canaria.
     areaServed: [
       { '@type': 'Place', name: 'Tenerife, Canary Islands, Spain' },
+      ...Object.entries(destinationPlace)
+        .filter(([k]) => k !== 'tenerife')
+        .map(([, p]) => ({ '@type': 'Place', name: `${p.name}, ${p.region}, ${p.country}` })),
       { '@type': 'Country', name: 'Spain' },
       { '@type': 'Country', name: 'Morocco' },
     ],
@@ -159,6 +163,48 @@ export function forEntry(entry: AnyEntry, bookUrl: string, trips: AnyEntry[] = [
       dateModified: d.updated.toISOString(),
       inLanguage: d.lang,
       author: { '@type': 'Organization', name: g.author },
+      publisher: { '@id': `${site.url}/#org` },
+      mainEntityOfPage: abs(d.path),
+    });
+  }
+  // Climbing guide pages: the hub describes the place; the pages under it are articles about it.
+  const dest = destinationOf(entry);
+  if (entry.collection === 'pages' && dest && entry.data.template !== 'areas-hub') {
+    const p = destinationPlace[dest];
+    const place = {
+      '@type': 'TouristDestination',
+      name: p.name,
+      touristType: 'Rock climbers',
+      ...(p.geo ? { geo: { '@type': 'GeoCoordinates', latitude: p.geo.lat, longitude: p.geo.lng } } : {}),
+      containedInPlace: { '@type': 'Place', name: `${p.region}, ${p.country}` },
+    };
+    if (entry.data.template === 'destination-hub') {
+      out.push({ '@context': 'https://schema.org', ...place, description: entry.data.summary ?? d.description, url: abs(d.path) });
+    } else {
+      out.push({
+        '@context': 'https://schema.org',
+        '@type': 'Article',
+        headline: d.h1 ?? d.title,
+        description: d.description,
+        dateModified: d.updated.toISOString(),
+        inLanguage: d.lang,
+        author: { '@id': `${site.url}/#org` },
+        publisher: { '@id': `${site.url}/#org` },
+        mainEntityOfPage: abs(d.path),
+        about: place,
+      });
+    }
+  }
+  // Trip reports: an article about a trip we ran.
+  if (entry.collection === 'pages' && entry.data.trip) {
+    out.push({
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      headline: d.h1 ?? d.title,
+      description: d.description,
+      dateModified: d.updated.toISOString(),
+      inLanguage: d.lang,
+      author: { '@id': `${site.url}/#org` },
       publisher: { '@id': `${site.url}/#org` },
       mainEntityOfPage: abs(d.path),
     });

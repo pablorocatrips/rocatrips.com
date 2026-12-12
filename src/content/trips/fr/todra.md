@@ -5,7 +5,7 @@ translationKey: trip-todra
 title: Voyage d'escalade Todra | Semaine encadrée | Rocatrips
 h1: "Voyage d'escalade : Gorges du Todra"
 navLabel: "Maroc : gorges du Todra"
-description: "Une semaine encadrée de couennes et de grandes voies : Gorges du Todra (Maroc). Programme, inclus et comment connaître les dates en premier."
+description: "Une semaine encadrée de couennes et de grandes voies : Gorges du Todra (Maroc). Programme, inclus et comment nous aider à fixer les dates."
 summary: Des parois calcaires jusqu'à 400 mètres dans le Haut Atlas, avec des voies pour tous les niveaux, de l'escalade sportive aux grandes voies. Et une immersion dans la vie rurale berbère, son hospitalité et sa cuisine.
 country: Maroc
 region: Haut Atlas
@@ -18,7 +18,27 @@ languages:
   - Espagnol
 bestSeason: De l'automne au printemps
 meetingPoint: Marrakech
-image: climber-overhang
+image: todra-belayer-pointing-gorge
+gallery:
+  - todra-belay-selfie
+  - todra-lead-canyon-walls
+  - merzouga-dunes-sunrise
+  - todra-lead-clipping-wall
+  - todra-belay-selfie-pair
+  - todra-guide-rope-above-road
+  - todra-belay-pair-gorge
+  - todra-belay-gorge-panorama
+  - todra-sport-wall-oleander
+  - todra-sport-climber-wall
+  - todra-guide-pointing-wall
+  - todra-summit-rope-valley
+  - todra-multipitch-above-road
+  - todra-guide-pointing-silhouette
+  - todra-belay-gorge-oasis
+  - todra-belayer-rope-gorge
+  - todra-belayer-smiling-gorge
+  - todra-oleander-river
+  - todra-window-village-view
 itinerary:
   - "Jour 1 : rendez-vous à Marrakech et traversée du Haut Atlas jusqu'aux gorges du Todra."
   - "Jour 2 : premier contact avec le calcaire : travail des pieds et du mouvement sur les couennes les plus classiques."
@@ -48,6 +68,6 @@ faq:
     a: Nous annonçons les nouvelles dates d'abord à notre liste e-mail et sur WhatsApp. Laissez votre e-mail sur cette page et vous serez le premier informé.
   - q: Peut-on faire ce voyage en privé, à nos dates ?
     a: "Oui. Nous organisons des voyages privés pour votre groupe sur demande : écrivez-nous sur WhatsApp avec vos dates et votre niveau."
-order: 2
+order: 1
 updated: 2026-12-10
 ---

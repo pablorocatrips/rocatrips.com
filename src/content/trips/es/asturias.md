@@ -5,7 +5,7 @@ translationKey: trip-asturias
 title: Viaje de escalada a Asturias | Semana guiada | Rocatrips
 h1: "Viaje de escalada: Asturias"
 navLabel: Asturias
-description: Una semana guiada de escalada deportiva y de varios largos en Asturias (España). Programa, qué incluye y cómo conocer las fechas antes que nadie.
+description: Una semana guiada de escalada deportiva y de varios largos en Asturias (España). Programa, qué incluye y cómo ayudarnos a ponerle fecha.
 summary: Caliza, naturaleza salvaje y buena gastronomía en los valles de Quirós y Teverga, con mucha tradición escaladora y poca gente. Si el grupo ya tiene experiencia en varios largos, podemos ir a paredes más grandes en el desfiladero de La Hermida y los Picos de Europa.
 country: España
 region: Asturias, norte de España

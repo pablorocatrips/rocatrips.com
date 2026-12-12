@@ -5,7 +5,7 @@ translationKey: trip-gran-canaria
 title: Gran Canaria Climbing Trip | Guided Week | Rocatrips
 h1: "Climbing trip: Gran Canaria"
 navLabel: Gran Canaria
-description: A guided week of sport and multi-pitch climbing in Gran Canaria (Spain). Day-by-day plan, what's included and how to get the dates first.
+description: A guided week of sport and multi-pitch climbing in Gran Canaria (Spain). Day-by-day plan, what's included and how to help set the next dates.
 summary: Climbing around Roque Nublo in the centre of the island, inside the UNESCO-listed Risco Caído and Sacred Mountains cultural landscape. We mix sport climbing, your first steps on multi-pitch routes and hiking.
 country: Spain
 region: Canary Islands

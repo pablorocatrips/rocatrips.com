@@ -5,7 +5,7 @@ translationKey: trip-pedriza
 title: Viaje de escalada a La Pedriza | Semana guiada | Rocatrips
 h1: "Viaje de escalada: La Pedriza"
 navLabel: La Pedriza
-description: Una semana guiada de escalada deportiva y de varios largos en La Pedriza (España). Programa, qué incluye y cómo conocer las fechas antes que nadie.
+description: Una semana guiada de escalada deportiva y de varios largos en La Pedriza (España). Programa, qué incluye y cómo ayudarnos a ponerle fecha.
 summary: Granito en la sierra de Madrid, famoso por sus placas de adherencia y sus fisuras.
 country: España
 region: Sierra de Guadarrama, Madrid

@@ -61,28 +61,28 @@ Languages: EN (default, `/`), ES (`/es/`), DE (`/de/`). Add FR/NL/SV later based
   /climbing-tenerife/courses/              Lead, safety, technique courses
   /climbing-tenerife/families-kids/        Families and groups (kids climbing)
   (later) /bouldering/ /deep-water-soloing/ /canyoning/ /climbing-week/
-/climbing-areas/                    Crag table + area guides (linked from the Plan your trip hub)
+/climbing-areas/                    Tenerife crag table + area guides (listed in the Tenerife guide hub)
   /climbing-areas/arico/
   /climbing-areas/<other-area>/     one page per area we actually guide in
-/plan-your-trip/                    Hub (nav: "Plan your trip"): areas, practical topics and guides in one page
-  /plan-your-trip/best-time-to-climb-tenerife/
-  /plan-your-trip/grades-and-levels/        What 5c/6a means, which experience fits
-  /plan-your-trip/what-to-bring/
-  /plan-your-trip/getting-there-and-transfers/
-  /plan-your-trip/safety-and-guides/        Certifications, insurance, group size, ratios
-  /plan-your-trip/climbing-rules-and-access/ Permits, restricted areas, ethics
-  /plan-your-trip/where-to-stay/
-/guides/<slug>/                     Long-form articles (see §6); /guides/ itself 301s to /plan-your-trip/
+/climbing-guides/                   Hub of hubs (nav: "Climbing guides"): one guide per destination, grouped Canaries / Spain / Morocco
+  /climbing-guides/tenerife/               Tenerife planning guide (was /plan-your-trip/, then /tenerife-guide/)
+    /climbing-guides/tenerife/best-time-to-climb-tenerife/
+    /climbing-guides/tenerife/grades-and-levels/  …and the other Tenerife planning pages
+  /climbing-guides/<place>/                Destination hub: answer-first summary, facts table, crags, FAQ
+    /climbing-guides/<place>/<topic>/      Subpages: best time, crags and routes, rules/access, logistics (+ guidebooks)
+  Places: tenerife, gran-canaria, costa-blanca, la-pedriza, asturias, taghia, todra
+/climbing-trips/                    Multi-day guided trips (commercial); each trip links to its guide and back
+/guides/<slug>/                     Tenerife long-form articles (see §6); /guides/ itself 301s to /climbing-guides/
 /about/                             Team, guide qualifications, story
 /gallery/                           Photos (reuses the same image set)
-/reviews/                           Testimonials (+ Tripadvisor/Google links)
+/reviews/                           Removed Dec 2026 (302 to /about/) until the Google Business Profile is live; then link reviews there
 /faq/                               Global FAQ
 /contact/                           Linked from the footer, not the main nav
 /book/                              Entry to Kinecall (per-experience deep links preferred)
 /legal/ (privacy, terms, cancellation, cookies)
 ```
 
-Main nav: Experiences · Plan your trip · About (+ Book). Climbing areas and Guides are merged into Plan your trip; Contact lives in the footer.
+Main nav: Experiences · Climbing guides · Climbing trips · About (+ Book). The Climbing guides submenu lists the destination hubs; Tenerife climbing areas and long-form guides hang off the Tenerife hub. Contact lives in the footer.
 
 Depth rule: no page is more than 3 clicks from home, and every experience has exactly one canonical URL (avoid Ocho's duplicate-page problem).
 
@@ -129,6 +129,16 @@ Depth rule: no page is more than 3 clicks from home, and every experience has ex
 | Localised | ES/DE versions | escalada Tenerife, Klettern Teneriffa, Klettern für Anfänger Teneriffa |
 
 Tenerife's winter season (Oct–Apr) is the climbing peak for Northern Europeans, so seasonal content ("climbing Tenerife in December/January") is a strong opportunity.
+
+**Climbing guides by destination (December 2026)**
+
+One topic cluster per trip destination, in EN, ES and FR, under `/climbing-guides/<place>/` (`/es/guias-de-escalada/`, `/fr/guides-escalade/`):
+
+- **Split by intent.** The trip page is commercial ("Taghia climbing trip", "guided climbing week"); the guide is informational ("climbing in Taghia", "best time to climb Taghia"). Guide titles never say "trip"; trip titles never say "guide". Each links to the other.
+- **Structure.** Hub → 4–5 subpages, published only where there are enough destination-specific facts (no thin pages). Breadcrumbs Home › Climbing guides › Place › Topic.
+- **Extraction-friendly.** A 2–3 sentence direct answer, a facts table, question-style headings and an FAQ (FAQPage schema) on every page; `TouristDestination` JSON-LD on hubs and `Article` with `about` on subpages; grouped by destination in `llms.txt` and `llms-full.txt`.
+- **Sources.** Every fact is traceable to `docs/research/<place>.md`; facts confirmed by only one source are hedged, and access rules link to the official regulation (BOCM, BOPA, park decrees, Cabildo booking).
+- **Conversion (mobile-first).** Non-Tenerife guide pages carry a hero CTA to the trip, a compact trip banner after the summary, a full banner with the lead form (`guide-signup`, trip pre-selected) before the FAQ, a mobile sticky bar, and the destination-aware newsletter popup (a bottom sheet on mobile). Tenerife guide pages keep the Kinecall booking CTAs.
 
 **Technical (all free on Cloudflare Pages)**
 - Static generator: Astro (recommended; content collections, i18n routing, image optimisation, zero JS by default) or Eleventy.

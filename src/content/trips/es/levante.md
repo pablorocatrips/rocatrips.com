@@ -5,7 +5,7 @@ translationKey: trip-levante
 title: Viaje de escalada al Levante | Semana guiada | Rocatrips
 h1: "Viaje de escalada: El Levante"
 navLabel: El Levante
-description: Una semana guiada de escalada deportiva y de varios largos en el Levante (España). Programa, qué incluye y cómo conocer las fechas antes que nadie.
+description: Una semana guiada de escalada deportiva y de varios largos en el Levante (España). Programa, qué incluye y cómo ayudarnos a ponerle fecha.
 summary: Caliza y sol junto al Mediterráneo, con mucha escalada deportiva y vías de varios largos.
 country: España
 region: Costa mediterránea, este de España

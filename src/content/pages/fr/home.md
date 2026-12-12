@@ -50,14 +50,14 @@ sections:
         href: /fr/a-propos/
       - title: Deux grimpeurs par guide, pas plus
         text: Votre guide vérifie chaque nœud et chaque assurage. Casque pour tous, assurance complète.
-        href: /fr/guide-tenerife/securite-et-guides/
+        href: /fr/guides-escalade/tenerife/securite-et-guides/
       - title: Le bon site, chaque jour
         text: Choisi selon votre niveau, le soleil, le vent et l'affluence.
       - title: Tout est inclus
         text: Le matériel, les autorisations si nécessaire, et un plan.
       - title: Préparez tout votre voyage
         text: Des infos pratiques sur la meilleure période, les autorisations, l'accès et l'hébergement.
-        href: /fr/guide-tenerife/
+        href: /fr/guides-escalade/tenerife/
     link:
       label: Rencontrez votre guide
       href: /fr/a-propos/

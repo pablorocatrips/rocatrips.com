@@ -1,24 +1,29 @@
 ---
 // Trips newsletter popup. Only on pages marked data-popup="on" (trip pages,
-// trips hub, areas, guides, planning pages: see Base.astro), never on Tenerife
+// trips hub, every climbing guide page: see Base.astro), never on Tenerife
 // booking pages. Opens once, after 40 s, 50 % scroll or exit intent (desktop),
 // whichever comes first; not while the cookie banner is open; then stays away
 // for 30 days after a close, and for good after a sign-up (localStorage rt-nl).
-import { ui, type Locale } from '../i18n';
+// On phones it is a bottom sheet, not a full-screen interstitial.
+import { fill, ui, type Locale } from '../i18n';
 import Icon from './Icon.astro';
 import LeadForm from './LeadForm.astro';
 
-interface Props { lang: Locale; }
-const { lang } = Astro.props;
+interface Props {
+  lang: Locale;
+  /** On a trip destination's guide or trip page: the place's name and trip id (pre-selected). */
+  place?: { name: string; trip: string };
+}
+const { lang, place } = Astro.props;
 const t = ui[lang];
 ---
 
 <dialog class="nl-pop theme-trips" data-nl-popup aria-labelledby="nl-pop-title">
   <button type="button" class="nl-pop__close" data-nl-close aria-label={t.popupClose}><Icon name="xmark" size="24px" /></button>
   <p class="eyebrow">{t.destinations}: {t.groupMorocco} · {t.groupSpain} · {t.groupCanaries}</p>
-  <h2 class="display" id="nl-pop-title">{t.popupTitle}</h2>
-  <p class="nl-pop__lead">{t.popupText}</p>
-  <LeadForm lang={lang} location="popup" heading={false} />
+  <h2 class="display" id="nl-pop-title">{place ? fill(t.popupTitlePlace, place.name) : t.popupTitle}</h2>
+  <p class="nl-pop__lead">{place ? fill(t.popupTextPlace, place.name) : t.popupText}</p>
+  <LeadForm lang={lang} location="popup" heading={false} trip={place?.trip} />
 </dialog>
 
 <script>
@@ -80,5 +85,16 @@ const t = ui[lang];
   .nl-pop__close { position: absolute; top: 12px; right: 12px; padding: 6px; background: none; border: 0; color: var(--ink); cursor: pointer; }
   .nl-pop :global(.lead) { padding: 0; border: 0; background: none; }
   @keyframes nl-in { from { opacity: 0; transform: translateY(16px); } }
+  /* Phones: a bottom sheet over the lower part of the page, not a full-screen
+     interstitial (better for readers, and Google penalises intrusive ones). */
+  @media (max-width: 640px) {
+    .nl-pop { width: 100vw; max-width: 100vw; max-height: 85dvh; margin: auto 0 0; padding: 22px 18px calc(18px + env(safe-area-inset-bottom)); border-top-width: 5px; border-radius: 14px 14px 0 0; }
+    .nl-pop::backdrop { background: rgb(10 12 16 / 0.35); }
+    .nl-pop .eyebrow { display: none; }
+    .nl-pop h2 { font-size: 22px; margin: 0 40px 6px 0; }
+    .nl-pop__lead { margin-bottom: 12px; font-size: 15px; }
+    .nl-pop[open] { animation: nl-up 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+  }
+  @keyframes nl-up { from { transform: translateY(100%); } }
   @media (prefers-reduced-motion: reduce) { .nl-pop[open] { animation: none; } }
 </style>

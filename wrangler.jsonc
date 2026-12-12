@@ -14,7 +14,9 @@
   "routes": [
     { "pattern": "rocatrips.com", "zone_name": "rocatrips.com", "custom_domain": true }
   ],
-  // Keep https://rocatrips.enriqueaf.workers.dev working too.
+  // Keep https://rocatrips.pablovicensclimb.workers.dev working too.
+  // Production lives in the Cloudflare account that GitHub Actions deploys to
+  // (CLOUDFLARE_ACCOUNT_ID): secrets must be set there, not in a personal account.
   "workers_dev": true,
   "assets": {
     "directory": "./dist",

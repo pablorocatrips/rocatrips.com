@@ -7,6 +7,7 @@ h1: Zonas de escalada en Tenerife
 description: Guía de todas las zonas de escalada de Tenerife. Arico, El Río, Tamadaya, Guaria, el Teide, búlder y más, con número de vías, permisos y enlaces a reseñas.
 navLabel: Zonas de escalada
 template: areas-hub
+destination: tenerife
 order: 2
 updated: 2026-11-17
 faq:
@@ -20,7 +21,7 @@ Tenerife tiene **más de 2.000 vías y bloques en unas 30 zonas**, la mayoría e
 
 ## Todas las zonas de Tenerife de un vistazo
 
-El número de vías procede de [TheTopo](https://thetopo.com/areas/tenerife). Para reseñas completas, consulta [theCrag](https://www.thecrag.com/en/climbing/spain/tenerife) o nuestra página de [reseñas y guías de escalada](/es/guia-tenerife/topos-y-guias-de-escalada/).
+El número de vías procede de [TheTopo](https://thetopo.com/areas/tenerife). Para reseñas completas, consulta [theCrag](https://www.thecrag.com/en/climbing/spain/tenerife) o nuestra página de [reseñas y guías de escalada](/es/guias-de-escalada/tenerife/topos-y-guias-de-escalada/).
 
 | Zona | Estilo | Vías | Notas |
 |---|---|---|---|
@@ -45,6 +46,6 @@ El número de vías procede de [TheTopo](https://thetopo.com/areas/tenerife). Pa
 | [Zonas de búlder](/es/zonas-de-escalada/boulder-tenerife/) | Búlder | 700+ | Arico Nuevo, Arico Ortiz, El Porís |
 | [Psicobloc](/es/zonas-de-escalada/psicobloc/) | Psicobloc | 13 | La Cala, Teno; mayo–agosto |
 
-**Cerradas a la escalada:** Los Gigantes (espacio protegido) y Martiánez (cerrada definitivamente). Consulta [normas y acceso](/es/guia-tenerife/normas-y-acceso/).
+**Cerradas a la escalada:** Los Gigantes (espacio protegido) y Martiánez (cerrada definitivamente). Consulta [normas y acceso](/es/guias-de-escalada/tenerife/normas-y-acceso/).
 
 ## Guías de cada zona

@@ -5,7 +5,7 @@ translationKey: trip-todra
 title: Todra Gorge Climbing Trip | Guided Week | Rocatrips
 h1: "Climbing trip: Todra Gorge"
 navLabel: "Morocco: Todra Gorge"
-description: A guided week of sport and multi-pitch climbing in Todra Gorge (Morocco). Day-by-day plan, what's included and how to get the dates first.
+description: A guided week of sport and multi-pitch climbing in Todra Gorge (Morocco). Day-by-day plan, what's included and how to help set the next dates.
 summary: Limestone walls up to 400 metres high in the High Atlas, with routes for every level, from sport climbing to big multi-pitch routes. Plus a taste of rural Berber life, its hospitality and its food.
 country: Morocco
 region: High Atlas
@@ -18,7 +18,27 @@ languages:
   - Spanish
 bestSeason: Autumn to spring
 meetingPoint: Marrakech
-image: climber-overhang
+image: todra-belayer-pointing-gorge
+gallery:
+  - todra-belay-selfie
+  - todra-lead-canyon-walls
+  - merzouga-dunes-sunrise
+  - todra-lead-clipping-wall
+  - todra-belay-selfie-pair
+  - todra-guide-rope-above-road
+  - todra-belay-pair-gorge
+  - todra-belay-gorge-panorama
+  - todra-sport-wall-oleander
+  - todra-sport-climber-wall
+  - todra-guide-pointing-wall
+  - todra-summit-rope-valley
+  - todra-multipitch-above-road
+  - todra-guide-pointing-silhouette
+  - todra-belay-gorge-oasis
+  - todra-belayer-rope-gorge
+  - todra-belayer-smiling-gorge
+  - todra-oleander-river
+  - todra-window-village-view
 itinerary:
   - "Day 1: meet in Marrakech and cross the High Atlas to the Todra Gorge."
   - "Day 2: first contact with the limestone: footwork and movement on the classic single-pitch routes."
@@ -48,6 +68,6 @@ faq:
     a: We announce new dates to our mailing list and WhatsApp first. Leave your email on this page and you will be the first to know.
   - q: Can we do this trip privately, on our own dates?
     a: "Yes. Private trips for your own group are available on request: message us on WhatsApp with your dates and level."
-order: 2
+order: 1
 updated: 2026-12-10
 ---

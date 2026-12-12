@@ -1,6 +1,6 @@
 ---
 lang: de
-path: /de/teneriffa-guide/schwierigkeitsgrade/
+path: /de/kletterfuehrer/teneriffa/schwierigkeitsgrade/
 translationKey: grades
 title: Umrechnung Klettergrade (Französisch, UIAA, UK, YDS) | Rocatrips
 h1: Klettergrade und welches Angebot zu dir passt

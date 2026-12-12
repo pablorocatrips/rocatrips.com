@@ -5,7 +5,7 @@ translationKey: trip-taghia
 title: Viaje de escalada a Taghia | Semana guiada | Rocatrips
 h1: "Viaje de escalada: Taghia"
 navLabel: "Marruecos: Taghia"
-description: Una semana guiada de escalada deportiva y de varios largos en Taghia (Marruecos). Programa, qué incluye y cómo conocer las fechas antes que nadie.
+description: Una semana guiada de escalada deportiva y de varios largos en Taghia (Marruecos). Programa, qué incluye y cómo ayudarnos a ponerle fecha.
 summary: Un paraíso de la escalada de varios largos en el Alto Atlas, rodeado de grandes paredes de caliza y de la cultura bereber. Para escaladores con experiencia en vías largas que quieren mejorar sus habilidades en un entorno remoto y espectacular. Si el tiempo no acompaña, el plan B son las gargantas del Todra.
 country: Marruecos
 region: Alto Atlas
@@ -19,6 +19,24 @@ languages:
 bestSeason: Primavera y otoño
 meetingPoint: Marrakech
 image: taghia-gorge-walls
+gallery:
+  - taghia-summit-pair-valley
+  - taghia-lead-crack-orange
+  - taghia-second-from-above
+  - taghia-terrace-team-ropes
+  - taghia-belay-juniper-wall
+  - taghia-belay-selfie-pair
+  - taghia-group-ropes
+  - taghia-crag-group-selfie
+  - taghia-ledge-selfie-ropes
+  - taghia-approach-thumbs-up
+  - taghia-valley-stream-walls
+  - taghia-peak-yellow-flowers
+  - taghia-pink-hills-peak
+  - taghia-peak-garden
+  - taghia-kasbah-peak
+  - taghia-window-gorge-view
+  - taghia-terrace-rest
 itinerary:
   - "Día 1: encuentro en Marrakech y llegada al valle de Taghia."
   - "Día 2: aclimatación en vías cortas, repasando la gestión de la cuerda, la organización de las reuniones y la comunicación entre cordadas."
@@ -49,6 +67,6 @@ faq:
     a: Anunciamos las nuevas fechas primero a nuestra lista de correo y por WhatsApp. Deja tu email en esta página y serás el primero en saberlo.
   - q: ¿Podemos hacer el viaje en privado, en nuestras fechas?
     a: "Sí. Organizamos viajes privados para tu grupo bajo petición: escríbenos por WhatsApp con tus fechas y tu nivel."
-order: 1
+order: 2
 updated: 2026-12-10
 ---

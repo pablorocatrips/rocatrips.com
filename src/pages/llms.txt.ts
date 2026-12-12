@@ -1,7 +1,7 @@
 // /llms.txt: the entry point for AI assistants (llmstxt.org format).
 // Generated from content and site.config, so it never drifts from the real site.
 import type { APIRoute } from 'astro';
-import { listing, upcoming, type AnyEntry } from '../lib/routes';
+import { listing, upcoming, destinationOf, guideHubs, type AnyEntry } from '../lib/routes';
 import { abs, mdPath } from '../lib/markdown';
 import { site } from '../site.config';
 
@@ -26,7 +26,12 @@ export const GET: APIRoute = async () => {
   ]);
   const page = (key: string) => pages.find((p) => p.data.translationKey === key);
   const pick = (...keys: string[]) => keys.map(page).filter((e): e is NonNullable<typeof e> => !!e);
-  const plan = pages.filter((p) => p.data.path.startsWith('/tenerife-guide/') && p.data.path !== '/tenerife-guide/');
+  // Climbing guides: each place's hub, then the pages under it.
+  const hubs = await guideHubs('en');
+  const guideSections = hubs.flatMap((hub) => {
+    const sub = pages.filter((p) => p !== hub && p.data.template !== 'areas-hub' && destinationOf(p) === destinationOf(hub));
+    return [`### ${hub.data.navLabel ?? hub.data.title}`, '', line(hub), ...sub.map(line), ''];
+  });
   const otherLangs = [es.length && 'Spanish (/es/)', de.length && 'German (/de/)', fr.length && 'French (/fr/)'].filter(Boolean);
 
   // Key facts, only those that are confirmed (no TODO, not empty).
@@ -95,22 +100,23 @@ export const GET: APIRoute = async () => {
       return `- [${tr.h1 ?? tr.title}](${abs(tr.path)}): ${tr.region}, ${tr.country}. ${tr.duration}, ${tr.level}${price}. ${when}.`;
     }),
     '',
-    '## Climbing areas',
+    '## Climbing guides by destination (free, practical: crags, season, access rules, getting there, topos)',
+    '',
+    ...pick('climbing-guides').map(line),
+    '',
+    ...guideSections,
+    '## Tenerife climbing areas',
     '',
     ...areas.map(line),
     '',
-    '## Plan a climbing trip to Tenerife',
-    '',
-    ...plan.map(line),
-    '',
-    '## Guides',
+    '## Tenerife long-form guides',
     '',
     ...guides.map(line),
     '',
     ...(homeFaq.length ? ['## Common questions', '', ...homeFaq.flatMap((f) => [`**${f.q}**`, f.a, '']), ''] : []),
     '## About and booking',
     '',
-    ...pick('about', 'reviews', 'faq', 'book', 'contact').map(line),
+    ...pick('about', 'faq', 'book', 'contact').map(line),
     '',
     '## Optional',
     '',
