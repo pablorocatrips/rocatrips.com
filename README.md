@@ -22,7 +22,7 @@ Every page is a Markdown file in `src/content/`. A single route, `src/pages/[...
 
 ```
 src/content/
-  pages/{en,es,de,fr}/        Home, hubs, tenerife-guide, about, faq, legal…
+  pages/{en,es,de,fr}/        Home, hubs, climbing guides (Tenerife + trip destinations), about, faq, legal…
   experiences/{en,es,de,fr}/  Bookable offerings (one page each, linked to Kinecall)
   areas/{en,es,de,fr}/        Crag guides
   guides/{en,es,de,fr}/       Long-form articles
@@ -73,7 +73,7 @@ One-time setup:
 
 1. In Cloudflare, create an API token from the **Edit Cloudflare Workers** template.
 2. In GitHub: Settings → Secrets and variables → Actions, add `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` (shown on the Workers & Pages overview).
-3. The site is live at https://rocatrips.com (custom domain set in `wrangler.jsonc`; https://rocatrips.enriqueaf.workers.dev also works).
+3. The site is live at https://rocatrips.com (custom domain set in `wrangler.jsonc`; https://rocatrips.pablovicensclimb.workers.dev also works).
 4. **Important:** check Cloudflare's *AI Crawl Control* settings. Cloudflare can block AI crawlers by default, which would undo the `robots.txt` above.
 
 Deploys only happen from GitHub Actions. There is no local deploy command: to ship a change, push it to `main`.
