@@ -26,7 +26,7 @@ Quand on part au Maroc, il faut avoir l'esprit ouvert, rester souple sur le prog
 
 ## Arrivée : plus tard que prévu
 
-Nous avons traversé le Haut Atlas depuis Marrakech et sommes arrivés à l'auberge Le Fleur bien plus tard que prévu : les pluies avaient coupé provisoirement certaines routes et il a fallu attendre plus longtemps que prévu. Personne ne s'en est inquiété. C'est le Maroc, et ça fait partie du voyage.
+Nous avons traversé le Haut Atlas depuis Marrakech et sommes arrivés au [Riad La Fleur](https://www.booking.com/hotel/ma/riad-la-fleur.fr.html) bien plus tard que prévu : les pluies avaient coupé provisoirement certaines routes et il a fallu attendre plus longtemps que prévu. Personne ne s'en est inquiété. C'est le Maroc, et ça fait partie du voyage.
 
 ![Le village du Todra et ses falaises rouges au coucher du soleil, vus à travers une fenêtre colorée](../../../../../assets/photos/todra-window-village-view.jpg)
 

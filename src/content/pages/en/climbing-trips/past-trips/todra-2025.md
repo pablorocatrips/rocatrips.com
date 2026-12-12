@@ -26,7 +26,7 @@ Whenever you go to Morocco, you need an open mind, flexible plans and plenty of 
 
 ## Arrival: later than planned
 
-We crossed the High Atlas from Marrakech and reached the Le Fleur guesthouse much later than planned: heavy rain had closed some roads for a while and we had to wait longer than expected. Nobody minded. This is Morocco, and it's part of the trip.
+We crossed the High Atlas from Marrakech and reached the [Riad La Fleur](https://www.booking.com/hotel/ma/riad-la-fleur.html) much later than planned: heavy rain had closed some roads for a while and we had to wait longer than expected. Nobody minded. This is Morocco, and it's part of the trip.
 
 ![Todra village and its red cliffs at sunset, seen through a coloured window](../../../../../assets/photos/todra-window-village-view.jpg)
 

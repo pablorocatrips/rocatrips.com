@@ -26,7 +26,7 @@ Siempre que vas a Marruecos tienes que ir con la mente abierta, ser flexible con
 
 ## Llegada: más tarde de lo previsto
 
-Cruzamos el Atlas desde Marrakech y llegamos al albergue Le Fleur bastante más tarde de lo previsto: las lluvias habían obligado a cortar provisionalmente alguna carretera y tocó esperar más de la cuenta. Nadie se agobió. Es Marruecos, y forma parte del viaje.
+Cruzamos el Atlas desde Marrakech y llegamos al [Riad La Fleur](https://www.booking.com/hotel/ma/riad-la-fleur.es.html) bastante más tarde de lo previsto: las lluvias habían obligado a cortar provisionalmente alguna carretera y tocó esperar más de la cuenta. Nadie se agobió. Es Marruecos, y forma parte del viaje.
 
 ![La aldea del Todra y sus paredes rojas al atardecer, vistas a través de una ventana de colores](../../../../../assets/photos/todra-window-village-view.jpg)
 
