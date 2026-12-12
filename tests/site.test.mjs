@@ -400,7 +400,7 @@ test('trip pages: key facts, dates block, schema, and no booking claims without 
   }
   const en = read(join(DIST, 'climbing-trips/taghia/index.html'));
   assert.doesNotMatch(en, />Book now</, 'no "Book now" on an undated trip');
-  assert.match(en, /<a class="btn theme-trips" href="#get-dates">Get the dates<\/a>/, 'header CTA is a green "Get the dates"');
+  assert.match(en, /<a class="btn theme-trips" href="#get-dates">Notify me<\/a>/, 'header CTA is a green "Notify me"');
 });
 
 test('sign-up forms: email first, then where/when, WhatsApp last; consents unticked; privacy link per language', () => {

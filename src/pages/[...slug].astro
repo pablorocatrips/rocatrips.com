@@ -337,7 +337,7 @@ const eyebrow = page?.tripDate ? page.tripDate : exp ? `${levelLabels[lang][exp.
     {related.length > 0 && (<><h2>{trip ? t.relatedTrips : t.related}</h2><ul class="cards">{related.map((e) => <Card entry={e} />)}</ul></>)}
     {isPlanPage && !guideTrip && <TripsNote lang={lang} />}
   </article>
-  {guideTrip && place && <GuideStickyBar lang={lang} place={place} />}
+  {guideTrip && place && <GuideStickyBar lang={lang} place={place} trip={guideTrip} />}
   {showCta && <Cta slot="after" lang={lang} bookUrl={bookUrl} refKey={d.translationKey} section={pageSection} topic={askTopic(entry)} />}
 </Base>
 

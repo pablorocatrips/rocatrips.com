@@ -18,7 +18,7 @@ Two sections, two jobs (see `sectionOf()` in `src/lib/routes.ts`):
 
 | | Tenerife guiding | Climbing trips |
 |---|---|---|
-| Main button | "Book now" → Kinecall | "Get the dates" → sign-up form |
+| Main button | "Book now" → Kinecall | "Notify me of the next trip" (header: "Notify me") → sign-up form. The copy says interest sets the dates: the more sign-ups a trip gets, the sooner we schedule it. |
 | Popup | never | yes (also on areas, guides, Plan your trip) |
 | Conversion | `book_click` | `generate_lead` with `contact_method: newsletter` |
 
