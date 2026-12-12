@@ -268,7 +268,7 @@ test('/climbing-guides/ lists every place, in en, es and fr, with a submenu', ()
   for (const [hub, lang] of [['climbing-guides', 'en'], ['es/guias-de-escalada', 'es'], ['fr/guides-escalade', 'fr']]) {
     const html = read(join(DIST, hub, 'index.html'));
     const hubs = guideHubs.filter((f) => new RegExp(`<html[^>]* lang="${lang}"`).test(read(f))).map(url);
-    assert.ok(hubs.length >= 1, `${hub}: no destination hubs`);
+    assert.equal(hubs.length, 7, `${hub}: one hub per destination`);
     for (const h of hubs) assert.ok(html.includes(`href="${h}"`), `${hub}: links to ${h}`);
     const sub = html.match(/<div class="sub" id="sub-climbing-guides"[^>]*>([\s\S]*?)<\/div>/)?.[1] ?? '';
     for (const h of hubs) assert.ok(sub.includes(`href="${h}"`), `${hub}: submenu links to ${h}`);

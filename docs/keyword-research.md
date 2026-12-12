@@ -21,7 +21,7 @@ Google Trends couldn't be read automatically: the explore page renders only in a
 | multi-pitch climbing Tenerife | vías largas Tenerife / escalada en varios largos | Mehrseillängen Teneriffa | `/climbing-tenerife/multi-pitch/` |
 | climbing guide Tenerife / private climbing guide | guía de escalada Tenerife | Kletterführer / Bergführer Teneriffa | `/climbing-tenerife/private-guiding/` |
 | family climbing / kids climbing Tenerife | escalada niños / familias Tenerife | Klettern mit Kindern Teneriffa | `/climbing-tenerife/families-kids/` |
-| **climbing Costa Adeje** (marketplaces sell this heavily) | escalada Costa Adeje | Klettern Costa Adeje | `/plan-your-trip/climbing-near-costa-adeje/` |
+| **climbing Costa Adeje** (marketplaces sell this heavily) | escalada Costa Adeje | Klettern Costa Adeje | `/climbing-guides/tenerife/climbing-near-costa-adeje/` |
 | climbing Teide | escalada Teide | Klettern Teide | `/climbing-areas/canada-del-capricho/` |
 
 Market price signals (marketplace listings, Nov 2026): 4-hour beginner workshops from **€75** (min. 2 people), 4-hour guided trips in Adeje from **€120**, and Teide intro sessions from about **€60** (3 h). Marketplace Adeje trips start at age 12.
@@ -33,16 +33,32 @@ Gap worth considering: several marketplaces sell **climbing + abseiling (rappel)
 | Query pattern | Page |
 |---|---|
 | Arico climbing / Arico topo | `/climbing-areas/arico/` |
-| Guaria permit / escalada Guaria autorización | `/climbing-areas/guaria/` and `/plan-your-trip/climbing-rules-and-access/` |
+| Guaria permit / escalada Guaria autorización | `/climbing-areas/guaria/` and `/climbing-guides/tenerife/climbing-rules-and-access/` |
 | Cañada del Capricho escalada / reserva | `/climbing-areas/canada-del-capricho/` |
 | Tenerife bouldering / Arico Nuevo boulder | `/climbing-areas/bouldering-tenerife/` |
-| best time to climb Tenerife / climbing Tenerife winter / summer | `/plan-your-trip/best-time-to-climb-tenerife/`, `/guides/climbing-tenerife-in-winter/`, `/guides/climbing-tenerife-in-summer/` |
-| Tenerife climbing guidebook / topo | `/plan-your-trip/topos-and-guidebooks/` |
-| climbing shop Tenerife / crash pad rental Tenerife / Roxtar | `/plan-your-trip/climbing-shops-and-gear-rental/` |
-| climbing gym Tenerife / rocódromo Tenerife | `/plan-your-trip/climbing-gyms/` |
-| where to stay climbing Tenerife / Tenerife Climbing House | `/plan-your-trip/where-to-stay/` |
-| climbing grade conversion UIAA French | `/plan-your-trip/grades-and-levels/` |
+| best time to climb Tenerife / climbing Tenerife winter / summer | `/climbing-guides/tenerife/best-time-to-climb-tenerife/`, `/guides/climbing-tenerife-in-winter/`, `/guides/climbing-tenerife-in-summer/` |
+| Tenerife climbing guidebook / topo | `/climbing-guides/tenerife/topos-and-guidebooks/` |
+| climbing shop Tenerife / crash pad rental Tenerife / Roxtar | `/climbing-guides/tenerife/climbing-shops-and-gear-rental/` |
+| climbing gym Tenerife / rocódromo Tenerife | `/climbing-guides/tenerife/climbing-gyms/` |
+| where to stay climbing Tenerife / Tenerife Climbing House | `/climbing-guides/tenerife/where-to-stay/` |
+| climbing grade conversion UIAA French | `/climbing-guides/tenerife/grades-and-levels/` |
 | is climbing safe for beginners / am I fit enough / minimum age | `/faq/` (FAQPage schema) |
+
+## 2b. Climbing guides by destination (added 2026-12-12)
+
+Informational queries per destination; the matching trip page takes the commercial ones ("<place> climbing trip", "guided climbing week <place>"). Volumes not yet validated: check Search Console after launch.
+
+| Destination | EN | ES | FR | Hub |
+|---|---|---|---|---|
+| Tenerife | climbing in Tenerife, Tenerife climbing guide | escalada en Tenerife | escalade Tenerife | `/climbing-guides/tenerife/` |
+| Gran Canaria | climbing Gran Canaria, Roque Nublo climbing, Ayacata climbing | escalada Gran Canaria, escalada Roque Nublo, reserva Roque Nublo | escalade Gran Canaria | `/climbing-guides/gran-canaria/` |
+| Costa Blanca | climbing Costa Blanca, Sella climbing, Peñón de Ifach climbing | escalada Costa Blanca, escalada Peñón de Ifach normas | escalade Costa Blanca, escalade Calpe | `/climbing-guides/costa-blanca/` |
+| La Pedriza | climbing La Pedriza, La Pedriza climbing restrictions | escalada La Pedriza, regulación escalada Pedriza, vías clásicas Yelmo | escalade La Pedriza | `/climbing-guides/la-pedriza/` |
+| Asturias | climbing Asturias, Quirós climbing, Teverga climbing | escalada Quirós, escalada Teverga, nidificación Teverga | escalade Asturies | `/climbing-guides/asturias/` |
+| Taghia | climbing Taghia, Taghia best time, Taghia topo | escalada Taghia | escalade Taghia, topo Taghia | `/climbing-guides/taghia/` |
+| Todra | climbing Todra Gorge, Todra climbing season | escalada garganta del Todra | escalade gorges du Todra | `/climbing-guides/todra/` |
+
+Every hub has subpages for "best time to climb <place>", "<place> crags/sectors and classic routes", rules or access, and getting there / where to stay / guidebooks. FR matters most for Morocco, ES for the Spanish destinations.
 
 ## 3. Audience notes
 
