@@ -126,7 +126,6 @@ const byKey: Record<string, string> = {
   contact: 'anaga-coast-aerial',
   book: 'arico-climber-grey-wall',
   gallery: 'anaga-ridges',
-  reviews: 'teide-roques-sunset',
 };
 
 const byCollection: Record<string, string[]> = {

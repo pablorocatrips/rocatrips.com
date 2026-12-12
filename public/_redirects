@@ -164,3 +164,10 @@
 /fr/guide-tenerife/securite-et-guides/ /fr/guides-escalade/tenerife/securite-et-guides/ 301
 /fr/guide-tenerife/topos-et-guides /fr/guides-escalade/tenerife/topos-et-guides/ 301
 /fr/guide-tenerife/topos-et-guides/ /fr/guides-escalade/tenerife/topos-et-guides/ 301
+# Reviews pages removed until the Google Business Profile is ready (temporary, so 302)
+/reviews /about/ 302
+/reviews/ /about/ 302
+/es/opiniones /es/sobre-nosotros/ 302
+/es/opiniones/ /es/sobre-nosotros/ 302
+/fr/avis /fr/a-propos/ 302
+/fr/avis/ /fr/a-propos/ 302

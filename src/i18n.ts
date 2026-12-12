@@ -776,4 +776,4 @@ export const levelLabels: Record<Locale, Record<string, string>> = {
 // the current language (falls back to English if it isn't translated yet).
 // Tenerife items first (Climbing in Tenerife, Tenerife guide), then the trips, then About.
 export const mainNav = ['experiences', 'climbing-guides', 'trips', 'about'] as const;
-export const footerNav = ['contact', 'where-to-stay', 'shops', 'topos', 'access', 'costa-adeje', 'faq', 'reviews', 'gallery', 'book', 'privacy', 'terms', 'cancellation', 'cookies', 'legal-notice'] as const;
+export const footerNav = ['contact', 'where-to-stay', 'shops', 'topos', 'access', 'costa-adeje', 'faq', 'gallery', 'book', 'privacy', 'terms', 'cancellation', 'cookies', 'legal-notice'] as const;

@@ -116,7 +116,7 @@ export const GET: APIRoute = async () => {
     ...(homeFaq.length ? ['## Common questions', '', ...homeFaq.flatMap((f) => [`**${f.q}**`, f.a, '']), ''] : []),
     '## About and booking',
     '',
-    ...pick('about', 'reviews', 'faq', 'book', 'contact').map(line),
+    ...pick('about', 'faq', 'book', 'contact').map(line),
     '',
     '## Optional',
     '',

@@ -75,7 +75,7 @@ Languages: EN (default, `/`), ES (`/es/`), DE (`/de/`). Add FR/NL/SV later based
 /guides/<slug>/                     Tenerife long-form articles (see §6); /guides/ itself 301s to /climbing-guides/
 /about/                             Team, guide qualifications, story
 /gallery/                           Photos (reuses the same image set)
-/reviews/                           Testimonials (+ Tripadvisor/Google links)
+/reviews/                           Removed Dec 2026 (302 to /about/) until the Google Business Profile is live; then link reviews there
 /faq/                               Global FAQ
 /contact/                           Linked from the footer, not the main nav
 /book/                              Entry to Kinecall (per-experience deep links preferred)
