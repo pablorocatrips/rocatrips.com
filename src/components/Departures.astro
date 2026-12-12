@@ -10,12 +10,18 @@ import LeadForm from './LeadForm.astro';
 import Meanwhile from './Meanwhile.astro';
 import Icon from './Icon.astro';
 
-// lastReport: our latest report on this trip ("We ran this trip in October 2025"), for trust.
-interface Props { trip: CollectionEntry<'trips'>; lastReport?: { path: string; tripDate: string }; }
+// lastReport: for trust, our latest report on this trip ("We ran this trip in October 2025"),
+// or, with `place`, our latest trip anywhere ("Our last climbing trip: Todra Gorge, October 2025").
+interface Props { trip: CollectionEntry<'trips'>; lastReport?: { path: string; tripDate: string; place?: string }; }
 const { trip, lastReport } = Astro.props;
 const d = trip.data;
 const lang = d.lang as Locale;
 const t = ui[lang];
+const reportText = lastReport
+  ? lastReport.place
+    ? t.lastTripOther.replace('{place}', lastReport.place).replace('{date}', lastReport.tripDate)
+    : t.lastTrip.replace('{date}', lastReport.tripDate)
+  : '';
 const dates = upcoming(d.departures);
 const id = d.translationKey.replace(/^trip-/, '');
 const ask = await askUsLink(lang, d.translationKey, d.navLabel ?? d.title);
@@ -46,13 +52,13 @@ const status: Record<string, string> = { open: t.statusOpen, few: t.statusFew, g
           </tbody>
         </table>
       </div>
-      {lastReport && <p class="departures__report"><Icon name="check-circle" size="22px" /><span>{t.lastTrip.replace('{date}', lastReport.tripDate)} <a href={lastReport.path}>{t.lastTripLink}&nbsp;→</a></span></p>}
+      {lastReport && <p class="departures__report"><Icon name="check-circle" size="22px" /><span>{reportText} <a href={lastReport.path}>{t.lastTripLink}&nbsp;→</a></span></p>}
       <div id="signup"><LeadForm lang={lang} location="trip-signup" trip={id} /></div>
     </>
   ) : (
     <>
       <p class="departures__soon"><Icon name="calendar" size="22px" /><strong>{t.datesSoonTitle}.</strong> {t.datesSoonText}</p>
-      {lastReport && <p class="departures__report"><Icon name="check-circle" size="22px" /><span>{t.lastTrip.replace('{date}', lastReport.tripDate)} <a href={lastReport.path}>{t.lastTripLink}&nbsp;→</a></span></p>}
+      {lastReport && <p class="departures__report"><Icon name="check-circle" size="22px" /><span>{reportText} <a href={lastReport.path}>{t.lastTripLink}&nbsp;→</a></span></p>}
       <div id="signup"><LeadForm lang={lang} location="trip-signup" trip={id} /></div>
     </>
   )}

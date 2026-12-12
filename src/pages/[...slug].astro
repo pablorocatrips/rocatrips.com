@@ -111,7 +111,11 @@ const allReports = (await listing('pages', lang)).filter((p) => p.data.trip);
 const reportsFor = trip ? d.translationKey : isPlanHub ? guideTrip?.data.translationKey : undefined;
 const reports = isReportsHub || isTripsHub ? allReports : reportsFor ? allReports.filter((p) => p.data.trip === reportsFor) : [];
 // Trip page: "We ran this trip in October 2025" next to Dates & prices.
-const lastReport = trip ? reports[0] : undefined;
+// No report of this trip yet: our latest trip anywhere, named by its place.
+const lastReport = trip ? (reports[0] ?? allReports[0]) : undefined;
+const lastReportOwn = !!lastReport && lastReport.data.trip === d.translationKey;
+const lastReportDest = lastReport?.data.trip ? destinationOfTrip(lastReport.data.trip) : undefined;
+const lastReportHub = lastReport && !lastReportOwn && lastReportDest ? await guideHub(lastReportDest, lang) : undefined;
 const reportsHub = reports.length > 0 && !isReportsHub ? await byKey('past-trips', lang) : undefined;
 const section = (id: string) => page?.sections.find((s) => s.id === id);
 const tenerife = section('tenerife');
@@ -227,7 +231,7 @@ const eyebrow = page?.tripDate ? page.tripDate : exp ? `${levelLabels[lang][exp.
           : <p>{t.itineraryLater}</p>}
       </section>
     )}
-    {trip && <Departures trip={entry as Extract<AnyEntry, { collection: 'trips' }>} lastReport={lastReport?.data.tripDate ? { path: lastReport.data.path, tripDate: lastReport.data.tripDate } : undefined} />}
+    {trip && <Departures trip={entry as Extract<AnyEntry, { collection: 'trips' }>} lastReport={lastReport?.data.tripDate ? { path: lastReport.data.path, tripDate: lastReport.data.tripDate, place: lastReportOwn ? undefined : lastReportHub?.data.navLabel } : undefined} />}
     {isTripsHub && (
       <section class="hub" id="get-dates">
         <div id="signup"><LeadForm lang={lang} location="trip-signup" /></div>
