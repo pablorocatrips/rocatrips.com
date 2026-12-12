@@ -5,7 +5,7 @@ translationKey: trip-pedriza
 title: La Pedriza Climbing Trip | Guided Week | Rocatrips
 h1: "Climbing trip: La Pedriza"
 navLabel: La Pedriza
-description: A guided week of sport and multi-pitch climbing in La Pedriza (Spain). Day-by-day plan, what's included and how to get the dates first.
+description: A guided week of sport and multi-pitch climbing in La Pedriza (Spain). Day-by-day plan, what's included and how to help set the next dates.
 summary: Granite in the mountains near Madrid, famous for its friction slabs and cracks.
 country: Spain
 region: Sierra de Guadarrama, Madrid

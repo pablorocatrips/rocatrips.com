@@ -24,7 +24,7 @@ faq:
   - q: Is there a guidebook for Gran Canaria?
     a: "Christian Fernández del Valle's bilingual *Gran Canaria* sport climbing guide (Rother) has been the reference, but printed guides are hard to find. Digital guides such as TheTopo cover several hundred routes."
   - q: Can I climb in Gran Canaria with a guide?
-    a: "Yes. We run a guided climbing week around Roque Nublo and Ayacata, mixing sport climbing, first multi-pitch routes and hiking: see the trip page for the plan and to get the dates first."
+    a: "Yes. We run a guided climbing week around Roque Nublo and Ayacata, mixing sport climbing, first multi-pitch routes and hiking: see the trip page for the plan, and leave your email there: the more interest, the sooner we set dates."
 ---
 
 ## Gran Canaria at a glance

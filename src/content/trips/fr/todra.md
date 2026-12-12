@@ -5,7 +5,7 @@ translationKey: trip-todra
 title: Voyage d'escalade Todra | Semaine encadrée | Rocatrips
 h1: "Voyage d'escalade : Gorges du Todra"
 navLabel: "Maroc : gorges du Todra"
-description: "Une semaine encadrée de couennes et de grandes voies : Gorges du Todra (Maroc). Programme, inclus et comment connaître les dates en premier."
+description: "Une semaine encadrée de couennes et de grandes voies : Gorges du Todra (Maroc). Programme, inclus et comment nous aider à fixer les dates."
 summary: Des parois calcaires jusqu'à 400 mètres dans le Haut Atlas, avec des voies pour tous les niveaux, de l'escalade sportive aux grandes voies. Et une immersion dans la vie rurale berbère, son hospitalité et sa cuisine.
 country: Maroc
 region: Haut Atlas

@@ -5,7 +5,7 @@ translationKey: trip-pedriza
 title: Voyage d'escalade La Pedriza | Semaine encadrée | Rocatrips
 h1: "Voyage d'escalade : La Pedriza"
 navLabel: La Pedriza
-description: "Une semaine encadrée de couennes et de grandes voies : La Pedriza (Espagne). Programme, inclus et comment connaître les dates en premier."
+description: "Une semaine encadrée de couennes et de grandes voies : La Pedriza (Espagne). Programme, inclus et comment nous aider à fixer les dates."
 summary: Du granite dans la sierra de Madrid, célèbre pour ses dalles d'adhérence et ses fissures.
 country: Espagne
 region: Sierra de Guadarrama, Madrid

@@ -13,4 +13,4 @@ order: 3
 updated: 2026-12-12
 ---
 
-Before you sign up for a trip, it helps to know what one is really like. Here we tell the story of the trips we've already run: the plan for each day, what we climbed and what happened along the way. If you'd like to come on the next one, leave your email on the trip page to get the dates first.
+Before you sign up for a trip, it helps to know what one is really like. Here we tell the story of the trips we've already run: the plan for each day, what we climbed and what happened along the way. If you'd like to come on the next one, leave your email on the trip page: the trips with the most interest are the first we schedule.

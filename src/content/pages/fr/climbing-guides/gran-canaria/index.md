@@ -24,7 +24,7 @@ faq:
   - q: Existe-t-il un topo de Gran Canaria ?
     a: "Le topo bilingue d'escalade sportive *Gran Canaria* de Christian Fernández del Valle (Rother) a longtemps fait référence, mais les topos papier sont difficiles à trouver. Des topos numériques comme TheTopo couvrent plusieurs centaines de voies."
   - q: Peut-on grimper à Gran Canaria avec un guide ?
-    a: "Oui. Nous organisons une semaine d'escalade encadrée autour du Roque Nublo et d'Ayacata, entre couennes, premières grandes voies et randonnée : consultez la page du voyage pour le programme et pour recevoir les dates en avant-première."
+    a: "Oui. Nous organisons une semaine d'escalade encadrée autour du Roque Nublo et d'Ayacata, entre couennes, premières grandes voies et randonnée : consultez la page du voyage pour le programme, et laissez-y votre e-mail : plus il y a d'intérêt, plus tôt nous fixons les dates."
 ---
 
 ## Gran Canaria en bref

@@ -5,7 +5,7 @@ translationKey: trip-levante
 title: Levante, Spain Climbing Trip | Guided Week | Rocatrips
 h1: "Climbing trip: The Levante"
 navLabel: The Levante (eastern Spain)
-description: A guided week of sport and multi-pitch climbing in the Levante (Spain). Day-by-day plan, what's included and how to get the dates first.
+description: A guided week of sport and multi-pitch climbing in the Levante (Spain). Day-by-day plan, what's included and how to help set the next dates.
 summary: Limestone and sunshine by the Mediterranean, with plenty of sport climbing and multi-pitch routes.
 country: Spain
 region: Mediterranean coast, eastern Spain

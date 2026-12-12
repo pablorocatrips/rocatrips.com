@@ -24,7 +24,7 @@ faq:
   - q: ¿Qué guía de escalada cubre el Todra?
     a: "La guía del Oxford Alpine Club, *Todra: Rock Climbing in Morocco's Todra Gorge* (5.ª edición), con fotos-croquis de unos 30 sectores, y la guía local en francés de Aventures Verticales, que se vende en la tienda justo antes de la garganta."
   - q: ¿Puedo escalar en el Todra con guía?
-    a: "Sí. Organizamos una semana de escalada guiada en el Todra, de la deportiva a las grandes vías: mira la página del viaje para ver el plan y recibir las fechas antes que nadie."
+    a: "Sí. Organizamos una semana de escalada guiada en el Todra, de la deportiva a las grandes vías: mira la página del viaje para ver el plan y deja allí tu email: cuanto más interés haya, antes le ponemos fechas."
 ---
 
 ## La garganta del Todra en resumen

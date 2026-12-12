@@ -13,4 +13,4 @@ order: 3
 updated: 2026-12-12
 ---
 
-Avant de vous inscrire à un voyage, mieux vaut savoir à quoi il ressemble vraiment. Ici, nous racontons ceux que nous avons déjà faits : le programme de chaque jour, ce que nous avons grimpé et ce qui s'est passé en chemin. Si vous voulez venir au prochain, laissez votre email sur la page du voyage pour recevoir les dates en avant-première.
+Avant de vous inscrire à un voyage, mieux vaut savoir à quoi il ressemble vraiment. Ici, nous racontons ceux que nous avons déjà faits : le programme de chaque jour, ce que nous avons grimpé et ce qui s'est passé en chemin. Si vous voulez venir au prochain, laissez votre e-mail sur la page du voyage : les voyages les plus demandés ont des dates en premier.

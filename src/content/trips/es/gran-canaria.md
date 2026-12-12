@@ -5,7 +5,7 @@ translationKey: trip-gran-canaria
 title: Viaje de escalada a Gran Canaria | Semana guiada | Rocatrips
 h1: "Viaje de escalada: Gran Canaria"
 navLabel: Gran Canaria
-description: Una semana guiada de escalada deportiva y de varios largos en Gran Canaria (España). Programa, qué incluye y cómo conocer las fechas antes que nadie.
+description: Una semana guiada de escalada deportiva y de varios largos en Gran Canaria (España). Programa, qué incluye y cómo ayudarnos a ponerle fecha.
 summary: Escalada alrededor del Roque Nublo, en el centro de la isla, dentro del Paisaje Cultural de Risco Caído y las Montañas Sagradas, reconocido por la UNESCO. Combinamos escalada deportiva, primeros pasos en los varios largos y senderismo.
 country: España
 region: Islas Canarias

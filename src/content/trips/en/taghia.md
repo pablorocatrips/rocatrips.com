@@ -5,7 +5,7 @@ translationKey: trip-taghia
 title: Taghia Climbing Trip | Guided Week | Rocatrips
 h1: "Climbing trip: Taghia"
 navLabel: "Morocco: Taghia"
-description: A guided week of sport and multi-pitch climbing in Taghia (Morocco). Day-by-day plan, what's included and how to get the dates first.
+description: A guided week of sport and multi-pitch climbing in Taghia (Morocco). Day-by-day plan, what's included and how to help set the next dates.
 summary: A multi-pitch paradise in the High Atlas, surrounded by huge limestone walls and Berber culture. For climbers with long-route experience who want to sharpen their skills in a remote, spectacular setting. If the weather doesn't cooperate, plan B is the Todra Gorge.
 country: Morocco
 region: High Atlas

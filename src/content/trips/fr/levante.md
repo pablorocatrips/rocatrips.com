@@ -5,7 +5,7 @@ translationKey: trip-levante
 title: Voyage d'escalade Levant | Semaine encadrée | Rocatrips
 h1: "Voyage d'escalade : Levant espagnol"
 navLabel: Le Levant espagnol
-description: "Une semaine encadrée de couennes et de grandes voies : Levant espagnol (Espagne). Programme, inclus et comment connaître les dates en premier."
+description: "Une semaine encadrée de couennes et de grandes voies : Levant espagnol (Espagne). Programme, inclus et comment nous aider à fixer les dates."
 summary: Calcaire et soleil au bord de la Méditerranée, avec beaucoup de couennes et des grandes voies.
 country: Espagne
 region: Côte méditerranéenne, est de l'Espagne

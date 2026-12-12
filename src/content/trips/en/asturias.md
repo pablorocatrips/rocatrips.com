@@ -5,7 +5,7 @@ translationKey: trip-asturias
 title: Asturias Climbing Trip | Guided Week | Rocatrips
 h1: "Climbing trip: Asturias"
 navLabel: Asturias
-description: A guided week of sport and multi-pitch climbing in Asturias (Spain). Day-by-day plan, what's included and how to get the dates first.
+description: A guided week of sport and multi-pitch climbing in Asturias (Spain). Day-by-day plan, what's included and how to help set the next dates.
 summary: Limestone, wild nature and great food in the Quirós and Teverga valleys, with a strong climbing tradition and few crowds. If the group already has multi-pitch experience, we can head for bigger walls in La Hermida Gorge and the Picos de Europa.
 country: Spain
 region: Asturias, northern Spain

@@ -24,7 +24,7 @@ faq:
   - q: Which guidebook covers the Todra Gorge?
     a: "The Oxford Alpine Club's *Todra: Rock Climbing in Morocco's Todra Gorge* (5th edition), with photo topos for about 30 sectors, and the local French-language guide by Aventures Verticales, sold in the shop just before the gorge."
   - q: Can I climb in the Todra Gorge with a guide?
-    a: "Yes. We run a guided climbing week in the Todra Gorge, from sport climbing to big multi-pitch routes: see the trip page for the plan and to get the dates first."
+    a: "Yes. We run a guided climbing week in the Todra Gorge, from sport climbing to big multi-pitch routes: see the trip page for the plan, and leave your email there: the more interest, the sooner we set dates."
 ---
 
 ## The Todra Gorge at a glance

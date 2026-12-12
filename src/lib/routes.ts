@@ -133,7 +133,7 @@ export function bookingUrl(entry: AnyEntry, fallback: string): string {
 /**
  * Which business a page sells, so CTAs never mix them up:
  * - tenerife: guided days, booked on Kinecall ("Book now")
- * - trips: multi-day trips, lead capture ("Get the dates")
+ * - trips: multi-day trips, lead capture ("Notify me of the next trip")
  * - neutral: everything else (Tenerife areas, guides, planning, about, legal…)
  * Guides to the trip destinations (Taghia, Todra…) sell their trip, so they are `trips`.
  */

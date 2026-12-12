@@ -5,7 +5,7 @@ translationKey: trip-taghia
 title: Voyage d'escalade Taghia | Semaine encadrée | Rocatrips
 h1: "Voyage d'escalade : Taghia"
 navLabel: "Maroc : Taghia"
-description: "Une semaine encadrée de couennes et de grandes voies : Taghia (Maroc). Programme, inclus et comment connaître les dates en premier."
+description: "Une semaine encadrée de couennes et de grandes voies : Taghia (Maroc). Programme, inclus et comment nous aider à fixer les dates."
 summary: Un paradis de la grande voie dans le Haut Atlas, entouré de grandes parois calcaires et de culture berbère. Pour des grimpeurs ayant de l'expérience en grande voie qui veulent progresser dans un cadre isolé et spectaculaire. Si la météo ne suit pas, le plan B est les gorges du Todra.
 country: Maroc
 region: Haut Atlas

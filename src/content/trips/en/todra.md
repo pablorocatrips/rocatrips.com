@@ -5,7 +5,7 @@ translationKey: trip-todra
 title: Todra Gorge Climbing Trip | Guided Week | Rocatrips
 h1: "Climbing trip: Todra Gorge"
 navLabel: "Morocco: Todra Gorge"
-description: A guided week of sport and multi-pitch climbing in Todra Gorge (Morocco). Day-by-day plan, what's included and how to get the dates first.
+description: A guided week of sport and multi-pitch climbing in Todra Gorge (Morocco). Day-by-day plan, what's included and how to help set the next dates.
 summary: Limestone walls up to 400 metres high in the High Atlas, with routes for every level, from sport climbing to big multi-pitch routes. Plus a taste of rural Berber life, its hospitality and its food.
 country: Morocco
 region: High Atlas

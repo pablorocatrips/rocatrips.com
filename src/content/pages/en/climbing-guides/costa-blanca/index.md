@@ -24,7 +24,7 @@ faq:
   - q: Which guidebook covers the Costa Blanca?
     a: "Rockfax *Costa Blanca* (2026 edition, 576 pages) and Roberto López's *Costa Blanca Climbs* (2nd edition 2026, over 4,000 sport routes) are the two main guides."
   - q: Can I climb on the Costa Blanca with a guide?
-    a: "Yes. We run a guided climbing week on the Costa Blanca, mixing sport and multi-pitch routes: see the trip page for the plan and to get the dates first."
+    a: "Yes. We run a guided climbing week on the Costa Blanca, mixing sport and multi-pitch routes: see the trip page for the plan, and leave your email there: the more interest, the sooner we set dates."
 ---
 
 ## The Costa Blanca at a glance

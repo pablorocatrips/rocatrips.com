@@ -42,6 +42,8 @@ const nav = await resolveNav(mainNav);
 const subNav: Record<string, AnyEntry[]> = { experiences: await listing('experiences', lang), 'climbing-guides': await guideHubs(lang), trips: await listing('trips', lang) };
 const seeAll: Record<string, string> = { experiences: t.seeAllExperiences, 'climbing-guides': t.seeAllGuides, trips: t.seeAllTrips };
 const footer = await resolveNav(footerNav);
+// Extra link under "See all trips" in the trips submenu.
+const pastTripsHub = await byKey('past-trips', lang);
 const homePath = lang === defaultLocale ? '/' : `/${lang}/`;
 // Every page of a climbing guide belongs to the "Climbing guides" item, including
 // the Tenerife crags (/climbing-areas/) and long-form guides (/guides/) that live outside it.
@@ -197,6 +199,7 @@ const jsonLd = [organization(), ...(trail.length > 1 ? [breadcrumbList(trail)] :
       @starting-style { .has-sub:hover > .sub, .has-sub:focus-within > .sub { opacity: 0; transform: translateY(-6px); } }
       /* "See all" reads as a plain text link; the items match the main nav links. */
       .menu .sub-all { display: inline-flex; align-items: center; gap: 6px; padding: 16px 0 10px; color: var(--accent); font: 600 15px/1.3 var(--font); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; text-transform: none; letter-spacing: 0; border-bottom: 0; }
+      .menu .sub-all--more { display: flex; width: fit-content; padding-top: 2px; }
       .menu .sub-all:hover { color: #fff; }
       .menu .sub-all .icon { transition: transform 0.2s ease; }
       .menu .sub-all:hover .icon { transform: translateX(4px); }
@@ -231,6 +234,7 @@ const jsonLd = [organization(), ...(trail.length > 1 ? [breadcrumbList(trail)] :
         .sub-back { display: flex; align-items: center; gap: 8px; width: 100%; padding: 16px 0; background: none; border: 0; border-bottom: 1px solid #26282c; color: #fff; cursor: pointer; font: 900 12px/1 var(--font); font-stretch: 125%; letter-spacing: 0.1em; text-transform: uppercase; }
         .sub-back .icon { color: var(--accent); }
         .menu .sub-all { padding: 18px 0; font-size: 16px; }
+        .menu .sub-all--more { padding-top: 0; }
         .menu .sub ul a { padding: 16px 0; }
         .util .tag { display: none; }
       }
@@ -375,6 +379,7 @@ const jsonLd = [organization(), ...(trail.length > 1 ? [breadcrumbList(trail)] :
                       {sub.map((s) => <li><a href={s.data.path} aria-current={d.path === s.data.path ? 'page' : undefined}>{s.data.navLabel ?? s.data.title}</a></li>)}
                     </ul>
                     <a class="sub-all" href={n.data.path}>{seeAll[n.data.translationKey]}<Icon name="arrow-right" size="18px" /></a>
+                    {n.data.translationKey === 'trips' && pastTripsHub && <a class="sub-all sub-all--more" href={pastTripsHub.data.path}>{t.pastTripsAll}<Icon name="arrow-right" size="18px" /></a>}
                   </div>
                 </li>
               );

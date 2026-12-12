@@ -10,7 +10,7 @@ import { askUsLink } from '../lib/contact';
 
 interface Props { lang: Locale; bookUrl: string; refKey?: string; section?: Section; topic?: string; }
 const { lang, bookUrl, refKey, section = 'neutral', topic } = Astro.props;
-// Trips section: lead capture first ("Get the dates"), Tenerife as the fallback.
+// Trips section: lead capture first ("Notify me of the next trip"), Tenerife as the fallback.
 const trips = section === 'trips';
 const t = ui[lang];
 const experiences = await byKey('experiences', lang);

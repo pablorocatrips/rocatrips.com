@@ -24,7 +24,7 @@ faq:
   - q: Comment aller à Quirós et Teverga ?
     a: En avion jusqu'à l'aéroport des Asturies, à environ une heure de route, ou jusqu'à Santander (environ 2 h 15) ou Bilbao. Une voiture est indispensable. Les sites sont au sud d'Oviedo, entre Proaza et Bárzana.
   - q: Peut-on grimper dans les Asturies avec un guide ?
-    a: "Oui. Nous organisons une semaine d'escalade encadrée à Quirós et Teverga, avec perfectionnement en couennes et en grandes voies : consultez la page du voyage pour le programme et pour recevoir les dates en avant-première."
+    a: "Oui. Nous organisons une semaine d'escalade encadrée à Quirós et Teverga, avec perfectionnement en couennes et en grandes voies : consultez la page du voyage pour le programme, et laissez-y votre e-mail : plus il y a d'intérêt, plus tôt nous fixons les dates."
 ---
 
 ## Quirós et Teverga en bref

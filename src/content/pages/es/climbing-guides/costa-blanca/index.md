@@ -24,7 +24,7 @@ faq:
   - q: ¿Qué guía de escalada cubre la Costa Blanca?
     a: "Las dos principales son la Rockfax *Costa Blanca* (edición de 2026, 576 páginas) y *Costa Blanca Climbs* de Roberto López (2.ª edición de 2026, más de 4.000 vías de deportiva)."
   - q: ¿Puedo escalar en la Costa Blanca con guía?
-    a: "Sí. Organizamos una semana de escalada guiada en la Costa Blanca, con deportiva y vías largas: mira la página del viaje para ver el plan y recibir las fechas antes que nadie."
+    a: "Sí. Organizamos una semana de escalada guiada en la Costa Blanca, con deportiva y vías largas: mira la página del viaje para ver el plan y deja allí tu email: cuanto más interés haya, antes le ponemos fechas."
 ---
 
 ## La Costa Blanca en resumen

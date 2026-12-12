@@ -24,7 +24,7 @@ faq:
   - q: Quel topo couvre les gorges du Todra ?
     a: "Le topo de l'Oxford Alpine Club, *Todra: Rock Climbing in Morocco's Todra Gorge* (5e édition), avec des photos-topos d'une trentaine de secteurs, et le topo local en français d'Aventures Verticales, *Escalade et via ferrata dans les gorges du Todgha*, vendu à la boutique juste avant les gorges."
   - q: Peut-on grimper au Todra avec un guide ?
-    a: "Oui. Nous organisons une semaine d'escalade encadrée au Todra, de la couenne aux grandes voies : voir la page du voyage pour le programme et pour recevoir les dates en premier."
+    a: "Oui. Nous organisons une semaine d'escalade encadrée au Todra, de la couenne aux grandes voies : consultez la page du voyage pour le programme, et laissez-y votre e-mail : plus il y a d'intérêt, plus tôt nous fixons les dates."
 ---
 
 ## Les gorges du Todra en bref

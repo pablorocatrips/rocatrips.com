@@ -24,7 +24,7 @@ faq:
   - q: Is there a guidebook for Taghia?
     a: "Yes: Christian Ravier's *Taghia et autres montagnes berbères* (2nd edition 2019, in French), with over 300 routes. The gîte in the village also keeps a book of recent routes."
   - q: Can I climb in Taghia with a guide?
-    a: "Yes. We run a guided week in Taghia for climbers with multi-pitch experience: see the trip page for the plan and to get the dates first."
+    a: "Yes. We run a guided week in Taghia for climbers with multi-pitch experience: see the trip page for the plan, and leave your email there: the more interest, the sooner we set dates."
 ---
 
 ## Taghia at a glance

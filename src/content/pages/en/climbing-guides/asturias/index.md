@@ -24,7 +24,7 @@ faq:
   - q: How do I get to Quirós and Teverga?
     a: Fly to Asturias airport, about an hour's drive away, or to Santander (about 2 h 15) or Bilbao. You need a car. The crags are south of Oviedo, between Proaza and Bárzana.
   - q: Can I climb in Asturias with a guide?
-    a: "Yes. We run a guided climbing week in Quirós and Teverga, with sport and multi-pitch coaching: see the trip page for the plan and to get the dates first."
+    a: "Yes. We run a guided climbing week in Quirós and Teverga, with sport and multi-pitch coaching: see the trip page for the plan, and leave your email there: the more interest, the sooner we set dates."
 ---
 
 ## Quirós and Teverga at a glance

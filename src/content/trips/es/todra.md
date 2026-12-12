@@ -5,7 +5,7 @@ translationKey: trip-todra
 title: Viaje de escalada a Todra | Semana guiada | Rocatrips
 h1: "Viaje de escalada: Las gargantas del Todra"
 navLabel: "Marruecos: gargantas del Todra"
-description: Una semana guiada de escalada deportiva y de varios largos en las gargantas del Todra (Marruecos). Programa, qué incluye y cómo conocer las fechas antes que nadie.
+description: Una semana guiada de escalada deportiva y de varios largos en las gargantas del Todra (Marruecos). Programa, qué incluye y cómo ayudarnos a ponerle fecha.
 summary: Paredes de caliza de hasta 400 metros en el Alto Atlas, con vías para todos los niveles, desde la escalada deportiva hasta las grandes vías de varios largos. Además, una inmersión en la vida rural bereber, su hospitalidad y su cocina.
 country: Marruecos
 region: Alto Atlas

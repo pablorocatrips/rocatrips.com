@@ -24,7 +24,7 @@ faq:
   - q: ¿Cómo llegar a La Pedriza desde Madrid?
     a: En coche, unos 50 km al norte hasta Manzanares el Real (alrededor de una hora), o en el autobús 724 desde Plaza de Castilla. El aparcamiento de Canto Cochino es limitado, así que madruga los fines de semana.
   - q: ¿Se puede escalar en La Pedriza con guía?
-    a: "Sí. Organizamos una semana de escalada guiada en La Pedriza, con placa, fisura y vías largas: mira la página del viaje para ver el plan y recibir las fechas antes que nadie."
+    a: "Sí. Organizamos una semana de escalada guiada en La Pedriza, con placa, fisura y vías largas: mira la página del viaje para ver el plan y deja allí tu email: cuanto más interés haya, antes le ponemos fechas."
 ---
 
 ## La Pedriza de un vistazo

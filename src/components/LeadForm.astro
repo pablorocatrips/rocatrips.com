@@ -1,5 +1,5 @@
 ---
-// "Be first to get the dates": a three-step sign-up for trip news.
+// "Your interest sets the dates": a three-step sign-up for trip news.
 //   1. Email + consent. Sent at once (Brevo double opt-in), so the lead is kept
 //      even if the visitor stops here.
 //   2. Where and when: trips + season, on one screen (optional).
@@ -20,7 +20,7 @@ interface Props {
   /** Trip id (e.g. "taghia") to pre-select as an interest. */
   trip?: string;
   heading?: boolean;
-  /** Replaces the default heading (e.g. "Get the Taghia dates first"). */
+  /** Replaces the default heading (e.g. "Help us put Taghia on the calendar"). */
   title?: string;
 }
 const { lang, location, variant = 'inline', trip, heading = true, title } = Astro.props;

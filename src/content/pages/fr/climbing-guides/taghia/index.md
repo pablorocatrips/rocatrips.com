@@ -24,7 +24,7 @@ faq:
   - q: Existe-t-il un topo de Taghia ?
     a: "Oui : *Taghia et autres montagnes berbères* de Christian Ravier (2e édition, 2019), avec plus de 300 voies. Le gîte du village tient aussi un cahier des voies récentes."
   - q: Peut-on grimper à Taghia avec un guide ?
-    a: "Oui. Nous organisons une semaine encadrée à Taghia pour les grimpeurs qui ont l'expérience de la grande voie : voir la page du voyage pour le programme et pour recevoir les dates en premier."
+    a: "Oui. Nous organisons une semaine encadrée à Taghia pour les grimpeurs qui ont l'expérience de la grande voie : consultez la page du voyage pour le programme, et laissez-y votre e-mail : plus il y a d'intérêt, plus tôt nous fixons les dates."
 ---
 
 ## Taghia en bref

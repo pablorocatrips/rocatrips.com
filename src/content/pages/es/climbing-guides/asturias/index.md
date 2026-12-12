@@ -24,7 +24,7 @@ faq:
   - q: ¿Cómo llegar a Quirós y Teverga?
     a: En avión al aeropuerto de Asturias, a una hora en coche, o a Santander (unas 2 h 15) o Bilbao. Hace falta coche. Las escuelas están al sur de Oviedo, entre Proaza y Bárzana.
   - q: ¿Se puede escalar en Asturias con guía?
-    a: "Sí. Organizamos una semana de escalada guiada en Quirós y Teverga, con técnica de deportiva y de vías largas: mira la página del viaje para ver el plan y recibir las fechas antes que nadie."
+    a: "Sí. Organizamos una semana de escalada guiada en Quirós y Teverga, con técnica de deportiva y de vías largas: mira la página del viaje para ver el plan y deja allí tu email: cuanto más interés haya, antes le ponemos fechas."
 ---
 
 ## Quirós y Teverga de un vistazo

@@ -5,7 +5,7 @@ translationKey: trip-taghia
 title: Viaje de escalada a Taghia | Semana guiada | Rocatrips
 h1: "Viaje de escalada: Taghia"
 navLabel: "Marruecos: Taghia"
-description: Una semana guiada de escalada deportiva y de varios largos en Taghia (Marruecos). Programa, qué incluye y cómo conocer las fechas antes que nadie.
+description: Una semana guiada de escalada deportiva y de varios largos en Taghia (Marruecos). Programa, qué incluye y cómo ayudarnos a ponerle fecha.
 summary: Un paraíso de la escalada de varios largos en el Alto Atlas, rodeado de grandes paredes de caliza y de la cultura bereber. Para escaladores con experiencia en vías largas que quieren mejorar sus habilidades en un entorno remoto y espectacular. Si el tiempo no acompaña, el plan B son las gargantas del Todra.
 country: Marruecos
 region: Alto Atlas

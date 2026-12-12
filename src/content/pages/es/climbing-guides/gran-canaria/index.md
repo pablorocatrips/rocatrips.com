@@ -24,7 +24,7 @@ faq:
   - q: ¿Hay guía de escalada de Gran Canaria?
     a: "La guía bilingüe de deportiva *Gran Canaria* de Christian Fernández del Valle (Rother) ha sido la referencia, pero las guías impresas son difíciles de encontrar. Guías digitales como TheTopo recogen varios cientos de vías."
   - q: ¿Se puede escalar en Gran Canaria con guía?
-    a: "Sí. Organizamos una semana de escalada guiada en el entorno del Roque Nublo y Ayacata, con deportiva, primeras vías largas y senderismo: mira la página del viaje para ver el plan y recibir las fechas antes que nadie."
+    a: "Sí. Organizamos una semana de escalada guiada en el entorno del Roque Nublo y Ayacata, con deportiva, primeras vías largas y senderismo: mira la página del viaje para ver el plan y deja allí tu email: cuanto más interés haya, antes le ponemos fechas."
 ---
 
 ## Gran Canaria de un vistazo

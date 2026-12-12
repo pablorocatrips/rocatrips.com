@@ -5,7 +5,7 @@ translationKey: trip-asturias
 title: Voyage d'escalade Asturies | Semaine encadrée | Rocatrips
 h1: "Voyage d'escalade : Asturies"
 navLabel: Les Asturies
-description: "Une semaine encadrée de couennes et de grandes voies : Asturies (Espagne). Programme, inclus et comment connaître les dates en premier."
+description: "Une semaine encadrée de couennes et de grandes voies : Asturies (Espagne). Programme, inclus et comment nous aider à fixer les dates."
 summary: Calcaire, nature sauvage et bonne gastronomie dans les vallées de Quirós et de Teverga, avec une forte tradition d'escalade et peu de monde. Si le groupe a déjà de l'expérience en grande voie, nous pouvons aller vers de plus grandes parois dans le défilé de La Hermida et les Picos de Europa.
 country: Espagne
 region: Asturies, nord de l'Espagne

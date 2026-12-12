@@ -13,4 +13,4 @@ order: 3
 updated: 2026-12-12
 ---
 
-Antes de apuntarte a un viaje, lo mejor es saber cómo son de verdad. Aquí contamos los que ya hemos hecho: el plan de cada día, lo que escalamos y lo que pasó por el camino. Si te apetece vivir uno así, en la página de cada viaje puedes dejar tu email para recibir antes las próximas fechas.
+Antes de apuntarte a un viaje, lo mejor es saber cómo son de verdad. Aquí contamos los que ya hemos hecho: el plan de cada día, lo que escalamos y lo que pasó por el camino. Si te apetece vivir uno así, deja tu email en la página de cada viaje: los viajes con más interés son los primeros en tener fechas.

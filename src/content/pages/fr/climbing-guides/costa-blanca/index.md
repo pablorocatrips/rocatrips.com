@@ -24,7 +24,7 @@ faq:
   - q: Quel topo couvre la Costa Blanca ?
     a: "Les deux topos principaux sont le Rockfax *Costa Blanca* (édition 2026, 576 pages) et *Costa Blanca Climbs* de Roberto López (2e édition 2026, plus de 4 000 voies sportives)."
   - q: Peut-on grimper sur la Costa Blanca avec un guide ?
-    a: "Oui. Nous organisons une semaine d'escalade encadrée sur la Costa Blanca, entre couennes et grandes voies : consultez la page du voyage pour le programme et pour recevoir les dates en avant-première."
+    a: "Oui. Nous organisons une semaine d'escalade encadrée sur la Costa Blanca, entre couennes et grandes voies : consultez la page du voyage pour le programme, et laissez-y votre e-mail : plus il y a d'intérêt, plus tôt nous fixons les dates."
 ---
 
 ## La Costa Blanca en bref

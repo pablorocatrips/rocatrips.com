@@ -24,7 +24,7 @@ faq:
   - q: ¿Hay guía de escalada de Taghia?
     a: "Sí: *Taghia et autres montagnes berbères* de Christian Ravier (2.ª edición, 2019, en francés), con más de 300 vías. El gîte del pueblo guarda además un libro con las vías recientes."
   - q: ¿Puedo escalar en Taghia con guía?
-    a: "Sí. Organizamos una semana guiada en Taghia para escaladores con experiencia en vías de varios largos: mira la página del viaje para ver el plan y recibir las fechas antes que nadie."
+    a: "Sí. Organizamos una semana guiada en Taghia para escaladores con experiencia en vías de varios largos: mira la página del viaje para ver el plan y deja allí tu email: cuanto más interés haya, antes le ponemos fechas."
 ---
 
 ## Taghia en resumen
