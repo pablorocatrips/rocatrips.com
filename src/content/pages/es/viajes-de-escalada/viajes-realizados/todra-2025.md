@@ -1,7 +1,7 @@
 ---
 lang: es
 path: /es/viajes-de-escalada/viajes-realizados/todra-2025/
-translationKey: report-todra
+translationKey: report-todra-2025
 title: "Crónica: nuestro viaje de escalada al Todra | Rocatrips"
 h1: "Así fue nuestro último viaje de escalada al Todra"
 navLabel: "Crónica: gargantas del Todra"
@@ -10,7 +10,7 @@ summary: "Una semana en las gargantas del Todra con Sandra, Yu y Dion: deportiva
 trip: trip-todra
 tripDate: "octubre de 2025"
 image: todra-guide-rope-above-road
-order: 10
+order: -202510
 updated: 2026-12-12
 gallery:
   - todra-belay-gorge-panorama

@@ -1,7 +1,7 @@
 ---
 lang: en
 path: /climbing-trips/past-trips/todra-2025/
-translationKey: report-todra
+translationKey: report-todra-2025
 title: "Trip Report: Our Climbing Trip to the Todra Gorge | Rocatrips"
 h1: "How our last climbing trip to the Todra Gorge went"
 navLabel: "Trip report: Todra Gorge"
@@ -10,7 +10,7 @@ summary: "A week in the Todra Gorge with Sandra, Yu and Dion: sport climbing to 
 trip: trip-todra
 tripDate: "October 2025"
 image: todra-guide-rope-above-road
-order: 10
+order: -202510
 updated: 2026-12-12
 gallery:
   - todra-belay-gorge-panorama

@@ -1,7 +1,7 @@
 ---
 lang: fr
 path: /fr/voyages-escalade/voyages-passes/todra-2025/
-translationKey: report-todra
+translationKey: report-todra-2025
 title: "Récit : notre voyage d'escalade dans les gorges du Todra"
 h1: "Notre dernier voyage d'escalade dans les gorges du Todra"
 navLabel: "Récit : gorges du Todra"
@@ -10,7 +10,7 @@ summary: "Une semaine dans les gorges du Todra avec Sandra, Yu et Dion : de la c
 trip: trip-todra
 tripDate: "octobre 2025"
 image: todra-guide-rope-above-road
-order: 10
+order: -202510
 updated: 2026-12-12
 gallery:
   - todra-belay-gorge-panorama
