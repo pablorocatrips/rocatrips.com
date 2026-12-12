@@ -29,6 +29,16 @@ jobs:
 
       - run: npm ci
 
+      # Astro's optimized-image cache (resized/AVIF/WebP variants of src/assets).
+      # Entries are keyed by source image + transform, so a stale cache is safe:
+      # unchanged photos are reused and only new or edited ones are re-encoded.
+      # Restored after `npm ci`, which wipes node_modules.
+      - uses: actions/cache@v4
+        with:
+          path: node_modules/.astro/assets
+          key: astro-assets-${{ hashFiles('src/assets/**', 'package-lock.json') }}
+          restore-keys: astro-assets-
+
       # Type-check .astro/.ts files and validate content frontmatter
       - run: npx astro check
 
