@@ -1,12 +1,13 @@
 ---
 lang: es
-path: /es/guia-tenerife/
+path: /es/guias-de-escalada/tenerife/
 translationKey: plan
 title: Planifica un viaje de escalada a Tenerife | Zonas, guías y consejos
 h1: Planifica tu viaje de escalada a Tenerife
 description: Planifica un viaje de escalada a Tenerife. Todas las zonas con permisos y reseñas, temporada y clima, grados, material, transporte, alojamiento y guías en profundidad.
-navLabel: Guía de Tenerife
-template: plan-hub
+navLabel: Tenerife
+template: destination-hub
+destination: tenerife
 order: 3
 updated: 2026-11-18
 ---

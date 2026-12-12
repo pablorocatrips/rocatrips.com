@@ -1,6 +1,6 @@
 ---
 lang: en
-path: /tenerife-guide/climbing-rules-and-access/
+path: /climbing-guides/tenerife/climbing-rules-and-access/
 translationKey: access
 title: Climbing Permits & Rules in Tenerife | Guaria, Teide, Los Gigantes
 h1: Climbing permits, rules and access in Tenerife

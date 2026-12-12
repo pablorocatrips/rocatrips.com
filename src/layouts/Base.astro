@@ -1,7 +1,7 @@
 ---
 import { site } from '../site.config';
 import { defaultLocale, localeNames, mainNav, footerNav, ui, type Locale } from '../i18n';
-import { byKey, translations, breadcrumbs, listing, sectionOf, type AnyEntry } from '../lib/routes';
+import { byKey, translations, breadcrumbs, listing, sectionOf, destinationOf, guideHub, guideHubs, tripFor, type AnyEntry } from '../lib/routes';
 import { organization, breadcrumbList } from '../lib/schema';
 import { mdPath } from '../lib/markdown';
 import { askUsLink, askTopic } from '../lib/contact';
@@ -13,6 +13,7 @@ import LeadForm from '../components/LeadForm.astro';
 import NewsletterPopup from '../components/NewsletterPopup.astro';
 import VerifyDialog from '../components/VerifyDialog.astro';
 import { ClientRouter, fade } from 'astro:transitions';
+import { destinationOfTrip } from '../lib/destinations';
 
 // Page transition (Astro ClientRouter): a plain opacity crossfade, no movement.
 const pageAnim = fade({ duration: '0.45s' });
@@ -36,12 +37,14 @@ const resolveNav = async (keys: readonly string[]) =>
   (await Promise.all(keys.map((k) => byKey(k, lang)))).filter((e): e is AnyEntry => !!e);
 const nav = await resolveNav(mainNav);
 // Submenus under main nav items, keyed by translationKey.
-const subNav: Record<string, AnyEntry[]> = { experiences: await listing('experiences', lang), trips: await listing('trips', lang) };
-const seeAll: Record<string, string> = { experiences: t.seeAllExperiences, trips: t.seeAllTrips };
+const subNav: Record<string, AnyEntry[]> = { experiences: await listing('experiences', lang), 'climbing-guides': await guideHubs(lang), trips: await listing('trips', lang) };
+const seeAll: Record<string, string> = { experiences: t.seeAllExperiences, 'climbing-guides': t.seeAllGuides, trips: t.seeAllTrips };
 const footer = await resolveNav(footerNav);
 const homePath = lang === defaultLocale ? '/' : `/${lang}/`;
-// Areas and guides live outside /tenerife-guide/ but belong to that nav section.
-const navSection = entry.collection === 'areas' || entry.collection === 'guides' || d.translationKey === 'areas' ? 'plan' : null;
+// Every page of a climbing guide belongs to the "Climbing guides" item, including
+// the Tenerife crags (/climbing-areas/) and long-form guides (/guides/) that live outside it.
+const destination = destinationOf(entry);
+const navSection = destination ? 'climbing-guides' : null;
 const current = (n: AnyEntry) =>
   d.path === n.data.path ? 'page' : d.path.startsWith(n.data.path) || n.data.translationKey === navSection ? 'true' : undefined;
 const phone = site.phone.replace(/\s/g, '');
@@ -57,20 +60,19 @@ const headerCta =
   section === 'trips'
     ? { href: entry.collection === 'trips' || d.translationKey === 'trips' ? '#get-dates' : (tripsHub?.data.path ?? '#'), label: t.getDates, external: false }
     : { href: bookUrl, label: t.book, external: true };
-// Newsletter popup: trips section and travel-planning content only (areas,
-// guides, the Tenerife guide hub), never on Tenerife booking pages, legal or contact.
-const planHub = await byKey('plan', lang);
+// Newsletter popup: trips section and every climbing guide page (all places,
+// Tenerife included), never on Tenerife booking pages, legal or contact.
 const noindex = entry.collection === 'pages' && entry.data.noindex;
 // Each menu item is coloured by the offer it belongs to: the trips item (and its
 // submenu) in green, everything Tenerife in the brand orange.
 const navTheme = (n: AnyEntry) => (n.data.translationKey === 'trips' ? 'theme-trips' : undefined);
-const popup =
-  !noindex &&
-  (section === 'trips' ||
-    entry.collection === 'areas' ||
-    entry.collection === 'guides' ||
-    d.translationKey === 'areas' ||
-    (!!planHub && d.path.startsWith(planHub.data.path)));
+const popup = !noindex && (section === 'trips' || !!destination || d.translationKey === 'climbing-guides');
+// On a trip destination's guide (or its trip page) the popup names the place and
+// pre-selects that trip in the sign-up.
+const popupDest = destination ?? (entry.collection === 'trips' ? destinationOfTrip(d.translationKey) : undefined);
+const popupTrip = await tripFor(popupDest, lang);
+const popupHub = popupDest && popupTrip ? await guideHub(popupDest, lang) : undefined;
+const popupPlace = popupHub && popupTrip ? { name: popupHub.data.navLabel ?? popupHub.data.title, trip: popupTrip.data.translationKey.replace(/^trip-/, '') } : undefined;
 
 const jsonLd = [organization(), ...(trail.length > 1 ? [breadcrumbList(trail)] : []), ...schema];
 ---
@@ -399,7 +401,7 @@ const jsonLd = [organization(), ...(trail.length > 1 ? [breadcrumbList(trail)] :
         <Icon name="whatsapp" size="26px" /><span>WhatsApp</span>
       </a>
     )}
-    {popup && <NewsletterPopup lang={lang} />}
+    {popup && <NewsletterPopup lang={lang} place={popupPlace} />}
     {!noindex && <VerifyDialog lang={lang} />}
     <ConsentBanner lang={lang} />
     <Lightbox lang={lang} />

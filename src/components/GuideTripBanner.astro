@@ -1,0 +1,109 @@
+---
+// "We run trips here" banner on the climbing guides to trip destinations
+// (Taghia, Todra…). Guide readers are still researching, so the ask is small:
+// see the trip, or leave an email to get its dates first.
+// - compact: near the top, one thumb-sized card (short on phones).
+// - full: before the FAQ, with the sign-up form (#get-dates, trip pre-selected).
+// Facts come from the trip's own frontmatter, so they never drift from the trip page.
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { fill, levelLabels, ui, type Locale } from '../i18n';
+import { photoFor } from '../lib/images';
+import { askUsLink } from '../lib/contact';
+import Icon from './Icon.astro';
+import LeadForm from './LeadForm.astro';
+
+interface Props {
+  lang: Locale;
+  trip: CollectionEntry<'trips'>;
+  place: string;
+  variant?: 'compact' | 'full';
+}
+const { lang, trip, place, variant = 'compact' } = Astro.props;
+const t = ui[lang];
+const tr = trip.data;
+const pic = photoFor(trip);
+const facts = [levelLabels[lang][tr.level], tr.duration, tr.bestSeason].filter(Boolean);
+const tripId = tr.translationKey.replace(/^trip-/, '');
+const ask = variant === 'full' ? await askUsLink(lang, tr.translationKey, tr.navLabel ?? tr.title) : undefined;
+---
+
+{variant === 'compact' ? (
+  <aside class="gband gband--compact theme-trips" data-cta="guide-banner" data-gband="top" aria-label={fill(t.guideBannerTitle, place)}>
+    <Image src={pic.src} alt="" widths={[240, 480, 800]} sizes="(max-width: 640px) 112px, 280px" class="gband__img" />
+    <div class="gband__text">
+      <p class="eyebrow">{t.guideEyebrow}</p>
+      <h2 class="display">{fill(t.guideBannerTitle, place)}</h2>
+      <ul class="gband__facts">{facts.map((f) => <li>{f}</li>)}</ul>
+      <div class="gband__actions">
+        <a class="btn" href={tr.path}>{t.guideSeeTrip}</a>
+        <a class="gband__link" href="#get-dates">{t.guideDatesFirst}<Icon name="arrow-down" size="18px" /></a>
+      </div>
+    </div>
+  </aside>
+) : (
+  <section class="gband gband--full theme-trips" id="get-dates" data-cta="guide-banner" data-gband="bottom" aria-label={fill(t.guideBannerTitle, place)}>
+    <div class="gband__intro">
+      <Image src={pic.src} alt={pic.alt} widths={[480, 800, 1200]} sizes="(max-width: 760px) 100vw, 45vw" class="gband__img" />
+      <div class="gband__text">
+        <p class="eyebrow">{t.guideEyebrow}</p>
+        <h2 class="display">{fill(t.guideBannerTitle, place)}</h2>
+        <p>{tr.summary}</p>
+        <p>{t.guideBannerText}</p>
+        <ul class="gband__facts">{facts.map((f) => <li>{f}</li>)}</ul>
+        <div class="gband__actions">
+          <a class="btn" href={tr.path}>{t.guideSeeTrip}</a>
+          {ask && (
+            <a class="gband__link" href={ask.href} {...(ask.external ? { target: '_blank', rel: 'noopener' } : {})}>
+              {ask.external && <Icon name="whatsapp" size="18px" />}{t.ctaContact}
+            </a>
+          )}
+        </div>
+      </div>
+    </div>
+    <div class="gband__form">
+      <LeadForm lang={lang} location="guide-signup" trip={tripId} title={fill(t.guideFormTitle, place)} />
+    </div>
+  </section>
+)}
+
+<style>
+  .gband { margin: 40px 0; background: #0f3a28; color: #e3efe7; border-top: 4px solid var(--accent); }
+  .gband .eyebrow { margin: 0; color: #9fe0b9; }
+  .gband h2 { color: #fff; margin: 6px 0 10px; }
+  .gband .btn { background: #fff; border-color: #fff; color: #0f3a28; }
+  .gband .btn:hover { background: transparent; color: #fff; }
+  .gband__img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .gband__facts { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; padding: 0; list-style: none; }
+  .gband__facts li { padding: 5px 9px; background: rgb(255 255 255 / 0.1); font: 700 12px/1.2 var(--font); letter-spacing: 0.04em; }
+  .gband__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+  .gband__link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: #fff; font: 800 13px/1 var(--font); letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; }
+  .gband__link:hover { text-decoration: underline; }
+
+  /* Compact: photo beside the text; on phones a small thumbnail, so the card stays short. */
+  .gband--compact { display: grid; grid-template-columns: 280px minmax(0, 1fr); }
+  .gband--compact .gband__text { padding: 22px clamp(18px, 3vw, 32px); align-self: center; }
+  .gband--compact h2 { font-size: clamp(19px, 2.2vw, 26px); }
+  @media (max-width: 640px) {
+    .gband--compact { grid-template-columns: 112px minmax(0, 1fr); margin: 28px calc(-1 * var(--gutter, 16px)); }
+    .gband--compact .gband__text { padding: 14px 14px 12px; }
+    .gband--compact h2 { font-size: 17px; line-height: 1.25; margin: 4px 0 8px; }
+    .gband--compact .eyebrow { font-size: 11px; }
+    .gband--compact .gband__facts { margin-bottom: 10px; }
+    .gband--compact .gband__facts li { font-size: 11px; padding: 4px 7px; }
+    .gband--compact .btn { padding: 12px 16px; font-size: 13px; }
+  }
+
+  /* Full: photo + pitch, then the sign-up form. */
+  .gband--full { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); scroll-margin-top: 90px; }
+  .gband--full .gband__intro { display: grid; grid-template-rows: 240px auto; }
+  .gband--full .gband__text { padding: clamp(20px, 3vw, 36px); }
+  .gband--full h2 { font-size: clamp(22px, 2.6vw, 32px); }
+  .gband--full .gband__text p { margin: 0 0 12px; max-width: 56ch; }
+  .gband__form { padding: clamp(16px, 3vw, 32px); align-self: center; }
+  @media (max-width: 860px) {
+    .gband--full { grid-template-columns: 1fr; margin-left: calc(-1 * var(--gutter, 16px)); margin-right: calc(-1 * var(--gutter, 16px)); }
+    .gband--full .gband__intro { grid-template-rows: 180px auto; }
+    .gband__form { padding: 0 12px 16px; }
+  }
+</style>

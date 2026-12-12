@@ -1,6 +1,6 @@
 ---
 lang: fr
-path: /fr/guide-tenerife/salles-d-escalade/
+path: /fr/guides-escalade/tenerife/salles-d-escalade/
 translationKey: gyms
 title: Salles d'escalade à Tenerife (rocódromos) | Salles de bloc
 h1: Salles d'escalade à Tenerife

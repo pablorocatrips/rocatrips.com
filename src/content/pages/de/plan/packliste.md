@@ -1,6 +1,6 @@
 ---
 lang: de
-path: /de/teneriffa-guide/packliste/
+path: /de/kletterfuehrer/teneriffa/packliste/
 translationKey: what-to-bring
 title: Packliste Klettern auf Teneriffa | Was mitnehmen | Rocatrips
 h1: Was du zum Klettern auf Teneriffa mitnehmen solltest
@@ -30,8 +30,8 @@ updated: 2026-11-17
 - Sicherungsgerät, Schraubkarabiner, eine Bandschlinge und eine Selbstsicherung zum Fädeln am Umlenker
 - Helm: Am Vulkangestein gibt es Steinschlag
 - Ein kleines Set Friends und Klemmkeile, wenn du clean klettern willst (Las Vegas, Guaria)
-- Crashpad zum Bouldern, oder vor Ort leihen (siehe [Klettershops und Materialverleih](/de/teneriffa-guide/klettershops-und-verleih/))
-- Kletterführer oder App (siehe [Topos und Kletterführer](/de/teneriffa-guide/topos-und-kletterfuehrer/))
+- Crashpad zum Bouldern, oder vor Ort leihen (siehe [Klettershops und Materialverleih](/de/kletterfuehrer/teneriffa/klettershops-und-verleih/))
+- Kletterführer oder App (siehe [Topos und Kletterführer](/de/kletterfuehrer/teneriffa/topos-und-kletterfuehrer/))
 
 ## Kleidung für das Klima auf Teneriffa
 

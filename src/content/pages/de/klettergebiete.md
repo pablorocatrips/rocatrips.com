@@ -7,6 +7,7 @@ h1: Klettergebiete auf Teneriffa
 description: Guide zu allen Klettergebieten auf Teneriffa. Arico, El Río, Tamadaya, Guaria, Teide-Nationalpark, Bouldern und mehr, mit Routenzahlen, Genehmigungen und Topo-Links.
 navLabel: Klettergebiete
 template: areas-hub
+destination: tenerife
 order: 2
 updated: 2026-11-17
 faq:
@@ -20,7 +21,7 @@ Teneriffa hat **über 2.000 Routen und Boulder in rund 30 Gebieten**, die meiste
 
 ## Alle Felsen auf Teneriffa auf einen Blick
 
-Die Routenzahlen stammen von [TheTopo](https://thetopo.com/areas/tenerife). Vollständige Topos findest du auf [theCrag](https://www.thecrag.com/en/climbing/spain/tenerife) oder auf unserer Seite zu [Topos und Kletterführern](/de/teneriffa-guide/topos-und-kletterfuehrer/).
+Die Routenzahlen stammen von [TheTopo](https://thetopo.com/areas/tenerife). Vollständige Topos findest du auf [theCrag](https://www.thecrag.com/en/climbing/spain/tenerife) oder auf unserer Seite zu [Topos und Kletterführern](/de/kletterfuehrer/teneriffa/topos-und-kletterfuehrer/).
 
 | Gebiet | Stil | Routen | Hinweise |
 |---|---|---|---|
@@ -45,6 +46,6 @@ Die Routenzahlen stammen von [TheTopo](https://thetopo.com/areas/tenerife). Voll
 | [Bouldergebiete](/de/klettergebiete/bouldern-teneriffa/) | Bouldern | 700+ | Arico Nuevo, Arico Ortiz, El Porís |
 | [Deep Water Soloing](/de/klettergebiete/deep-water-soloing/) | DWS | 13 | La Cala, Teno; Mai–Aug. |
 
-**Für das Klettern gesperrt:** Los Gigantes (Schutzgebiet) und Martiánez (dauerhaft gesperrt). Siehe [Regeln und Zugang](/de/teneriffa-guide/regeln-und-zugang/).
+**Für das Klettern gesperrt:** Los Gigantes (Schutzgebiet) und Martiánez (dauerhaft gesperrt). Siehe [Regeln und Zugang](/de/kletterfuehrer/teneriffa/regeln-und-zugang/).
 
 ## Gebietsführer

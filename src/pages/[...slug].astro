@@ -19,14 +19,17 @@ import LeadForm from '../components/LeadForm.astro';
 import Meanwhile from '../components/Meanwhile.astro';
 import TripsBand from '../components/TripsBand.astro';
 import TripsNote from '../components/TripsNote.astro';
+import GuideTripBanner from '../components/GuideTripBanner.astro';
+import GuideStickyBar from '../components/GuideStickyBar.astro';
 import { Image } from 'astro:assets';
 import Icon from '../components/Icon.astro';
 import { askUsLink, askTopic } from '../lib/contact';
 import { photoFor, photo, areaPhotos, galleryPhotos } from '../lib/images';
-import { allEntries, byKey, listing, bookingUrl, sectionOf, upcoming, type AnyEntry } from '../lib/routes';
+import { allEntries, byKey, listing, bookingUrl, sectionOf, upcoming, destinationOf, guideHub, guideHubs, tripFor, type AnyEntry } from '../lib/routes';
+import { destinationGroup, destinationOfTrip } from '../lib/destinations';
 import { forEntry } from '../lib/schema';
 import { site } from '../site.config';
-import { ui, levelLabels, showsConsiderations, type Locale } from '../i18n';
+import { ui, fill, levelLabels, showsConsiderations, type Locale } from '../i18n';
 
 export async function getStaticPaths() {
   const entries = await allEntries();
@@ -68,17 +71,28 @@ const dateFmt = new Intl.DateTimeFormat(lang, { day: 'numeric', month: 'short', 
 
 // Listings for hub templates
 const experiences = ['home', 'experiences-hub'].includes(template) ? await listing('experiences', lang) : [];
-const isPlanHub = template === 'plan-hub';
-const areas = template === 'areas-hub' || isPlanHub ? await listing('areas', lang) : [];
-const guides = isPlanHub ? await listing('guides', lang) : [];
-// Tenerife guide pages (the hub, the pages under it, the long-form guides) and climbing areas.
-const planHub = await byKey('plan', lang);
-const isPlanPage = entry.collection === 'guides' || (!!planHub && d.path.startsWith(planHub.data.path));
-const isGuidePage = isPlanPage || entry.collection === 'areas';
-const planPages =
-  template === 'plan-hub'
-    ? (await listing('pages', lang)).filter((p) => p.data.path !== d.path && p.data.path.startsWith(d.path))
-    : [];
+// Climbing guides: each place has a hub (template destination-hub) with pages under its path.
+const destination = destinationOf(entry);
+const isPlanHub = template === 'destination-hub';
+const sameDest = <T extends AnyEntry>(list: T[]) => list.filter((e) => destinationOf(e) === destination);
+const areas = template === 'areas-hub' ? await listing('areas', lang) : isPlanHub ? sameDest(await listing('areas', lang)) : [];
+const guides = isPlanHub ? sameDest(await listing('guides', lang)) : [];
+// Pages of a climbing guide (hub, its pages, Tenerife's crags and long-form guides), not the crag table.
+const isGuidePage = !!destination && template !== 'areas-hub';
+const isPlanPage = isGuidePage && entry.collection !== 'areas';
+const planPages = isPlanHub
+  ? (await listing('pages', lang)).filter((p) => p.data.path !== d.path && p.data.path.startsWith(d.path))
+  : [];
+// Guides to trip destinations sell that trip: banners, form and sticky bar instead of "Book".
+const guideTrip = isGuidePage ? await tripFor(destination, lang) : undefined;
+const placeHub = guideTrip && destination ? await guideHub(destination, lang) : undefined;
+const place = placeHub ? (placeHub.data.navLabel ?? placeHub.data.title) : undefined;
+// /climbing-guides/: one card per place, grouped like the trips hub.
+const isGuidesHub = template === 'guides-hub';
+const hubGroups = isGuidesHub ? [...Map.groupBy(await guideHubs(lang), (e) => destinationGroup[destinationOf(e) ?? 'tenerife'])] : [];
+// Trip pages link to their place's climbing guide.
+const tripDest = trip ? destinationOfTrip(d.translationKey) : undefined;
+const tripGuide = tripDest ? await guideHub(tripDest, lang) : undefined;
 
 const resolve = async (keys: string[]) =>
   (await Promise.all(keys.map((k) => byKey(k, lang)))).filter((e): e is AnyEntry => !!e);
@@ -142,7 +156,9 @@ const eyebrow = exp ? `${levelLabels[lang][exp.level]} · ${exp.duration}` : tri
 <Base entry={entry} bookUrl={bookUrl} schema={schema}>
   <Hero slot="hero" photo={photoFor(entry)} title={d.h1 ?? d.title} lead={lead} eyebrow={eyebrow} size={isHome ? 'full' : 'page'}>
     {(isHome || exp) && <a class="btn" data-cta="hero" href={bookUrl} rel="noopener" target="_blank">{t.book}</a>}
-    {isGuidePage && <a class="btn" data-cta="hero" href={bookUrl} rel="noopener" target="_blank">{t.bookExperience}</a>}
+    {isGuidePage && !guideTrip && <a class="btn" data-cta="hero" href={bookUrl} rel="noopener" target="_blank">{t.bookExperience}</a>}
+    {guideTrip && place && <a class="btn" data-cta="guide-hero" href={guideTrip.data.path}>{fill(t.guideHeroCta, place)}</a>}
+    {guideTrip && <a class="btn btn--light" data-cta="guide-hero" href="#get-dates">{t.getDates}</a>}
     {isHome && experiences.length > 0 && <a class="btn btn--light" href="#experiences">{t.ctaButton}</a>}
     {(trip || isTripsHub) && <a class="btn" data-cta="hero" href="#get-dates">{t.getDates}</a>}
     {(trip || isTripsHub) && ask && (
@@ -164,6 +180,7 @@ const eyebrow = exp ? `${levelLabels[lang][exp.level]} · ${exp.duration}` : tri
       </dl>
     )}
 
+    {guideTrip && place && <GuideTripBanner lang={lang} trip={guideTrip} place={place} />}
     {showTrust && <TrustBar lang={lang} />}
     {cardsFirst && experiences.length > 0 && <ul class="cards">{experiences.map((e) => <Card entry={e} />)}</ul>}
 
@@ -176,6 +193,21 @@ const eyebrow = exp ? `${levelLabels[lang][exp.level]} · ${exp.duration}` : tri
       </section>
     )}
     <div class:list={['prose', { 'home-intro': isHome }]}><Content /></div>
+    {tripGuide && (
+      <aside class="trip-guide" data-cta="trip-guide">
+        <div>
+          <h2>{t.tripGuideTitle}</h2>
+          <p>{fill(t.tripGuideText, tripGuide.data.navLabel ?? tripGuide.data.title)}</p>
+        </div>
+        <a class="btn btn--ghost" href={tripGuide.data.path}><Icon name="map" size="18px" />{fill(t.tripGuideButton, tripGuide.data.navLabel ?? tripGuide.data.title)}</a>
+      </aside>
+    )}
+    {hubGroups.length > 0 && (
+      <section class="hub" id="destinations">
+        <h2>{t.hubGuidesList}</h2>
+        {hubGroups.map(([g, list]) => (<><h3>{groupLabel[g]}</h3><ul class="cards">{list.map((e) => <Card entry={e} />)}</ul></>))}
+      </section>
+    )}
     {trip && (
       <section class="itinerary">
         <h2>{t.itinerary}</h2>
@@ -267,6 +299,7 @@ const eyebrow = exp ? `${levelLabels[lang][exp.level]} · ${exp.duration}` : tri
       areas.length > 0 && <ul class="cards">{areas.map((e) => <Card entry={e} />)}</ul>
     )}
 
+    {guideTrip && place && <GuideTripBanner lang={lang} trip={guideTrip} place={place} variant="full" />}
     {d.faq.length > 0 && (
       <section class="faq">
         <h2>{t.faq}</h2>
@@ -280,8 +313,9 @@ const eyebrow = exp ? `${levelLabels[lang][exp.level]} · ${exp.duration}` : tri
     )}
 
     {related.length > 0 && (<><h2>{trip ? t.relatedTrips : t.related}</h2><ul class="cards">{related.map((e) => <Card entry={e} />)}</ul></>)}
-    {isPlanPage && <TripsNote lang={lang} />}
+    {isPlanPage && !guideTrip && <TripsNote lang={lang} />}
   </article>
+  {guideTrip && place && <GuideStickyBar lang={lang} place={place} />}
   {showCta && <Cta slot="after" lang={lang} bookUrl={bookUrl} refKey={d.translationKey} section={pageSection} topic={askTopic(entry)} />}
 </Base>
 
@@ -293,6 +327,10 @@ const eyebrow = exp ? `${levelLabels[lang][exp.level]} · ${exp.duration}` : tri
   .itinerary li { position: relative; padding: 14px 0 14px 56px; border-bottom: 1px solid var(--line); counter-increment: day; line-height: 1.5; }
   .itinerary li::before { content: counter(day); position: absolute; left: 0; top: 12px; width: 38px; height: 38px; display: grid; place-items: center; background: var(--ink); color: #fff; font: 900 15px/1 var(--font); font-stretch: 125%; }
   .hub > p { margin-top: 8px; }
+  .trip-guide { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 28px; margin: 40px 0; padding: 22px 24px; border: 1px solid var(--line); border-left: 4px solid var(--accent); background: var(--surface); }
+  .trip-guide h2 { font-size: 20px; margin: 0 0 6px; }
+  .trip-guide p { margin: 0; max-width: 56ch; }
+  .trip-guide .btn { display: inline-flex; align-items: center; gap: 8px; }
   .lists { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 0 40px; margin: 16px 0 32px; }
   .lists h2 { font-size: 18px; margin: 32px 0 12px; padding-bottom: 10px; border-bottom: 3px solid var(--ink); }
   .lists ul { margin: 0; padding: 0; list-style: none; }

@@ -1,6 +1,6 @@
 ---
 lang: de
-path: /de/teneriffa-guide/sicherheit-und-guides/
+path: /de/kletterfuehrer/teneriffa/sicherheit-und-guides/
 translationKey: safety
 title: Sicherheit beim Klettern auf Teneriffa | Guides, Gruppen, Versicherung | Rocatrips
 h1: Sicherheit und unsere Guides

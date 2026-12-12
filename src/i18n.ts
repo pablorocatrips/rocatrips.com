@@ -13,6 +13,9 @@ export const localeNames: Record<Locale, string> = {
   fr: 'Français',
 };
 
+/** Fill a {place} placeholder in a UI string. */
+export const fill = (s: string, place: string) => s.replaceAll('{place}', place);
+
 export const ui = {
   en: {
     tagline: 'Guided rock climbing in Tenerife',
@@ -153,6 +156,24 @@ export const ui = {
     waOptinMessage: "Hi Rocatrips! I've just signed up for trip news on WhatsApp.",
     popupTitle: "New climbing trips, first",
     popupText: "Dates for Morocco, Gran Canaria, Asturias and more, in your inbox before they are public.",
+    // Climbing guides ({place} = the guide's place name, e.g. "Taghia")
+    seeAllGuides: "All climbing guides",
+    hubGuidesList: "Guides by destination",
+    guideOnThisPlace: "Climbing guide",
+    guideHeroCta: "Climb {place} with us",
+    guideEyebrow: "Climb it with us",
+    guideBannerTitle: "We run guided climbing weeks in {place}",
+    guideBannerText: "A week of sport and multi-pitch climbing with a qualified guide, routes picked for your level and the weather, and help with all the logistics. Dates go to the mailing list first.",
+    guideSeeTrip: "See the trip",
+    guideDatesFirst: "Get the dates first",
+    guideFormTitle: "Get the {place} dates first",
+    guideStickyLabel: "{place} trip",
+    guideAskUs: "Ask us about {place}",
+    popupTitlePlace: "Climbing in {place}? Get the dates first",
+    popupTextPlace: "We announce our {place} trip dates to the mailing list before they go public. Trip news only.",
+    tripGuideTitle: "Planning it yourself?",
+    tripGuideText: "Read our free climbing guide to {place}: crags, best months, access rules, getting there and topos.",
+    tripGuideButton: "Climbing guide to {place}",
     popupClose: "Close",
     footerNewsTitle: "Climbing trip news",
     noscriptForm: "This form needs JavaScript. Write to us on WhatsApp or by email and we will add you to the list.",
@@ -311,6 +332,24 @@ export const ui = {
     waOptinMessage: "¡Hola Rocatrips! Me acabo de apuntar a las noticias de viajes por WhatsApp.",
     popupTitle: "Nuevos viajes de escalada, antes que nadie",
     popupText: "Fechas para Marruecos, Gran Canaria, Asturias y más, en tu correo antes de publicarse.",
+    // Guías de escalada ({place} = el sitio de la guía, p. ej. "Taghia")
+    seeAllGuides: "Todas las guías de escalada",
+    hubGuidesList: "Guías por destino",
+    guideOnThisPlace: "Guía de escalada",
+    guideHeroCta: "Escala {place} con nosotros",
+    guideEyebrow: "Ven con nosotros",
+    guideBannerTitle: "Organizamos semanas de escalada guiada en {place}",
+    guideBannerText: "Una semana de deportiva y vías de varios largos con un guía titulado, vías elegidas según tu nivel y el tiempo, y ayuda con toda la logística. Las fechas llegan primero a la lista de correo.",
+    guideSeeTrip: "Ver el viaje",
+    guideDatesFirst: "Recibe las fechas antes",
+    guideFormTitle: "Recibe antes las fechas de {place}",
+    guideStickyLabel: "Viaje a {place}",
+    guideAskUs: "Pregúntanos por {place}",
+    popupTitlePlace: "¿Escalar en {place}? Recibe las fechas antes",
+    popupTextPlace: "Anunciamos las fechas del viaje a {place} en la lista de correo antes de publicarlas. Solo noticias de viajes.",
+    tripGuideTitle: "¿Lo organizas por tu cuenta?",
+    tripGuideText: "Lee nuestra guía gratuita de escalada en {place}: zonas, mejores meses, normas de acceso, cómo llegar y reseñas.",
+    tripGuideButton: "Guía de escalada de {place}",
     popupClose: "Cerrar",
     footerNewsTitle: "Noticias de viajes de escalada",
     noscriptForm: "Este formulario necesita JavaScript. Escríbenos por WhatsApp o por email y te añadimos a la lista.",
@@ -469,6 +508,24 @@ export const ui = {
     waOptinMessage: "Hallo Rocatrips! Ich habe mich gerade für Reiseneuigkeiten per WhatsApp angemeldet.",
     popupTitle: "Neue Kletterreisen, zuerst",
     popupText: "Termine für Marokko, Gran Canaria, Asturien und mehr, in deinem Postfach vor der Veröffentlichung.",
+    // Kletterführer ({place} = Ort des Guides, z. B. "Taghia")
+    seeAllGuides: "Alle Kletterguides",
+    hubGuidesList: "Guides nach Reiseziel",
+    guideOnThisPlace: "Kletterguide",
+    guideHeroCta: "Klettere mit uns in {place}",
+    guideEyebrow: "Klettere mit uns",
+    guideBannerTitle: "Wir bieten geführte Kletterwochen in {place}",
+    guideBannerText: "Eine Woche Sportklettern und Mehrseillängen mit geprüftem Guide, Routen passend zu deinem Niveau und dem Wetter, und Hilfe bei der ganzen Logistik. Termine gehen zuerst an die Mailingliste.",
+    guideSeeTrip: "Zur Reise",
+    guideDatesFirst: "Termine zuerst erhalten",
+    guideFormTitle: "Termine für {place} zuerst erhalten",
+    guideStickyLabel: "Reise {place}",
+    guideAskUs: "Frag uns zu {place}",
+    popupTitlePlace: "Klettern in {place}? Termine zuerst erhalten",
+    popupTextPlace: "Die Termine unserer Reise nach {place} gehen zuerst an die Mailingliste. Nur Reiseneuigkeiten.",
+    tripGuideTitle: "Du planst selbst?",
+    tripGuideText: "Lies unseren kostenlosen Kletterguide zu {place}: Gebiete, beste Monate, Zugangsregeln, Anreise und Topos.",
+    tripGuideButton: "Kletterguide {place}",
     popupClose: "Schließen",
     footerNewsTitle: "Neuigkeiten zu Kletterreisen",
     noscriptForm: "Dieses Formular braucht JavaScript. Schreib uns per WhatsApp oder E-Mail und wir tragen dich ein.",
@@ -627,6 +684,24 @@ export const ui = {
     waOptinMessage: "Bonjour Rocatrips ! Je viens de m'inscrire aux nouvelles de voyages sur WhatsApp.",
     popupTitle: "Nouveaux voyages d'escalade, en premier",
     popupText: "Dates pour le Maroc, Gran Canaria, les Asturies et plus, dans votre boîte mail avant leur publication.",
+    // Guides d'escalade ({place} = le lieu du guide, p. ex. "Taghia")
+    seeAllGuides: "Tous les guides d'escalade",
+    hubGuidesList: "Guides par destination",
+    guideOnThisPlace: "Guide d'escalade",
+    guideHeroCta: "Venez grimper avec nous",
+    guideEyebrow: "Venez avec nous",
+    guideBannerTitle: "{place} : nous y organisons des semaines d'escalade encadrées",
+    guideBannerText: "Une semaine de couenne et de grandes voies avec un guide diplômé, des voies choisies selon votre niveau et la météo, et de l'aide pour toute la logistique. Les dates sont d'abord envoyées à la liste de diffusion.",
+    guideSeeTrip: "Voir le voyage",
+    guideDatesFirst: "Recevoir les dates en premier",
+    guideFormTitle: "{place} : recevez les dates en premier",
+    guideStickyLabel: "Voyage : {place}",
+    guideAskUs: "Une question ? Écrivez-nous",
+    popupTitlePlace: "{place} : recevez les dates en premier",
+    popupTextPlace: "Nous annonçons les dates de notre voyage « {place} » à notre liste de diffusion avant de les publier. Uniquement des nouvelles de voyages.",
+    tripGuideTitle: "Vous l'organisez vous-même ?",
+    tripGuideText: "Lisez notre guide d'escalade gratuit « {place} » : sites, meilleurs mois, règles d'accès, comment y aller et topos.",
+    tripGuideButton: "Guide d'escalade : {place}",
     popupClose: "Fermer",
     footerNewsTitle: "Nouvelles des voyages d'escalade",
     noscriptForm: "Ce formulaire nécessite JavaScript. Écrivez-nous sur WhatsApp ou par e-mail et nous vous ajouterons à la liste.",
@@ -700,5 +775,5 @@ export const levelLabels: Record<Locale, Record<string, string>> = {
 // Main navigation, by translationKey. Links resolve to the page with that key in
 // the current language (falls back to English if it isn't translated yet).
 // Tenerife items first (Climbing in Tenerife, Tenerife guide), then the trips, then About.
-export const mainNav = ['experiences', 'plan', 'trips', 'about'] as const;
+export const mainNav = ['experiences', 'climbing-guides', 'trips', 'about'] as const;
 export const footerNav = ['contact', 'where-to-stay', 'shops', 'topos', 'access', 'costa-adeje', 'faq', 'reviews', 'gallery', 'book', 'privacy', 'terms', 'cancellation', 'cookies', 'legal-notice'] as const;

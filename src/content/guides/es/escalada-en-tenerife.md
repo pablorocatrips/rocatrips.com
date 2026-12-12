@@ -41,31 +41,31 @@ Consulta la tabla completa en la página de [zonas de escalada](/es/zonas-de-esc
 
 ## Cuándo ir
 
-De octubre a mayo es ideal en las zonas de la costa sur, y de noviembre a marzo es temporada alta. En verano hace calor en la costa: escala al amanecer, a la sombra o en altura, en el Parque Nacional del Teide. Todos los detalles: [la mejor época para escalar en Tenerife](/es/guia-tenerife/mejor-epoca-para-escalar-tenerife/).
+De octubre a mayo es ideal en las zonas de la costa sur, y de noviembre a marzo es temporada alta. En verano hace calor en la costa: escala al amanecer, a la sombra o en altura, en el Parque Nacional del Teide. Todos los detalles: [la mejor época para escalar en Tenerife](/es/guias-de-escalada/tenerife/mejor-epoca-para-escalar-tenerife/).
 
 ## Grados
 
-Graduación deportiva francesa. Quien venga de Austria o Alemania puede convertir desde UIAA con nuestra [tabla de grados](/es/guia-tenerife/grados-y-niveles/). Hay mucho entre 5 y 6b, y una buena selección de 7 y 8, sobre todo en Arico Abajo y Guaria.
+Graduación deportiva francesa. Quien venga de Austria o Alemania puede convertir desde UIAA con nuestra [tabla de grados](/es/guias-de-escalada/tenerife/grados-y-niveles/). Hay mucho entre 5 y 6b, y una buena selección de 7 y 8, sobre todo en Arico Abajo y Guaria.
 
 ## Permisos y normas
 
-La mayoría de zonas son de acceso libre. **Guaria** y **El Roquito de Jama** necesitan un permiso diario gratuito, y la **Cañada del Capricho** necesita reserva. **Los Gigantes** y **Martiánez** están cerradas a la escalada. Detalles: [normas y acceso](/es/guia-tenerife/normas-y-acceso/).
+La mayoría de zonas son de acceso libre. **Guaria** y **El Roquito de Jama** necesitan un permiso diario gratuito, y la **Cañada del Capricho** necesita reserva. **Los Gigantes** y **Martiánez** están cerradas a la escalada. Detalles: [normas y acceso](/es/guias-de-escalada/tenerife/normas-y-acceso/).
 
 ## Guías y reseñas
 
-La guía local *Escalada en Tenerife* (a la venta en Roxtar, en Arico), la *Tenerife Sport Climbing* de Desnivel y las bases de datos online [theCrag](https://www.thecrag.com/en/climbing/spain/tenerife) y [TheTopo](https://thetopo.com/areas/tenerife). Consulta [reseñas y guías de escalada](/es/guia-tenerife/topos-y-guias-de-escalada/).
+La guía local *Escalada en Tenerife* (a la venta en Roxtar, en Arico), la *Tenerife Sport Climbing* de Desnivel y las bases de datos online [theCrag](https://www.thecrag.com/en/climbing/spain/tenerife) y [TheTopo](https://thetopo.com/areas/tenerife). Consulta [reseñas y guías de escalada](/es/guias-de-escalada/tenerife/topos-y-guias-de-escalada/).
 
 ## Material, tiendas y alquiler
 
-Trae una cuerda de 70 m y 12–14 cintas exprés, o alquila en Roxtar, en Villa de Arico, que también alquila crash pads. Consulta [qué llevar](/es/guia-tenerife/que-llevar/) y [tiendas y alquiler de material](/es/guia-tenerife/tiendas-y-alquiler-de-material/).
+Trae una cuerda de 70 m y 12–14 cintas exprés, o alquila en Roxtar, en Villa de Arico, que también alquila crash pads. Consulta [qué llevar](/es/guias-de-escalada/tenerife/que-llevar/) y [tiendas y alquiler de material](/es/guias-de-escalada/tenerife/tiendas-y-alquiler-de-material/).
 
 ## Transporte y alojamiento
 
-Vuela a Tenerife Sur (TFS) y alquila un coche, porque el transporte público no llega a las zonas. Alójate en Villa de Arico (p. ej., en Tenerife Climbing House) para un viaje solo de escalada, o en las zonas turísticas para unas vacaciones mixtas. Consulta [cómo llegar](/es/guia-tenerife/como-llegar-y-traslados/) y [dónde alojarse](/es/guia-tenerife/donde-alojarse/).
+Vuela a Tenerife Sur (TFS) y alquila un coche, porque el transporte público no llega a las zonas. Alójate en Villa de Arico (p. ej., en Tenerife Climbing House) para un viaje solo de escalada, o en las zonas turísticas para unas vacaciones mixtas. Consulta [cómo llegar](/es/guias-de-escalada/tenerife/como-llegar-y-traslados/) y [dónde alojarse](/es/guias-de-escalada/tenerife/donde-alojarse/).
 
 ## Días de descanso
 
-Haz senderismo en el Parque Nacional del Teide o en Anaga, báñate en el Atlántico, o visita el casco antiguo de La Laguna y sus [rocódromos](/es/guia-tenerife/rocodromos/).
+Haz senderismo en el Parque Nacional del Teide o en Anaga, báñate en el Atlántico, o visita el casco antiguo de La Laguna y sus [rocódromos](/es/guias-de-escalada/tenerife/rocodromos/).
 
 ## Escalar con guía
 

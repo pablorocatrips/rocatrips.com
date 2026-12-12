@@ -1,0 +1,59 @@
+---
+// Phones only: a slim "<place> trip · Get the dates" bar at the bottom of the
+// climbing guides to trip destinations. It shows once the top trip banner has
+// scrolled away, hides while the sign-up form (#get-dates) is on screen, while a
+// dialog (newsletter popup, menu) is open, and for good after a sign-up.
+// It leaves room on the right for the WhatsApp button.
+import { fill, ui, type Locale } from '../i18n';
+
+interface Props { lang: Locale; place: string; }
+const { lang, place } = Astro.props;
+const t = ui[lang];
+---
+
+<div class="gsticky theme-trips" data-guide-sticky data-cta="guide-sticky" hidden>
+  <span class="gsticky__label">{fill(t.guideStickyLabel, place)}</span>
+  <a class="btn" href="#get-dates">{t.getDates}</a>
+</div>
+
+<script>
+  let cleanup: (() => void) | null = null;
+  const subscribed = () => {
+    try { return JSON.parse(localStorage.getItem('rt-nl') ?? '{}').s === 'subscribed'; } catch { return false; }
+  };
+  document.addEventListener('astro:page-load', () => {
+    cleanup?.();
+    cleanup = null;
+    const bar = document.querySelector<HTMLElement>('[data-guide-sticky]');
+    const top = document.querySelector('[data-gband="top"]');
+    const form = document.getElementById('get-dates');
+    if (!bar || !top || !form || subscribed()) return;
+    let topGone = false;
+    let formSeen = false;
+    const update = () => { bar.hidden = !topGone || formSeen || subscribed(); };
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (e.target === top) topGone = !e.isIntersecting && e.boundingClientRect.top < 0;
+        if (e.target === form) formSeen = e.isIntersecting;
+      }
+      update();
+    });
+    io.observe(top);
+    io.observe(form);
+    const onSub = () => { bar.hidden = true; io.disconnect(); };
+    document.addEventListener('rt:subscribed', onSub);
+    cleanup = () => { io.disconnect(); document.removeEventListener('rt:subscribed', onSub); };
+  });
+</script>
+
+<style>
+  .gsticky { position: fixed; left: max(12px, env(safe-area-inset-left)); right: calc(max(16px, env(safe-area-inset-right)) + 66px); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 39; display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 54px; padding: 6px 6px 6px 14px; background: #0f3a28; color: #fff; border-radius: 999px; box-shadow: 0 8px 24px rgb(0 0 0 / 0.25); animation: gs-in 0.25s ease-out; }
+  .gsticky[hidden] { display: none; }
+  .gsticky__label { font: 800 13px/1.2 var(--font); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .gsticky .btn { flex: none; padding: 12px 16px; font-size: 13px; border-radius: 999px; background: #fff; border-color: #fff; color: #0f3a28; }
+  /* Not on larger screens, and never over an open dialog or menu. */
+  @media (min-width: 761px) { .gsticky { display: none !important; } }
+  :global(html:has(dialog[open])) .gsticky, :global(html:has(.menu-toggle[open])) .gsticky { display: none; }
+  @keyframes gs-in { from { transform: translateY(120%); } }
+  @media (prefers-reduced-motion: reduce) { .gsticky { animation: none; } }
+</style>

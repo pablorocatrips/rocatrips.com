@@ -1,6 +1,6 @@
 ---
 lang: de
-path: /de/teneriffa-guide/topos-und-kletterfuehrer/
+path: /de/kletterfuehrer/teneriffa/topos-und-kletterfuehrer/
 translationKey: topos
 title: Klettertopos & Kletterführer für Teneriffa | theCrag, TheTopo
 h1: Klettertopos und Kletterführer für Teneriffa

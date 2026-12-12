@@ -104,6 +104,7 @@ const byKey: Record<string, string> = {
   'exp-multipitch': 'taganana-coast-ridges',
   'exp-private': 'multipitch-belay-team',
   trips: 'levante-abseil-sea',
+  'climbing-guides': 'taghia-gorge-walls',
   areas: 'teide-roques-sunset',
   'area-capricho': 'teide-portrait',
   'area-dws': 'natural-pool',

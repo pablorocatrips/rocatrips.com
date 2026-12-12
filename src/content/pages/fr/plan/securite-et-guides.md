@@ -1,6 +1,6 @@
 ---
 lang: fr
-path: /fr/guide-tenerife/securite-et-guides/
+path: /fr/guides-escalade/tenerife/securite-et-guides/
 translationKey: safety
 title: Sécurité en escalade à Tenerife | Guides, ratios, assurance | Rocatrips
 h1: La sécurité et nos guides

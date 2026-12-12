@@ -41,31 +41,31 @@ See the full table on the [climbing areas](/climbing-areas/) page.
 
 ## When to go
 
-October to May is ideal on the south-coast crags, and November to March is peak season. Summer is hot on the coast: climb at dawn, in the shade, or at altitude in Teide National Park. Full details: [best time to climb in Tenerife](/tenerife-guide/best-time-to-climb-tenerife/).
+October to May is ideal on the south-coast crags, and November to March is peak season. Summer is hot on the coast: climb at dawn, in the shade, or at altitude in Teide National Park. Full details: [best time to climb in Tenerife](/climbing-guides/tenerife/best-time-to-climb-tenerife/).
 
 ## Grades
 
-French sport grades. Austrians and Germans can convert from UIAA with our [grade table](/tenerife-guide/grades-and-levels/). There's plenty in the 5–6b range, and a good selection of 7s and 8s, mostly in Arico Abajo and Guaria.
+French sport grades. Austrians and Germans can convert from UIAA with our [grade table](/climbing-guides/tenerife/grades-and-levels/). There's plenty in the 5–6b range, and a good selection of 7s and 8s, mostly in Arico Abajo and Guaria.
 
 ## Permits and rules
 
-Most crags are free. **Guaria** and **El Roquito de Jama** need a free daily permit, and **Cañada del Capricho** needs a reservation. **Los Gigantes** and **Martiánez** are closed to climbing. Details: [climbing rules and access](/tenerife-guide/climbing-rules-and-access/).
+Most crags are free. **Guaria** and **El Roquito de Jama** need a free daily permit, and **Cañada del Capricho** needs a reservation. **Los Gigantes** and **Martiánez** are closed to climbing. Details: [climbing rules and access](/climbing-guides/tenerife/climbing-rules-and-access/).
 
 ## Guidebooks and topos
 
-The local guidebook *Escalada en Tenerife* (sold at Roxtar in Arico), the Desnivel *Tenerife Sport Climbing*, and the online databases [theCrag](https://www.thecrag.com/en/climbing/spain/tenerife) and [TheTopo](https://thetopo.com/areas/tenerife). See [topos and guidebooks](/tenerife-guide/topos-and-guidebooks/).
+The local guidebook *Escalada en Tenerife* (sold at Roxtar in Arico), the Desnivel *Tenerife Sport Climbing*, and the online databases [theCrag](https://www.thecrag.com/en/climbing/spain/tenerife) and [TheTopo](https://thetopo.com/areas/tenerife). See [topos and guidebooks](/climbing-guides/tenerife/topos-and-guidebooks/).
 
 ## Gear, shops and rental
 
-Bring a 70 m rope and 12–14 quickdraws, or rent locally at Roxtar in Villa de Arico, which also rents crash pads. See [what to bring](/tenerife-guide/what-to-bring/) and [shops and gear rental](/tenerife-guide/climbing-shops-and-gear-rental/).
+Bring a 70 m rope and 12–14 quickdraws, or rent locally at Roxtar in Villa de Arico, which also rents crash pads. See [what to bring](/climbing-guides/tenerife/what-to-bring/) and [shops and gear rental](/climbing-guides/tenerife/climbing-shops-and-gear-rental/).
 
 ## Getting around and where to stay
 
-Fly to Tenerife South (TFS) and hire a car, because public transport doesn't reach the crags. Stay in Villa de Arico (e.g. Tenerife Climbing House) for a pure climbing trip, or in the resorts for a mixed holiday. See [getting there](/tenerife-guide/getting-there-and-transfers/) and [where to stay](/tenerife-guide/where-to-stay/).
+Fly to Tenerife South (TFS) and hire a car, because public transport doesn't reach the crags. Stay in Villa de Arico (e.g. Tenerife Climbing House) for a pure climbing trip, or in the resorts for a mixed holiday. See [getting there](/climbing-guides/tenerife/getting-there-and-transfers/) and [where to stay](/climbing-guides/tenerife/where-to-stay/).
 
 ## Rest days
 
-Hike in Teide National Park or the Anaga mountains, swim in the Atlantic, or visit La Laguna's old town and its [climbing gyms](/tenerife-guide/climbing-gyms/).
+Hike in Teide National Park or the Anaga mountains, swim in the Atlantic, or visit La Laguna's old town and its [climbing gyms](/climbing-guides/tenerife/climbing-gyms/).
 
 ## Climbing with a guide
 

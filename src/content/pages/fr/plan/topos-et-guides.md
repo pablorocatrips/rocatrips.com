@@ -1,6 +1,6 @@
 ---
 lang: fr
-path: /fr/guide-tenerife/topos-et-guides/
+path: /fr/guides-escalade/tenerife/topos-et-guides/
 translationKey: topos
 title: Topos et guides d'escalade de Tenerife | theCrag, TheTopo
 h1: Topos et guides d'escalade de Tenerife

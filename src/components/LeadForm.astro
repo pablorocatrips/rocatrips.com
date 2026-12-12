@@ -14,14 +14,16 @@ import Icon from './Icon.astro';
 interface Props {
   lang: Locale;
   /** Where the form sits; sent as cta_location and kept in Brevo (SOURCE_PAGE context). */
-  location: 'trip-signup' | 'popup' | 'footer';
+  location: 'trip-signup' | 'guide-signup' | 'popup' | 'footer';
   /** inline: light card · compact: on the dark footer. */
   variant?: 'inline' | 'compact';
   /** Trip id (e.g. "taghia") to pre-select as an interest. */
   trip?: string;
   heading?: boolean;
+  /** Replaces the default heading (e.g. "Get the Taghia dates first"). */
+  title?: string;
 }
-const { lang, location, variant = 'inline', trip, heading = true } = Astro.props;
+const { lang, location, variant = 'inline', trip, heading = true, title } = Astro.props;
 const t = ui[lang];
 const trips = await listing('trips', lang);
 const privacy = await byKey('privacy', lang);
@@ -51,7 +53,7 @@ const seasons = [['', t.seasonAny], ['spring', t.seasonSpring], ['summer', t.sea
   <form action={site.newsletter.endpoint} method="post" novalidate data-step="1" data-astro-reload>
     {heading && (
       <div class="lead__head">
-        <h2 class="display">{compact ? t.footerNewsTitle : t.formTitle}</h2>
+        <h2 class="display">{title ?? (compact ? t.footerNewsTitle : t.formTitle)}</h2>
         {!compact && <p>{t.formText}</p>}
       </div>
     )}

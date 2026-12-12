@@ -1,6 +1,6 @@
 ---
 lang: en
-path: /tenerife-guide/topos-and-guidebooks/
+path: /climbing-guides/tenerife/topos-and-guidebooks/
 translationKey: topos
 title: Tenerife Climbing Topos & Guidebooks | theCrag, TheTopo
 h1: Tenerife climbing topos and guidebooks

@@ -1,6 +1,6 @@
 ---
 lang: es
-path: /es/guia-tenerife/grados-y-niveles/
+path: /es/guias-de-escalada/tenerife/grados-y-niveles/
 translationKey: grades
 title: Equivalencias de grados de escalada (francés, UIAA, UK, YDS) | Rocatrips
 h1: Grados de escalada y qué actividad te encaja
