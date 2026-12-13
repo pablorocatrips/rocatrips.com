@@ -33,7 +33,7 @@ const seasons = [['', t.seasonAny], ['spring', t.seasonSpring], ['summer', t.sea
 ---
 
 <div
-  class:list={['lead', 'theme-trips', `lead--${variant}`]}
+  class:list={['lead', `lead--${variant}`]}
   data-lead
   data-cta={location}
   data-endpoint={site.newsletter.endpoint}
@@ -282,7 +282,7 @@ const seasons = [['', t.seasonAny], ['spring', t.seasonSpring], ['summer', t.sea
   .lead__consent { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; line-height: 1.45; cursor: pointer; }
   .lead__consent input { flex: none; width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--accent); }
   .lead__privacy { margin: 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
-  .lead__error { margin: 0; padding: 10px 12px; background: #fff4ec; color: #b2420f; font-weight: 700; font-size: 15px; }
+  .lead__error { margin: 0; padding: 10px 12px; background: var(--accent-soft); color: var(--error); font-weight: 700; font-size: 15px; }
   .lead__hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
   .lead .btn:disabled { opacity: 0.6; cursor: progress; }
   .lead__ok { display: flex; align-items: center; gap: 8px; margin: 0; font-weight: 700; color: var(--accent-dark); }

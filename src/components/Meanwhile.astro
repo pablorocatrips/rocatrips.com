@@ -2,7 +2,7 @@
 // "While we set the next trip dates, climb with us in Tenerife": the secondary
 // option on trip pages and the trips hub while no trip has upcoming dates.
 // Same look as the site's photo banners (dark overlay, white type), with the
-// Tenerife orange as the accent so it reads as the other offer.
+// brand green accent like the rest of the site.
 import { Image } from 'astro:assets';
 import { ui, levelLabels, type Locale } from '../i18n';
 import { byKey } from '../lib/routes';
@@ -17,7 +17,7 @@ const picks = (await Promise.all(['exp-sport', 'exp-multipitch', 'exp-private'].
 const pic = photo('arico-climber-blue-sky');
 ---
 
-<aside class="meanwhile theme-tenerife" data-cta="trips-to-tenerife" aria-labelledby={`meanwhile-${lang}`}>
+<aside class="meanwhile" data-cta="trips-to-tenerife" aria-labelledby={`meanwhile-${lang}`}>
   <Image src={pic.src} alt="" widths={[640, 1024, 1600]} sizes="(max-width: 1240px) 100vw, 1240px" class="meanwhile__img" />
   <div class="meanwhile__inner">
     <p class="eyebrow">{t.tagline}</p>
