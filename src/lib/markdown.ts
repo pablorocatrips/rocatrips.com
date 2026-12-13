@@ -6,7 +6,8 @@
 // - Relative links become absolute, so citations point to the real page.
 // - HTML comments and tags are stripped.
 import { site } from '../site.config';
-import { considerations, levelLabels, showsConsiderations, ui, type Locale } from '../i18n';
+import { considerations, levelLabels, routeAdvice, showsConsiderations, ui, type Locale } from '../i18n';
+import { offersRouteAdvice } from './contact';
 import { byKey, listing, sectionOf, upcoming, guideHub, guideHubs, type AnyEntry } from './routes';
 import { destinationOfTrip } from './destinations';
 
@@ -188,6 +189,16 @@ export async function entryToMarkdown(entry: AnyEntry, { level = 1 } = {}): Prom
 
   if (entry.collection === 'areas' && entry.data.links.length) {
     out.push(`${h(2)} ${ui[lang].topos}`, '', ...entry.data.links.map((l) => `- [${l.label}](${l.url})`), '');
+  }
+
+  // Same offer as the box on the page: free route advice on WhatsApp.
+  if (offersRouteAdvice(entry)) {
+    const r = routeAdvice[lang];
+    const wa = site.whatsapp.replace(/\D/g, '');
+    const contact = wa ? undefined : await byKey('contact', lang);
+    const where = wa ? `https://wa.me/${wa}` : contact ? abs(contact.data.path) : '';
+    out.push(`${h(2)} ${r.heading}`, '', `${r.text} ${r.note}`, '', ...r.steps.map((s) => `- ${s}`), '');
+    if (where) out.push(`${r.button}: ${where}`, '');
   }
 
   const faq = d.faq.filter((f) => ok(f.a) && ok(f.q));

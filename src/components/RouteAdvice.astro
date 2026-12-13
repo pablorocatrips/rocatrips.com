@@ -1,0 +1,39 @@
+---
+// "Free route advice" box on guide and area pages: experienced climbers who climb
+// on their own tell us grade, style and dates on WhatsApp, we send a route list.
+// The wording lives in i18n.ts (routeAdvice), shared with the Markdown twins.
+import Icon from './Icon.astro';
+import { routeAdvice, type Locale } from '../i18n';
+import type { AskLink } from '../lib/contact';
+
+interface Props { lang: Locale; link: AskLink; }
+const { lang, link } = Astro.props;
+const r = routeAdvice[lang];
+const icons = ['stat-up', 'calendar', 'chat-bubble-check'];
+---
+
+<section class="advice" id="route-advice" aria-labelledby="route-advice-title">
+  <p class="eyebrow">{r.eyebrow}</p>
+  <h2 id="route-advice-title" class="display">{r.heading}</h2>
+  <p class="advice__text">{r.text}</p>
+  <ol>
+    {r.steps.map((s, i) => <li><Icon name={icons[i] ?? 'check-circle'} size="22px" />{s}</li>)}
+  </ol>
+  <a class="btn advice__btn" data-cta="route-advice" href={link.href} {...(link.external ? { target: '_blank', rel: 'noopener' } : {})}>
+    {link.external && <Icon name="whatsapp" size="20px" />}{r.button}
+  </a>
+  <p class="advice__note">{r.note}</p>
+</section>
+
+<style>
+  .advice { margin: 48px 0; padding: clamp(24px, 4vw, 44px); background: var(--ink); color: #e9e8e4; }
+  .advice .eyebrow { margin: 0 0 12px; color: #ff9a6b; }
+  .advice h2 { color: #fff; font-size: clamp(24px, 3vw, 36px); margin: 0 0 14px; max-width: 22ch; }
+  .advice__text { margin: 0 0 22px; max-width: 62ch; }
+  .advice ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 14px 28px; margin: 0 0 28px; padding: 0; list-style: none; }
+  .advice li { display: flex; gap: 10px; align-items: flex-start; line-height: 1.4; font-size: 16px; color: #fff; }
+  .advice li :global(.icon) { flex: none; color: #25d366; }
+  .advice__btn { background: #1faa52; border-color: #1faa52; }
+  .advice__btn:hover { background: #178a42; border-color: #178a42; color: #fff; }
+  .advice__note { margin: 14px 0 0; font-size: 14px; color: #b9b8b3; }
+</style>

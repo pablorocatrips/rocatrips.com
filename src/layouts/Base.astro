@@ -11,6 +11,7 @@ import Analytics from '../components/Analytics.astro';
 import ConsentBanner from '../components/ConsentBanner.astro';
 import LeadForm from '../components/LeadForm.astro';
 import NewsletterPopup from '../components/NewsletterPopup.astro';
+import WaHint from '../components/WaHint.astro';
 import VerifyDialog from '../components/VerifyDialog.astro';
 import { ClientRouter, fade } from 'astro:transitions';
 import { destinationOfTrip } from '../lib/destinations';
@@ -53,7 +54,8 @@ const current = (n: AnyEntry) =>
   d.path === n.data.path ? 'page' : d.path.startsWith(n.data.path) || n.data.translationKey === navSection ? 'true' : undefined;
 const phone = site.phone.replace(/\s/g, '');
 const whatsapp = site.whatsapp.replace(/\D/g, '');
-const ask = await askUsLink(lang, d.translationKey, askTopic(entry));
+const topic = askTopic(entry);
+const ask = await askUsLink(lang, d.translationKey, topic);
 // Page facts read by the analytics script (see Analytics.astro).
 const pageType = entry.collection === 'pages' ? (entry.data.template === 'basic' ? 'page' : entry.data.template) : entry.collection;
 // Which business the page sells (see sectionOf): the header CTA follows it, so
@@ -422,10 +424,11 @@ const jsonLd = [organization(), ...(trail.length > 1 ? [breadcrumbList(trail)] :
       </div>
     </footer>
     {ask?.external && (
-      <a class="wa-float" data-cta="float" href={ask.href} target="_blank" rel="noopener" aria-label={t.whatsappFloat} transition:persist={section === 'trips' ? `wa-float-${lang}-${d.translationKey}` : `wa-float-${lang}`}>
+      <a class="wa-float" data-cta="float" href={ask.href} target="_blank" rel="noopener" aria-label={t.whatsappFloat} transition:persist={section === 'trips' ? `wa-float-${lang}-${d.translationKey}` : topic === 'routes' ? `wa-float-${lang}-routes` : `wa-float-${lang}`}>
         <Icon name="whatsapp" size="26px" /><span>WhatsApp</span>
       </a>
     )}
+    {ask?.external && topic === 'routes' && <WaHint lang={lang} href={ask.href} />}
     {popup && <NewsletterPopup lang={lang} place={popupPlace} tenerife={section !== 'trips'} />}
     {!noindex && <VerifyDialog lang={lang} />}
     <ConsentBanner lang={lang} />
