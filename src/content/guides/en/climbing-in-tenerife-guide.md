@@ -39,6 +39,8 @@ The rock is volcanic: compact basalt and welded tuff in deep gorges (*barrancos*
 
 See the full table on the [climbing areas](/climbing-areas/) page.
 
+After trad, multi-pitch or hard sport? See the [best climbing routes in Tenerife](/climbing-guides/tenerife/best-climbing-routes/).
+
 ## When to go
 
 October to May is ideal on the south-coast crags, and November to March is peak season. Summer is hot on the coast: climb at dawn, in the shade, or at altitude in Teide National Park. Full details: [best time to climb in Tenerife](/climbing-guides/tenerife/best-time-to-climb-tenerife/).

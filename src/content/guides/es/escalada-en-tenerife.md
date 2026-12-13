@@ -39,6 +39,8 @@ La roca es volcánica: basalto compacto y toba soldada en profundos barrancos, c
 
 Consulta la tabla completa en la página de [zonas de escalada](/es/zonas-de-escalada/).
 
+¿Buscas clásica, vías largas o grado alto? Mira las [mejores vías de escalada en Tenerife](/es/guias-de-escalada/tenerife/mejores-vias/).
+
 ## Cuándo ir
 
 De octubre a mayo es ideal en las zonas de la costa sur, y de noviembre a marzo es temporada alta. En verano hace calor en la costa: escala al amanecer, a la sombra o en altura, en el Parque Nacional del Teide. Todos los detalles: [la mejor época para escalar en Tenerife](/es/guias-de-escalada/tenerife/mejor-epoca-para-escalar-tenerife/).

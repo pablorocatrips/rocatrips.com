@@ -151,12 +151,12 @@ test('home page renders its key sections', () => {
 });
 
 test('Tenerife guide pages offer free route advice on WhatsApp (box, button message, hint)', () => {
-  for (const p of ['/es/guias-de-escalada/tenerife/', '/es/guias/escalada-en-tenerife/', '/es/zonas-de-escalada/', '/es/zonas-de-escalada/arico/']) {
+  for (const p of ['/es/guias-de-escalada/tenerife/', '/es/guias-de-escalada/tenerife/mejores-vias/', '/climbing-guides/tenerife/best-climbing-routes/', '/fr/guides-escalade/tenerife/meilleures-voies/', '/es/guias/escalada-en-tenerife/', '/es/zonas-de-escalada/', '/es/zonas-de-escalada/arico/']) {
     const html = read(join(DIST, p, 'index.html'));
     assert.equal((html.match(/id="route-advice"/g) ?? []).length, 1, `${p}: one advice box`);
     assert.match(html, /data-wa-hint/, `${p}: hint bubble`);
     const float = html.match(/class="wa-float"[^>]*href="([^"]+)"/)?.[1] ?? html.match(/href="([^"]+)"[^>]*class="wa-float"/)?.[1] ?? '';
-    assert.match(decodeURIComponent(float.replace(/&amp;/g, '&')), /Mi grado:/, `${p}: floating button asks for route advice`);
+    assert.match(decodeURIComponent(float.replace(/&amp;/g, '&')), /Mi grado:|My grade:|Mon niveau :/, `${p}: floating button asks for route advice`);
   }
   // Not on the Tenerife booking pages.
   for (const p of ['/', '/es/', '/es/escalada-tenerife/']) {
