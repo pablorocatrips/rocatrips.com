@@ -1,0 +1,64 @@
+---
+// Speech bubble above the floating WhatsApp button on every Tenerife guide page:
+// "Which routes to climb? Free tips". On each page it pops up once the reader has
+// scrolled a little, and stays until they close it with ✕. Closed: gone for the
+// rest of the visit (sessionStorage), back in the next one. On phones it waits
+// for the cookie banner to go, since they would overlap. Not a pop-up: it covers
+// nothing but the page corner.
+import Icon from './Icon.astro';
+import { routeAdvice, type Locale } from '../i18n';
+
+interface Props { lang: Locale; href: string; }
+const { lang, href } = Astro.props;
+const r = routeAdvice[lang];
+---
+
+<div class="wa-hint" data-wa-hint hidden>
+  <a href={href} target="_blank" rel="noopener" data-cta="float-hint">{r.hint}</a>
+  <button type="button" data-wa-hint-close aria-label={r.close}><Icon name="xmark" size="16px" /></button>
+</div>
+
+<script>
+  const KEY = 'rt-wa-hint';
+  let cleanup: (() => void) | null = null;
+  const seen = () => { try { return sessionStorage.getItem(KEY) === '1'; } catch { return true; } };
+  const markSeen = () => { try { sessionStorage.setItem(KEY, '1'); } catch {} };
+
+  document.addEventListener('astro:page-load', () => {
+    cleanup?.();
+    cleanup = null;
+    const hint = document.querySelector<HTMLElement>('[data-wa-hint]');
+    if (!hint || seen()) return;
+    const ctrl = new AbortController();
+    const phone = matchMedia('(max-width: 640px)');
+    const blocked = () => {
+      const banner = document.querySelector<HTMLElement>('[data-consent-banner]');
+      return phone.matches && !!banner && !banner.hidden;
+    };
+    let timer = 0;
+    const stop = () => { clearInterval(timer); ctrl.abort(); };
+    const check = () => {
+      if (seen()) return stop();
+      if (scrollY < 150 || blocked()) return;
+      hint.hidden = false;
+      stop();
+    };
+    addEventListener('scroll', check, { passive: true, signal: ctrl.signal });
+    timer = window.setInterval(check, 1000); // e.g. the cookie banner was just closed
+    check(); // a page opened already scrolled (back button, anchor)
+    hint.querySelector('[data-wa-hint-close]')?.addEventListener('click', () => { markSeen(); hint.hidden = true; });
+    cleanup = stop;
+  });
+</script>
+
+<style>
+  .wa-hint { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: calc(max(16px, env(safe-area-inset-bottom)) + 66px); z-index: 40; display: flex; align-items: center; max-width: min(300px, calc(100vw - 32px)); background: #fff; color: var(--ink); border-radius: 14px; box-shadow: 0 8px 28px rgb(0 0 0 / 0.2); animation: wa-hint-in 0.3s ease-out; }
+  .wa-hint[hidden] { display: none; }
+  .wa-hint::after { content: ''; position: absolute; right: 22px; bottom: -7px; width: 14px; height: 14px; background: #fff; transform: rotate(45deg); }
+  .wa-hint a { position: relative; z-index: 1; padding: 12px 4px 12px 16px; color: inherit; text-decoration: none; font: 700 14px/1.35 var(--font); }
+  .wa-hint a:hover { color: #178a42; }
+  .wa-hint button { position: relative; z-index: 1; flex: none; display: grid; place-items: center; width: 40px; align-self: stretch; border: 0; background: none; color: var(--muted); cursor: pointer; }
+  .wa-hint button:hover { color: var(--ink); }
+  @keyframes wa-hint-in { from { opacity: 0; transform: translateY(8px) scale(0.96); } }
+  @media (prefers-reduced-motion: reduce) { .wa-hint { animation: none; } }
+</style>

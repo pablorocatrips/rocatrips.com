@@ -793,6 +793,57 @@ export const considerations: Record<Locale, Considerations> = {
   },
 };
 
+// "Free route advice" for climbers who climb on their own, on every page of the
+// Tenerife climbing guide (RouteAdvice.astro, the floating WhatsApp button and the
+// Markdown twins). `message` prefills the WhatsApp chat as a short questionnaire.
+interface RouteAdvice { eyebrow: string; heading: string; text: string; steps: string[]; button: string; note: string; hint: string; close: string; message: string }
+export const routeAdvice: Record<Locale, RouteAdvice> = {
+  en: {
+    eyebrow: 'Free · for experienced climbers',
+    heading: "Climbing on your own? We'll tell you which routes to do",
+    text: "We climb here every week. Tell us your grade, whether you climb sport, trad or multi-pitch, and your dates, and we'll send you a shortlist of routes and crags that suit you and the weather on those days.",
+    steps: ['Your grade and style (sport, trad, multi-pitch)', "Your dates and where you're staying", 'Get a hand-picked list of routes on WhatsApp'],
+    button: 'Get route tips on WhatsApp',
+    note: 'Free, no strings attached. Usually answered the same day.',
+    hint: 'Which routes to climb? Free tips from local guides',
+    close: 'Close',
+    message: "Hi Rocatrips! I climb on my own and would love some route recommendations in Tenerife.\n- My grade: \n- Sport / trad / multi-pitch: \n- Dates: \n- Staying in: ",
+  },
+  es: {
+    eyebrow: 'Gratis · para escaladores con experiencia',
+    heading: '¿Escalas por tu cuenta? Te decimos qué vías hacer',
+    text: 'Escalamos aquí cada semana. Cuéntanos tu grado, si haces deportiva, clásica o vías largas, y tus fechas, y te mandamos una selección de vías y zonas que encajan contigo y con el tiempo de esos días.',
+    steps: ['Tu grado y estilo (deportiva, clásica, vías largas)', 'Tus fechas y dónde te alojas', 'Recibe por WhatsApp una lista de vías elegidas para ti'],
+    button: 'Pedir vías por WhatsApp',
+    note: 'Gratis y sin compromiso. Normalmente respondemos el mismo día.',
+    hint: '¿Qué vías hacer? Te aconsejamos gratis',
+    close: 'Cerrar',
+    message: '¡Hola Rocatrips! Escalo por mi cuenta y me gustaría que me recomendéis vías en Tenerife.\n- Mi grado: \n- Deportiva / clásica / vías largas: \n- Fechas: \n- Me alojo en: ',
+  },
+  de: {
+    eyebrow: 'Kostenlos · für erfahrene Kletterer',
+    heading: 'Du kletterst selbstständig? Wir sagen dir, welche Routen sich lohnen',
+    text: 'Wir klettern hier jede Woche. Nenn uns deinen Grad, ob du Sport, Trad oder Mehrseillängen kletterst, und deine Reisedaten, und wir schicken dir eine Auswahl an Routen und Gebieten, die zu dir und zum Wetter an diesen Tagen passen.',
+    steps: ['Dein Grad und Stil (Sport, Trad, Mehrseillängen)', 'Deine Daten und deine Unterkunft', 'Erhalte per WhatsApp eine Routenauswahl für dich'],
+    button: 'Routentipps per WhatsApp',
+    note: 'Kostenlos und unverbindlich. Meist antworten wir am selben Tag.',
+    hint: 'Welche Routen? Kostenlose Tipps von lokalen Guides',
+    close: 'Schließen',
+    message: 'Hallo Rocatrips! Ich klettere selbstständig und hätte gern Routenempfehlungen auf Teneriffa.\n- Mein Grad: \n- Sport / Trad / Mehrseillängen: \n- Daten: \n- Unterkunft in: ',
+  },
+  fr: {
+    eyebrow: 'Gratuit · pour grimpeurs expérimentés',
+    heading: 'Vous grimpez en autonomie ? On vous dit quelles voies faire',
+    text: "Nous grimpons ici chaque semaine. Donnez-nous votre niveau, si vous faites du sportif, du terrain d'aventure ou des grandes voies, et vos dates : nous vous envoyons une sélection de voies et de sites adaptés à vous et à la météo de ces jours-là.",
+    steps: ['Votre niveau et votre style (sportif, trad, grandes voies)', 'Vos dates et votre lieu de séjour', 'Recevez sur WhatsApp une liste de voies choisies pour vous'],
+    button: 'Demander des voies sur WhatsApp',
+    note: 'Gratuit et sans engagement. Réponse en général le jour même.',
+    hint: 'Quelles voies grimper ? Conseils gratuits',
+    close: 'Fermer',
+    message: "Bonjour Rocatrips ! Je grimpe en autonomie et j'aimerais des conseils de voies à Tenerife.\n- Mon niveau : \n- Sportif / trad / grandes voies : \n- Dates : \n- Logement à : ",
+  },
+};
+
 /** Pages that show the considerations: every experience, plus home, the experiences hub and the booking page. */
 export const showsConsiderations = (collection: string, translationKey: string) =>
   collection === 'experiences' || ['home', 'experiences', 'book'].includes(translationKey);

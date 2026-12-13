@@ -39,6 +39,8 @@ La roche est volcanique : basalte compact et tuf soudé dans des gorges profonde
 
 Voir le tableau complet sur la page des [sites d'escalade](/fr/sites-escalade/).
 
+Vous cherchez du trad, des grandes voies ou du haut niveau ? Voir les [meilleures voies d'escalade à Tenerife](/fr/guides-escalade/tenerife/meilleures-voies/).
+
 ## Quand partir
 
 D'octobre à mai, c'est idéal sur les sites de la côte sud, et de novembre à mars, c'est la haute saison. L'été, il fait chaud sur la côte : grimpez à l'aube, à l'ombre ou en altitude dans le parc national du Teide. Tous les détails : [la meilleure période pour grimper à Tenerife](/fr/guides-escalade/tenerife/meilleure-periode-escalade-tenerife/).

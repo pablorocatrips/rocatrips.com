@@ -22,6 +22,7 @@ Google Trends couldn't be read automatically: the explore page renders only in a
 | climbing guide Tenerife / private climbing guide | guía de escalada Tenerife | Kletterführer / Bergführer Teneriffa | `/climbing-tenerife/private-guiding/` |
 | family climbing / kids climbing Tenerife | escalada niños / familias Tenerife | Klettern mit Kindern Teneriffa | `/climbing-tenerife/families-kids/` |
 | **climbing Costa Adeje** (marketplaces sell this heavily) | escalada Costa Adeje | Klettern Costa Adeje | `/climbing-guides/tenerife/climbing-near-costa-adeje/` |
+| best climbing routes Tenerife / trad climbing Tenerife / hard sport climbing Tenerife (informational; the guided multi-pitch page keeps the commercial "multi-pitch climbing Tenerife" intent) | mejores vías de escalada Tenerife / escalada clásica Tenerife / vías largas Tenerife por libre | beste Kletterrouten Teneriffa / Trad Klettern Teneriffa | `/climbing-guides/tenerife/best-climbing-routes/` (offers free route advice on WhatsApp) |
 | climbing Teide | escalada Teide | Klettern Teide | `/climbing-areas/canada-del-capricho/` |
 
 Market price signals (marketplace listings, Nov 2026): 4-hour beginner workshops from **€75** (min. 2 people), 4-hour guided trips in Adeje from **€120**, and Teide intro sessions from about **€60** (3 h). Marketplace Adeje trips start at age 12.

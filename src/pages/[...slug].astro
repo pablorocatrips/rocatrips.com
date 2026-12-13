@@ -12,6 +12,7 @@ import Stats from '../components/Stats.astro';
 import Tiles from '../components/Tiles.astro';
 import Reasons from '../components/Reasons.astro';
 import Considerations from '../components/Considerations.astro';
+import RouteAdvice from '../components/RouteAdvice.astro';
 import Courses from '../components/Courses.astro';
 import Gallery from '../components/Gallery.astro';
 import Departures from '../components/Departures.astro';
@@ -23,7 +24,7 @@ import GuideTripBanner from '../components/GuideTripBanner.astro';
 import GuideStickyBar from '../components/GuideStickyBar.astro';
 import { Image } from 'astro:assets';
 import Icon from '../components/Icon.astro';
-import { askUsLink, askTopic } from '../lib/contact';
+import { askUsLink, askTopic, offersRouteAdvice } from '../lib/contact';
 import { photoFor, photo, areaPhotos, galleryPhotos } from '../lib/images';
 import { allEntries, byKey, listing, bookingUrl, sectionOf, upcoming, destinationOf, guideHub, guideHubs, tripFor, type AnyEntry } from '../lib/routes';
 import { destinationGroup, destinationOfTrip } from '../lib/destinations';
@@ -125,6 +126,8 @@ const section = (id: string) => page?.sections.find((s) => s.id === id);
 const tenerife = section('tenerife');
 const whyUs = section('why-us');
 const ask = isHome || trip || isTripsHub ? await askUsLink(lang, d.translationKey, askTopic(entry)) : undefined;
+// Tenerife guide pages: free route advice for climbers who climb on their own.
+const routeAsk = offersRouteAdvice(entry) ? await askUsLink(lang, d.translationKey, 'routes') : undefined;
 const promoPic = photo('gorge-belayer-blue-sky');
 const galleryNames = d.translationKey === 'gallery' ? galleryPhotos : trip ? trip.gallery : page?.gallery.length ? page.gallery : (areaPhotos[d.translationKey] ?? []);
 
@@ -212,6 +215,7 @@ const eyebrow = page?.tripDate ? page.tripDate : exp ? `${levelLabels[lang][exp.
       </section>
     )}
     <div class:list={['prose', { 'home-intro': isHome, 'prose--report': page?.trip }]}><Content /></div>
+    {routeAsk && !area && <RouteAdvice lang={lang} link={routeAsk} />}
     {tripGuide && (
       <aside class="trip-guide" data-cta="trip-guide">
         <div>
@@ -273,6 +277,7 @@ const eyebrow = page?.tripDate ? page.tripDate : exp ? `${levelLabels[lang][exp.
     {area && area.links.length > 0 && (
       <><h2>{t.topos}</h2><ul class="prose">{area.links.map((l) => <li><a class="ext" href={l.url} rel="noopener">{l.label} <Icon name="open-new-window" size="16px" /></a></li>)}</ul></>
     )}
+    {routeAsk && area && <RouteAdvice lang={lang} link={routeAsk} />}
     {linkedExperiences.length > 0 && (<><h2>{t.climbHere}</h2><ul class="cards">{linkedExperiences.map((e) => <Card entry={e} />)}</ul></>)}
 
     {!cardsFirst && experiences.length > 0 && (
