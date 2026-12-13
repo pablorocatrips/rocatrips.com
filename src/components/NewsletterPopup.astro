@@ -13,16 +13,20 @@ interface Props {
   lang: Locale;
   /** On a trip destination's guide or trip page: the place's name and trip id (pre-selected). */
   place?: { name: string; trip: string };
+  /** On Tenerife pages: say we also run week-long trips elsewhere, so the ask makes sense. */
+  tenerife?: boolean;
 }
-const { lang, place } = Astro.props;
+const { lang, place, tenerife } = Astro.props;
 const t = ui[lang];
+const title = place ? fill(t.popupTitlePlace, place.name) : tenerife ? t.popupTitleTenerife : t.popupTitle;
+const text = place ? fill(t.popupTextPlace, place.name) : tenerife ? t.popupTextTenerife : t.popupText;
 ---
 
 <dialog class="nl-pop theme-trips" data-nl-popup aria-labelledby="nl-pop-title">
   <button type="button" class="nl-pop__close" data-nl-close aria-label={t.popupClose}><Icon name="xmark" size="24px" /></button>
   <p class="eyebrow">{t.destinations}: {t.groupMorocco} · {t.groupSpain} · {t.groupCanaries}</p>
-  <h2 class="display" id="nl-pop-title">{place ? fill(t.popupTitlePlace, place.name) : t.popupTitle}</h2>
-  <p class="nl-pop__lead">{place ? fill(t.popupTextPlace, place.name) : t.popupText}</p>
+  <h2 class="display" id="nl-pop-title">{title}</h2>
+  <p class="nl-pop__lead">{text}</p>
   <LeadForm lang={lang} location="popup" heading={false} trip={place?.trip} />
 </dialog>
 

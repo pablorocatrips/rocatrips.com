@@ -46,6 +46,10 @@ const t = ui[lang];
 const { Content } = await render(entry);
 const bookUrl = bookingUrl(entry, site.kinecall.bookingUrl);
 const pageSection = sectionOf(entry);
+// Kinecall only on the Tenerife sales pages (experiences, home, book). Guides and
+// other content pages send "Book" to the experiences hub, so people read first.
+const experiencesHub = await byKey('experiences', lang);
+const bookHref = pageSection === 'tenerife' ? bookUrl : (experiencesHub?.data.path ?? bookUrl);
 const trip = entry.collection === 'trips' ? entry.data : null;
 const isTripsHub = entry.collection === 'pages' && entry.data.template === 'trips-hub';
 const tripList = isTripsHub ? await listing('trips', lang) : [];
@@ -168,10 +172,10 @@ const lead = 'summary' in d && d.summary ? d.summary : isHome ? d.description : 
 const eyebrow = page?.tripDate ? page.tripDate : exp ? `${levelLabels[lang][exp.level]} · ${exp.duration}` : trip ? `${trip.country} · ${trip.duration}` : area ? area.region : undefined;
 ---
 
-<Base entry={entry} bookUrl={bookUrl} schema={schema}>
+<Base entry={entry} bookUrl={bookHref} schema={schema}>
   <Hero slot="hero" photo={photoFor(entry)} title={d.h1 ?? d.title} lead={lead} eyebrow={eyebrow} size={isHome ? 'full' : 'page'}>
     {(isHome || exp) && <a class="btn" data-cta="hero" href={bookUrl} rel="noopener" target="_blank">{t.book}</a>}
-    {isGuidePage && !guideTrip && <a class="btn" data-cta="hero" href={bookUrl} rel="noopener" target="_blank">{t.bookExperience}</a>}
+    {isGuidePage && !guideTrip && <a class="btn" data-cta="hero" href={bookHref}>{t.bookExperience}</a>}
     {guideTrip && place && <a class="btn" data-cta="guide-hero" href={guideTrip.data.path}>{fill(t.guideHeroCta, place)}</a>}
     {guideTrip && <a class="btn btn--light" data-cta="guide-hero" href="#get-dates">{t.getDates}</a>}
     {isHome && experiences.length > 0 && <a class="btn btn--light" href="#experiences">{t.ctaButton}</a>}
@@ -338,7 +342,7 @@ const eyebrow = page?.tripDate ? page.tripDate : exp ? `${levelLabels[lang][exp.
     {isPlanPage && !guideTrip && <TripsNote lang={lang} />}
   </article>
   {guideTrip && place && <GuideStickyBar lang={lang} place={place} trip={guideTrip} />}
-  {showCta && <Cta slot="after" lang={lang} bookUrl={bookUrl} refKey={d.translationKey} section={pageSection} topic={askTopic(entry)} />}
+  {showCta && <Cta slot="after" lang={lang} bookUrl={bookHref} refKey={d.translationKey} section={pageSection} topic={askTopic(entry)} />}
 </Base>
 
 <style>
