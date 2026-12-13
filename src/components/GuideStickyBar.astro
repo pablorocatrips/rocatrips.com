@@ -1,5 +1,5 @@
 ---
-// Phones only: a bottom bar on the climbing guides to trip destinations, in the
+// A bottom bar (phones and desktop) on the climbing guides to trip destinations, in the
 // style of the booking bars on tour sites: trip photo, place, "Guided climbing week",
 // and a "Notify me" button to the sign-up form. It shows once the
 // top trip banner has scrolled away, hides while the sign-up form (#get-dates)
@@ -70,9 +70,18 @@ const pic = photoFor(trip);
   .gsticky__btn { flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 12px 16px; font-size: 13px; line-height: 1; border-radius: 999px; background: var(--accent); border-color: var(--accent); color: #fff; }
   .gsticky__btn:hover { background: var(--accent-dark); border-color: var(--accent-dark); color: #fff; }
   /* Room above the bar for the WhatsApp button. */
-  @media (max-width: 760px) { :global(html:has(.gsticky:not([hidden])) .wa-float) { bottom: calc(max(10px, env(safe-area-inset-bottom)) + 82px); } }
-  /* Not on larger screens, and never over an open dialog or menu. */
-  @media (min-width: 761px) { .gsticky { display: none !important; } }
+  :global(html:has(.gsticky:not([hidden])) .wa-float) { bottom: calc(max(10px, env(safe-area-inset-bottom)) + 82px); }
+  /* Larger screens: same bar, content lined up with the page width. */
+  @media (min-width: 761px) {
+    .gsticky { gap: 20px; padding-block: 12px; padding-inline: max(24px, calc((100vw - 1240px) / 2)); }
+    .gsticky__trip { flex: 0 1 auto; }
+    .gsticky__img { width: 56px; height: 56px; }
+    .gsticky__text strong { font-size: 16px; }
+    .gsticky__text span { font-size: 13px; }
+    .gsticky__btn { margin-left: auto; padding: 14px 22px; font-size: 14px; }
+    :global(html:has(.gsticky:not([hidden])) .wa-float) { bottom: 96px; }
+  }
+  /* Never over an open dialog or menu. */
   :global(html:has(dialog[open])) .gsticky, :global(html:has(.menu-toggle[open])) .gsticky { display: none; }
   @keyframes gs-in { from { transform: translateY(100%); } }
   @media (prefers-reduced-motion: reduce) { .gsticky { animation: none; } }
