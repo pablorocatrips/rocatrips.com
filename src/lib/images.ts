@@ -146,7 +146,7 @@ const alts: Record<string, string> = {
 };
 
 const byKey: Record<string, string> = {
-  home: 'arico-gorge-climber',
+  home: 'arico-red-helmet-pines',
   experiences: 'taganana-climber-coast',
   'exp-beginners': 'beginner-gorge-top-rope',
   'exp-families': 'family-kids-crag',
@@ -244,6 +244,7 @@ const positions: Record<string, string> = {
   'levante-abseil-sea': 'center 38%',
   'course-slab-gorge-pines': 'center 60%',
   'arico-climber-corner': 'center 40%',
+  'arico-red-helmet-pines': 'center 60%',
   'todra-belay-pair-gorge': 'center 62%',
   'todra-belayer-rope-gorge': 'center 62%',
   'todra-belayer-pointing-gorge': 'center 60%',
