@@ -25,10 +25,10 @@ const tripsGreeting: Record<Locale, string> = {
   fr: "Bonjour Rocatrips ! J'ai une question sur vos voyages d'escalade.",
 };
 
-/** Pages of the Tenerife climbing guide (hub, sub pages, long-form guides, crags; not
- *  the crag table): they offer free route advice to climbers who climb on their own. */
+/** Every page of the Tenerife climbing guide (hub, sub pages, long-form guides, crag
+ *  table, crags): they offer free route advice to climbers who climb on their own. */
 export function offersRouteAdvice(entry: AnyEntry): boolean {
-  return destinationOf(entry) === 'tenerife' && !(entry.collection === 'pages' && entry.data.template === 'areas-hub');
+  return destinationOf(entry) === 'tenerife';
 }
 
 /** What a WhatsApp chat started on this page is about: a trip (its name), the trips,

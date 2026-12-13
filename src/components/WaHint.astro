@@ -1,10 +1,10 @@
 ---
-// Speech bubble above the floating WhatsApp button on the Tenerife guide pages:
-// "Which routes to climb? Free tips". It pops up once the reader has scrolled
-// a bit and stays until the reader closes it (or taps it); once closed it stays
-// away for the rest of the visit (sessionStorage). It doesn't pop up while the
-// route-advice box, a dialog or the cookie banner is on screen. Not a pop-up:
-// it covers nothing but the page corner.
+// Speech bubble above the floating WhatsApp button on every Tenerife guide page:
+// "Which routes to climb? Free tips". On each page it pops up once the reader has
+// scrolled a little, and stays until they close it with ✕. Closed: gone for the
+// rest of the visit (sessionStorage), back in the next one. On phones it waits
+// for the cookie banner to go, since they would overlap. Not a pop-up: it covers
+// nothing but the page corner.
 import Icon from './Icon.astro';
 import { routeAdvice, type Locale } from '../i18n';
 
@@ -30,23 +30,24 @@ const r = routeAdvice[lang];
     const hint = document.querySelector<HTMLElement>('[data-wa-hint]');
     if (!hint || seen()) return;
     const ctrl = new AbortController();
+    const phone = matchMedia('(max-width: 640px)');
     const blocked = () => {
-      const box = document.getElementById('route-advice')?.getBoundingClientRect();
-      const boxOnScreen = !!box && box.top < innerHeight && box.bottom > 0;
       const banner = document.querySelector<HTMLElement>('[data-consent-banner]');
-      return boxOnScreen || !!document.querySelector('dialog[open]') || (!!banner && !banner.hidden);
+      return phone.matches && !!banner && !banner.hidden;
     };
-    const stop = () => { hint.hidden = true; ctrl.abort(); };
-    const onScroll = () => {
-      const depth = scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight);
-      if (depth < 0.25 || blocked() || seen()) return;
+    let timer = 0;
+    const stop = () => { clearInterval(timer); ctrl.abort(); };
+    const check = () => {
+      if (seen()) return stop();
+      if (scrollY < 150 || blocked()) return;
       hint.hidden = false;
-      removeEventListener('scroll', onScroll);
+      stop();
     };
-    addEventListener('scroll', onScroll, { passive: true, signal: ctrl.signal });
-    // Closed or tapped (link or close button): gone for the rest of the visit.
-    hint.addEventListener('click', () => { markSeen(); stop(); }, { signal: ctrl.signal });
-    cleanup = stop; // next page: start again (it shows again there until closed)
+    addEventListener('scroll', check, { passive: true, signal: ctrl.signal });
+    timer = window.setInterval(check, 1000); // e.g. the cookie banner was just closed
+    check(); // a page opened already scrolled (back button, anchor)
+    hint.querySelector('[data-wa-hint-close]')?.addEventListener('click', () => { markSeen(); hint.hidden = true; });
+    cleanup = stop;
   });
 </script>
 
