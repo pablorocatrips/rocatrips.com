@@ -22,7 +22,7 @@ const title = place ? fill(t.popupTitlePlace, place.name) : tenerife ? t.popupTi
 const text = place ? fill(t.popupTextPlace, place.name) : tenerife ? t.popupTextTenerife : t.popupText;
 ---
 
-<dialog class="nl-pop theme-trips" data-nl-popup aria-labelledby="nl-pop-title">
+<dialog class="nl-pop" data-nl-popup aria-labelledby="nl-pop-title">
   <button type="button" class="nl-pop__close" data-nl-close aria-label={t.popupClose}><Icon name="xmark" size="24px" /></button>
   <p class="eyebrow">{t.destinations}: {t.groupMorocco} · {t.groupSpain} · {t.groupCanaries}</p>
   <h2 class="display" id="nl-pop-title">{title}</h2>

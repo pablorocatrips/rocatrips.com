@@ -29,7 +29,7 @@ const ask = variant === 'full' ? await askUsLink(lang, tr.translationKey, tr.nav
 ---
 
 {variant === 'compact' ? (
-  <aside class="gband gband--compact theme-trips" data-cta="guide-banner" data-gband="top" aria-label={fill(t.guideBannerTitle, place)}>
+  <aside class="gband gband--compact" data-cta="guide-banner" data-gband="top" aria-label={fill(t.guideBannerTitle, place)}>
     <Image src={pic.src} alt="" widths={[240, 480, 800]} sizes="(max-width: 640px) 112px, 280px" class="gband__img" />
     <div class="gband__text">
       <p class="eyebrow">{t.guideEyebrow}</p>
@@ -42,7 +42,7 @@ const ask = variant === 'full' ? await askUsLink(lang, tr.translationKey, tr.nav
     </div>
   </aside>
 ) : (
-  <section class="gband gband--full theme-trips" id="get-dates" data-cta="guide-banner" data-gband="bottom" aria-label={fill(t.guideBannerTitle, place)}>
+  <section class="gband gband--full" id="get-dates" data-cta="guide-banner" data-gband="bottom" aria-label={fill(t.guideBannerTitle, place)}>
     <div class="gband__intro">
       <Image src={pic.src} alt={pic.alt} widths={[480, 800, 1200]} sizes="(max-width: 760px) 100vw, 45vw" class="gband__img" />
       <div class="gband__text">

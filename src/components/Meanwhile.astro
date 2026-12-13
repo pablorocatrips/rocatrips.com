@@ -2,7 +2,7 @@
 // "While we set the next trip dates, climb with us in Tenerife": the secondary
 // option on trip pages and the trips hub while no trip has upcoming dates.
 // Same look as the site's photo banners (dark overlay, white type), with the
-// Tenerife orange as the accent so it reads as the other offer.
+// brand green accent like the rest of the site.
 import { Image } from 'astro:assets';
 import { ui, levelLabels, type Locale } from '../i18n';
 import { byKey } from '../lib/routes';
@@ -17,7 +17,7 @@ const picks = (await Promise.all(['exp-sport', 'exp-multipitch', 'exp-private'].
 const pic = photo('arico-climber-blue-sky');
 ---
 
-<aside class="meanwhile theme-tenerife" data-cta="trips-to-tenerife" aria-labelledby={`meanwhile-${lang}`}>
+<aside class="meanwhile" data-cta="trips-to-tenerife" aria-labelledby={`meanwhile-${lang}`}>
   <Image src={pic.src} alt="" widths={[640, 1024, 1600]} sizes="(max-width: 1240px) 100vw, 1240px" class="meanwhile__img" />
   <div class="meanwhile__inner">
     <p class="eyebrow">{t.tagline}</p>
@@ -48,6 +48,11 @@ const pic = photo('arico-climber-blue-sky');
   .meanwhile__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
   .meanwhile::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to right, rgb(10 12 16 / 0.9), rgb(10 12 16 / 0.6) 55%, rgb(10 12 16 / 0.25)); }
   .meanwhile__inner { padding: clamp(28px, 5vw, 56px); max-width: 640px; }
+  /* On black, the site green is too dark for text (3.7:1): mint labels and
+     highlights, and a white button with green type, as in the header. */
+  .meanwhile { --accent: #a6e3bd; }
+  .meanwhile .btn { background: #fff; border-color: #fff; color: #00592d; }
+  .meanwhile .btn:hover { background: #a6e3bd; border-color: #a6e3bd; color: #00431f; }
   .meanwhile .eyebrow { margin: 0 0 10px; }
   .meanwhile h2 { font-size: clamp(24px, 3vw, 36px); margin: 0 0 14px; color: #fff; }
   .meanwhile__text { margin: 0 0 22px; font-size: 17px; line-height: 1.55; color: #e6e7ea; max-width: 46ch; }
