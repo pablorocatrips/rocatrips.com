@@ -119,6 +119,11 @@ const alts: Record<string, string> = {
   'sport-gorge-cardones': 'Climber in a blue helmet starting a route beside cardón cactus in a deep volcanic gorge',
   'sport-lowering-off-smiles': 'Laughing climber being lowered off by a smiling belayer in a green volcanic gorge',
   'arico-lead-pockets': 'Climber in a blue helmet leading a pocketed orange wall in Arico, with pine trees behind',
+  'arico-climber-corner': 'Climber in a blue helmet on top-rope, stepping up a tall brown volcanic wall beside a corner in Arico',
+  'arico-lowering-smile': 'Smiling climber in glasses being lowered off a pocketed orange wall in Arico, with quickdraws on the bolts',
+  'arico-lead-quickdraws': 'Climber in a blue helmet with quickdraws on the harness, starting a lead on a pocketed volcanic wall in Arico',
+  'arico-partner-check-guide': 'Guide checking a climber\'s figure-eight knot and harness before a route in Arico',
+  'arico-red-helmet-pines': 'Climber in a red helmet leading a pocketed volcanic wall in the Arico gorge, with Canary pines behind',
   'tamadaya-gorge-pair': 'Two climbers waving from the floor of the narrow, high-walled Tamadaya gorge',
   'tamadaya-course-hanging-rope': 'Smiling course participant hanging on the rope against a grey volcanic wall in Tamadaya',
   'tamadaya-course-climber-gorge': 'Course participant on a top-rope smiling at the camera above the Tamadaya gorge floor',
@@ -145,7 +150,7 @@ const byKey: Record<string, string> = {
   experiences: 'taganana-climber-coast',
   'exp-beginners': 'beginner-gorge-top-rope',
   'exp-families': 'family-kids-crag',
-  'exp-courses': 'course-slab-gorge-pines',
+  'exp-courses': 'arico-climber-corner',
   'exp-sport': 'arico-climber-blue-sky',
   'exp-multipitch': 'taganana-coast-ridges',
   'exp-private': 'multipitch-belay-team',
@@ -186,7 +191,8 @@ const hash = (s: string) => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >
 
 // Photos shown on an area or experience page (in this order) and, all together, on /gallery/.
 export const areaPhotos: Record<string, string[]> = {
-  'area-arico': ['arico-climber-pockets', 'arico-climber-blue-sky', 'arico-climber-grey-wall', 'arico-guide-orange-wall', 'arico-gorge-climber', 'arico-belayer-pines', 'arico-climber-gorge-view', 'arico-scramble', 'arico-lead-pockets'],
+  'area-arico': ['arico-climber-pockets', 'arico-climber-blue-sky', 'arico-climber-grey-wall', 'arico-guide-orange-wall', 'arico-gorge-climber', 'arico-belayer-pines', 'arico-climber-gorge-view', 'arico-scramble', 'arico-lead-pockets',
+    'arico-climber-corner', 'arico-lowering-smile', 'arico-lead-quickdraws', 'arico-partner-check-guide', 'arico-red-helmet-pines'],
   'area-tamadaya': [
     'tamadaya-gorge-group', 'tamadaya-guide-high-five', 'tamadaya-parent-belaying-kids', 'tamadaya-family-group',
     'tamadaya-family-break', 'tamadaya-girl-climbing', 'tamadaya-reach', 'tamadaya-teen-climber',
@@ -237,6 +243,7 @@ const positions: Record<string, string> = {
   'taganana-coast-ridges': 'center 22%',
   'levante-abseil-sea': 'center 38%',
   'course-slab-gorge-pines': 'center 60%',
+  'arico-climber-corner': 'center 40%',
   'todra-belay-pair-gorge': 'center 62%',
   'todra-belayer-rope-gorge': 'center 62%',
   'todra-belayer-pointing-gorge': 'center 60%',

@@ -7,7 +7,7 @@ the rights to publish each one (and any credit the photographer asks for).
 **Rocatrips climbing photos** (`arico-*`, `tamadaya-*`, `el-rio-*`, `gorge-*`, `taganana-multipitch-climber`, `multipitch-hanging-belay`, `catedral-normal-route`, `crack-climbing-lead`, `multipitch-orange-wall-second`, `beginner-gorge-top-rope`, `multipitch-belay-selfie`, `multipitch-belay-team`, `gorge-slab-clipping`, `taganana-climber-coast`, `taganana-coast-ridges`, `gran-canaria-*`, `levante-*`, `taghia-*`, `course-slab-gorge-pines`, `multipitch-course-belay-view`, `multipitch-wall-valley-road`, `beginner-lowering-off`, `family-kids-crag`,
 `pablo-vicens`) were supplied by Rocatrips (Google Doc "rocatrips.com fotos pablo",
 November 2026). The `todra-*` and `merzouga-*` sets (Todra Gorge and the Merzouga dunes, Morocco) and the other `taghia-*` photos (Taghia, Morocco, April 2024) were supplied by Rocatrips in
-December 2026 from its own trips. The `tamadaya-course-*` set (a climbing course in Tamadaya) was supplied by Rocatrips in December 2026. The `gorge-*` set was not labelled with a crag in the doc.
+December 2026 from its own trips. The `arico-climber-corner`, `arico-lowering-smile`, `arico-lead-quickdraws`, `arico-partner-check-guide` and `arico-red-helmet-pines` photos (sector Arico) were supplied by Rocatrips in December 2026. The `arico-climber-corner`, `arico-lowering-smile`, `arico-lead-quickdraws`, `arico-partner-check-guide` and `arico-red-helmet-pines` photos (sector Arico) were supplied by Rocatrips in December 2026. The `gorge-*` set was not labelled with a crag in the doc.
 
 **The remaining climbing shots are placeholders** from Unsplash (Unsplash License: free for
 commercial use, no attribution required). They are NOT from Tenerife; replace
