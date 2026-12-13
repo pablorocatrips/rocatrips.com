@@ -127,7 +127,7 @@ const jsonLd = [organization(), ...(trail.length > 1 ? [breadcrumbList(trail)] :
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta name="theme-color" content="#0c0d0f" />
+    <meta name="theme-color" content="#00592d" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     {jsonLd.map((j) => <script type="application/ld+json" set:html={JSON.stringify(j)} />)}
 
@@ -178,11 +178,19 @@ const jsonLd = [organization(), ...(trail.length > 1 ? [breadcrumbList(trail)] :
       .util a { color: var(--muted); text-decoration: none; }
       .util a:hover { color: var(--ink); }
       .util strong { font-weight: 700; }
-      .site-header { position: sticky; top: 0; z-index: 50; background: var(--ink); color: #fff; }
+      /* Header on the logo green. Inside it --accent turns mint (menu underlines,
+         chevrons, links) and the button turns white with green type. */
+      .site-header { --hd: #00592d; --hd-line: rgb(255 255 255 / 0.16); --accent: #a6e3bd; --accent-dark: #a6e3bd; }
+      .site-header { position: sticky; top: 0; z-index: 50; background: var(--hd); color: #fff; }
+      .site-header .btn { background: #fff; border-color: #fff; color: #00592d; }
+      .site-header .btn:hover { background: #a6e3bd; border-color: #a6e3bd; color: #00431f; }
       .site-header .wrap { display: flex; align-items: center; gap: 28px; min-height: 64px; }
       .brand { display: inline-flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font: 900 20px/1 var(--font); font-stretch: 112%; letter-spacing: -0.01em; }
       .brand:hover { color: #fff; }
       .brand .brand-mark { width: 47px; height: 43px; flex: none; }
+      /* The name stacked like the logo: ROCA in white over TRIPS in mint. */
+      .brand-name { display: flex; flex-direction: column; font: 900 19px/0.92 var(--font); font-stretch: 125%; letter-spacing: 0.01em; text-transform: uppercase; }
+      .brand-name span + span { color: #a6e3bd; }
       .menu { display: flex; align-items: center; gap: 26px; margin-left: auto; }
       .menu ul { display: flex; gap: 22px; margin: 0; padding: 0; list-style: none; }
       .menu ul a { color: #fff; text-decoration: none; font: 900 12px/1 var(--font); font-stretch: 125%; letter-spacing: 0.08em; text-transform: uppercase; padding: 8px 0; border-bottom: 2px solid transparent; }
@@ -192,7 +200,7 @@ const jsonLd = [organization(), ...(trail.length > 1 ? [breadcrumbList(trail)] :
          second panel the menu slides to (see the media query below). */
       .has-sub { position: relative; }
       .sub-chevron, .sub-back { display: none; }
-      .sub { position: absolute; top: calc(100% + 18px); left: -22px; min-width: 300px; padding: 4px 22px 12px; background: var(--ink); border-top: 2px solid var(--accent); box-shadow: 0 18px 40px rgb(0 0 0 / 0.28); display: none; opacity: 0; transform: translateY(-6px); transition: opacity 0.2s ease, transform 0.2s ease, display 0.2s allow-discrete; }
+      .sub { position: absolute; top: calc(100% + 18px); left: -22px; min-width: 300px; padding: 4px 22px 12px; background: var(--hd); border-top: 2px solid var(--accent); box-shadow: 0 18px 40px rgb(0 0 0 / 0.28); display: none; opacity: 0; transform: translateY(-6px); transition: opacity 0.2s ease, transform 0.2s ease, display 0.2s allow-discrete; }
       .sub::before { content: ''; position: absolute; left: 0; right: 0; bottom: 100%; height: 20px; } /* hover bridge */
       .has-sub:hover > .sub, .has-sub:focus-within > .sub { display: block; opacity: 1; transform: none; }
       @starting-style { .has-sub:hover > .sub, .has-sub:focus-within > .sub { opacity: 0; transform: translateY(-6px); } }
@@ -203,8 +211,8 @@ const jsonLd = [organization(), ...(trail.length > 1 ? [breadcrumbList(trail)] :
       .menu .sub-all .icon { transition: transform 0.2s ease; }
       .menu .sub-all:hover .icon { transform: translateX(4px); }
       .menu .sub ul { flex-direction: column; gap: 0; }
-      .menu .sub ul a { display: block; padding: 15px 0; border-bottom: 1px solid #26282c; }
-      .menu .sub ul a:hover, .menu .sub ul a[aria-current] { color: var(--accent); border-bottom-color: #26282c; }
+      .menu .sub ul a { display: block; padding: 15px 0; border-bottom: 1px solid var(--hd-line); }
+      .menu .sub ul a:hover, .menu .sub ul a[aria-current] { color: var(--accent); border-bottom-color: var(--hd-line); }
       .menu-toggle { display: none; }
       @media (max-width: 1180px) {
         .menu-toggle { display: block; margin-left: auto; }
@@ -216,9 +224,9 @@ const jsonLd = [organization(), ...(trail.length > 1 ? [breadcrumbList(trail)] :
         .menu-toggle:not([open]) + .menu { display: none; opacity: 0; transform: translateY(-8px); }
         .menu { transition: opacity 0.22s ease, transform 0.22s ease, display 0.22s allow-discrete; }
         @starting-style { .menu-toggle[open] + .menu { opacity: 0; transform: translateY(-8px); } }
-        .menu { position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; padding: 8px var(--gutter) 24px; background: var(--ink); border-top: 1px solid #26282c; }
+        .menu { position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; padding: 8px var(--gutter) 24px; background: var(--hd); border-top: 1px solid var(--hd-line); }
         .menu ul { flex-direction: column; gap: 0; }
-        .menu ul a { display: block; padding: 16px 0; font-size: 15px; border-bottom: 1px solid #26282c; }
+        .menu ul a { display: block; padding: 16px 0; font-size: 15px; border-bottom: 1px solid var(--hd-line); }
         .menu .btn { margin-top: 18px; padding: 15px; }
         .menu { max-height: calc(100dvh - 64px); overflow: hidden auto; }
         /* Mobile submenu: tapping the trigger swaps the list for its panel. */
@@ -230,7 +238,7 @@ const jsonLd = [organization(), ...(trail.length > 1 ? [breadcrumbList(trail)] :
         .menu[data-sub] > ul > li:not([data-open]), .menu[data-sub] .sub-trigger { display: none; }
         .menu[data-sub] li[data-open] > .sub { display: block; animation: sub-in 0.34s cubic-bezier(0.22, 1, 0.36, 1) both; }
         .menu[data-from-sub] > ul { animation: sub-back 0.34s cubic-bezier(0.22, 1, 0.36, 1) both; }
-        .sub-back { display: flex; align-items: center; gap: 8px; width: 100%; padding: 16px 0; background: none; border: 0; border-bottom: 1px solid #26282c; color: #fff; cursor: pointer; font: 900 12px/1 var(--font); font-stretch: 125%; letter-spacing: 0.1em; text-transform: uppercase; }
+        .sub-back { display: flex; align-items: center; gap: 8px; width: 100%; padding: 16px 0; background: none; border: 0; border-bottom: 1px solid var(--hd-line); color: #fff; cursor: pointer; font: 900 12px/1 var(--font); font-stretch: 125%; letter-spacing: 0.1em; text-transform: uppercase; }
         .sub-back .icon { color: var(--accent); }
         .menu .sub-all { padding: 18px 0; font-size: 16px; }
         .menu .sub-all--more { padding-top: 0; }
@@ -355,9 +363,9 @@ const jsonLd = [organization(), ...(trail.length > 1 ? [breadcrumbList(trail)] :
     </div>
     <header class="site-header">
       <div class="wrap">
-        <a class="brand" href={homePath}>
+        <a class="brand" href={homePath} aria-label={site.name}>
           <BrandMark />
-          {site.name}
+          <span class="brand-name" aria-hidden="true"><span>Roca</span><span>Trips</span></span>
         </a>
         <details class="menu-toggle"><summary>{t.menu}<Icon name="menu" size="22px" class="i-open" /><Icon name="xmark" size="22px" class="i-close" /></summary></details>
         <nav class="menu" aria-label="Main">
@@ -405,9 +413,9 @@ const jsonLd = [organization(), ...(trail.length > 1 ? [breadcrumbList(trail)] :
 
     <footer class="site-footer">
       <div class="wrap">
-        <a class="brand" href={homePath}>
+        <a class="brand" href={homePath} aria-label={site.name}>
           <BrandMark />
-          {site.name}
+          <span class="brand-name" aria-hidden="true"><span>Roca</span><span>Trips</span></span>
         </a>
         <div>{t.tagline}</div>
         <p class="contact">
