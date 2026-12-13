@@ -17,6 +17,7 @@ import { ClientRouter, fade } from 'astro:transitions';
 import { destinationOfTrip } from '../lib/destinations';
 import { getImage } from 'astro:assets';
 import { photoFor } from '../lib/images';
+import BrandMark from '../components/BrandMark.astro';
 
 // Page transition (Astro ClientRouter): a plain opacity crossfade, no movement.
 const pageAnim = fade({ duration: '0.45s' });
@@ -126,7 +127,10 @@ const jsonLd = [organization(), ...(trail.length > 1 ? [breadcrumbList(trail)] :
     <meta name="twitter:image" content={shareImgUrl} />
     <meta name="twitter:image:alt" content={sharePhoto.alt} />
 
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#0c0d0f" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     {jsonLd.map((j) => <script type="application/ld+json" set:html={JSON.stringify(j)} />)}
 
@@ -142,10 +146,10 @@ const jsonLd = [organization(), ...(trail.length > 1 ? [breadcrumbList(trail)] :
         --wide: 1240px; --narrow: 760px; --gutter: clamp(16px, 4vw, 40px);
       }
       /* Two colour themes, one per business: orange + black for guided days in
-         Tenerife, green for the climbing trips. The trips pages switch the whole
+         Tenerife, brand green (the logo's #00592d) for the climbing trips. The trips pages switch the whole
          page; .theme-* classes recolour a single block (cross-links between the
          sections, the sign-up form and popup) wherever it appears. */
-      html[data-section='trips'], .theme-trips { --accent: #1f7a4f; --accent-dark: #155c39; --accent-soft: #e7f3ec; }
+      html[data-section='trips'], .theme-trips { --accent: #00592d; --accent-dark: #00431f; --accent-soft: #e6f0ea; }
       .theme-tenerife { --accent: #d4521c; --accent-dark: #b2420f; --accent-soft: #fff4ec; }
       *, *::before, *::after { box-sizing: border-box; }
       html { overflow-x: clip; -webkit-text-size-adjust: 100%; }
@@ -185,7 +189,7 @@ const jsonLd = [organization(), ...(trail.length > 1 ? [breadcrumbList(trail)] :
       .site-header .wrap { display: flex; align-items: center; gap: 28px; min-height: 64px; }
       .brand { display: inline-flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font: 900 20px/1 var(--font); font-stretch: 112%; letter-spacing: -0.01em; }
       .brand:hover { color: #fff; }
-      .brand svg { width: 22px; height: 22px; color: var(--accent); }
+      .brand .brand-mark { width: 30px; height: 30px; flex: none; }
       .menu { display: flex; align-items: center; gap: 26px; margin-left: auto; }
       .menu ul { display: flex; gap: 22px; margin: 0; padding: 0; list-style: none; }
       .menu ul a { color: #fff; text-decoration: none; font: 900 12px/1 var(--font); font-stretch: 125%; letter-spacing: 0.08em; text-transform: uppercase; padding: 8px 0; border-bottom: 2px solid transparent; }
@@ -359,7 +363,7 @@ const jsonLd = [organization(), ...(trail.length > 1 ? [breadcrumbList(trail)] :
     <header class="site-header">
       <div class="wrap">
         <a class="brand" href={homePath}>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2 22 20H2Z" /><path fill="#0c0d0f" d="m12 9 4 7H8Z" /></svg>
+          <BrandMark />
           {site.name}
         </a>
         <details class="menu-toggle"><summary>{t.menu}<Icon name="menu" size="22px" class="i-open" /><Icon name="xmark" size="22px" class="i-close" /></summary></details>
@@ -409,7 +413,7 @@ const jsonLd = [organization(), ...(trail.length > 1 ? [breadcrumbList(trail)] :
     <footer class="site-footer">
       <div class="wrap">
         <a class="brand" href={homePath}>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2 22 20H2Z" /><path fill="#0c0d0f" d="m12 9 4 7H8Z" /></svg>
+          <BrandMark />
           {site.name}
         </a>
         <div>{t.tagline}</div>
