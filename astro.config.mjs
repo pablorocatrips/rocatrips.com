@@ -21,9 +21,10 @@ const scan = (dir) => {
     const p = join(dir, f.name);
     if (f.isDirectory()) scan(p);
     else if (f.name.endsWith('.md')) {
-      const fm = readFileSync(p, 'utf8').match(/^---\n([\s\S]*?)\n---/)?.[1] ?? '';
+      // \r?\n: Windows checkouts have CRLF line endings.
+      const fm = readFileSync(p, 'utf8').match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? '';
       /** @param {string} k */
-      const get = (k) => fm.match(new RegExp(`^${k}:\\s*["']?([^"'\\n]+)`, 'm'))?.[1]?.trim();
+      const get = (k) => fm.match(new RegExp(`^${k}:\\s*["']?([^"'\\r\\n]+)`, 'm'))?.[1]?.trim();
       const path = get('path');
       const lang = get('lang');
       if (path && !HIDDEN_LOCALES.includes(lang ?? '') && get('draft') !== 'true')
