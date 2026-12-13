@@ -426,7 +426,7 @@ test('trip pages: key facts, dates block, schema, and no booking claims without 
   }
   const en = read(join(DIST, 'climbing-trips/taghia/index.html'));
   assert.doesNotMatch(en, />Book now</, 'no "Book now" on an undated trip');
-  assert.match(en, /<a class="btn theme-trips" href="#get-dates">Notify me<\/a>/, 'header CTA is a green "Notify me"');
+  assert.match(en, /<a class="btn" href="#get-dates">Notify me<\/a>/, 'header CTA is "Notify me"');
 });
 
 test('sign-up forms: email first, then where/when, WhatsApp last; consents unticked; privacy link per language', () => {
@@ -447,17 +447,24 @@ test('sign-up forms: email first, then where/when, WhatsApp last; consents untic
   }
 });
 
-test('main nav is the same on trips pages; the trips item is green', () => {
+test('main nav is the same on trips pages', () => {
   for (const p of ['climbing-trips/', 'climbing-trips/taghia/']) {
     const html = read(join(DIST, p, 'index.html'));
     assert.deepEqual(mainNavLinks(html).map((l) => l.href), ['/climbing-tenerife/', '/climbing-guides/', '/climbing-trips/', '/about/'], p);
-    assert.match(html, /<li class="has-sub theme-trips"[^>]*>\s*<a href="\/climbing-trips\/"/, `${p}: trips item themed green`);
+    assert.match(html, /<li class="has-sub"[^>]*>\s*<a href="\/climbing-trips\/"/, `${p}: trips item has its submenu`);
   }
 });
 
-test('trips use the green theme; Tenerife keeps orange', () => {
-  assert.match(read(join(DIST, 'climbing-trips/taghia/index.html')), /<aside class="meanwhile theme-tenerife"/, 'Tenerife block on trip pages stays orange');
-  assert.match(read(join(DIST, 'climbing-tenerife/beginners/index.html')), /<aside class="tband theme-trips"/, 'trips band on Tenerife pages is green');
+test('one green theme everywhere: no orange, no per-section themes', () => {
+  for (const p of ['', 'climbing-trips/', 'climbing-trips/taghia/', 'climbing-tenerife/beginners/']) {
+    const html = read(join(DIST, p, 'index.html'));
+    assert.doesNotMatch(html, /theme-(trips|tenerife)/, `/${p}: no section theme classes`);
+    assert.doesNotMatch(html, /#d4521c|#b2420f|#fff4ec/i, `/${p}: no orange left`);
+    assert.match(html, /<a class="brand" href="[^"]*" aria-label="Rocatrips">/, `/${p}: logo link named Rocatrips`);
+    assert.match(html, /<span class="brand-name" aria-hidden="true"><span>Roca<\/span><span>Trips<\/span><\/span>/, `/${p}: stacked ROCA / TRIPS name`);
+  }
+  assert.match(read(join(DIST, 'climbing-trips/taghia/index.html')), /<aside class="meanwhile"/, 'Tenerife block on trip pages');
+  assert.match(read(join(DIST, 'climbing-tenerife/beginners/index.html')), /<aside class="tband"/, 'trips band on Tenerife pages');
 });
 
 test('newsletter popup only on trips and climbing guide pages, never on Tenerife booking or legal pages', () => {
@@ -480,7 +487,7 @@ test('Tenerife pages keep "Book now" and point to the trips with a link-only ban
   const band = html.match(/<aside class="tband[^"]*"[\s\S]*?<\/aside>/)?.[0] ?? '';
   assert.match(band, /href="\/climbing-trips\/"/, 'trips band links to the hub');
   assert.doesNotMatch(band, /<form/, 'no form competing with booking');
-  assert.match(read(join(DIST, 'index.html')), /class="tband theme-trips"/, 'home has the trips band');
+  assert.match(read(join(DIST, 'index.html')), /class="tband"/, 'home has the trips band');
 });
 
 test('AI-readable trip data: llms.txt, trips.json and Markdown twins', () => {
