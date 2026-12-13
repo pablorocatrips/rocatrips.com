@@ -63,7 +63,7 @@ const tripsHub = await byKey('trips', lang);
 const headerCta =
   section === 'trips'
     ? { href: entry.collection === 'trips' || d.translationKey === 'trips' ? '#get-dates' : (tripsHub?.data.path ?? '#'), label: t.notifyMe, external: false }
-    : { href: bookUrl, label: t.book, external: true };
+    : { href: bookUrl, label: t.book, external: /^https?:/.test(bookUrl) };
 // Newsletter popup: trips section and every climbing guide page (all places,
 // Tenerife included), never on Tenerife booking pages, legal or contact.
 const noindex = entry.collection === 'pages' && entry.data.noindex;
@@ -426,7 +426,7 @@ const jsonLd = [organization(), ...(trail.length > 1 ? [breadcrumbList(trail)] :
         <Icon name="whatsapp" size="26px" /><span>WhatsApp</span>
       </a>
     )}
-    {popup && <NewsletterPopup lang={lang} place={popupPlace} />}
+    {popup && <NewsletterPopup lang={lang} place={popupPlace} tenerife={section !== 'trips'} />}
     {!noindex && <VerifyDialog lang={lang} />}
     <ConsentBanner lang={lang} />
     <Lightbox lang={lang} />
