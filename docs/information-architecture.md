@@ -138,7 +138,7 @@ One topic cluster per trip destination, in EN, ES and FR, under `/climbing-guide
 - **Structure.** Hub → 4–5 subpages, published only where there are enough destination-specific facts (no thin pages). Breadcrumbs Home › Climbing guides › Place › Topic.
 - **Extraction-friendly.** A 2–3 sentence direct answer, a facts table, question-style headings and an FAQ (FAQPage schema) on every page; `TouristDestination` JSON-LD on hubs and `Article` with `about` on subpages; grouped by destination in `llms.txt` and `llms-full.txt`.
 - **Sources.** Every fact is traceable to `docs/research/<place>.md`; facts confirmed by only one source are hedged, and access rules link to the official regulation (BOCM, BOPA, park decrees, Cabildo booking).
-- **Conversion (mobile-first).** Non-Tenerife guide pages carry a hero CTA to the trip, a compact trip banner after the summary, a full banner with the lead form (`guide-signup`, trip pre-selected) before the FAQ, a mobile sticky bar, and the destination-aware newsletter popup (a bottom sheet on mobile). Tenerife guide pages keep the Kinecall booking CTAs.
+- **Conversion (mobile-first).** Non-Tenerife guide pages carry a hero CTA to the trip, a compact trip banner after the summary, a full banner with the lead form (`guide-signup`, trip pre-selected) before the FAQ, a sticky bottom bar (phones and desktop), and the destination-aware newsletter popup (a bottom sheet on mobile). Tenerife guide pages keep the Kinecall booking CTAs.
 
 **Technical (all free on Cloudflare Pages)**
 - Static generator: Astro (recommended; content collections, i18n routing, image optimisation, zero JS by default) or Eleventy.

@@ -1,13 +1,15 @@
 ---
-// Phones only: a bottom bar on the climbing guides to trip destinations, in the
-// style of the booking bars on tour sites: trip photo, place, "Guided climbing week",
-// and a "Notify me" button to the sign-up form. It shows once the
-// top trip banner has scrolled away, hides while the sign-up form (#get-dates)
-// is on screen, while a dialog (newsletter popup, menu) is open, and for good
-// after a sign-up. The WhatsApp button moves up above it while it shows.
+// A bottom bar on the climbing guides to trip destinations, in the style of the
+// booking bars on tour sites. Phones: a full-width strip with trip photo, place,
+// "Guided climbing week" and a "Notify me" button. Desktop: a centred floating
+// card with a bigger photo, "We run guided climbing weeks in {place}", the trip's
+// first summary sentence, "See the trip" and "Notify me".
+// It shows once the top trip banner has scrolled away, hides while the sign-up
+// form (#get-dates) is on screen, while a dialog (newsletter popup, menu) is open,
+// and for good after a sign-up. The × closes it for this page view only. The WhatsApp button moves up above it while it shows.
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
-import { ui, type Locale } from '../i18n';
+import { fill, ui, type Locale } from '../i18n';
 import { photoFor } from '../lib/images';
 import Icon from './Icon.astro';
 
@@ -16,17 +18,25 @@ const { lang, place, trip } = Astro.props;
 const t = ui[lang];
 const tr = trip.data;
 const pic = photoFor(trip);
+// Desktop line under the title: the trip summary's first sentence.
+const lead = tr.summary.split(/(?<=[.!?])\s/)[0];
 ---
 
 <div class="gsticky" data-guide-sticky data-cta="guide-sticky" hidden>
   <a class="gsticky__trip" href={tr.path}>
-    <Image src={pic.src} alt="" widths={[96, 144]} sizes="48px" class="gsticky__img" />
+    <Image src={pic.src} alt="" widths={[96, 144, 216]} sizes="(min-width: 761px) 72px, 48px" class="gsticky__img" />
     <span class="gsticky__text">
-      <strong>{place}</strong>
-      <span>{t.guideStickyLabel}</span>
+      <strong class="gsticky__short">{place}</strong>
+      <strong class="gsticky__long">{fill(t.guideBannerTitle, place)}</strong>
+      <span class="gsticky__short">{t.guideStickyLabel}</span>
+      <span class="gsticky__long">{lead}</span>
     </span>
   </a>
+  <a class="btn btn--ghost gsticky__see" href={tr.path}>{t.guideSeeTrip}</a>
   <a class="btn gsticky__btn" href="#get-dates"><Icon name="bell" size="18px" />{t.notifyMe}</a>
+  <button type="button" class="gsticky__close" data-guide-sticky-close aria-label={t.popupClose}>
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none" /></svg>
+  </button>
 </div>
 
 <script>
@@ -43,7 +53,21 @@ const pic = photoFor(trip);
     if (!bar || !top || !form || subscribed()) return;
     let topGone = false;
     let formSeen = false;
-    const update = () => { bar.hidden = !topGone || formSeen || subscribed(); };
+    // Closing hides it for this page view only: the next page load starts again.
+    let closed = false;
+    const update = () => { bar.hidden = closed || !topGone || formSeen || subscribed(); };
+    const close = bar.querySelector<HTMLButtonElement>('[data-guide-sticky-close]');
+    const onClose = () => { closed = true; update(); };
+    close?.addEventListener('click', onClose);
+    // How much room the bar takes at the bottom of the screen (its height plus its
+    // gap to the edge), so the WhatsApp button always sits clear above it.
+    const measure = () => {
+      if (bar.hidden) return;
+      const space = bar.offsetHeight + (parseFloat(getComputedStyle(bar).bottom) || 0);
+      document.documentElement.style.setProperty('--gsticky-space', `${space}px`);
+    };
+    const ro = new ResizeObserver(measure);
+    ro.observe(bar);
     const io = new IntersectionObserver((entries) => {
       for (const e of entries) {
         if (e.target === top) topGone = !e.isIntersecting && e.boundingClientRect.top < 0;
@@ -55,7 +79,7 @@ const pic = photoFor(trip);
     io.observe(form);
     const onSub = () => { bar.hidden = true; io.disconnect(); };
     document.addEventListener('rt:subscribed', onSub);
-    cleanup = () => { io.disconnect(); document.removeEventListener('rt:subscribed', onSub); };
+    cleanup = () => { io.disconnect(); ro.disconnect();document.removeEventListener('rt:subscribed', onSub); close?.removeEventListener('click', onClose); };
   });
 </script>
 
@@ -69,11 +93,33 @@ const pic = photoFor(trip);
   .gsticky__text span { font: 500 12px/1.25 var(--font); color: #5b6660; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
   .gsticky__btn { flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 12px 16px; font-size: 13px; line-height: 1; border-radius: 999px; background: var(--accent); border-color: var(--accent); color: #fff; }
   .gsticky__btn:hover { background: var(--accent-dark); border-color: var(--accent-dark); color: #fff; }
-  /* Room above the bar for the WhatsApp button. */
-  @media (max-width: 760px) { :global(html:has(.gsticky:not([hidden])) .wa-float) { bottom: calc(max(10px, env(safe-area-inset-bottom)) + 82px); } }
-  /* Not on larger screens, and never over an open dialog or menu. */
-  @media (min-width: 761px) { .gsticky { display: none !important; } }
+  .gsticky__close { flex: none; display: inline-grid; place-items: center; width: 32px; height: 32px; margin-left: -4px; padding: 0; border: 0; border-radius: 999px; background: transparent; color: #5b6660; cursor: pointer; }
+  .gsticky__close:hover { background: rgb(0 0 0 / 0.06); color: var(--ink, #111); }
+  .gsticky__close:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .gsticky .gsticky__long, .gsticky__see { display: none; }
+  /* The WhatsApp button moves up above the bar, by its measured height (--gsticky-space, set by the script). */
+  :global(html:has(.gsticky:not([hidden])) .wa-float) { bottom: calc(var(--gsticky-space, 92px) + 14px); }
+  /* Larger screens: a centred floating card, not a full-width strip. */
+  @media (min-width: 761px) {
+    .gsticky { left: 50%; right: auto; bottom: 20px; transform: translateX(-50%); width: min(1080px, calc(100vw - 48px)); gap: 16px; padding: 14px; border: 1px solid rgb(0 0 0 / 0.08); border-radius: 20px; box-shadow: 0 14px 40px rgb(0 0 0 / 0.18); animation-name: gs-in-desk; }
+    .gsticky .gsticky__short { display: none; }
+    .gsticky .gsticky__long { display: block; }
+    .gsticky__trip { gap: 16px; }
+    .gsticky__img { width: 72px; height: 72px; border-radius: 14px; }
+    .gsticky__text { gap: 4px; }
+    .gsticky__text strong { font-size: 19px; line-height: 1.2; }
+    .gsticky__text span.gsticky__long { font-size: 14.5px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; }
+    .gsticky__see { display: inline-flex; flex: none; align-items: center; padding: 15px 22px; font-size: 15px; line-height: 1; border-radius: 999px; }
+    .gsticky__btn { gap: 8px; padding: 15px 24px; font-size: 15px; }
+    /* The × sits inside the card's top-right corner, with room kept for it. */
+    .gsticky { padding-right: 48px; }
+    .gsticky__close { position: absolute; top: 8px; right: 8px; width: 30px; height: 30px; margin: 0; }
+    .gsticky__close svg { width: 16px; height: 16px; }
+  }
+  @media (min-width: 761px) and (max-width: 1000px) { .gsticky__see { display: none; } }
+  /* Never over an open dialog or menu. */
   :global(html:has(dialog[open])) .gsticky, :global(html:has(.menu-toggle[open])) .gsticky { display: none; }
   @keyframes gs-in { from { transform: translateY(100%); } }
+  @keyframes gs-in-desk { from { transform: translate(-50%, 140%); } }
   @media (prefers-reduced-motion: reduce) { .gsticky { animation: none; } }
 </style>

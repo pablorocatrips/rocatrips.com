@@ -309,7 +309,7 @@ test('guides to trip destinations sell the trip: banners, form, sticky bar, popu
     assert.match(html, /id="get-dates"/, `${where}: #get-dates form`);
     assert.match(html, /data-location="guide-signup"/, `${where}: sign-up form`);
     assert.match(html, /<input type="hidden" name="trips" value="[a-z-]+"/, `${where}: trip pre-selected`);
-    assert.match(html, /data-guide-sticky/, `${where}: mobile sticky bar`);
+    assert.match(html, /data-guide-sticky/, `${where}: sticky bottom bar`);
     assert.match(html, /data-popup="on"/, `${where}: newsletter popup`);
     assert.match(html, /href="\/(es\/|fr\/)?(climbing-trips|viajes-de-escalada|voyages-escalade)\/[a-z-]+\/"[^>]*>/, `${where}: links to its trip`);
     assert.doesNotMatch(html, /href="https:\/\/[^"]*kinecall\.com/, `${where}: no Kinecall booking link`);
