@@ -120,6 +120,11 @@ const alts: Record<string, string> = {
   'sport-lowering-off-smiles': 'Laughing climber being lowered off by a smiling belayer in a green volcanic gorge',
   'arico-lead-pockets': 'Climber in a blue helmet leading a pocketed orange wall in Arico, with pine trees behind',
   'tamadaya-gorge-pair': 'Two climbers waving from the floor of the narrow, high-walled Tamadaya gorge',
+  'tamadaya-course-hanging-rope': 'Smiling course participant hanging on the rope against a grey volcanic wall in Tamadaya',
+  'tamadaya-course-climber-gorge': 'Course participant on a top-rope smiling at the camera above the Tamadaya gorge floor',
+  'tamadaya-course-pair-ropes': 'Two smiling course participants in helmets and harnesses at the foot of a wall in Tamadaya',
+  'tamadaya-course-tying-in': 'Course participant tying in with a figure-eight knot while a partner flakes the rope in Tamadaya',
+  'tamadaya-course-belayed-climber': 'Climber moving up a tall volcanic wall in Tamadaya while a partner belays from below',
   'pablo-vicens': 'Pablo Vicens, Rocatrips lead guide, on a big wall',
   // Tenerife landscapes
   'teide-roques-morning': 'Roques de García rock towers below Mount Teide in morning light',
@@ -186,6 +191,7 @@ export const areaPhotos: Record<string, string[]> = {
     'tamadaya-gorge-group', 'tamadaya-guide-high-five', 'tamadaya-parent-belaying-kids', 'tamadaya-family-group',
     'tamadaya-family-break', 'tamadaya-girl-climbing', 'tamadaya-reach', 'tamadaya-teen-climber',
     'tamadaya-belay-glasses', 'tamadaya-families-crag', 'tamadaya-gorge-pair',
+    'tamadaya-course-hanging-rope', 'tamadaya-course-climber-gorge', 'tamadaya-course-pair-ropes', 'tamadaya-course-tying-in', 'tamadaya-course-belayed-climber',
   ],
   'area-el-rio': ['el-rio-climber-reservoir', 'el-rio-orange-wall'],
   // Experience pages with their own photo grid (not added to /gallery/ again).
