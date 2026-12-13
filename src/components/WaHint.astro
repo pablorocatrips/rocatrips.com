@@ -1,9 +1,10 @@
 ---
 // Speech bubble above the floating WhatsApp button on the Tenerife guide pages:
 // "Which routes to climb? Free tips". It pops up once the reader has scrolled
-// a bit, goes away by itself after a few seconds, and shows once per visit
-// (sessionStorage). Never while the route-advice box, a dialog or the cookie
-// banner is on screen. Not a pop-up: it covers nothing but the page corner.
+// a bit and stays until the reader closes it (or taps it); once closed it stays
+// away for the rest of the visit (sessionStorage). It doesn't pop up while the
+// route-advice box, a dialog or the cookie banner is on screen. Not a pop-up:
+// it covers nothing but the page corner.
 import Icon from './Icon.astro';
 import { routeAdvice, type Locale } from '../i18n';
 
@@ -19,7 +20,6 @@ const r = routeAdvice[lang];
 
 <script>
   const KEY = 'rt-wa-hint';
-  const SHOW_MS = 7000;
   let cleanup: (() => void) | null = null;
   const seen = () => { try { return sessionStorage.getItem(KEY) === '1'; } catch { return true; } };
   const markSeen = () => { try { sessionStorage.setItem(KEY, '1'); } catch {} };
@@ -30,25 +30,23 @@ const r = routeAdvice[lang];
     const hint = document.querySelector<HTMLElement>('[data-wa-hint]');
     if (!hint || seen()) return;
     const ctrl = new AbortController();
-    let timer = 0;
     const blocked = () => {
       const box = document.getElementById('route-advice')?.getBoundingClientRect();
       const boxOnScreen = !!box && box.top < innerHeight && box.bottom > 0;
       const banner = document.querySelector<HTMLElement>('[data-consent-banner]');
       return boxOnScreen || !!document.querySelector('dialog[open]') || (!!banner && !banner.hidden);
     };
-    const hide = () => { hint.hidden = true; clearTimeout(timer); ctrl.abort(); };
+    const stop = () => { hint.hidden = true; ctrl.abort(); };
     const onScroll = () => {
       const depth = scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight);
       if (depth < 0.25 || blocked() || seen()) return;
-      markSeen();
       hint.hidden = false;
-      timer = window.setTimeout(hide, SHOW_MS);
       removeEventListener('scroll', onScroll);
     };
     addEventListener('scroll', onScroll, { passive: true, signal: ctrl.signal });
-    hint.addEventListener('click', hide, { signal: ctrl.signal }); // link or close button
-    cleanup = hide;
+    // Closed or tapped (link or close button): gone for the rest of the visit.
+    hint.addEventListener('click', () => { markSeen(); stop(); }, { signal: ctrl.signal });
+    cleanup = stop; // next page: start again (it shows again there until closed)
   });
 </script>
 
