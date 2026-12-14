@@ -1,0 +1,23 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://rocatrips.com/.well-known/api-catalog",
+      "item": [
+        { "href": "https://rocatrips.com/mcp" },
+        { "href": "https://rocatrips.com/trips.json", "type": "application/json" }
+      ]
+    },
+    {
+      "anchor": "https://rocatrips.com/mcp",
+      "service-doc": [
+        { "href": "https://rocatrips.com/llms.txt", "type": "text/plain" }
+      ]
+    },
+    {
+      "anchor": "https://rocatrips.com/trips.json",
+      "service-doc": [
+        { "href": "https://rocatrips.com/llms.txt", "type": "text/plain" }
+      ]
+    }
+  ]
+}

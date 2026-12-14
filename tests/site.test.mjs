@@ -508,6 +508,17 @@ test('AI-readable trip data: llms.txt, trips.json and Markdown twins', () => {
   assert.match(read(join(DIST, 'llms-full.txt')), /# Climbing trip: Taghia/);
 });
 
+test('agent discovery: homepage Link headers point to an API catalog that lists /mcp and /trips.json', () => {
+  const headers = read(join(DIST, '_headers'));
+  const home = headers.match(/^\/\n((?:[ \t]+.*\n)+)/m)?.[1] ?? '';
+  assert.match(home, /Link: <\/\.well-known\/api-catalog>; rel="api-catalog"/);
+  assert.match(home, /rel="describedby"/);
+  assert.match(headers, /\/\.well-known\/api-catalog\n\s+Content-Type: application\/linkset\+json/);
+  const catalog = JSON.parse(read(join(DIST, '.well-known/api-catalog')));
+  const items = catalog.linkset.find((l) => l.anchor.endsWith('/.well-known/api-catalog')).item.map((i) => i.href);
+  assert.deepEqual(items.sort(), ['https://rocatrips.com/mcp', 'https://rocatrips.com/trips.json']);
+});
+
 test('WhatsApp messages: trip pages ask about that trip, the hub about trips, Tenerife pages unchanged', () => {
   const msg = (p) => decodeURIComponent(read(join(DIST, p, 'index.html')).match(/class="wa-float"[^>]*href="https:\/\/wa\.me\/\d+\?text=([^"]+)"/)?.[1] ?? read(join(DIST, p, 'index.html')).match(/href="https:\/\/wa\.me\/\d+\?text=([^"]+)"[^>]*class="wa-float"/)?.[1] ?? '');
   assert.match(msg('climbing-trips/taghia/'), /climbing trip "Morocco: Taghia"/);

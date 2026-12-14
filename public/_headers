@@ -7,6 +7,20 @@
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
 
+# Agent discovery (RFC 8288 Link headers, RFC 9727 API catalog) on the homepages
+/
+  Link: </.well-known/api-catalog>; rel="api-catalog", </llms.txt>; rel="describedby"; type="text/plain", </llms.txt>; rel="service-doc"; type="text/plain"
+/es/
+  Link: </.well-known/api-catalog>; rel="api-catalog", </llms.txt>; rel="describedby"; type="text/plain"
+/fr/
+  Link: </.well-known/api-catalog>; rel="api-catalog", </llms.txt>; rel="describedby"; type="text/plain"
+
+# API catalog (RFC 9727): linkset JSON listing /mcp and /trips.json
+/.well-known/api-catalog
+  Content-Type: application/linkset+json; profile="https://www.rfc-editor.org/info/rfc9727"
+  Cache-Control: public, max-age=3600
+  Access-Control-Allow-Origin: *
+
 # AI-readable files
 /llms.txt
   Content-Type: text/plain; charset=utf-8
