@@ -46,12 +46,13 @@ const { photo, title, lead, eyebrow, size = 'page', align = 'left' } = Astro.pro
   .hero :global(img) { width: 100%; height: 100%; object-fit: cover; z-index: -2; }
   /* Home photo: anchor near the top so a strip of sky shows above the climber. */
   .hero--full :global(img) { object-position: center 12%; }
-  /* Home photo (Arico, red helmet): keep the climber clear of the title.
-     Wider screens: the photo fills the width, so zoom in from the left edge to move the
-     climber right, clear of the title. */
-  @media (min-width: 761px) { .hero--full :global(img) { transform: scale(1.25); transform-origin: 0 55%; } }
-  /* Phones: the title sits low, so zoom in from the bottom to lift the climber above it. */
-  @media (max-width: 760px) { .hero--full :global(img) { transform: scale(1.35); transform-origin: 50% 100%; } }
+  /* Home photo (Arico, red helmet): keep the climber clear of the title, picked by the
+     screen's shape, not its width. Most screens: zoom in from the bottom-left corner,
+     which moves the climber right and up, beside the heading. */
+  .hero--full :global(img) { transform: scale(1.4); transform-origin: 0 100%; }
+  /* Tall phones: the text spans the whole width, so zoom in from the bottom centre to
+     lift the climber above the title instead. */
+  @media (max-aspect-ratio: 2/3) { .hero--full :global(img) { transform: scale(1.35); transform-origin: 50% 100%; } }
   .hero::after {
     content: ''; position: absolute; inset: 0; z-index: -1;
     background: linear-gradient(to right, rgb(10 12 16 / 0.72) 0%, rgb(10 12 16 / 0.35) 50%, rgb(10 12 16 / 0.05) 100%),
