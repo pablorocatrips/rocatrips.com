@@ -2,7 +2,10 @@
 # NOTE: Cloudflare's "AI Crawl Control" / managed robots.txt can override this file.
 # Check Cloudflare dashboard > AI Crawl Control after connecting the domain.
 
+# Content Signals (https://contentsignals.org/): search indexing, AI answers
+# (ai-input) and AI training are all allowed.
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 # Form and MCP endpoints (POST only): nothing to crawl.
 Disallow: /api/

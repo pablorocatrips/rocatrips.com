@@ -524,3 +524,8 @@ test('spam check: one quick-check popup per page with a form, and the forms bypa
     assert.match(html, /data-turnstile="[^"]+"/, `${p}: Turnstile site key on the forms`);
   }
 });
+
+test('robots.txt declares Content Signals for every crawler', () => {
+  const robots = read(join(DIST, 'robots.txt'));
+  assert.match(robots, /User-agent: \*\nContent-Signal: search=yes, ai-input=yes, ai-train=yes\n/);
+});
