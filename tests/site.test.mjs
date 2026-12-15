@@ -33,7 +33,7 @@ test('every page has the basic SEO tags', () => {
   for (const f of contentPages) {
     const html = read(f);
     const where = url(f);
-    assert.match(html, /<html[^>]* lang="(en|es|de|fr)"/, `${where}: <html lang>`);
+    assert.match(html, /<html[^>]* lang="(en|es|de|fr|it|pl)"/, `${where}: <html lang>`);
     assert.match(html, /<title>[^<]{10,}<\/title>/, `${where}: <title>`);
     assert.match(html, /<meta name="description" content="[^"]{30,}"/, `${where}: meta description`);
     assert.match(html, /<link rel="canonical" href="https:\/\/[^"]+\/"/, `${where}: canonical`);
@@ -327,15 +327,23 @@ test('trip pages link to their climbing guide, when the place has one', () => {
   }
 });
 
-test('every page is translated: hreflang links to en, es and fr (German hidden)', () => {
+// German and Italian cover the Tenerife pages (experiences, guide, crags, legal),
+// not the trips abroad, so only en, es and fr are required everywhere.
+test('every page is translated: hreflang links to en, es and fr', () => {
   const missing = [];
   for (const f of contentPages) {
     const langs = [...read(f).matchAll(/<link rel="alternate" hreflang="(\w\w)"/g)].map(([, l]) => l);
     for (const l of ['en', 'es', 'fr']) if (!langs.includes(l)) missing.push(`${url(f)}: no ${l}`);
-    if (langs.includes('de')) missing.push(`${url(f)}: still links to German`);
   }
   assert.deepEqual(missing, [], `Missing translations:\n${missing.join('\n')}`);
-  assert.ok(!existsSync(join(DIST, 'de')), 'no German pages are built while German is hidden');
+});
+
+test('German and Italian are published for every Tenerife experience', () => {
+  for (const l of ['de', 'it']) {
+    assert.ok(existsSync(join(DIST, l, 'index.html')), `no /${l}/ home`);
+    const pages = contentPages.filter((f) => url(f).startsWith(`/${l}/`));
+    assert.ok(pages.length >= 40, `only ${pages.length} ${l} pages`);
+  }
 });
 
 // Analytics is off unless the build had a GTM ID (PUBLIC_GTM_ID, or

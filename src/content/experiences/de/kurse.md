@@ -66,6 +66,9 @@ courses:
 related: [exp-beginners, exp-sport, exp-multipitch]
 order: 5
 updated: 2026-11-25
+faq:
+  - q: Sprechen die Guides Deutsch?
+    a: Unsere Guides sprechen vor allem Englisch und Spanisch. Techniken lernt man durch Tun, und der Guide zeigt jedes Manöver vor, bevor du es wiederholst. Grundkenntnisse in Englisch reichen, und du bekommst Kursunterlagen zum Nachlesen.
 ---
 
 ## Wie es sich anfühlt
@@ -77,3 +80,7 @@ Sie passen zu dir, egal ob du gerade die ersten Schritte zum selbstständigen Kl
 ## Warum auf Teneriffa lernen?
 
 Der Basalt ist ein idealer Spielplatz und wunderbar vielseitig: von Platten über Risse bis zu Überhängen. Die Absicherung ist gut, die Routen sind kurz, die Zustiege einfach und das Wetter ganzjährig zuverlässig. Das perfekte Klassenzimmer, besonders im Winter, wenn die Felsen zu Hause kalt oder nass sind.
+
+## Guides auf Englisch und Spanisch
+
+Unsere Guides sprechen vor allem Englisch und Spanisch. Alle Infos zum Buchen findest du hier auf Deutsch, und am Fels halten wir die Erklärungen einfach und zeigen jeden Schritt vor: Grundkenntnisse in Englisch reichen völlig.

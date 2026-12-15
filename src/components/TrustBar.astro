@@ -40,6 +40,13 @@ const L = {
     reg: 'Entreprise de tourisme actif agréée', firstAid: 'Guide formé aux premiers secours',
     guided: (n: string) => `${n} grimpeurs guidés`, aria: 'Pourquoi grimper avec Rocatrips',
   },
+  it: {
+    aegm: (n: string) => `Socio AEGM n. ${n}`,
+    qual: 'Guida di arrampicata con titolo statale spagnolo (TD3)', years: (n: number) => `${n} anni come guida professionista`,
+    ratio: (n: number) => `Max ${n} arrampicatori per guida`, insured: 'Assicurazione di responsabilità civile e infortuni',
+    reg: 'Impresa di turismo attivo registrata', firstAid: 'Guida certificata in primo soccorso',
+    guided: (n: string) => `${n} arrampicatori guidati`, aria: 'Perché arrampicare con Rocatrips',
+  },
 }[lang];
 
 // [text, todo hint, Iconoir icon]: text is empty when the fact isn't confirmed yet.

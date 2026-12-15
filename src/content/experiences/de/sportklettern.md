@@ -38,6 +38,8 @@ faq:
     a: Ja, wenn du erfahrener Vorsteiger bist. Dein Guide achtet auf dein Clippen und Ablassen und gibt dir Feedback. Sonst steigt der Guide vor und du kletterst im Toprope.
   - q: Können wir eine bestimmte Route oder ein Projekt klettern?
     a: Ja. Sag es uns bei der Buchung, und wir planen den Tag darum herum.
+  - q: Sprechen die Guides Deutsch?
+    a: Unsere Guides sprechen vor allem Englisch und Spanisch. Die Klettersprache ist sehr international, und Grundkenntnisse in Englisch reichen, um Anweisungen und Tipps zu verstehen.
 ---
 
 ## Wie es sich anfühlt
@@ -58,3 +60,7 @@ Kletterer, die im Grad 5+/6a sicher unterwegs sind und die knappe Urlaubszeit au
 ## Österreichische, deutsche oder britische Grade?
 
 Die meisten Topos auf Teneriffa verwenden französische Grade. In unserer [Umrechnungstabelle](/de/kletterfuehrer/teneriffa/schwierigkeitsgrade/) findest du die Entsprechungen für UIAA, UK und YDS.
+
+## Guides auf Englisch und Spanisch
+
+Unsere Guides sprechen vor allem Englisch und Spanisch. Alle Infos zum Buchen findest du hier auf Deutsch, und am Fels halten wir die Erklärungen einfach und zeigen jeden Schritt vor: Grundkenntnisse in Englisch reichen völlig.

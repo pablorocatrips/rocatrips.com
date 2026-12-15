@@ -9,7 +9,7 @@ const destination = z.enum(destinations);
 // Every routable entry carries its own URL (`path`) and a `translationKey` that
 // links the same page across languages (used for hreflang + language switcher).
 const base = {
-  lang: z.enum(['en', 'es', 'de', 'fr']),
+  lang: z.enum(['en', 'es', 'de', 'fr', 'it']),
   path: z.string().regex(/^\/(.*\/)?$/, 'path must start and end with "/"'),
   translationKey: z.string(),
   title: z.string(), // <title> — primary keyword first, max ~60 chars

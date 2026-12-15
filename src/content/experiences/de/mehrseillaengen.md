@@ -38,6 +38,8 @@ faq:
     a: Einige Schutzgebiete, etwa der Teide-Nationalpark, brauchen eine Genehmigung oder Reservierung. Wenn du mit uns kletterst, organisieren wir sie.
   - q: Kann ich lernen, Mehrseillängen selbst vorzusteigen?
     a: Ja. Wähle die Option mit Anleitung oder einen Privatkurs, und wir bringen dir Standplatzbau, Wechsel und Abseilen direkt in der Route bei.
+  - q: Sprechen die Guides Deutsch?
+    a: Unsere Guides sprechen vor allem Englisch und Spanisch. Vor dem Einstieg gehen wir die Seilkommandos gemeinsam durch, so versteht ihr euch an der Wand auch mit einfachem Englisch.
 ---
 
 ## Wie es sich anfühlt
@@ -72,3 +74,7 @@ Kletterer, die Einseillängen im Sportklettern schon genießen und das größere
 ![Drei lachende Kletternde mit Helm an einem Standplatz einer Mehrseillänge, dahinter ein Canyon aus orangefarbenem Fels](../../../assets/photos/multipitch-belay-selfie.jpg)
 
 ![Dreierseilschaft an einem Standplatz einer Mehrseillänge: einer steigt in die nächste Seillänge ein, die anderen beiden bedienen die Seile, dahinter ein Canyon aus orangefarbenem Fels](../../../assets/photos/multipitch-belay-team.jpg)
+
+## Guides auf Englisch und Spanisch
+
+Unsere Guides sprechen vor allem Englisch und Spanisch. Alle Infos zum Buchen findest du hier auf Deutsch, und am Fels halten wir die Erklärungen einfach und zeigen jeden Schritt vor: Grundkenntnisse in Englisch reichen völlig.
