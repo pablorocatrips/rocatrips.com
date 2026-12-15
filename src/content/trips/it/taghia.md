@@ -1,0 +1,72 @@
+---
+lang: it
+path: /it/viaggi-arrampicata/taghia/
+translationKey: trip-taghia
+title: Viaggio di arrampicata a Taghia | Settimana guidata | Rocatrips
+h1: "Viaggio di arrampicata: Taghia"
+navLabel: "Marocco: Taghia"
+description: Una settimana guidata di arrampicata sportiva e vie lunghe a Taghia (Marocco). Programma giorno per giorno, cosa è incluso e come aiutarci a fissare le date.
+summary: Un paradiso delle vie lunghe nell'Alto Atlante, circondato da enormi pareti calcaree e cultura berbera. Per arrampicatori con esperienza di vie lunghe che vogliono affinare le proprie capacità in un posto remoto e spettacolare. Se il meteo non collabora, il piano B sono le gole del Todra.
+country: Marocco
+region: Alto Atlante
+destinationGroup: morocco
+level: intermediate-advanced
+duration: 7 giorni
+durationISO: P7D
+languages:
+  - Inglese
+  - Spagnolo
+bestSeason: Primavera e autunno
+meetingPoint: Marrakech
+image: taghia-gorge-walls
+gallery:
+  - taghia-summit-pair-valley
+  - taghia-lead-crack-orange
+  - taghia-second-from-above
+  - taghia-terrace-team-ropes
+  - taghia-belay-juniper-wall
+  - taghia-belay-selfie-pair
+  - taghia-group-ropes
+  - taghia-crag-group-selfie
+  - taghia-ledge-selfie-ropes
+  - taghia-approach-thumbs-up
+  - taghia-valley-stream-walls
+  - taghia-peak-yellow-flowers
+  - taghia-pink-hills-peak
+  - taghia-peak-garden
+  - taghia-kasbah-peak
+  - taghia-window-gorge-view
+  - taghia-terrace-rest
+itinerary:
+  - "Giorno 1: ritrovo a Marrakech e trasferimento nella valle di Taghia."
+  - "Giorno 2: acclimatamento su vie corte, ripasso di gestione della corda, organizzazione delle soste e comunicazione in cordata."
+  - "Giorno 3: prima grande via, scelta in base al livello del gruppo."
+  - "Giorno 4: riposo attivo con un trekking di 3 ore lungo il «passaggio berbero», per studiare avvicinamenti e discese delle pareti."
+  - "Giorno 5: seconda grande via, sulla Paroi de la Cascade o a Les Sources."
+  - "Giorno 6: un'ultima via sulle pareti calcaree di Taghia e cena d'addio."
+  - "Giorno 7: rientro a Marrakech, con possibile sosta alle cascate di Ouzoud."
+requirements:
+  - Un po' di esperienza di arrampicata sportiva
+  - Esperienza di vie lunghe
+includes:
+  - Guida di arrampicata per tutta la settimana
+  - Consigli e aiuto con alloggio e logistica dei trasporti
+notIncluded:
+  - Voli e trasporto fino alla destinazione
+  - Alloggio
+departures: []
+related:
+  - trip-todra
+  - trip-levante
+faq:
+  - q: Che livello serve per il viaggio a Taghia?
+    a: Il viaggio è per arrampicatori con esperienza di vie lunghe. Devi già arrampicare su vie sportive all'aperto; scegliamo le vie in base al livello del gruppo e al meteo.
+  - q: Cosa è incluso nel prezzo?
+    a: La guida di arrampicata per tutta la settimana e l'aiuto nell'organizzare alloggio e trasporti. Voli e alloggio non sono inclusi.
+  - q: Quando sono le prossime date?
+    a: Annunciamo le nuove date prima alla nostra newsletter e su WhatsApp. Lascia la tua email in questa pagina e sarai tra i primi a saperlo.
+  - q: Possiamo fare il viaggio in privato, nelle nostre date?
+    a: "Sì. I viaggi privati per il tuo gruppo sono disponibili su richiesta: scrivici su WhatsApp con date e livello."
+order: 2
+updated: 2026-12-15
+---

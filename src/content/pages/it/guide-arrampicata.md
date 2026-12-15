@@ -22,6 +22,6 @@ Ogni guida risponde alle stesse domande, così puoi confrontare le destinazioni 
 - **Come arrivo e dove dormo?** Aeroporti, tempi in auto, paesi base e alloggi.
 - **Quale guida o topo?** Guide cartacee e topo online per ogni zona.
 
-La nostra guida di Tenerife è tutta in italiano. Le guide alle mete dei nostri viaggi (Marocco, Spagna continentale, Gran Canaria) sono in inglese, spagnolo e francese.
+Tutte le guide, quella di Tenerife e quelle delle mete dei nostri viaggi (Marocco, Spagna continentale, Gran Canaria), sono interamente in italiano.
 
 Le informazioni che non possiamo confermare per esperienza diretta o da fonti ufficiali sono segnalate, e ogni guida indica quando è stata verificata l'ultima volta.

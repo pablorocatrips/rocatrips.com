@@ -22,6 +22,6 @@ Jeder Führer beantwortet dieselben Fragen, damit du Ziele schnell vergleichen k
 - **Wie komme ich hin und wo übernachte ich?** Flughäfen, Fahrzeiten, Basisorte und Unterkünfte.
 - **Welcher Kletterführer oder welches Topo?** Gedruckte Führer und Online-Topos für jedes Gebiet.
 
-Unser Teneriffa-Führer ist vollständig auf Deutsch. Die Führer zu den Zielen unserer Kletterreisen (Marokko, Festland-Spanien, Gran Canaria) gibt es auf Englisch, Spanisch und Französisch.
+Alle Führer, zu Teneriffa und zu den Zielen unserer Kletterreisen (Marokko, Festland-Spanien, Gran Canaria), gibt es vollständig auf Deutsch.
 
 Angaben, die wir weder aus eigener Erfahrung noch aus offiziellen Quellen bestätigen können, sind gekennzeichnet, und jeder Führer zeigt, wann er zuletzt geprüft wurde.

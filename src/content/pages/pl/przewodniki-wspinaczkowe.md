@@ -22,6 +22,6 @@ Każdy przewodnik odpowiada na te same pytania, więc możesz szybko porównać 
 - **Jak dojechać i gdzie spać?** Lotniska, czas dojazdu, miejscowości bazowe i noclegi.
 - **Jaki przewodnik lub topo?** Drukowane przewodniki i topo online dla każdego rejonu.
 
-Nasz przewodnik po Teneryfie jest w całości po polsku. Przewodniki po kierunkach naszych wyjazdów (Maroko, Hiszpania kontynentalna, Gran Canaria) są po angielsku, hiszpańsku i francusku.
+Wszystkie przewodniki, po Teneryfie i po kierunkach naszych wyjazdów (Maroko, Hiszpania kontynentalna, Gran Canaria), są w całości po polsku.
 
 Informacje, których nie możemy potwierdzić z własnego doświadczenia lub z oficjalnych źródeł, są oznaczone, a przy każdym przewodniku podajemy, kiedy był ostatnio sprawdzany.

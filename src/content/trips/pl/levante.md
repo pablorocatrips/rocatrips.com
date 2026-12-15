@@ -1,0 +1,48 @@
+---
+lang: pl
+path: /pl/wyjazdy-wspinaczkowe/levante/
+translationKey: trip-levante
+title: Wyjazd wspinaczkowy do Lewantu, Hiszpania | Tydzień z przewodnikiem | Rocatrips
+h1: "Wyjazd wspinaczkowy: Lewant"
+navLabel: Lewant (wschodnia Hiszpania)
+description: Tydzień wspinaczki sportowej i wielowyciągowej z przewodnikiem w Lewancie (Hiszpania). Plan dzień po dniu, co jest w cenie i jak pomóc ustalić kolejne terminy.
+summary: Wapień i słońce nad Morzem Śródziemnym, z mnóstwem wspinaczki sportowej i wielowyciągówek.
+country: Hiszpania
+region: Wybrzeże śródziemnomorskie, wschodnia Hiszpania
+destinationGroup: spain
+level: intermediate
+duration: 7 dni
+durationISO: P7D
+languages:
+  - Angielski
+  - Hiszpański
+bestSeason: Od jesieni do wiosny
+image: levante-sea-cliff-belay
+gallery:
+  - levante-ifach-path
+  - levante-limestone-crack
+itinerary: []
+requirements:
+  - Pewne doświadczenie we wspinaczce sportowej
+includes:
+  - Prowadzenie wspinaczki przez cały tydzień
+  - Porady i pomoc w logistyce noclegów i transportu
+notIncluded:
+  - Loty i dojazd na miejsce
+  - Noclegi
+departures: []
+related:
+  - trip-asturias
+  - trip-gran-canaria
+faq:
+  - q: Jaki poziom jest potrzebny na wyjazd do Lewantu?
+    a: Wyjazd jest dla wspinaczy z pewnym doświadczeniem sportowym, którzy chcą wejść na wielowyciągi. Powinieneś już wspinać się na drogach sportowych w skałach; drogi dobieramy do poziomu grupy i pogody.
+  - q: Co jest w cenie?
+    a: Prowadzenie wspinaczki przez cały tydzień i pomoc w organizacji noclegów i transportu. Loty i noclegi nie są wliczone.
+  - q: Kiedy są kolejne terminy?
+    a: Nowe terminy ogłaszamy najpierw w newsletterze i na WhatsApp. Zostaw e-mail na tej stronie, a dowiesz się pierwszy.
+  - q: Czy możemy zrobić ten wyjazd prywatnie, w naszych terminach?
+    a: "Tak. Prywatne wyjazdy dla twojej grupy są dostępne na życzenie: napisz do nas na WhatsApp z terminami i poziomem."
+order: 5
+updated: 2026-12-15
+---

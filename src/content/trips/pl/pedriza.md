@@ -1,0 +1,45 @@
+---
+lang: pl
+path: /pl/wyjazdy-wspinaczkowe/pedriza/
+translationKey: trip-pedriza
+title: "Wyjazd wspinaczkowy do La Pedrizy | Tydzień z przewodnikiem | Rocatrips"
+h1: "Wyjazd wspinaczkowy: La Pedriza"
+navLabel: "La Pedriza"
+description: "Tydzień wspinaczki sportowej i wielowyciągowej z przewodnikiem w La Pedrizie (Hiszpania). Plan dzień po dniu, co jest w cenie i jak pomóc ustalić kolejne terminy."
+summary: "Granit w górach koło Madrytu, słynący z płyt tarciowych i rys."
+country: Hiszpania
+region: "Sierra de Guadarrama, Madryt"
+destinationGroup: spain
+level: intermediate
+duration: 7 dni
+durationISO: P7D
+languages:
+  - Angielski
+  - Hiszpański
+bestSeason: "Wiosna i jesień"
+image: crag-forest
+itinerary: []
+requirements:
+  - "Pewne doświadczenie we wspinaczce sportowej"
+includes:
+  - "Prowadzenie wspinaczki przez cały tydzień"
+  - "Porady i pomoc w logistyce noclegów i transportu"
+notIncluded:
+  - "Loty i dojazd na miejsce"
+  - "Noclegi"
+departures: []
+related:
+  - trip-asturias
+  - trip-levante
+faq:
+  - q: "Jaki poziom jest potrzebny na wyjazd do La Pedrizy?"
+    a: "Wyjazd jest dla wspinaczy z pewnym doświadczeniem sportowym, którzy chcą wejść na wielowyciągi. Powinieneś już wspinać się na drogach sportowych w skałach; drogi dobieramy do poziomu grupy i pogody."
+  - q: "Co jest w cenie?"
+    a: "Prowadzenie wspinaczki przez cały tydzień i pomoc w organizacji noclegów i transportu. Loty i noclegi nie są wliczone."
+  - q: "Kiedy są kolejne terminy?"
+    a: "Nowe terminy ogłaszamy najpierw w newsletterze i na WhatsApp. Zostaw e-mail na tej stronie, a dowiesz się pierwszy."
+  - q: "Czy możemy zrobić ten wyjazd prywatnie, w naszych terminach?"
+    a: "Tak. Prywatne wyjazdy dla twojej grupy są dostępne na życzenie: napisz do nas na WhatsApp z terminami i poziomem."
+order: 6
+updated: 2026-12-15
+---

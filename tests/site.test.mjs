@@ -404,8 +404,9 @@ test('cookie policy describes the analytics cookies in every language', () => {
 const tripPages = contentPages.filter((f) => /data-page-type="trips"/.test(read(f)));
 const tripIds = ['taghia', 'todra', 'gran-canaria', 'asturias', 'levante', 'pedriza'];
 
-test('every trip has a page in en, es and fr, linked from its hub', () => {
-  for (const [hub, base] of [['climbing-trips', 'climbing-trips'], ['es/viajes-de-escalada', 'es/viajes-de-escalada'], ['fr/voyages-escalade', 'fr/voyages-escalade']]) {
+test('every trip has a page in every language, linked from its hub', () => {
+  const hubs = ['climbing-trips', 'es/viajes-de-escalada', 'fr/voyages-escalade', 'de/kletterreisen', 'it/viaggi-arrampicata', 'pl/wyjazdy-wspinaczkowe'];
+  for (const [hub, base] of hubs.map((h) => [h, h])) {
     const html = read(join(DIST, hub, 'index.html'));
     for (const id of tripIds) {
       assert.ok(existsSync(join(DIST, base, id, 'index.html')), `${base}/${id}/ missing`);
@@ -413,7 +414,7 @@ test('every trip has a page in en, es and fr, linked from its hub', () => {
     }
     assert.match(html, /"@type":"ItemList"/, `${hub}: ItemList JSON-LD`);
   }
-  assert.equal(tripPages.length, tripIds.length * 3);
+  assert.equal(tripPages.length, tripIds.length * hubs.length);
 });
 
 test('trip pages: key facts, dates block, schema, and no booking claims without dates', () => {
@@ -506,7 +507,7 @@ test('AI-readable trip data: llms.txt, trips.json and Markdown twins', () => {
   const feed = JSON.parse(read(join(DIST, 'trips.json')));
   assert.deepEqual(feed.trips.map((t) => t.id).sort(), [...tripIds].sort());
   for (const t of feed.trips) {
-    assert.deepEqual(Object.keys(t.url).sort(), ['en', 'es', 'fr'], `${t.id}: URLs per language`);
+    assert.deepEqual(Object.keys(t.url).sort(), ['de', 'en', 'es', 'fr', 'it', 'pl'], `${t.id}: URLs per language`);
     assert.equal(t.datesAnnounced, t.departures.length > 0);
     assert.match(t.signupUrl, /#get-dates$/);
   }
