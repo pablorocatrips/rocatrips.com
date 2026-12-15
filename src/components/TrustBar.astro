@@ -47,6 +47,13 @@ const L = {
     reg: 'Impresa di turismo attivo registrata', firstAid: 'Guida certificata in primo soccorso',
     guided: (n: string) => `${n} arrampicatori guidati`, aria: 'Perché arrampicare con Rocatrips',
   },
+  pl: {
+    aegm: (n: string) => `Członek AEGM nr ${n}`,
+    qual: 'Państwowy dyplom przewodnika wspinaczkowego w Hiszpanii (TD3)', years: (n: number) => `${n} lat pracy jako przewodnik`,
+    ratio: (n: number) => `Maks. ${n} wspinaczy na przewodnika`, insured: 'Ubezpieczenie OC i NNW',
+    reg: 'Zarejestrowana firma turystyki aktywnej', firstAid: 'Przewodnik z certyfikatem pierwszej pomocy',
+    guided: (n: string) => `${n} wspinaczy z przewodnikiem`, aria: 'Dlaczego warto wspinać się z Rocatrips',
+  },
 }[lang];
 
 // [text, todo hint, Iconoir icon]: text is empty when the fact isn't confirmed yet.

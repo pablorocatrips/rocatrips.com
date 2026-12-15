@@ -14,7 +14,7 @@ export const GET: APIRoute = async () => {
     return `- [${d.h1 ?? d.title}](${abs(d.path)}): ${desc}`;
   };
 
-  const [experiences, trips, areas, guides, pages, es, de, fr, it] = await Promise.all([
+  const [experiences, trips, areas, guides, pages, es, de, fr, it, pl] = await Promise.all([
     listing('experiences', 'en'),
     listing('trips', 'en'),
     listing('areas', 'en'),
@@ -24,6 +24,7 @@ export const GET: APIRoute = async () => {
     listing('pages', 'de'),
     listing('pages', 'fr'),
     listing('pages', 'it'),
+    listing('pages', 'pl'),
   ]);
   const page = (key: string) => pages.find((p) => p.data.translationKey === key);
   const pick = (...keys: string[]) => keys.map(page).filter((e): e is NonNullable<typeof e> => !!e);
@@ -33,7 +34,7 @@ export const GET: APIRoute = async () => {
     const sub = pages.filter((p) => p !== hub && p.data.template !== 'areas-hub' && destinationOf(p) === destinationOf(hub));
     return [`### ${hub.data.navLabel ?? hub.data.title}`, '', line(hub), ...sub.map(line), ''];
   });
-  const otherLangs = [es.length && 'Spanish (/es/)', de.length && 'German (/de/)', fr.length && 'French (/fr/)', it.length && 'Italian (/it/)'].filter(Boolean);
+  const otherLangs = [es.length && 'Spanish (/es/)', de.length && 'German (/de/)', fr.length && 'French (/fr/)', it.length && 'Italian (/it/)', pl.length && 'Polish (/pl/)'].filter(Boolean);
 
   // Key facts, only those that are confirmed (no TODO, not empty).
   const facts = [

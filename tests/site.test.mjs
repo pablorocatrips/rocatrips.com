@@ -327,7 +327,7 @@ test('trip pages link to their climbing guide, when the place has one', () => {
   }
 });
 
-// German and Italian cover the Tenerife pages (experiences, guide, crags, legal),
+// German, Italian and Polish cover the Tenerife pages (experiences, guide, crags, legal),
 // not the trips abroad, so only en, es and fr are required everywhere.
 test('every page is translated: hreflang links to en, es and fr', () => {
   const missing = [];
@@ -338,8 +338,8 @@ test('every page is translated: hreflang links to en, es and fr', () => {
   assert.deepEqual(missing, [], `Missing translations:\n${missing.join('\n')}`);
 });
 
-test('German and Italian are published for every Tenerife experience', () => {
-  for (const l of ['de', 'it']) {
+test('German, Italian and Polish are published for every Tenerife experience', () => {
+  for (const l of ['de', 'it', 'pl']) {
     assert.ok(existsSync(join(DIST, l, 'index.html')), `no /${l}/ home`);
     const pages = contentPages.filter((f) => url(f).startsWith(`/${l}/`));
     assert.ok(pages.length >= 40, `only ${pages.length} ${l} pages`);

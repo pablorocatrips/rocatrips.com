@@ -9,6 +9,7 @@
 /fr /fr/ 301
 /de /de/ 301
 /it /it/ 301
+/pl /pl/ 301
 # Translated guide folders have no hub of their own (same as /guides/)
 /es/guias /es/guias-de-escalada/ 301
 /es/guias/ /es/guias-de-escalada/ 301
@@ -18,6 +19,8 @@
 /de/ratgeber/ /de/kletterfuehrer/ 301
 /it/guide /it/guide-arrampicata/ 301
 /it/guide/ /it/guide-arrampicata/ 301
+/pl/poradniki /pl/przewodniki-wspinaczkowe/ 301
+/pl/poradniki/ /pl/przewodniki-wspinaczkowe/ 301
 
 # Planning hub renamed to "Tenerife guide" (Dec 2026): old URLs, all languages
 /es/planifica-tu-viaje /es/guias-de-escalada/tenerife/ 301
