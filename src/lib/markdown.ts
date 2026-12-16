@@ -48,7 +48,7 @@ function factLines(entry: AnyEntry): string[] {
       [t.duration, e.duration],
       [t.level, levelLabels[lang][e.level]],
       [t.groupSize, e.groupSize],
-      [t.languages, `${e.languages.join(', ')}. ${t.languagesOther}`],
+      [t.languages, [e.languages.join(', '), t.languagesOther].filter(Boolean).join('. ')],
       [t.meetingPoint, e.meetingPoint],
       [t.season, e.season],
       [t.requirements, e.requirements.filter(ok).join('; ')],
