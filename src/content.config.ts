@@ -70,7 +70,7 @@ const experiences = defineCollection({
     durationISO: z.string().optional(), // e.g. "PT4H" for schema.org
     priceFrom: z.number().nullable().default(null), // EUR per person; null = on request
     groupSize: z.string().optional(),
-    languages: z.array(z.string()).default(['English', 'Español']),
+    languages: z.array(z.string()).default(['English', 'Spanish']),
     meetingPoint: z.string().optional(),
     season: z.string().optional(),
     requirements: z.array(z.string()).default([]), // prerequisites ("Voraussetzungen")

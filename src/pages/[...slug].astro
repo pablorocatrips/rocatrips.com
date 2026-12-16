@@ -139,7 +139,7 @@ const facts: Fact[] = exp
       ['clock', t.duration, exp.duration],
       ['graph-up', t.level, levelLabels[lang][exp.level]],
       ['group', t.groupSize, exp.groupSize],
-      ['translate', t.languages, exp.languages.join(', ')],
+      ['translate', t.languages, `${exp.languages.join(', ')}. ${t.languagesOther}`],
       ['map-pin', t.meetingPoint, exp.meetingPoint],
       ['calendar', t.season, exp.season],
     ]
