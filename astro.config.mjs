@@ -14,6 +14,7 @@ const SITE = 'https://rocatrips.com';
 /** @type {Map<string, { updated?: string, noindex: boolean, lang?: string, key?: string }>} */
 const pageMeta = new Map();
 // Mirrors hiddenLocales in src/i18n.ts: those pages aren't built, so no alternates.
+/** @type {string[]} */
 const HIDDEN_LOCALES = [];
 /** @param {string} dir */
 const scan = (dir) => {
