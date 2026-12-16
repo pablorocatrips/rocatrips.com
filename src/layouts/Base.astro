@@ -170,14 +170,7 @@ const jsonLd = [organization(), ...(trail.length > 1 ? [breadcrumbList(trail)] :
       .bleed { width: 100vw; margin-inline: calc(50% - 50vw); }
       .wrap { max-width: var(--wide); margin: 0 auto; padding-inline: var(--gutter); }
 
-      /* Header: thin utility bar + black main bar */
-      .util { background: #fff; color: var(--ink); font-size: 13px; border-bottom: 1px solid var(--line); }
-      .util .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 34px; }
-      .util .tag { font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; font-size: 12px; }
-      .util nav { display: flex; gap: 14px; }
-      .util a { color: var(--muted); text-decoration: none; }
-      .util a:hover { color: var(--ink); }
-      .util strong { font-weight: 700; }
+      /* Header: black main bar */
       /* Header on the logo green. Inside it --accent turns mint (menu underlines,
          chevrons, links) and the button turns white with green type. */
       .site-header { --hd: #00592d; --hd-line: rgb(255 255 255 / 0.16); --accent: #a6e3bd; --accent-dark: #a6e3bd; }
@@ -243,7 +236,6 @@ const jsonLd = [organization(), ...(trail.length > 1 ? [breadcrumbList(trail)] :
         .menu .sub-all { padding: 18px 0; font-size: 16px; }
         .menu .sub-all--more { padding-top: 0; }
         .menu .sub ul a { padding: 16px 0; }
-        .util .tag { display: none; }
       }
       @media (min-width: 1181px) { .menu-toggle { display: none !important; } }
       /* Desktop menu: one line per item; tighter spacing until the screen is wide. */
@@ -329,12 +321,18 @@ const jsonLd = [organization(), ...(trail.length > 1 ? [breadcrumbList(trail)] :
       .site-footer .legal { border-top: 1px solid #26282c; padding-top: 20px; margin: 0; font-size: 13px; }
       .site-footer .linklike { padding: 0; background: none; border: 0; color: #e6e7ea; font: inherit; cursor: pointer; }
       .site-footer .linklike:hover { color: #fff; text-decoration: underline; }
+      /* Language links sit last in the footer: Google follows them (with hreflang), people rarely need them. */
+      .site-footer .footer-lang { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 16px 0 0; font-size: 13px; }
+      .site-footer .footer-lang .icon { color: #8a8e96; }
+      .site-footer .footer-lang strong { color: #fff; font-weight: 700; }
 
       /* Floating WhatsApp button, fixed bottom-right on every page. */
       .wa-float { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 40; display: inline-flex; align-items: center; gap: 10px; padding: 14px; border-radius: 999px; background: #25d366; color: #fff; text-decoration: none; font: 800 14px/1 var(--font); box-shadow: 0 8px 24px rgb(0 0 0 / 0.22); transition: transform 0.15s, background 0.15s; }
       .wa-float:hover { background: #1ebe5b; color: #fff; transform: translateY(-2px); }
       .wa-float span { padding-right: 6px; }
       @media (max-width: 640px) { .wa-float span { display: none; } }
+      /* Keep the floating button off the last footer line (the language links) on phones. */
+      @media (max-width: 640px) { body:has(.wa-float) .site-footer .wrap { padding-bottom: calc(96px + env(safe-area-inset-bottom)); } }
 
       .todo { background: #fff4cc; color: #1d1d1b; padding: 2px 6px; }
       /* Placeholders are visible in `npm run dev` only, never on the live site. */
@@ -349,18 +347,6 @@ const jsonLd = [organization(), ...(trail.length > 1 ? [breadcrumbList(trail)] :
     </style>
   </head>
   <body class={import.meta.env.DEV ? 'dev' : undefined}>
-    <div class="util">
-      <div class="wrap">
-        <span class="tag">{t.tagline}</span>
-        {alternates.length > 1 && (
-          <nav aria-label="Language">
-            {alternates.map((a) =>
-              a.data.lang === lang ? <strong>{localeNames[a.data.lang]}</strong> : <a href={a.data.path} hreflang={a.data.lang}>{localeNames[a.data.lang]}</a>,
-            )}
-          </nav>
-        )}
-      </div>
-    </div>
     <header class="site-header">
       <div class="wrap">
         <a class="brand" href={homePath} aria-label={site.name}>
@@ -426,6 +412,14 @@ const jsonLd = [organization(), ...(trail.length > 1 ? [breadcrumbList(trail)] :
         {!noindex && <div class="footer-news"><LeadForm lang={lang} location="footer" variant="compact" /></div>}
         <nav aria-label="Footer">{footer.map((n) => <a href={n.data.path}>{n.data.navLabel ?? n.data.title}</a>)}</nav>
         <p class="legal">© {new Date().getFullYear()} {site.name} · {site.address.locality}, Tenerife{site.analytics.gtmId && <> · <button type="button" class="linklike" data-consent="open">{t.consentSettings}</button></>}</p>
+        {alternates.length > 1 && (
+          <nav class="footer-lang" aria-label="Language">
+            <Icon name="language" size="18px" />
+            {alternates.map((a) =>
+              a.data.lang === lang ? <strong>{localeNames[a.data.lang]}</strong> : <a href={a.data.path} hreflang={a.data.lang} lang={a.data.lang}>{localeNames[a.data.lang]}</a>,
+            )}
+          </nav>
+        )}
       </div>
     </footer>
     {ask?.external && (
