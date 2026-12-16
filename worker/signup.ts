@@ -88,3 +88,10 @@ export async function verifyToken(secret: string, email: string, token: string, 
   for (let i = 0; i < sig.length; i++) diff |= expected.charCodeAt(i) ^ sig.charCodeAt(i);
   return diff === 0;
 }
+
+/** Trips from an earlier sign-up plus the new ones; "any" only when nothing specific is left. */
+export function mergeTrips(before: string, now: string[]): string[] {
+  const all = [...new Set([...before.split(','), ...now].map((t) => t.trim()).filter(Boolean))];
+  const specific = all.filter((t) => t !== 'any');
+  return specific.length ? specific : ['any'];
+}

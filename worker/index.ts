@@ -7,7 +7,7 @@
 //                        assistants can list trips and register interest
 //
 // Every sign-up goes to Brevo with double opt-in: nobody is subscribed until
-// they click the confirmation email. See docs/newsletter.md for the Brevo set-up
+// they click the confirmation email (one email per sign-up, see addContact). See docs/newsletter.md for the Brevo set-up
 // (lists, templates, attributes) and the secrets this needs.
 
 interface Fetcher { fetch(input: Request | string | URL, init?: RequestInit): Promise<Response>; }
@@ -20,11 +20,12 @@ interface Env {
   SIGNUP_SECRET?: string; // secret: signs the step tokens (falls back to BREVO_API_KEY)
   BREVO_LISTS?: string; // JSON: {"en":3,"es":4,"fr":5}
   BREVO_DOI_TEMPLATES?: string; // JSON: {"en":7,"es":8,"fr":9}
+  BREVO_PENDING_LIST?: string; // list ID for sign-ups that haven't confirmed yet
   MCP_SIGNUP_ENABLED?: string; // "true" to let register_interest sign people up
   DRY_RUN?: string; // "1" in .dev.vars: accept sign-ups without calling Brevo
 }
 
-import { InputError, LANGS, clean, parseDetails, parseSignup, signToken, verifyToken, type Details, type Lang, type Signup } from './signup.ts';
+import { InputError, LANGS, clean, mergeTrips, parseDetails, parseSignup, signToken, verifyToken, type Details, type Lang, type Signup } from './signup.ts';
 const SITE = 'https://rocatrips.com';
 // Where Brevo sends people after they click the confirmation link.
 const CONFIRMED: Record<Lang, string> = {
@@ -45,6 +46,10 @@ export default {
     if (url.pathname === '/mcp' || url.pathname === '/mcp/') return mcpRoute(request, env);
     return env.ASSETS.fetch(request);
   },
+  // Cron (wrangler.jsonc triggers): daily tidy-up of the pending opt-in list.
+  async scheduled(_event: unknown, env: Env): Promise<void> {
+    await cleanPending(env);
+  },
 };
 
 // ---------------------------------------------------------------------------
@@ -54,51 +59,117 @@ const ids = (raw: string | undefined): Partial<Record<Lang, number>> => {
   try { return raw ? JSON.parse(raw) : {}; } catch { return {}; }
 };
 
-/** Brevo double opt-in: sends the confirmation email; the contact joins the list on click. */
-async function addContact(env: Env, s: Signup): Promise<void> {
-  if (env.DRY_RUN === '1') { console.log('DRY_RUN signup', { ...s, email: '<redacted>', phone: s.phone ? '<redacted>' : '' }); return; }
-  const list = ids(env.BREVO_LISTS)[s.lang] ?? ids(env.BREVO_LISTS).en;
-  const template = ids(env.BREVO_DOI_TEMPLATES)[s.lang] ?? ids(env.BREVO_DOI_TEMPLATES).en;
-  if (!env.BREVO_API_KEY || !list || !template) throw new Error('newsletter not configured');
-  const attributes: Record<string, string | boolean> = {
-    LANG: s.lang,
-    TRIPS: s.trips.join(','),
-    SOURCE_PAGE: s.source,
-    WA_CONSENT: s.whatsapp,
-    CONSENT_TS: new Date().toISOString(),
-  };
-  if (s.firstName) attributes.FIRSTNAME = s.firstName;
-  if (s.season) attributes.SEASON = s.season;
-  if (s.phone) attributes.WHATSAPP = s.phone;
-  const res = await fetch('https://api.brevo.com/v3/contacts/doubleOptinConfirmation', {
-    method: 'POST',
-    headers: { 'api-key': env.BREVO_API_KEY, 'Content-Type': 'application/json', Accept: 'application/json' },
-    body: JSON.stringify({ email: s.email, attributes, includeListIds: [list], templateId: template, redirectionUrl: CONFIRMED[s.lang] }),
+type Attrs = Record<string, string | boolean>;
+interface Contact { listIds?: number[]; attributes?: Record<string, unknown> }
+
+async function brevo(env: Env, method: string, path: string, body?: unknown): Promise<Response> {
+  return fetch(`https://api.brevo.com/v3${path}`, {
+    method,
+    headers: { 'api-key': env.BREVO_API_KEY!, 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: body === undefined ? undefined : JSON.stringify(body),
   });
-  if (!res.ok) throw new Error(`brevo ${res.status}: ${(await res.text()).slice(0, 300)}`);
+}
+const fail = async (what: string, res: Response) => new Error(`brevo ${what} ${res.status}: ${(await res.text()).slice(0, 300)}`);
+const contactPath = (email: string) => `/contacts/${encodeURIComponent(email)}?identifierType=email_id`;
+
+async function getContact(env: Env, email: string): Promise<Contact | null> {
+  const res = await brevo(env, 'GET', contactPath(email));
+  if (res.status === 404) return null;
+  if (!res.ok) throw await fail('get', res);
+  return (await res.json()) as Contact;
 }
 
-/** Steps 2-3: add interests / WhatsApp to the contact created in step 1. */
+/** Creates the contact, or updates it if it exists. listIds are added, never removed. */
+async function upsertContact(env: Env, email: string, attributes: Attrs, listIds: number[]): Promise<void> {
+  const res = await brevo(env, 'POST', '/contacts', { email, attributes, ...(listIds.length ? { listIds } : {}), updateEnabled: true });
+  if (!res.ok) throw await fail('upsert', res);
+}
+
+// Brevo only creates a double opt-in contact when the link is clicked, so the
+// contact must exist before that for steps 2-3 to save anything. Step 1 creates it
+// on the "Trips pending opt-in" list (no campaigns go there) and then sends ONE
+// confirmation email; the click adds it to the language list, and the daily cron
+// (scheduled() below) takes it off the pending list. The opt-in call carries no
+// attributes: on click Brevo would write them over what steps 2-3 saved.
+const RESEND_AFTER = 10 * 60 * 1000; // same address again within 10 minutes: no new email
+
+/** Step 1 (and MCP): save the contact and send the double opt-in email if needed. */
+async function addContact(env: Env, s: Signup): Promise<void> {
+  if (env.DRY_RUN === '1') { console.log('DRY_RUN signup', { ...s, email: '<redacted>', phone: s.phone ? '<redacted>' : '' }); return; }
+  const lists = ids(env.BREVO_LISTS);
+  const list = lists[s.lang] ?? lists.en;
+  const template = ids(env.BREVO_DOI_TEMPLATES)[s.lang] ?? ids(env.BREVO_DOI_TEMPLATES).en;
+  const pending = Number(env.BREVO_PENDING_LIST) || 0;
+  if (!env.BREVO_API_KEY || !list || !template) throw new Error('newsletter not configured');
+
+  const now = new Date();
+  const existing = await getContact(env, s.email);
+  const old = existing?.attributes ?? {};
+  const confirmed = !!existing?.listIds?.some((id) => Object.values(lists).includes(id));
+  const attributes: Attrs = { LANG: s.lang, SOURCE_PAGE: s.source, CONSENT_TS: now.toISOString() };
+  // Someone signing up again from another trip page keeps their earlier trips.
+  attributes.TRIPS = mergeTrips(String(old.TRIPS ?? ''), s.trips).join(',');
+  if (s.firstName) attributes.FIRSTNAME = s.firstName;
+  if (s.season) attributes.SEASON = s.season;
+  if (s.phone) { attributes.WHATSAPP = s.phone; attributes.WA_CONSENT = true; attributes.WA_CONSENT_TS = now.toISOString(); }
+  // Never write WA_CONSENT false here: it would undo an earlier WhatsApp consent.
+
+  const recent = now.getTime() - Date.parse(String(old.CONSENT_TS ?? '')) < RESEND_AFTER;
+  if (pending) await upsertContact(env, s.email, attributes, confirmed ? [] : [pending]);
+  if (confirmed) {
+    if (!pending) await upsertContact(env, s.email, attributes, []);
+    return; // already subscribed: details saved, no confirmation email
+  }
+  if (pending && recent) return; // e.g. the popup and a page form in one visit: one email is enough
+  const res = await brevo(env, 'POST', '/contacts/doubleOptinConfirmation', {
+    email: s.email,
+    // Without the pending list (not configured) the contact doesn't exist yet: send the details along.
+    ...(pending ? {} : { attributes }),
+    includeListIds: [list],
+    templateId: template,
+    redirectionUrl: CONFIRMED[s.lang],
+  });
+  if (!res.ok) throw await fail('optin', res);
+}
+
+/** Steps 2-3: add interests / WhatsApp to the contact created in step 1. Never sends an email. */
 async function updateContact(env: Env, email: string, lang: Lang, d: Details): Promise<void> {
-  const attributes: Record<string, string | boolean> = {};
+  const attributes: Attrs = {};
   if (d.trips) attributes.TRIPS = d.trips.join(',');
   if (d.season !== undefined) attributes.SEASON = d.season;
   if (d.phone) { attributes.WHATSAPP = d.phone; attributes.WA_CONSENT = true; attributes.WA_CONSENT_TS = new Date().toISOString(); }
   if (!Object.keys(attributes).length) return;
   if (env.DRY_RUN === '1') { console.log('DRY_RUN update', Object.keys(attributes)); return; }
   if (!env.BREVO_API_KEY) throw new Error('newsletter not configured');
-  const res = await fetch(`https://api.brevo.com/v3/contacts/${encodeURIComponent(email)}?identifierType=email_id`, {
-    method: 'PUT',
-    headers: { 'api-key': env.BREVO_API_KEY, 'Content-Type': 'application/json', Accept: 'application/json' },
-    body: JSON.stringify({ attributes }),
-  });
+  const res = await brevo(env, 'PUT', contactPath(email), { attributes });
   if (res.ok) return;
-  // Not created yet (Brevo may keep unconfirmed double opt-in contacts out of the
-  // contact base): repeat the double opt-in call with the full details instead.
+  // Contact missing (signed up before the pending list existed): create it on the
+  // pending list. Its opt-in email already went out in step 1.
   if (res.status === 404) {
-    return addContact(env, { email, firstName: '', trips: d.trips ?? ['any'], season: d.season ?? '', lang, phone: d.phone ?? '', whatsapp: !!d.phone, source: 'form-details' });
+    const pending = Number(env.BREVO_PENDING_LIST) || 0;
+    return upsertContact(env, email, { LANG: lang, ...attributes }, pending ? [pending] : []);
   }
-  throw new Error(`brevo update ${res.status}: ${(await res.text()).slice(0, 300)}`);
+  throw await fail('update', res);
+}
+
+/** Daily cron: take confirmed contacts off the pending list. */
+async function cleanPending(env: Env): Promise<void> {
+  const pending = Number(env.BREVO_PENDING_LIST) || 0;
+  if (!pending || !env.BREVO_API_KEY || env.DRY_RUN === '1') return;
+  const lists = Object.values(ids(env.BREVO_LISTS));
+  const done: number[] = [];
+  for (let offset = 0; ; offset += 500) {
+    const res = await brevo(env, 'GET', `/contacts/lists/${pending}/contacts?limit=500&offset=${offset}`);
+    if (!res.ok) throw await fail('pending list', res);
+    const page = ((await res.json()) as { contacts?: { id: number; listIds?: number[] }[] }).contacts ?? [];
+    for (const c of page) if (c.listIds?.some((id) => lists.includes(id))) done.push(c.id);
+    if (page.length < 500) break;
+  }
+  for (let i = 0; i < done.length; i += 150) {
+    const res = await brevo(env, 'POST', `/contacts/lists/${pending}/contacts/remove`, { ids: done.slice(i, i + 150) });
+    if (!res.ok) throw await fail('pending remove', res);
+  }
+  console.log(`pending opt-in: ${done.length} confirmed contact(s) removed`);
 }
 
 const tokenSecret = (env: Env) => env.SIGNUP_SECRET || env.BREVO_API_KEY || (env.DRY_RUN === '1' ? 'dry-run' : '');

@@ -10,8 +10,11 @@ How the climbing trips section captures leads, and the manual routine behind it.
    3. **WhatsApp number** with its own consent box (optional, last, "No thanks").
 
    Steps 2 and 3 update the same contact, using a token that step 1 returns (signed with `SIGNUP_SECRET`, valid 2 hours), so nobody can attach details to someone else's email. People can also ask an AI assistant to sign them up through the MCP endpoint (`/mcp`).
-2. The form posts to `/api/subscribe`, a small Cloudflare Worker (`worker/index.ts`) that runs on the same deploy as the site. It checks the spam guard (Turnstile + honeypot + 5 sign-ups per minute per IP), validates the input, and sends the contact to Brevo with **double opt-in**.
-3. Brevo emails a confirmation link. Only people who click it join the list. They land on `/newsletter/confirmed/` (or its es/fr version).
+2. The form posts to `/api/subscribe`, a small Cloudflare Worker (`worker/index.ts`) that runs on the same deploy as the site. It checks the spam guard (Turnstile + honeypot + 5 sign-ups per minute per IP), validates the input, and sends the contact to Brevo with **double opt-in**:
+   - Step 1 creates the contact on the **"Trips pending opt-in"** list, then asks Brevo for **one** confirmation email. Brevo itself only creates a double opt-in contact when the link is clicked, so without this steps 2-3 had nothing to update and each one sent another confirmation email (and overwrote the answers before it).
+   - Steps 2-3 only update the contact. They never send an email.
+   - The same address again within 10 minutes (e.g. the popup and a page form in one visit) gets no second email. Someone already on a Trips list gets no email at all; their new trips are added to the ones they had.
+3. Brevo emails a confirmation link. Only people who click it join the language list. They land on `/newsletter/confirmed/` (or its es/fr version). Every day at 04:17 UTC the Worker's cron takes confirmed contacts off the pending list, so what stays there is people who never clicked. **Never send campaigns to the pending list.**
 4. If they left a phone number **and** ticked the separate WhatsApp box, Brevo stores it in `WHATSAPP` with `WA_CONSENT = true`. The success screen asks them to save our number and send a "hi", because WhatsApp broadcasts only reach people who have our number saved.
 
 Two sections, two jobs (see `sectionOf()` in `src/lib/routes.ts`):
@@ -42,7 +45,7 @@ A trip only shows "Reserve your spot" once it has a departure with real dates.
    | `CONSENT_TS` | Text (ISO date-time of the email sign-up) |
    | `WA_CONSENT_TS` | Text (ISO date-time of the WhatsApp consent) |
 
-3. **Contacts → Lists**: create one list per language ("Trips EN", "Trips ES", "Trips FR"). Note their IDs.
+3. **Contacts → Lists**: create one list per language ("Trips EN", "Trips ES", "Trips FR") and "Trips pending opt-in". Note their IDs. (`scripts/brevo-setup.mjs` does steps 2-4 for you and prints the IDs; `--update` also rewrites the opt-in templates after you change them in the script.)
 4. **Campaigns → Templates**: create one **double opt-in confirmation** template per language (Brevo has a "Double opt-in" template type; it must contain the `{{ doubleoptin }}` link). Note their IDs.
 5. **SMTP & API → API keys**: create a key.
 6. Verify the sender domain (rocatrips.com) so emails don't go to spam.
@@ -62,6 +65,7 @@ How it works for visitors (`src/lib/human-check.ts`):
 - `wrangler.jsonc` → `vars`:
   - `BREVO_LISTS`: `{"en":3,"es":4,"fr":5}` (your list IDs)
   - `BREVO_DOI_TEMPLATES`: `{"en":7,"es":8,"fr":9}` (your template IDs)
+  - `BREVO_PENDING_LIST`: `"9"` (the "Trips pending opt-in" list ID)
 - Secrets (once), in the Cloudflare account that GitHub Actions deploys to (the one serving rocatrips.com). Check with `npx wrangler whoami` first: secrets put into another account land on a different `rocatrips` Worker and the live site keeps failing (the "Quick check" says it couldn't complete even though Turnstile shows Success). From the dashboard instead: Workers & Pages → rocatrips → Settings → Variables and Secrets.
 
   ```sh
@@ -72,7 +76,7 @@ How it works for visitors (`src/lib/human-check.ts`):
 
 Until these are set, the form answers "something went wrong" (the Worker can't reach Brevo). With `TURNSTILE_SECRET` unset the spam check is skipped.
 
-**Check once Brevo is live:** steps 2-3 update the contact with `PUT /v3/contacts/{email}`. If Brevo keeps unconfirmed double opt-in contacts out of the contact base, that call returns 404 and the Worker repeats the double opt-in call with the full details instead, which sends a second confirmation email. Sign up with a test address and complete all three steps to see which happens.
+**Brevo's quirk, for the record:** an unconfirmed double opt-in contact does not exist in Brevo until the click, so `PUT /v3/contacts/{email}` returns 404 for it. Before 2026-12-16 the Worker answered that 404 by repeating the opt-in call, which sent a confirmation email per form step and kept only the last step's answers. The pending list fixes both (see "How it works").
 
 ### Local testing
 

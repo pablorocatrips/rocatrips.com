@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // One-time Brevo set-up for the trips newsletter (see docs/newsletter.md):
-// contact attributes, one list per language and one double opt-in confirmation
-// template per language. Safe to re-run: anything that already exists (same
+// contact attributes, one list per language, a pending opt-in list and one double
+// opt-in confirmation template per language. Safe to re-run: anything that already exists (same
 // name) is kept, not duplicated. Prints the IDs for wrangler.jsonc.
 //
 //   BREVO_API_KEY=... node scripts/brevo-setup.mjs
@@ -153,6 +153,13 @@ for (const lang of ['en', 'es', 'fr']) {
   listIds[lang] = found?.id ?? (await api('POST', '/contacts/lists', { name, folderId })).id;
   console.log(`list ${name}: ${found ? 'exists' : 'created'} (id ${listIds[lang]})`);
 }
+// Everyone who signed up but hasn't clicked the confirmation link yet. The Worker
+// adds them here in step 1 (so steps 2-3 can save their answers) and a daily
+// cron removes them once they're on a Trips list. Never send campaigns to it.
+const PENDING = 'Trips pending opt-in';
+const pendingFound = lists.find((l) => l.name === PENDING);
+const pendingId = pendingFound?.id ?? (await api('POST', '/contacts/lists', { name: PENDING, folderId })).id;
+console.log(`list ${PENDING}: ${pendingFound ? 'exists' : 'created'} (id ${pendingId})`);
 
 // ---- Double opt-in templates ----
 const senders = ((await api('GET', '/senders')).senders ?? []).filter((s) => s.active !== false);
@@ -186,3 +193,4 @@ for (const lang of ['en', 'es', 'fr']) {
 console.log('\nwrangler.jsonc vars:');
 console.log(`  "BREVO_LISTS": ${JSON.stringify(JSON.stringify(listIds))},`);
 console.log(`  "BREVO_DOI_TEMPLATES": ${JSON.stringify(JSON.stringify(templateIds))},`);
+console.log(`  "BREVO_PENDING_LIST": "${pendingId}",`);

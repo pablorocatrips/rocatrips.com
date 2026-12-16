@@ -2,7 +2,7 @@
 // Node runs the TypeScript file directly (type stripping, Node 22.18+).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { e164, parseSignup, parseDetails, signToken, verifyToken, InputError } from '../worker/signup.ts';
+import { e164, mergeTrips, parseSignup, parseDetails, signToken, verifyToken, InputError } from '../worker/signup.ts';
 
 test('phone numbers are normalised to E.164 and must be international', () => {
   assert.equal(e164('+34 600 12 34 56'), '+34600123456');
@@ -57,4 +57,11 @@ test('step tokens are bound to the email and expire', async () => {
   assert.equal(await verifyToken('wrong', 'a@b.com', tok, 1_000_000 + 60_000), false, 'other secret');
   assert.equal(await verifyToken('s3cret', 'a@b.com', tok, 1_000_000 + 3 * 3600_000), false, 'expired');
   assert.equal(await verifyToken('s3cret', 'a@b.com', 'garbage'), false);
+});
+
+test('mergeTrips keeps earlier trips and drops "any" once there is a real one', () => {
+  assert.deepEqual(mergeTrips('', ['any']), ['any']);
+  assert.deepEqual(mergeTrips('any', ['taghia']), ['taghia']);
+  assert.deepEqual(mergeTrips('taghia,asturias', ['any']), ['taghia', 'asturias']);
+  assert.deepEqual(mergeTrips('taghia', ['asturias', 'taghia']), ['taghia', 'asturias']);
 });

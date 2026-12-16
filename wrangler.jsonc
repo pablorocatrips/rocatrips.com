@@ -38,8 +38,12 @@
     // Brevo list IDs ("Trips EN/ES/FR") and double opt-in template IDs per language.
     "BREVO_LISTS": "{\"en\":4,\"es\":5,\"fr\":6}",
     "BREVO_DOI_TEMPLATES": "{\"en\":1,\"es\":2,\"fr\":3}",
+    // "Trips pending opt-in": sign-ups that haven't clicked the confirmation yet.
+    "BREVO_PENDING_LIST": "9",
     // Kill switch for sign-ups made by AI assistants through /mcp ("true" / "false").
     "MCP_SIGNUP_ENABLED": "true"
   },
+  // Daily at 04:17 UTC: take confirmed contacts off the pending opt-in list.
+  "triggers": { "crons": ["17 4 * * *"] },
   "observability": { "enabled": true }
 }
