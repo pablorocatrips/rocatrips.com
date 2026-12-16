@@ -1,7 +1,7 @@
 // Sign-up input parsing and validation, shared by the site form and the MCP
 // tool. Kept free of Worker APIs so tests/worker.test.mjs can run it in Node.
 
-export const LANGS = ['en', 'es', 'fr'] as const;
+export const LANGS = ['en', 'es', 'fr', 'de', 'it', 'pl'] as const;
 export type Lang = (typeof LANGS)[number];
 const SEASONS = new Set(['', 'spring', 'summer', 'autumn', 'winter']);
 

@@ -18,7 +18,7 @@ interface Env {
   BREVO_API_KEY?: string; // secret
   TURNSTILE_SECRET?: string; // secret
   SIGNUP_SECRET?: string; // secret: signs the step tokens (falls back to BREVO_API_KEY)
-  BREVO_LISTS?: string; // JSON: {"en":3,"es":4,"fr":5}
+  BREVO_LISTS?: string; // JSON: {"en":3,"es":4,"fr":5,"de":…,"it":…,"pl":…}
   BREVO_DOI_TEMPLATES?: string; // JSON: {"en":7,"es":8,"fr":9}
   BREVO_PENDING_LIST?: string; // list ID for sign-ups that haven't confirmed yet
   MCP_SIGNUP_ENABLED?: string; // "true" to let register_interest sign people up
@@ -32,6 +32,9 @@ const CONFIRMED: Record<Lang, string> = {
   en: `${SITE}/newsletter/confirmed/`,
   es: `${SITE}/es/newsletter/confirmado/`,
   fr: `${SITE}/fr/newsletter/confirme/`,
+  de: `${SITE}/de/newsletter/bestaetigt/`,
+  it: `${SITE}/it/newsletter/confermato/`,
+  pl: `${SITE}/pl/newsletter/potwierdzono/`,
 };
 const ALLOWED_ORIGINS = [/^https:\/\/rocatrips\.com$/, /^https:\/\/[a-z0-9-]+\.workers\.dev$/, /^http:\/\/localhost(:\d+)?$/, /^http:\/\/127\.0\.0\.1(:\d+)?$/];
 

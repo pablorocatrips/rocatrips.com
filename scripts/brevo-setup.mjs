@@ -50,7 +50,44 @@ const copy = {
     button: 'Confirmer mon email',
     ignore: "Si vous ne vous êtes pas inscrit, ignorez cet email : vous ne serez pas ajouté à la liste.",
   },
+  de: {
+    subject: 'Bestätige deine E-Mail für unsere Kletterreise-Termine',
+    preheader: 'Ein Klick, und du erfährst neue Reisen und Termine als Erstes.',
+    eyebrow: 'Marokko · Festland-Spanien · Kanaren',
+    alt: 'Taghia-Schlucht, Marokko',
+    home: '/de/kletterreisen/',
+    footer: 'Rocatrips · Kletterreisen und geführtes Klettern auf Teneriffa',
+    title: 'Ein Klick und du bist auf der Liste',
+    text: 'Danke, dass du uns gesagt hast, wo du klettern möchtest. Wir legen Termine dort fest, wo es Interesse gibt, deine Anmeldung zählt also. Bestätige deine E-Mail, und du erfährst neue Reisen und Termine vor allen anderen.',
+    button: 'E-Mail bestätigen',
+    ignore: 'Wenn du dich nicht angemeldet hast, ignoriere diese E-Mail einfach: Du wirst nicht in die Liste aufgenommen.',
+  },
+  it: {
+    subject: 'Conferma la tua email per ricevere le date dei viaggi',
+    preheader: 'Un clic per conoscere per primo nuovi viaggi e date.',
+    eyebrow: 'Marocco · Spagna continentale · Canarie',
+    alt: 'Gola di Taghia, Marocco',
+    home: '/it/viaggi-arrampicata/',
+    footer: 'Rocatrips · Viaggi di arrampicata e arrampicata guidata a Tenerife',
+    title: 'Un clic e sei nella lista',
+    text: "Grazie per averci detto dove vorresti arrampicare. Fissiamo le date dove c'è interesse, quindi la tua iscrizione conta. Conferma la tua email e saprai dei nuovi viaggi e delle date prima di tutti.",
+    button: 'Conferma la mia email',
+    ignore: 'Se non ti sei iscritto tu, ignora questa email: non verrai aggiunto alla lista.',
+  },
+  pl: {
+    subject: 'Potwierdź e-mail, aby otrzymywać terminy wyjazdów',
+    preheader: 'Jedno kliknięcie, by pierwszy dowiadywać się o nowych wyjazdach i terminach.',
+    eyebrow: 'Maroko · Hiszpania kontynentalna · Kanary',
+    alt: 'Wąwóz Taghia, Maroko',
+    home: '/pl/wyjazdy-wspinaczkowe/',
+    footer: 'Rocatrips · Wyjazdy wspinaczkowe i wspinaczka z przewodnikiem na Teneryfie',
+    title: 'Jedno kliknięcie i jesteś na liście',
+    text: 'Dziękujemy, że napisałeś, gdzie chcesz się wspinać. Terminy ustalamy tam, gdzie jest zainteresowanie, więc twój zapis się liczy. Potwierdź e-mail, a o nowych wyjazdach i terminach dowiesz się przed wszystkimi.',
+    button: 'Potwierdzam e-mail',
+    ignore: 'Jeśli to nie ty się zapisałeś, zignoruj tę wiadomość: nie zostaniesz dodany do listy.',
+  },
 };
+const LANGS = Object.keys(copy);
 // Same look as the site (src/layouts/Base.astro): logo-green header with the volcano
 // mark and ROCA / TRIPS stacked in white and mint, one accent green, ink footer,
 // Archivo (falls back to Arial/Helvetica where web fonts don't load), uppercase 900
@@ -99,14 +136,14 @@ const html = (c, lang) => `<!doctype html>
   </table>
 </body></html>`;
 
-// `--html <dir>`: only write the three templates as files (to paste into Brevo
+// `--html <dir>`: only write the templates as files (to paste into Brevo
 // by hand, or to preview in a browser). Needs no API key.
 const htmlDir = process.argv.includes('--html') ? process.argv[process.argv.indexOf('--html') + 1] : undefined;
 if (htmlDir) {
   const { mkdirSync, writeFileSync } = await import('node:fs');
   mkdirSync(htmlDir, { recursive: true });
-  for (const lang of ['en', 'es', 'fr']) writeFileSync(`${htmlDir}/optin-${lang}.html`, html(copy[lang], lang));
-  console.log(`Wrote ${htmlDir}/optin-{en,es,fr}.html`);
+  for (const lang of LANGS) writeFileSync(`${htmlDir}/optin-${lang}.html`, html(copy[lang], lang));
+  console.log(`Wrote ${htmlDir}/optin-{${LANGS.join(',')}}.html`);
   process.exit(0);
 }
 
@@ -147,7 +184,7 @@ const folders = (await api('GET', '/contacts/folders?limit=50')).folders ?? [];
 const folderId = folders.find((f) => f.name === 'Trips')?.id ?? (await api('POST', '/contacts/folders', { name: 'Trips' })).id;
 const lists = (await api('GET', '/contacts/lists?limit=50')).lists ?? [];
 const listIds = {};
-for (const lang of ['en', 'es', 'fr']) {
+for (const lang of LANGS) {
   const name = `Trips ${lang.toUpperCase()}`;
   const found = lists.find((l) => l.name === name);
   listIds[lang] = found?.id ?? (await api('POST', '/contacts/lists', { name, folderId })).id;
@@ -173,7 +210,7 @@ console.log(`sender: ${sender.name} <${sender.email}>`);
 const UPDATE = process.argv.includes('--update');
 const templates = (await api('GET', '/smtp/templates?limit=1000')).templates ?? [];
 const templateIds = {};
-for (const lang of ['en', 'es', 'fr']) {
+for (const lang of LANGS) {
   const name = `Trips double opt-in ${lang.toUpperCase()}`;
   const found = templates.find((t) => t.name === name);
   templateIds[lang] = found?.id ?? (await api('POST', '/smtp/templates', {

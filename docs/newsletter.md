@@ -45,7 +45,7 @@ A trip only shows "Reserve your spot" once it has a departure with real dates.
    | `CONSENT_TS` | Text (ISO date-time of the email sign-up) |
    | `WA_CONSENT_TS` | Text (ISO date-time of the WhatsApp consent) |
 
-3. **Contacts → Lists**: create one list per language ("Trips EN", "Trips ES", "Trips FR") and "Trips pending opt-in". Note their IDs. (`scripts/brevo-setup.mjs` does steps 2-4 for you and prints the IDs; `--update` also rewrites the opt-in templates after you change them in the script.)
+3. **Contacts → Lists**: create one list per language ("Trips EN", "Trips ES", "Trips FR", "Trips DE", "Trips IT", "Trips PL") and "Trips pending opt-in". Note their IDs. (`scripts/brevo-setup.mjs` does steps 2-4 for you and prints the IDs; `--update` also rewrites the opt-in templates after you change them in the script.)
 4. **Campaigns → Templates**: create one **double opt-in confirmation** template per language (Brevo has a "Double opt-in" template type; it must contain the `{{ doubleoptin }}` link). Note their IDs.
 5. **SMTP & API → API keys**: create a key.
 6. Verify the sender domain (rocatrips.com) so emails don't go to spam.
@@ -63,8 +63,8 @@ How it works for visitors (`src/lib/human-check.ts`):
 
 - `src/site.config.ts` → `newsletter.turnstileSiteKey`: the public site key.
 - `wrangler.jsonc` → `vars`:
-  - `BREVO_LISTS`: `{"en":3,"es":4,"fr":5}` (your list IDs)
-  - `BREVO_DOI_TEMPLATES`: `{"en":7,"es":8,"fr":9}` (your template IDs)
+  - `BREVO_LISTS`: `{"en":3,"es":4,"fr":5,"de":…,"it":…,"pl":…}` (your list IDs, one per site language)
+  - `BREVO_DOI_TEMPLATES`: `{"en":7,"es":8,"fr":9,"de":…,"it":…,"pl":…}` (your template IDs)
   - `BREVO_PENDING_LIST`: `"9"` (the "Trips pending opt-in" list ID)
 - Secrets (once), in the Cloudflare account that GitHub Actions deploys to (the one serving rocatrips.com). Check with `npx wrangler whoami` first: secrets put into another account land on a different `rocatrips` Worker and the live site keeps failing (the "Quick check" says it couldn't complete even though Turnstile shows Success). From the dashboard instead: Workers & Pages → rocatrips → Settings → Variables and Secrets.
 
@@ -108,7 +108,7 @@ Past clients are the best trip leads: send them the trips page link (`/climbing-
 
 ### When dates are decided
 
-1. Add the departure to the trip's file in `src/content/trips/{en,es,fr}/<id>.md` (all three languages):
+1. Add the departure to the trip's file in `src/content/trips/{en,es,fr,de,it,pl}/<id>.md` (all six languages):
 
    ```yaml
    departures:
