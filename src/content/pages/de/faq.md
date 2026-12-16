@@ -115,7 +115,7 @@ faq:
     a: Zum selbstständigen Klettern ja, denn öffentliche Verkehrsmittel fahren nicht zu den Felsen. Für geführte Tage sag uns, wo du wohnst, und wir beraten dich.
   - group: Buchung und Praktisches
     q: Welche Sprachen sprechen eure Guides?
-    a: Wir führen auf Englisch und Spanisch. Frag uns nach anderen Sprachen.
+    a: Unsere Guides sprechen vor allem Englisch und Spanisch. Alle Infos findest du hier auf Deutsch, und am Fels halten wir die Erklärungen einfach und zeigen jeden Schritt vor, sodass Grundkenntnisse in Englisch völlig reichen.
   - group: Buchung und Praktisches
     q: Wie sind eure Stornobedingungen?
     a: Kostenlose Stornierung bis 48 Stunden vor der Aktivität. Wenn wir wegen Wetter oder Sicherheit absagen, kannst du umbuchen oder bekommst den vollen Preis erstattet. Details in den Stornobedingungen.

@@ -1,0 +1,45 @@
+---
+lang: de
+path: /de/kletterreisen/pedriza/
+translationKey: trip-pedriza
+title: "Kletterreise La Pedriza | Geführte Woche | Rocatrips"
+h1: "Kletterreise: La Pedriza"
+navLabel: "La Pedriza"
+description: "Eine geführte Woche Sport- und Mehrseillängenklettern in La Pedriza (Spanien). Tagesplan, Leistungen und wie du die nächsten Termine mitbestimmst."
+summary: "Granit in den Bergen bei Madrid, berühmt für seine Reibungsplatten und Risse."
+country: Spanien
+region: "Sierra de Guadarrama, Madrid"
+destinationGroup: spain
+level: intermediate
+duration: 7 Tage
+durationISO: P7D
+languages:
+  - Englisch
+  - Spanisch
+bestSeason: "Frühling und Herbst"
+image: crag-forest
+itinerary: []
+requirements:
+  - "Etwas Erfahrung im Sportklettern"
+includes:
+  - "Kletterführung die ganze Woche"
+  - "Beratung und Hilfe bei Unterkunft und Transportlogistik"
+notIncluded:
+  - "Flüge und Anreise zum Ziel"
+  - "Unterkunft"
+departures: []
+related:
+  - trip-asturias
+  - trip-levante
+faq:
+  - q: "Welches Niveau brauche ich für die Reise nach La Pedriza?"
+    a: "Die Reise richtet sich an Kletternde mit etwas Sportklettererfahrung, die den Schritt zu Mehrseillängen machen wollen. Du solltest schon draußen Sportrouten klettern; die Routen wählen wir nach dem Niveau der Gruppe und dem Wetter."
+  - q: "Was ist im Preis enthalten?"
+    a: "Die Kletterführung für die ganze Woche und Hilfe bei der Organisation von Unterkunft und Transport. Flüge und Unterkunft sind nicht enthalten."
+  - q: "Wann sind die nächsten Termine?"
+    a: "Neue Termine kündigen wir zuerst über unseren Newsletter und WhatsApp an. Hinterlasse auf dieser Seite deine E-Mail, dann erfährst du es als Erstes."
+  - q: "Können wir die Reise privat zu eigenen Terminen machen?"
+    a: "Ja. Private Reisen für deine eigene Gruppe gibt es auf Anfrage: Schreib uns auf WhatsApp mit Terminen und Niveau."
+order: 6
+updated: 2026-12-15
+---

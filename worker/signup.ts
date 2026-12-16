@@ -1,7 +1,7 @@
 // Sign-up input parsing and validation, shared by the site form and the MCP
 // tool. Kept free of Worker APIs so tests/worker.test.mjs can run it in Node.
 
-export const LANGS = ['en', 'es', 'fr'] as const;
+export const LANGS = ['en', 'es', 'fr', 'de', 'it', 'pl'] as const;
 export type Lang = (typeof LANGS)[number];
 const SEASONS = new Set(['', 'spring', 'summer', 'autumn', 'winter']);
 
@@ -87,4 +87,11 @@ export async function verifyToken(secret: string, email: string, token: string, 
   let diff = 0;
   for (let i = 0; i < sig.length; i++) diff |= expected.charCodeAt(i) ^ sig.charCodeAt(i);
   return diff === 0;
+}
+
+/** Trips from an earlier sign-up plus the new ones; "any" only when nothing specific is left. */
+export function mergeTrips(before: string, now: string[]): string[] {
+  const all = [...new Set([...before.split(','), ...now].map((t) => t.trim()).filter(Boolean))];
+  const specific = all.filter((t) => t !== 'any');
+  return specific.length ? specific : ['any'];
 }

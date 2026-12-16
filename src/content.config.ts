@@ -9,7 +9,7 @@ const destination = z.enum(destinations);
 // Every routable entry carries its own URL (`path`) and a `translationKey` that
 // links the same page across languages (used for hreflang + language switcher).
 const base = {
-  lang: z.enum(['en', 'es', 'de', 'fr']),
+  lang: z.enum(['en', 'es', 'de', 'fr', 'it', 'pl']),
   path: z.string().regex(/^\/(.*\/)?$/, 'path must start and end with "/"'),
   translationKey: z.string(),
   title: z.string(), // <title> — primary keyword first, max ~60 chars
@@ -70,7 +70,7 @@ const experiences = defineCollection({
     durationISO: z.string().optional(), // e.g. "PT4H" for schema.org
     priceFrom: z.number().nullable().default(null), // EUR per person; null = on request
     groupSize: z.string().optional(),
-    languages: z.array(z.string()).default(['English', 'Español']),
+    languages: z.array(z.string()).default(['English', 'Spanish']),
     meetingPoint: z.string().optional(),
     season: z.string().optional(),
     requirements: z.array(z.string()).default([]), // prerequisites ("Voraussetzungen")

@@ -31,7 +31,7 @@ Die Idee ist dieselbe geblieben: Menschen zeigen, was Teneriffas Basalt sie als 
 
 ## Unsere Guides
 
-Wir klettern das ganze Jahr auf Teneriffa und führen auf Englisch und Spanisch.
+Wir klettern das ganze Jahr auf Teneriffa und führen auf Englisch und Spanisch. Deutsch sprechen wir nicht, aber alle Infos haben wir hier übersetzt, und am Fels erklären wir einfach und zeigen jeden Schritt vor: Grundkenntnisse in Englisch reichen.
 
 ### Pablo Vicens, leitender Guide
 

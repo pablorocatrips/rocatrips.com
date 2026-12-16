@@ -37,6 +37,8 @@ faq:
     a: Ja. Eltern können mitklettern und, wenn sie möchten, unter Aufsicht des Guides lernen, ihre Kinder zu sichern.
   - q: Ist es für Kinder sicher?
     a: Kinder klettern im Toprope, tragen Helm und werden die ganze Zeit vom Guide gesichert oder beaufsichtigt. Wir wählen familienfreundliche Felsen mit flachem, sicherem Wandfuß.
+  - q: Sprechen die Guides Deutsch?
+    a: Unsere Guides sprechen vor allem Englisch und Spanisch. Mit Kindern erklärt man vieles mit Gesten und durch Vormachen, und die Eltern können die wenigen nötigen Hinweise übersetzen.
 ---
 
 ## Wie es sich anfühlt
@@ -54,3 +56,7 @@ Kurze, leichte Routen an einem familienfreundlichen Fels mit sicherem Wandfuß, 
 - Die Sessions sind so gelegt, dass ihr der Mittagshitze ausweicht.
 - Es sind nie mehr als zwei Kletterer pro Guide, jedes Kind kommt also oft dran und wird eng betreut.
 - Nur eure Familie? Buche eine [private Session](/de/klettern-teneriffa/privatguide/).
+
+## Guides auf Englisch und Spanisch
+
+Unsere Guides sprechen vor allem Englisch und Spanisch. Alle Infos zum Buchen findest du hier auf Deutsch, und am Fels halten wir die Erklärungen einfach und zeigen jeden Schritt vor: Grundkenntnisse in Englisch reichen völlig.

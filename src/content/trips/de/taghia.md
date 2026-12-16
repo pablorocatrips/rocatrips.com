@@ -1,0 +1,72 @@
+---
+lang: de
+path: /de/kletterreisen/taghia/
+translationKey: trip-taghia
+title: Kletterreise Taghia | Geführte Woche | Rocatrips
+h1: "Kletterreise: Taghia"
+navLabel: "Marokko: Taghia"
+description: Eine geführte Woche Sport- und Mehrseillängenklettern in Taghia (Marokko). Tagesplan, Leistungen und wie du die nächsten Termine mitbestimmst.
+summary: Ein Mehrseillängen-Paradies im Hohen Atlas, umgeben von riesigen Kalkwänden und Berberkultur. Für Kletternde mit Erfahrung in langen Routen, die ihr Können an einem abgelegenen, spektakulären Ort schärfen wollen. Spielt das Wetter nicht mit, ist Plan B die Todra-Schlucht.
+country: Marokko
+region: Hoher Atlas
+destinationGroup: morocco
+level: intermediate-advanced
+duration: 7 Tage
+durationISO: P7D
+languages:
+  - Englisch
+  - Spanisch
+bestSeason: Frühling und Herbst
+meetingPoint: Marrakesch
+image: taghia-gorge-walls
+gallery:
+  - taghia-summit-pair-valley
+  - taghia-lead-crack-orange
+  - taghia-second-from-above
+  - taghia-terrace-team-ropes
+  - taghia-belay-juniper-wall
+  - taghia-belay-selfie-pair
+  - taghia-group-ropes
+  - taghia-crag-group-selfie
+  - taghia-ledge-selfie-ropes
+  - taghia-approach-thumbs-up
+  - taghia-valley-stream-walls
+  - taghia-peak-yellow-flowers
+  - taghia-pink-hills-peak
+  - taghia-peak-garden
+  - taghia-kasbah-peak
+  - taghia-window-gorge-view
+  - taghia-terrace-rest
+itinerary:
+  - "Tag 1: Treffen in Marrakesch und Fahrt ins Tal von Taghia."
+  - "Tag 2: Eingewöhnung an kurzen Routen, Seilhandling, Standplatzorganisation und Kommunikation in der Seilschaft auffrischen."
+  - "Tag 3: erste große Route, passend zum Niveau der Gruppe."
+  - "Tag 4: aktive Erholung mit einer 3-stündigen Wanderung über den «Berberpass», dabei Zu- und Abstiege der Wände erkunden."
+  - "Tag 5: zweite große Route, an der Paroi de la Cascade oder an Les Sources."
+  - "Tag 6: eine letzte Route an den Kalkwänden von Taghia und Abschiedsessen."
+  - "Tag 7: Rückfahrt nach Marrakesch, mit möglichem Halt an den Wasserfällen von Ouzoud."
+requirements:
+  - Etwas Erfahrung im Sportklettern
+  - Erfahrung in Mehrseillängen
+includes:
+  - Kletterführung die ganze Woche
+  - Beratung und Hilfe bei Unterkunft und Transportlogistik
+notIncluded:
+  - Flüge und Anreise zum Ziel
+  - Unterkunft
+departures: []
+related:
+  - trip-todra
+  - trip-levante
+faq:
+  - q: Welches Niveau brauche ich für die Taghia-Reise?
+    a: Die Reise richtet sich an Kletternde mit Mehrseillängen-Erfahrung. Du solltest schon draußen Sportrouten klettern; die Routen wählen wir nach dem Niveau der Gruppe und dem Wetter.
+  - q: Was ist im Preis enthalten?
+    a: Die Kletterführung für die ganze Woche und Hilfe bei der Organisation von Unterkunft und Transport. Flüge und Unterkunft sind nicht enthalten.
+  - q: Wann sind die nächsten Termine?
+    a: Neue Termine kündigen wir zuerst über unseren Newsletter und WhatsApp an. Hinterlasse auf dieser Seite deine E-Mail, dann erfährst du es als Erstes.
+  - q: Können wir die Reise privat zu eigenen Terminen machen?
+    a: "Ja. Private Reisen für deine eigene Gruppe gibt es auf Anfrage: Schreib uns auf WhatsApp mit Terminen und Niveau."
+order: 2
+updated: 2026-12-15
+---

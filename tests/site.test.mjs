@@ -33,7 +33,7 @@ test('every page has the basic SEO tags', () => {
   for (const f of contentPages) {
     const html = read(f);
     const where = url(f);
-    assert.match(html, /<html[^>]* lang="(en|es|de|fr)"/, `${where}: <html lang>`);
+    assert.match(html, /<html[^>]* lang="(en|es|de|fr|it|pl)"/, `${where}: <html lang>`);
     assert.match(html, /<title>[^<]{10,}<\/title>/, `${where}: <title>`);
     assert.match(html, /<meta name="description" content="[^"]{30,}"/, `${where}: meta description`);
     assert.match(html, /<link rel="canonical" href="https:\/\/[^"]+\/"/, `${where}: canonical`);
@@ -327,15 +327,23 @@ test('trip pages link to their climbing guide, when the place has one', () => {
   }
 });
 
-test('every page is translated: hreflang links to en, es and fr (German hidden)', () => {
+// German, Italian and Polish cover the Tenerife pages (experiences, guide, crags, legal),
+// not the trips abroad, so only en, es and fr are required everywhere.
+test('every page is translated: hreflang links to en, es and fr', () => {
   const missing = [];
   for (const f of contentPages) {
     const langs = [...read(f).matchAll(/<link rel="alternate" hreflang="(\w\w)"/g)].map(([, l]) => l);
     for (const l of ['en', 'es', 'fr']) if (!langs.includes(l)) missing.push(`${url(f)}: no ${l}`);
-    if (langs.includes('de')) missing.push(`${url(f)}: still links to German`);
   }
   assert.deepEqual(missing, [], `Missing translations:\n${missing.join('\n')}`);
-  assert.ok(!existsSync(join(DIST, 'de')), 'no German pages are built while German is hidden');
+});
+
+test('German, Italian and Polish are published for every Tenerife experience', () => {
+  for (const l of ['de', 'it', 'pl']) {
+    assert.ok(existsSync(join(DIST, l, 'index.html')), `no /${l}/ home`);
+    const pages = contentPages.filter((f) => url(f).startsWith(`/${l}/`));
+    assert.ok(pages.length >= 40, `only ${pages.length} ${l} pages`);
+  }
 });
 
 // Analytics is off unless the build had a GTM ID (PUBLIC_GTM_ID, or
@@ -396,8 +404,9 @@ test('cookie policy describes the analytics cookies in every language', () => {
 const tripPages = contentPages.filter((f) => /data-page-type="trips"/.test(read(f)));
 const tripIds = ['taghia', 'todra', 'gran-canaria', 'asturias', 'levante', 'pedriza'];
 
-test('every trip has a page in en, es and fr, linked from its hub', () => {
-  for (const [hub, base] of [['climbing-trips', 'climbing-trips'], ['es/viajes-de-escalada', 'es/viajes-de-escalada'], ['fr/voyages-escalade', 'fr/voyages-escalade']]) {
+test('every trip has a page in every language, linked from its hub', () => {
+  const hubs = ['climbing-trips', 'es/viajes-de-escalada', 'fr/voyages-escalade', 'de/kletterreisen', 'it/viaggi-arrampicata', 'pl/wyjazdy-wspinaczkowe'];
+  for (const [hub, base] of hubs.map((h) => [h, h])) {
     const html = read(join(DIST, hub, 'index.html'));
     for (const id of tripIds) {
       assert.ok(existsSync(join(DIST, base, id, 'index.html')), `${base}/${id}/ missing`);
@@ -405,7 +414,7 @@ test('every trip has a page in en, es and fr, linked from its hub', () => {
     }
     assert.match(html, /"@type":"ItemList"/, `${hub}: ItemList JSON-LD`);
   }
-  assert.equal(tripPages.length, tripIds.length * 3);
+  assert.equal(tripPages.length, tripIds.length * hubs.length);
 });
 
 test('trip pages: key facts, dates block, schema, and no booking claims without dates', () => {
@@ -498,7 +507,7 @@ test('AI-readable trip data: llms.txt, trips.json and Markdown twins', () => {
   const feed = JSON.parse(read(join(DIST, 'trips.json')));
   assert.deepEqual(feed.trips.map((t) => t.id).sort(), [...tripIds].sort());
   for (const t of feed.trips) {
-    assert.deepEqual(Object.keys(t.url).sort(), ['en', 'es', 'fr'], `${t.id}: URLs per language`);
+    assert.deepEqual(Object.keys(t.url).sort(), ['de', 'en', 'es', 'fr', 'it', 'pl'], `${t.id}: URLs per language`);
     assert.equal(t.datesAnnounced, t.departures.length > 0);
     assert.match(t.signupUrl, /#get-dates$/);
   }

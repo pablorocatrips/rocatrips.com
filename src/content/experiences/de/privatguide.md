@@ -30,6 +30,8 @@ faq:
     a: Wir nehmen nie mehr als zwei Kletterer pro Guide mit. Sag uns bei deiner Anfrage, wie groß eure Gruppe ist, und wir erklären dir, wie wir es organisieren können.
   - q: Könnt ihr eine ganze Kletterwoche planen?
     a: Ja. Wir können geführte Tage, Coaching, einen Teide-Tag und freie Tage mit einem Gebietsplan für die Tage kombinieren, an denen du allein kletterst.
+  - q: Sprechen die Guides Deutsch?
+    a: Unsere Guides sprechen vor allem Englisch und Spanisch. Da es ein privater Tag ist, passt der Guide Tempo und Erklärungen an dich an. Grundkenntnisse in Englisch reichen.
 ---
 
 ## Wie es sich anfühlt
@@ -47,3 +49,7 @@ Nur du, deine Leute und ein Guide, der auf niemanden sonst achtet. Der Tag richt
 ## So funktioniert's
 
 Schick uns deine Termine, Gruppengröße, Erfahrung und Ziele. Wir antworten mit einem Plan und einem Preis, und wenn alles passt, buchst du über unsere Online-Buchungsseite.
+
+## Guides auf Englisch und Spanisch
+
+Unsere Guides sprechen vor allem Englisch und Spanisch. Alle Infos zum Buchen findest du hier auf Deutsch, und am Fels halten wir die Erklärungen einfach und zeigen jeden Schritt vor: Grundkenntnisse in Englisch reichen völlig.

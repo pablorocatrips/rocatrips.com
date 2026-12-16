@@ -43,6 +43,8 @@ faq:
     a: Bequeme Sportkleidung, Turnschuhe für den Zustieg und mehrere Schichten. Morgens kann es kühl sein, und die Sonne ist stark. Kletterschuhe, Gurt und Helm stellen wir.
   - q: Was passiert bei schlechtem Wetter?
     a: Im Süden Teneriffas regnet es selten. Wenn die Bedingungen nicht sicher sind, wechseln wir an einen besseren Fels, verschieben den Termin oder erstatten dir den Preis (siehe unsere Stornobedingungen).
+  - q: Sprechen die Guides Deutsch?
+    a: Unsere Guides sprechen vor allem Englisch und Spanisch. Für diesen Tag reichen Grundkenntnisse in Englisch. Die Erklärungen sind einfach, und der Guide zeigt dir jeden Schritt vor, bevor du ihn machst.
 ---
 
 ## Wie es sich anfühlt
@@ -71,3 +73,7 @@ Die meisten kommen etwas nervös an und fragen beim Gehen, wann sie wiederkommen
 ## Wo wir klettern
 
 Meist nutzen wir die leichten, gut abgesicherten Sektoren rund um [Tamadaya](/de/klettergebiete/tamadaya/) und [Arico](/de/klettergebiete/arico/) im sonnigen Süden der Insel. Im Sommer starten wir früh, um der Hitze auszuweichen.
+
+## Guides auf Englisch und Spanisch
+
+Unsere Guides sprechen vor allem Englisch und Spanisch. Alle Infos zum Buchen findest du hier auf Deutsch, und am Fels halten wir die Erklärungen einfach und zeigen jeden Schritt vor: Grundkenntnisse in Englisch reichen völlig.

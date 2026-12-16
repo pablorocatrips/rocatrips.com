@@ -9,6 +9,8 @@ const greeting: Record<Locale, string> = {
   es: '¡Hola Rocatrips! Quería preguntar sobre escalar en Tenerife.',
   de: 'Hallo Rocatrips! Ich habe eine Frage zum Klettern auf Teneriffa.',
   fr: "Bonjour Rocatrips ! J'ai une question sur l'escalade à Tenerife.",
+  it: 'Ciao Rocatrips! Ho una domanda sull\'arrampicata a Tenerife.',
+  pl: 'Cześć Rocatrips! Mam pytanie o wspinaczkę na Teneryfie.',
 };
 
 // Trips section: ask about the trip on the page, or about the trips in general.
@@ -17,12 +19,16 @@ const tripGreeting: Record<Locale, (name: string) => string> = {
   es: (n) => `¡Hola Rocatrips! Quería preguntar por el viaje de escalada «${n}».`,
   de: (n) => `Hallo Rocatrips! Ich habe eine Frage zur Kletterreise „${n}“.`,
   fr: (n) => `Bonjour Rocatrips ! J'ai une question sur le voyage d'escalade « ${n} ».`,
+  it: (n) => `Ciao Rocatrips! Ho una domanda sul viaggio di arrampicata «${n}».`,
+  pl: (n) => `Cześć Rocatrips! Mam pytanie o wyjazd wspinaczkowy „${n}”.`,
 };
 const tripsGreeting: Record<Locale, string> = {
   en: "Hi Rocatrips! I'd like to ask about your climbing trips.",
   es: '¡Hola Rocatrips! Quería preguntar por vuestros viajes de escalada.',
   de: 'Hallo Rocatrips! Ich habe eine Frage zu euren Kletterreisen.',
   fr: "Bonjour Rocatrips ! J'ai une question sur vos voyages d'escalade.",
+  it: 'Ciao Rocatrips! Ho una domanda sui vostri viaggi di arrampicata.',
+  pl: 'Cześć Rocatrips! Mam pytanie o wasze wyjazdy wspinaczkowe.',
 };
 
 /** Every page of the Tenerife climbing guide (hub, sub pages, long-form guides, crag
