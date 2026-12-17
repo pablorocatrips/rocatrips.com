@@ -68,6 +68,8 @@ const experiences = defineCollection({
     level: z.enum(['beginner', 'intermediate', 'advanced', 'intermediate-advanced', 'all']),
     duration: z.string(), // e.g. "4 hours"
     durationISO: z.string().optional(), // e.g. "PT4H" for schema.org
+    durationShort: z.string().optional(), // big number in the facts card, e.g. "4–6½ h" (else hours from durationISO)
+    gearIncluded: z.boolean().default(true), // "All gear included" tag in the facts card
     priceFrom: z.number().nullable().default(null), // EUR per person; null = on request
     groupSize: z.string().optional(),
     languages: z.array(z.string()).default(['English', 'Spanish']),

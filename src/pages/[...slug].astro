@@ -6,6 +6,7 @@ import Base from '../layouts/Base.astro';
 import Card from '../components/Card.astro';
 import Cta from '../components/Cta.astro';
 import TrustBar from '../components/TrustBar.astro';
+import ExpFacts from '../components/ExpFacts.astro';
 import Hero from '../components/Hero.astro';
 import Banner from '../components/Banner.astro';
 import Stats from '../components/Stats.astro';
@@ -29,6 +30,7 @@ import { photoFor, photo, areaPhotos, galleryPhotos } from '../lib/images';
 import { allEntries, byKey, listing, bookingUrl, sectionOf, upcoming, destinationOf, guideHub, guideHubs, tripFor, type AnyEntry } from '../lib/routes';
 import { destinationGroup, destinationOfTrip } from '../lib/destinations';
 import { forEntry } from '../lib/schema';
+import { withoutBrackets } from '../lib/text';
 import { site } from '../site.config';
 import { ui, fill, levelLabels, showsConsiderations, type Locale } from '../i18n';
 
@@ -131,7 +133,8 @@ const routeAsk = offersRouteAdvice(entry) ? await askUsLink(lang, d.translationK
 const promoPic = photo('gorge-belayer-blue-sky');
 const galleryNames = d.translationKey === 'gallery' ? galleryPhotos : trip ? trip.gallery : page?.gallery.length ? page.gallery : (areaPhotos[d.translationKey] ?? []);
 
-// Fact grids: [Iconoir icon, label, value]; empty values are skipped.
+// Fact grids: [key, label, value]; empty values are skipped. The key (an old
+// icon name) marks the group-size and permit rows.
 type Fact = [string, string, string | undefined | null];
 const facts: Fact[] = exp
   ? [
@@ -172,7 +175,7 @@ const facts: Fact[] = exp
 const shownFacts = facts.filter(([, , v]) => v);
 const areasHub = isHome || isPlanHub ? await byKey('areas', lang) : undefined;
 const lead = 'summary' in d && d.summary ? d.summary : isHome ? d.description : undefined;
-const eyebrow = page?.tripDate ? page.tripDate : exp ? `${levelLabels[lang][exp.level]} · ${exp.duration}` : trip ? `${trip.country} · ${trip.duration}` : area ? area.region : undefined;
+const eyebrow = page?.tripDate ? page.tripDate : exp ? `${levelLabels[lang][exp.level]} · ${withoutBrackets(exp.duration)}` : trip ? `${trip.country} · ${trip.duration}` : area ? area.region : undefined;
 ---
 
 <Base entry={entry} bookUrl={bookHref} schema={schema}>
@@ -190,11 +193,11 @@ const eyebrow = page?.tripDate ? page.tripDate : exp ? `${levelLabels[lang][exp.
   {page && page.stats.length > 0 && <Stats slot="hero" stats={page.stats} />}
   <article>
 
-    {shownFacts.length > 0 && (
+    {exp && <ExpFacts exp={exp} lang={lang} />}
+    {!exp && shownFacts.length > 0 && (
       <dl class:list={['facts', { 'facts--warn': area?.permit }]}>
         {shownFacts.map(([icon, label, value]) => (
-          <div class:list={{ warn: icon === 'warning-triangle' }}>
-            <Icon name={icon} size="24px" />
+          <div class:list={{ warn: icon === 'warning-triangle', wide: String(value).length > 48 }}>
             <dt>{label}</dt>
             <dd>{value}</dd>
           </div>
@@ -203,7 +206,7 @@ const eyebrow = page?.tripDate ? page.tripDate : exp ? `${levelLabels[lang][exp.
     )}
 
     {guideTrip && place && <GuideTripBanner lang={lang} trip={guideTrip} place={place} />}
-    {showTrust && <TrustBar lang={lang} />}
+    {showTrust && <TrustBar lang={lang} guide={!exp} ratio={!exp && !shownFacts.some(([icon]) => icon === 'group')} />}
     {cardsFirst && experiences.length > 0 && <ul class="cards">{experiences.map((e) => <Card entry={e} />)}</ul>}
 
 

@@ -10,6 +10,7 @@ summary: Ein geführter Tag an Teneriffas spannendsten Routen, von Arico über T
 groupSize: Max. 2 Kletterer pro Guide
 level: intermediate-advanced
 duration: Ca. 6 Stunden
+durationShort: "6 h"
 priceFrom: 150
 languages: [Englisch, Spanisch]
 season: Oktober bis Mai (Sommer nach Absprache, mit frühem Start)

@@ -10,6 +10,7 @@ summary: Une journée guidée sur les voies les plus intéressantes de Tenerife,
 groupSize: 2 grimpeurs max. par guide
 level: intermediate-advanced
 duration: Environ 6 heures
+durationShort: "6 h"
 priceFrom: 150
 languages: [Anglais, Espagnol]
 season: D'octobre à mai (en été sur demande, avec départ matinal)

@@ -10,6 +10,7 @@ summary: Ein geführter Tag an Teneriffas besten Sportkletterrouten für alle, d
 groupSize: Max. 2 Kletterer pro Guide
 level: intermediate
 duration: Halber Tag (ca. 4 Stunden) oder ganzer Tag (ca. 6½ Stunden inkl. Zustieg)
+durationShort: "4–6½ h"
 priceFrom: 80
 languages: [Englisch, Spanisch]
 season: Ganzjährig (Felswahl nach Sonne, Schatten und Wind)
