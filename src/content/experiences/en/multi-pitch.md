@@ -11,7 +11,8 @@ groupSize: Max 2 climbers per guide
 level: intermediate-advanced
 duration: About 6 hours
 durationShort: "6 h"
-priceFrom: 150
+prices:
+  - { label: "Full day · 6 h", one: 400, two: 240 }
 season: October to May (summer by arrangement, with early starts)
 meetingPoint: Sent after booking, depending on the route
 requirements:

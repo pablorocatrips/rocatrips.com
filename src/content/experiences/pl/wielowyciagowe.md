@@ -11,7 +11,8 @@ groupSize: Maks. 2 wspinaczy na przewodnika
 level: intermediate-advanced
 duration: Ok. 6 godzin
 durationShort: "6 h"
-priceFrom: 150
+prices:
+  - { label: "Cały dzień · 6 h", one: 400, two: 240 }
 languages: [Angielski, Hiszpański]
 season: Od października do maja (latem po uzgodnieniu, z wczesnym startem)
 meetingPoint: Podajemy po rezerwacji, zależnie od drogi

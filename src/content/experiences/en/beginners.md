@@ -7,6 +7,8 @@ h1: Beginner rock climbing day in Tenerife
 navLabel: Beginner climbing day
 description: Try outdoor rock climbing in Tenerife with no experience needed. Guided half day on volcanic rock in the south of the island. All gear included.
 summary: A half-day introduction to outdoor rock climbing in Tenerife for complete beginners. Your guide teaches you the basics, sets up safe top-ropes and helps you climb several routes on real volcanic rock.
+prices:
+  - { label: "Half day · 4 h", one: 190, two: 110 }
 groupSize: Max 2 climbers per guide
 level: beginner
 duration: Half day (about 4 hours)

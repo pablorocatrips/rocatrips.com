@@ -7,6 +7,8 @@ h1: Bautismo de escalada en roca en Tenerife
 navLabel: Bautismo de escalada
 description: Prueba la escalada en roca en Tenerife sin experiencia previa. Media jornada guiada en roca volcánica en el sur de la isla. Todo el material incluido.
 summary: Media jornada de iniciación a la escalada en roca en Tenerife para quien no ha escalado nunca. Tu guía te enseña lo básico, monta top-ropes seguros y te ayuda a escalar varias vías en auténtica roca volcánica.
+prices:
+  - { label: "Media jornada · 4 h", one: 190, two: 110 }
 groupSize: Máx. 2 escaladores por guía
 level: beginner
 duration: Media jornada (unas 4 horas)

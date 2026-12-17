@@ -11,7 +11,9 @@ groupSize: Max. 2 Kletterer pro Guide
 level: intermediate
 duration: Halber Tag (ca. 4 Stunden) oder ganzer Tag (ca. 6½ Stunden inkl. Zustieg)
 durationShort: "4–6 h"
-priceFrom: 80
+prices:
+  - { label: "Halber Tag · 4 h", one: 190, two: 110 }
+  - { label: "Ganzer Tag · 6 h", one: 310, two: 175 }
 languages: [Englisch, Spanisch]
 season: Ganzjährig (Felswahl nach Sonne, Schatten und Wind)
 meetingPoint: Kommt nach der Buchung, je nach Fels

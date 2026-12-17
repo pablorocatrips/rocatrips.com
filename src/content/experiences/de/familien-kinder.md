@@ -10,7 +10,7 @@ summary: Eine Klettersession am Fels, die ganz auf Familien ausgerichtet ist, mi
 groupSize: Max. 2 Kletterer pro Guide
 level: beginner
 duration: Ca. 4 Stunden
-priceFrom: 45
+priceFrom: 60
 durationISO: PT4H
 languages: [Englisch, Spanisch]
 season: Ganzjährig (im Sommer vormittags)
