@@ -10,7 +10,7 @@ summary: Una giornata guidata sulle migliori vie sportive di Tenerife per chi ar
 groupSize: Max 2 arrampicatori per guida
 level: intermediate
 duration: Mezza giornata (circa 4 ore) o giornata intera (circa 6 ore e mezza, avvicinamento compreso)
-durationShort: "4–6½ h"
+durationShort: "4–6 h"
 priceFrom: 80
 languages: [Inglese, Spagnolo]
 season: Tutto l'anno (falesia scelta in base a sole, ombra e vento)

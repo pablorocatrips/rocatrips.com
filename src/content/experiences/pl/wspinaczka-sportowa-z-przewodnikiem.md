@@ -10,7 +10,7 @@ summary: Dzień z przewodnikiem na najlepszych drogach sportowych Teneryfy dla o
 groupSize: Maks. 2 wspinaczy na przewodnika
 level: intermediate
 duration: Pół dnia (ok. 4 godziny) lub cały dzień (ok. 6,5 godziny z podejściem)
-durationShort: "4–6½ h"
+durationShort: "4–6 h"
 priceFrom: 80
 languages: [Angielski, Hiszpański]
 season: Cały rok (rejon wybierany według słońca, cienia i wiatru)
