@@ -4,10 +4,10 @@
 // in the build and shown as TODO in dev.
 import { site } from '../site.config';
 import type { Locale } from '../i18n';
-import Icon from './Icon.astro';
 
-interface Props { lang: Locale; }
-const { lang } = Astro.props;
+// ratio=false when the page's own facts already state the group size.
+interface Props { lang: Locale; ratio?: boolean; }
+const { lang, ratio = true } = Astro.props;
 const t = site.trust;
 const years = t.guidingSince ? new Date().getFullYear() - t.guidingSince : null;
 
@@ -56,31 +56,32 @@ const L = {
   },
 }[lang];
 
-// [text, todo hint, Iconoir icon]: text is empty when the fact isn't confirmed yet.
+// [text, todo hint, unused]: text is empty when the fact isn't confirmed yet.
 const items: [string, string, string][] = [
   [t.qualification ? L.qual : '', 'guide qualification', 'medal'],
   [t.association?.memberNumber ? L.aegm(t.association.memberNumber) : '', 'guide association', 'user-badge-check'],
   [years ? L.years(years) : '', 'guiding since', 'calendar-check'],
-  [t.maxClimbersPerGuide ? L.ratio(t.maxClimbersPerGuide) : '', 'climbers per guide', 'group'],
+  [ratio && t.maxClimbersPerGuide ? L.ratio(t.maxClimbersPerGuide) : '', 'climbers per guide', 'group'],
   [t.insured ? L.insured : '', 'insurance', 'shield-check'],
   [t.activeTourismRegistered ? L.reg : '', 'active-tourism registration', 'badge-check'],
   [t.firstAid ? L.firstAid : '', 'first aid', 'healthcare'],
   [t.climbersGuided ? L.guided(t.climbersGuided) : '', 'climbers guided', 'community'],
 ];
 const dev = import.meta.env.DEV;
-const shown = items.filter(([text]) => text || dev);
+const shown = items.filter(([text], i) => text || (dev && !(i === 3 && !ratio)));
 ---
 
 {shown.length > 0 && (
   <ul class="trust" aria-label={L.aria}>
-    {shown.map(([text, hint, icon]) => text ? <li><Icon name={icon} size="22px" />{text}</li> : <li class="todo">TODO: {hint} (site.config.ts → trust)</li>)}
+    {shown.map(([text, hint]) => text ? <li>{text}</li> : <li class="todo">TODO: {hint} (site.config.ts → trust)</li>)}
   </ul>
 )}
 
 <style>
-  .trust { display: flex; flex-wrap: wrap; gap: 1px; padding: 0; margin: 0 0 40px; list-style: none; background: var(--surface); border: 1px solid var(--line); box-shadow: inset 0 0 0 1px var(--surface); }
-  .trust li { outline: 1px solid var(--line); }
-  .trust li { flex: 1 1 220px; display: flex; gap: 10px; align-items: flex-start; font: 700 13px/1.35 var(--font); letter-spacing: 0.04em; text-transform: uppercase; padding: 16px 18px; background: var(--surface); }
-  .trust li { align-items: center; }
-  .trust :global(.icon) { flex: none; color: var(--accent); }
+  /* Credentials as a compact checklist under the facts: plain text, small ticks, no tiles. */
+  .trust { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 8px 24px; margin: 0 0 40px; padding: 16px 18px; list-style: none; background: var(--accent-soft); border: 1px solid var(--line); font-size: 14px; line-height: 1.4; font-weight: 600; color: var(--ink); }
+  :global(.facts) + .trust { border-top: 0; }
+  .trust li { position: relative; padding-left: 22px; }
+  .trust li::before { content: ''; position: absolute; left: 2px; top: 4px; width: 10px; height: 5px; border: solid var(--accent); border-width: 0 0 2px 2px; transform: rotate(-45deg); }
+  .todo { color: #b00; }
 </style>

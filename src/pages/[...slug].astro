@@ -131,7 +131,8 @@ const routeAsk = offersRouteAdvice(entry) ? await askUsLink(lang, d.translationK
 const promoPic = photo('gorge-belayer-blue-sky');
 const galleryNames = d.translationKey === 'gallery' ? galleryPhotos : trip ? trip.gallery : page?.gallery.length ? page.gallery : (areaPhotos[d.translationKey] ?? []);
 
-// Fact grids: [Iconoir icon, label, value]; empty values are skipped.
+// Fact grids: [key, label, value]; empty values are skipped. The key (an old
+// icon name) marks the group-size and permit rows.
 type Fact = [string, string, string | undefined | null];
 const facts: Fact[] = exp
   ? [
@@ -193,8 +194,7 @@ const eyebrow = page?.tripDate ? page.tripDate : exp ? `${levelLabels[lang][exp.
     {shownFacts.length > 0 && (
       <dl class:list={['facts', { 'facts--warn': area?.permit }]}>
         {shownFacts.map(([icon, label, value]) => (
-          <div class:list={{ warn: icon === 'warning-triangle' }}>
-            <Icon name={icon} size="24px" />
+          <div class:list={{ warn: icon === 'warning-triangle', wide: String(value).length > 48 }}>
             <dt>{label}</dt>
             <dd>{value}</dd>
           </div>
@@ -203,7 +203,7 @@ const eyebrow = page?.tripDate ? page.tripDate : exp ? `${levelLabels[lang][exp.
     )}
 
     {guideTrip && place && <GuideTripBanner lang={lang} trip={guideTrip} place={place} />}
-    {showTrust && <TrustBar lang={lang} />}
+    {showTrust && <TrustBar lang={lang} ratio={!shownFacts.some(([icon]) => icon === 'group')} />}
     {cardsFirst && experiences.length > 0 && <ul class="cards">{experiences.map((e) => <Card entry={e} />)}</ul>}
 
 
