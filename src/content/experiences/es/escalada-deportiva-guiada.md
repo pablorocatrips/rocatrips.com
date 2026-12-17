@@ -10,6 +10,7 @@ summary: Un día guiado por las mejores vías deportivas de Tenerife para quien 
 groupSize: Máx. 2 escaladores por guía
 level: intermediate
 duration: Media jornada (4 h) o completa (6½ h)
+durationShort: "4–6½ h"
 priceFrom: 80
 languages: [Inglés, Español]
 season: Todo el año (zona elegida según sol, sombra y viento)

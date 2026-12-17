@@ -10,6 +10,7 @@ summary: A guided day on Tenerife's most interesting routes, from Arico to Tagan
 groupSize: Max 2 climbers per guide
 level: intermediate-advanced
 duration: About 6 hours
+durationShort: "6 h"
 priceFrom: 150
 season: October to May (summer by arrangement, with early starts)
 meetingPoint: Sent after booking, depending on the route

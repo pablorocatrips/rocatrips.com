@@ -10,6 +10,7 @@ summary: Un día guiado por las vías más interesantes de Tenerife, desde Arico
 groupSize: Máx. 2 escaladores por guía
 level: intermediate-advanced
 duration: 6 h aprox.
+durationShort: "6 h"
 priceFrom: 150
 languages: [Inglés, Español]
 season: De octubre a mayo (en verano bajo consulta, saliendo temprano)

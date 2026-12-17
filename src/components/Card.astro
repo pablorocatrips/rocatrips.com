@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import { upcoming, type AnyEntry } from '../lib/routes';
 import { photoFor } from '../lib/images';
+import { withoutBrackets } from '../lib/text';
 import Icon from './Icon.astro';
 import { levelLabels, ui, type Locale } from '../i18n';
 
@@ -25,7 +26,7 @@ const fmt = new Intl.DateTimeFormat(lang, { month: 'short', year: 'numeric', tim
   </div>
   <div class="card__body">
     {entry.collection === 'experiences' && (
-      <p class="eyebrow">{levelLabels[lang][entry.data.level]} · {entry.data.duration}</p>
+      <p class="eyebrow">{levelLabels[lang][entry.data.level]} · {withoutBrackets(entry.data.duration)}</p>
     )}
     {trip && <p class="eyebrow">{trip.country} · {trip.duration}</p>}
     {entry.collection === 'pages' && entry.data.tripDate && <p class="eyebrow">{entry.data.tripDate}</p>}

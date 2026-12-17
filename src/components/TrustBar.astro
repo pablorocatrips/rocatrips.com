@@ -4,52 +4,54 @@
 // in the build and shown as TODO in dev.
 import { site } from '../site.config';
 import type { Locale } from '../i18n';
+import { qualification } from '../lib/credentials';
 
-// ratio=false when the page's own facts already state the group size.
-interface Props { lang: Locale; ratio?: boolean; }
-const { lang, ratio = true } = Astro.props;
+// ratio=false when the page's own facts already state the group size;
+// guide=false when ExpFacts already shows the guide's qualification, AEGM number and years.
+interface Props { lang: Locale; ratio?: boolean; guide?: boolean; }
+const { lang, ratio = true, guide = true } = Astro.props;
 const t = site.trust;
 const years = t.guidingSince ? new Date().getFullYear() - t.guidingSince : null;
 
 const L = {
   en: {
     aegm: (n: string) => `AEGM member no. ${n}`,
-    qual: 'Técnico Deportivo Superior en Escalada (TD3)', years: (n: number) => `${n} years of professional guiding`,
+    years: (n: number) => `${n} years of professional guiding`,
     ratio: (n: number) => `Max ${n} climbers per guide`, insured: 'Liability and accident insurance',
     reg: 'Registered active-tourism company', firstAid: 'First-aid certified guide',
     guided: (n: string) => `${n} climbers guided`, aria: 'Why climb with Rocatrips',
   },
   es: {
     aegm: (n: string) => `Miembro de la AEGM, socio nº ${n}`,
-    qual: 'Técnico Deportivo Superior en Escalada (TD3)', years: (n: number) => `${n} años como guía profesional`,
+    years: (n: number) => `${n} años como guía profesional`,
     ratio: (n: number) => `Máximo ${n} escaladores por guía`, insured: 'Seguro de responsabilidad civil y de accidentes',
     reg: 'Empresa de turismo activo registrada', firstAid: 'Guía con titulación en primeros auxilios',
     guided: (n: string) => `${n} escaladores guiados`, aria: 'Por qué escalar con Rocatrips',
   },
   de: {
     aegm: (n: string) => `AEGM-Mitglied Nr. ${n}`,
-    qual: 'Staatlich geprüfter Kletterführer (TD3, Spanien)', years: (n: number) => `${n} Jahre Erfahrung als Kletterführer`,
+    years: (n: number) => `${n} Jahre Erfahrung als Kletterführer`,
     ratio: (n: number) => `Max. ${n} Kletterer pro Guide`, insured: 'Haftpflicht- und Unfallversicherung',
     reg: 'Registrierter Aktivtourismus-Anbieter', firstAid: 'Guide mit Erste-Hilfe-Zertifikat',
     guided: (n: string) => `${n} geführte Kletterer`, aria: 'Warum mit Rocatrips klettern',
   },
   fr: {
     aegm: (n: string) => `Membre de l'AEGM nº ${n}`,
-    qual: "Guide d'escalade diplômé d'État espagnol (TD3)", years: (n: number) => `${n} ans de guidage professionnel`,
+    years: (n: number) => `${n} ans de guidage professionnel`,
     ratio: (n: number) => `${n} grimpeurs max. par guide`, insured: 'Assurance responsabilité civile et accidents',
     reg: 'Entreprise de tourisme actif agréée', firstAid: 'Guide formé aux premiers secours',
     guided: (n: string) => `${n} grimpeurs guidés`, aria: 'Pourquoi grimper avec Rocatrips',
   },
   it: {
     aegm: (n: string) => `Socio AEGM n. ${n}`,
-    qual: 'Guida di arrampicata con titolo statale spagnolo (TD3)', years: (n: number) => `${n} anni come guida professionista`,
+    years: (n: number) => `${n} anni come guida professionista`,
     ratio: (n: number) => `Max ${n} arrampicatori per guida`, insured: 'Assicurazione di responsabilità civile e infortuni',
     reg: 'Impresa di turismo attivo registrata', firstAid: 'Guida certificata in primo soccorso',
     guided: (n: string) => `${n} arrampicatori guidati`, aria: 'Perché arrampicare con Rocatrips',
   },
   pl: {
     aegm: (n: string) => `Członek AEGM nr ${n}`,
-    qual: 'Państwowy dyplom przewodnika wspinaczkowego w Hiszpanii (TD3)', years: (n: number) => `${n} lat pracy jako przewodnik`,
+    years: (n: number) => `${n} lat pracy jako przewodnik`,
     ratio: (n: number) => `Maks. ${n} wspinaczy na przewodnika`, insured: 'Ubezpieczenie OC i NNW',
     reg: 'Zarejestrowana firma turystyki aktywnej', firstAid: 'Przewodnik z certyfikatem pierwszej pomocy',
     guided: (n: string) => `${n} wspinaczy z przewodnikiem`, aria: 'Dlaczego warto wspinać się z Rocatrips',
@@ -58,9 +60,9 @@ const L = {
 
 // [text, todo hint, unused]: text is empty when the fact isn't confirmed yet.
 const items: [string, string, string][] = [
-  [t.qualification ? L.qual : '', 'guide qualification', 'medal'],
-  [t.association?.memberNumber ? L.aegm(t.association.memberNumber) : '', 'guide association', 'user-badge-check'],
-  [years ? L.years(years) : '', 'guiding since', 'calendar-check'],
+  [guide && t.qualification ? `${qualification[lang].title} · ${qualification[lang].diploma}` : '', 'guide qualification', 'medal'],
+  [guide && t.association?.memberNumber ? L.aegm(t.association.memberNumber) : '', 'guide association', 'user-badge-check'],
+  [guide && years ? L.years(years) : '', 'guiding since', 'calendar-check'],
   [ratio && t.maxClimbersPerGuide ? L.ratio(t.maxClimbersPerGuide) : '', 'climbers per guide', 'group'],
   [t.insured ? L.insured : '', 'insurance', 'shield-check'],
   [t.activeTourismRegistered ? L.reg : '', 'active-tourism registration', 'badge-check'],
@@ -68,7 +70,8 @@ const items: [string, string, string][] = [
   [t.climbersGuided ? L.guided(t.climbersGuided) : '', 'climbers guided', 'community'],
 ];
 const dev = import.meta.env.DEV;
-const shown = items.filter(([text], i) => text || (dev && !(i === 3 && !ratio)));
+const dropped = [!guide, !guide, !guide, !ratio];
+const shown = items.filter(([text], i) => text || (dev && !dropped[i]));
 ---
 
 {shown.length > 0 && (
@@ -80,7 +83,7 @@ const shown = items.filter(([text], i) => text || (dev && !(i === 3 && !ratio)))
 <style>
   /* Credentials as a compact checklist under the facts: plain text, small ticks, no tiles. */
   .trust { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 8px 24px; margin: 0 0 40px; padding: 16px 18px; list-style: none; background: var(--accent-soft); border: 1px solid var(--line); font-size: 14px; line-height: 1.4; font-weight: 600; color: var(--ink); }
-  :global(.facts) + .trust { border-top: 0; }
+  :global(.facts) + .trust, :global(.xf) + .trust { border-top: 0; }
   .trust li { position: relative; padding-left: 22px; }
   .trust li::before { content: ''; position: absolute; left: 2px; top: 4px; width: 10px; height: 5px; border: solid var(--accent); border-width: 0 0 2px 2px; transform: rotate(-45deg); }
   .todo { color: #b00; }

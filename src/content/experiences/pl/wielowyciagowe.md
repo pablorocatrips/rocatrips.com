@@ -10,6 +10,7 @@ summary: Dzień z przewodnikiem na najciekawszych drogach Teneryfy, od Arico po 
 groupSize: Maks. 2 wspinaczy na przewodnika
 level: intermediate-advanced
 duration: Ok. 6 godzin
+durationShort: "6 h"
 priceFrom: 150
 languages: [Angielski, Hiszpański]
 season: Od października do maja (latem po uzgodnieniu, z wczesnym startem)
