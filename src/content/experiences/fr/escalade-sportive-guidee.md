@@ -10,7 +10,7 @@ summary: Une journée guidée sur les plus belles voies sportives de Tenerife po
 groupSize: 2 grimpeurs max. par guide
 level: intermediate
 duration: Demi-journée (environ 4 heures) ou journée (environ 6 h 30, approche comprise)
-durationShort: "4–6½ h"
+durationShort: "4–6 h"
 priceFrom: 80
 languages: [Anglais, Espagnol]
 season: Toute l'année (site choisi selon le soleil, l'ombre et le vent)
