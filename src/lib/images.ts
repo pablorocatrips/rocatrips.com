@@ -287,6 +287,7 @@ const positions: Record<string, string> = {
   'taganana-climber-coast': 'center 71%',
   'taganana-coast-ridges': 'center 22%',
   'asturias-hermida-climber-looking-up': 'center 88%',
+  'asturias-hermida-climber-gorge-road': 'center 85%',
   'beginner-gorge-top-rope': 'center 20%',
   'anaga-multipitch-summit-selfie': 'center 45%',
   'levante-abseil-sea': 'center 38%',
