@@ -18,6 +18,8 @@ languages:
   - Spanish
 bestSeason: Spring and autumn
 image: crag-forest
+gallery:
+  - pedriza-granite-slab-climber
 itinerary: []
 requirements:
   - Some previous sport climbing experience

@@ -146,6 +146,7 @@ const alts: Record<string, string> = {
   'arico-climber-flowering-tajinaste': 'Climber leading a pocketed wall in the Arico gorge beside a flowering tajinaste, under a blue sky',
   'guaria-orange-wall-crack': 'Climber in an orange helmet laybacking a crack on the orange wall of Guaria, in the south of Tenerife',
   'teide-guide-ridge-abseil': 'Guide in a blue jacket and orange helmet on a rock ridge in Las Cañadas, with Mount Teide and a blue sky behind',
+  'pedriza-granite-slab-climber': 'Climber in blue on a steep granite slab of El Yelmo in La Pedriza, with granite domes and pine forest below',
   'pedriza-guide-selfie': 'Selfie of a smiling guide in a white helmet carrying a rope among the granite domes of La Pedriza',
   'arico-red-helmet-pines': 'Climber in a red helmet leading a pocketed volcanic wall in the Arico gorge, with Canary pines behind',
   'tamadaya-gorge-pair': 'Two climbers waving from the floor of the narrow, high-walled Tamadaya gorge',
@@ -234,6 +235,8 @@ export const areaPhotos: Record<string, string[]> = {
   'guide-costa-blanca': ['ifach-climber-above-sea', 'ifach-abseil-turquoise-sea', 'ifach-summit-calpe-bay', 'levante-ifach-path', 'levante-limestone-crack', 'levante-sea-cliff-belay', 'levante-abseil-sea'],
   // About page: our guides.
   about: ['teide-guide-ridge-abseil', 'pedriza-guide-selfie'],
+  // La Pedriza climbing guide.
+  'guide-pedriza': ['pedriza-granite-slab-climber'],
   // Gran Canaria climbing guide.
   'guide-gran-canaria': ['gran-canaria-guide-rope-cliff', 'gran-canaria-ridge-climber-valley', 'gran-canaria-guide-pointing-roque', 'gran-canaria-summit-guide', 'gran-canaria-group-crag', 'gran-canaria-pines-sunset'],
   // Taghia climbing guide: photos from our trips there.

@@ -18,6 +18,8 @@ languages:
   - Hiszpański
 bestSeason: "Wiosna i jesień"
 image: crag-forest
+gallery:
+  - pedriza-granite-slab-climber
 itinerary: []
 requirements:
   - "Pewne doświadczenie we wspinaczce sportowej"
