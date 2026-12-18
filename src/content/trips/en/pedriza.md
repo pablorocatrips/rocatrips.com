@@ -17,7 +17,7 @@ languages:
   - English
   - Spanish
 bestSeason: Spring and autumn
-image: crag-forest
+image: pedriza-climber-granite-wall
 gallery:
   - pedriza-granite-slab-climber
 itinerary: []

@@ -9,7 +9,7 @@ description: "Rock climbing in La Pedriza, granite in the Sierra de Guadarrama n
 summary: La Pedriza is a granite massif in the Sierra de Guadarrama National Park, about an hour north of Madrid, with around a thousand routes famous for friction slabs, cracks and old-school multi-pitch climbing on crags such as El Yelmo and El Pájaro. The best season is autumn to spring; some sectors close from January to July for nesting birds.
 template: destination-hub
 destination: pedriza
-image: crag-forest
+image: pedriza-climber-granite-wall
 order: 12
 updated: 2026-12-12
 faq:

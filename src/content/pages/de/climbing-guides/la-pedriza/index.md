@@ -9,7 +9,7 @@ description: "Klettern in La Pedriza, Granit in der Sierra de Guadarrama bei Mad
 summary: La Pedriza ist ein Granitmassiv im Nationalpark Sierra de Guadarrama, etwa eine Stunde nördlich von Madrid, mit rund tausend Routen, berühmt für Reibungsplatten, Risse und Mehrseillängen alter Schule an Felsen wie El Yelmo und El Pájaro. Beste Saison ist Herbst bis Frühling; einige Sektoren sind von Januar bis Juli wegen brütender Vögel gesperrt.
 template: destination-hub
 destination: pedriza
-image: crag-forest
+image: pedriza-climber-granite-wall
 order: 12
 updated: 2026-12-15
 faq:

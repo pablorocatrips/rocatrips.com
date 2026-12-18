@@ -9,7 +9,7 @@ description: "Wspinaczka w La Pedrizie, granit w Sierra de Guadarrama koło Madr
 summary: La Pedriza to granitowy masyw w Parku Narodowym Sierra de Guadarrama, ok. godzinę na północ od Madrytu, z ok. tysiącem dróg słynących z płyt tarciowych, rys i wielowyciągówek starej szkoły na skałach takich jak El Yelmo i El Pájaro. Najlepszy sezon to jesień–wiosna; niektóre sektory są zamknięte od stycznia do lipca z powodu lęgów ptaków.
 template: destination-hub
 destination: pedriza
-image: crag-forest
+image: pedriza-climber-granite-wall
 order: 12
 updated: 2026-12-15
 faq:

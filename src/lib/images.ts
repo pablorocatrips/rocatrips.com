@@ -155,6 +155,11 @@ const alts: Record<string, string> = {
   'asturias-approach-naranjo-bulnes': 'Three climbers with ropes walking through green meadows towards the Naranjo de Bulnes in the Picos de Europa, in evening light',
   'asturias-picos-slab-climber': 'Climber in a blue helmet on a grey limestone slab in the Picos de Europa, seen from above with the meadows below',
   'asturias-hermida-climber-looking-up': 'Climber in a blue helmet looking up from a limestone wall high above the Desfiladero de La Hermida, with peaks and the gorge road behind',
+  'levante-team-lunch-scallops': 'Six smiling climbers at a lunch table with scallops, mussels and beer on a terrace in Calpe',
+  'levante-belay-team-selfie': 'Selfie of three smiling climbers in helmets at a belay on a white limestone wall on the Costa Blanca',
+  'levante-rope-coiling-altea-bay': 'Climber in a blue helmet coiling the ropes at the top of a route, with the sea and the Altea bay behind',
+  'pedriza-climber-granite-wall': 'Climber in a white and orange helmet looking up at a tall granite wall in La Pedriza under a deep blue sky',
+  'taghia-climber-above-river': 'Climber in a white helmet on an orange limestone wall high above the river in a gorge near Taghia',
   'arico-red-helmet-pines': 'Climber in a red helmet leading a pocketed volcanic wall in the Arico gorge, with Canary pines behind',
   'tamadaya-gorge-pair': 'Two climbers waving from the floor of the narrow, high-walled Tamadaya gorge',
   'tamadaya-course-hanging-rope': 'Smiling course participant hanging on the rope against a grey volcanic wall in Tamadaya',
@@ -239,17 +244,17 @@ export const areaPhotos: Record<string, string[]> = {
   'exp-courses': ['course-slab-gorge-pines', 'multipitch-course-rope-throw', 'gorge-slab-clipping', 'gorge-belayer-blue-sky', 'gorge-climber-belayer', 'sport-group-partner-check'],
   'exp-beginners': ['gorge-slab-clipping', 'beginner-gorge-abseil-smile', 'beginner-basalt-wall-clipping', 'beginner-red-wall-climber', 'arico-climber-flowering-tajinaste', 'arico-scramble', 'gorge-young-belayer', 'sport-lowering-off-smiles'],
   // Costa Blanca climbing guide: Calpe and the Peñón de Ifach.
-  'guide-costa-blanca': ['ifach-climber-above-sea', 'ifach-abseil-turquoise-sea', 'ifach-summit-calpe-bay', 'levante-ifach-path', 'levante-limestone-crack', 'levante-sea-cliff-belay', 'levante-abseil-sea'],
+  'guide-costa-blanca': ['ifach-climber-above-sea', 'levante-rope-coiling-altea-bay', 'levante-belay-team-selfie', 'ifach-abseil-turquoise-sea', 'ifach-summit-calpe-bay', 'levante-ifach-path', 'levante-limestone-crack', 'levante-sea-cliff-belay', 'levante-abseil-sea'],
   // About page: our guides.
   about: ['teide-guide-ridge-abseil', 'pedriza-guide-selfie'],
   // La Pedriza climbing guide.
-  'guide-pedriza': ['pedriza-granite-slab-climber'],
+  'guide-pedriza': ['pedriza-climber-granite-wall', 'pedriza-granite-slab-climber'],
   // Gran Canaria climbing guide.
   'guide-gran-canaria': ['gran-canaria-guide-rope-cliff', 'gran-canaria-ridge-climber-valley', 'gran-canaria-guide-pointing-roque', 'gran-canaria-summit-guide', 'gran-canaria-group-crag', 'gran-canaria-pines-sunset'],
   // Taghia climbing guide: photos from our trips there.
-  'guide-taghia': ['taghia-summit-pair-valley', 'taghia-lead-crack-orange', 'taghia-second-from-above', 'taghia-terrace-team-ropes', 'taghia-belay-selfie-pair', 'taghia-approach-thumbs-up',
+  'guide-taghia': ['taghia-climber-above-river', 'taghia-summit-pair-valley', 'taghia-lead-crack-orange', 'taghia-second-from-above', 'taghia-terrace-team-ropes', 'taghia-belay-selfie-pair', 'taghia-approach-thumbs-up',
     'taghia-berber-passage-wall', 'taghia-valley-stream-walls', 'taghia-group-ropes', 'taghia-peak-yellow-flowers', 'taghia-pink-hills-peak', 'taghia-window-gorge-view'],
-  'taghia-routes': ['taghia-lead-crack-orange', 'taghia-second-from-above', 'taghia-belay-juniper-wall', 'taghia-belay-selfie-pair', 'taghia-summit-pair-valley', 'taghia-approach-thumbs-up', 'taghia-berber-passage-wall', 'taghia-pink-hills-peak'],
+  'taghia-routes': ['taghia-climber-above-river', 'taghia-lead-crack-orange', 'taghia-second-from-above', 'taghia-belay-juniper-wall', 'taghia-belay-selfie-pair', 'taghia-summit-pair-valley', 'taghia-approach-thumbs-up', 'taghia-berber-passage-wall', 'taghia-pink-hills-peak'],
   'taghia-travel': ['taghia-window-gorge-view', 'taghia-kasbah-peak', 'taghia-terrace-rest', 'taghia-peak-garden', 'taghia-group-ropes'],
   // Todra Gorge climbing guide: photos from our trips there.
   'guide-todra': ['todra-belay-selfie', 'todra-lead-canyon-walls', 'todra-multipitch-second-gorge', 'todra-belay-pair-gorge', 'todra-sport-wall-oleander', 'todra-summit-rope-valley',
@@ -276,7 +281,7 @@ export interface Photo { src: ImageMetadata; alt: string; position?: string; tex
 
 // Photos whose subject is on the left: page heroes put the title on the right
 // instead, so it doesn't cover the climber.
-const textRight = new Set(['ifach-ridge-climber-calpe-bay', 'anaga-multipitch-summit-selfie', 'beginner-gorge-top-rope']);
+const textRight = new Set(['ifach-ridge-climber-calpe-bay', 'anaga-multipitch-summit-selfie', 'beginner-gorge-top-rope', 'pedriza-climber-granite-wall']);
 
 // Where to anchor a photo when a wide hero crops it (CSS object-position).
 // Portrait shots need this to keep the important part in frame.
@@ -286,6 +291,7 @@ const positions: Record<string, string> = {
   'multipitch-belay-selfie': 'center 45%',
   'taganana-climber-coast': 'center 71%',
   'taganana-coast-ridges': 'center 22%',
+  'pedriza-climber-granite-wall': 'center 55%',
   'asturias-hermida-climber-looking-up': 'center 88%',
   'asturias-hermida-climber-gorge-road': 'center 85%',
   'beginner-gorge-top-rope': 'center 20%',

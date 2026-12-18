@@ -9,7 +9,7 @@ description: "Escalada en La Pedriza, el granito de la Sierra de Guadarrama junt
 summary: La Pedriza es un macizo de granito dentro del Parque Nacional de la Sierra de Guadarrama, a una hora al norte de Madrid, con alrededor de mil vías famosas por sus placas de adherencia, fisuras y vías largas de corte clásico en paredes como El Yelmo y El Pájaro. La mejor época va del otoño a la primavera; algunos sectores se cierran de enero a julio por la nidificación de aves.
 template: destination-hub
 destination: pedriza
-image: crag-forest
+image: pedriza-climber-granite-wall
 order: 12
 updated: 2026-12-12
 faq:

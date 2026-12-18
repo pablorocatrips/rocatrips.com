@@ -9,7 +9,7 @@ description: "Arrampicata a La Pedriza, granito nella Sierra de Guadarrama vicin
 summary: La Pedriza è un massiccio granitico nel Parco Nazionale della Sierra de Guadarrama, a circa un'ora a nord di Madrid, con circa mille vie famose per placche d'aderenza, fessure e vie lunghe vecchia scuola su pareti come El Yelmo ed El Pájaro. La stagione migliore va dall'autunno alla primavera; alcuni settori chiudono da gennaio a luglio per la nidificazione.
 template: destination-hub
 destination: pedriza
-image: crag-forest
+image: pedriza-climber-granite-wall
 order: 12
 updated: 2026-12-15
 faq:

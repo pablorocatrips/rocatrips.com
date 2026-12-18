@@ -17,7 +17,7 @@ languages:
   - Inglés
   - Español
 bestSeason: Primavera y otoño
-image: crag-forest
+image: pedriza-climber-granite-wall
 gallery:
   - pedriza-granite-slab-climber
 itinerary: []

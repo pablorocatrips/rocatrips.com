@@ -32,6 +32,7 @@ gallery:
   - taghia-approach-thumbs-up
   - taghia-valley-stream-walls
   - taghia-berber-passage-wall
+  - taghia-climber-above-river
   - taghia-peak-yellow-flowers
   - taghia-pink-hills-peak
   - taghia-peak-garden

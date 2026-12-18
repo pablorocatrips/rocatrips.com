@@ -22,6 +22,9 @@ gallery:
   - levante-ifach-path
   - ifach-climber-above-sea
   - ifach-abseil-turquoise-sea
+  - levante-rope-coiling-altea-bay
+  - levante-belay-team-selfie
+  - levante-team-lunch-scallops
   - ifach-ridge-climber-calpe-bay
   - ifach-summit-calpe-bay
   - levante-gully-climber-smile
