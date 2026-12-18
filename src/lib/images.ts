@@ -82,6 +82,7 @@ const alts: Record<string, string> = {
   'taghia-terrace-rest': 'Two climbers relaxing on a sunny guesthouse terrace in Taghia, feet up, below the big limestone walls',
   'taghia-second-from-above': 'Climber in a red helmet and pack seconding an orange limestone slab in Taghia, seen from the belay above, with the scree slope far below',
   'taghia-ledge-selfie-ropes': 'Two smiling climbers on a ledge with coiled green ropes during a multi-pitch route, with the dry ridges of the High Atlas behind',
+  'taghia-berber-passage-wall': 'Hikers crossing the Berber passage, a ledge path of wooden beams and stacked juniper trunks along the foot of a huge orange limestone wall in Taghia',
   'taghia-kasbah-peak': 'Old earth-and-stone kasbah with towers below a limestone peak and green fields in the High Atlas, under a deep blue sky',
   'taghia-belay-juniper-wall': 'Climber sitting at a belay beside a twisted juniper, with a huge limestone wall of the Taghia gorge behind',
   'taghia-belay-juniper-close': 'Climber resting at a belay next to a twisted juniper growing out of the rock, above the deep Taghia gorge',
@@ -207,8 +208,8 @@ export const areaPhotos: Record<string, string[]> = {
   'exp-beginners': ['gorge-slab-clipping', 'arico-scramble', 'gorge-young-belayer', 'sport-lowering-off-smiles'],
   // Taghia climbing guide: photos from our trips there.
   'guide-taghia': ['taghia-summit-pair-valley', 'taghia-lead-crack-orange', 'taghia-second-from-above', 'taghia-terrace-team-ropes', 'taghia-belay-selfie-pair', 'taghia-approach-thumbs-up',
-    'taghia-valley-stream-walls', 'taghia-group-ropes', 'taghia-peak-yellow-flowers', 'taghia-pink-hills-peak', 'taghia-window-gorge-view'],
-  'taghia-routes': ['taghia-lead-crack-orange', 'taghia-second-from-above', 'taghia-belay-juniper-wall', 'taghia-belay-selfie-pair', 'taghia-summit-pair-valley', 'taghia-approach-thumbs-up', 'taghia-pink-hills-peak'],
+    'taghia-berber-passage-wall', 'taghia-valley-stream-walls', 'taghia-group-ropes', 'taghia-peak-yellow-flowers', 'taghia-pink-hills-peak', 'taghia-window-gorge-view'],
+  'taghia-routes': ['taghia-lead-crack-orange', 'taghia-second-from-above', 'taghia-belay-juniper-wall', 'taghia-belay-selfie-pair', 'taghia-summit-pair-valley', 'taghia-approach-thumbs-up', 'taghia-berber-passage-wall', 'taghia-pink-hills-peak'],
   'taghia-travel': ['taghia-window-gorge-view', 'taghia-kasbah-peak', 'taghia-terrace-rest', 'taghia-peak-garden', 'taghia-group-ropes'],
   // Todra Gorge climbing guide: photos from our trips there.
   'guide-todra': ['todra-belay-selfie', 'todra-lead-canyon-walls', 'todra-belay-pair-gorge', 'todra-sport-wall-oleander', 'todra-summit-rope-valley',

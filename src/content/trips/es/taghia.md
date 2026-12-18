@@ -31,6 +31,7 @@ gallery:
   - taghia-ledge-selfie-ropes
   - taghia-approach-thumbs-up
   - taghia-valley-stream-walls
+  - taghia-berber-passage-wall
   - taghia-peak-yellow-flowers
   - taghia-pink-hills-peak
   - taghia-peak-garden
