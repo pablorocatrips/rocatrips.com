@@ -130,7 +130,7 @@ const whyUs = section('why-us');
 const ask = isHome || trip || isTripsHub ? await askUsLink(lang, d.translationKey, askTopic(entry)) : undefined;
 // Tenerife guide pages: free route advice for climbers who climb on their own.
 const routeAsk = offersRouteAdvice(entry) ? await askUsLink(lang, d.translationKey, 'routes') : undefined;
-const promoPic = photo('gorge-belayer-blue-sky');
+const promoPic = photo('arico-yellow-helmet-gully');
 const galleryNames = d.translationKey === 'gallery' ? galleryPhotos : trip ? trip.gallery : page?.gallery.length ? page.gallery : (areaPhotos[d.translationKey] ?? []);
 
 // Fact grids: [key, label, value]; empty values are skipped. The key (an old

@@ -54,12 +54,14 @@ const alts: Record<string, string> = {
   'beginner-gorge-top-rope': 'Climber in a blue helmet on a top-rope on a tall volcanic wall in a sunny gorge, with the belayer and other climbers below',
   'multipitch-belay-selfie': 'Guide taking a selfie with two smiling climbers at a belay on a multi-pitch route, with an orange rock canyon behind',
   'gorge-slab-clipping': 'Smiling climber in a blue helmet clipping a quickdraw on a sunny volcanic slab, high above a narrow gorge',
+  'anaga-multipitch-summit-selfie': 'Selfie of three smiling climbers coiling ropes at the top of a multi-pitch route in Anaga, with green ridges, a coastal village and the Atlantic below',
   'taganana-coast-ridges': 'The Anaga ridges and the Atlantic coast above Taganana, seen from a multi-pitch route',
   'taganana-climber-coast': 'Climber on a multi-pitch route above Taganana, with the village, the Anaga ridges and the Atlantic coast behind',
   'multipitch-belay-team': 'Guide taking a selfie at a multi-pitch belay while one climber sets off on the next pitch and another manages the ropes, with an orange rock canyon behind',
   'course-slab-gorge-pines': 'Climber in a blue helmet leading a volcanic slab in a green gorge with pines, while the belayer watches from below',
   'multipitch-course-belay-view': 'Looking straight down a huge orange wall from the belay, with the ropes running to a climber in blue far below and a deep canyon underneath',
   'gran-canaria-wall-road': 'Climber on a big volcanic wall high above a winding mountain road in the centre of Gran Canaria',
+  'ifach-abseil-turquoise-sea': 'Smiling climber hanging at a belay on an orange sea cliff, with the turquoise Mediterranean far below',
   'ifach-climber-above-sea': 'Climber in a blue helmet smiling up at the camera on orange limestone, seen from the belay above, with the sea breaking at the foot of the Peñón de Ifach far below',
   'ifach-ridge-climber-calpe-bay': 'Smiling climber in a blue jacket and helmet on a ledge of the Peñón de Ifach, high above the sea, with the Bay of Calpe and the Costa Blanca mountains behind',
   'ifach-summit-calpe-bay': 'Climber with a coiled rope on the summit ridge of the Peñón de Ifach, looking over the sunlit sea, the port and the Bay of Calpe, with the Costa Blanca mountains behind',
@@ -71,6 +73,9 @@ const alts: Record<string, string> = {
   'levante-limestone-crack': 'Climber seconding a grey limestone crack among dwarf palms',
   'gran-canaria-pines-sunset': 'Canary pines and a sea of clouds at sunset in the mountains of Gran Canaria',
   'gran-canaria-group-crag': 'Group of climbers relaxing at the foot of a red volcanic wall with palm trees in Gran Canaria',
+  'gran-canaria-guide-rope-cliff': 'Guide in a sun hat carrying a coiled red rope, looking across at a huge volcanic cliff above a winding road in the centre of Gran Canaria',
+  'gran-canaria-guide-pointing-roque': 'Guide with a red rope pointing up at a rock tower on a ridge in the summits of Gran Canaria, with pine-covered mountains in the haze',
+  'gran-canaria-ridge-climber-valley': 'Smiling climber in a pink jacket on a rocky ridge above a deep pine-covered valley and winding road in Gran Canaria, under heavy clouds',
   'gran-canaria-summit-guide': 'Guide carrying a rope pointing out a route on a rock pinnacle in the summits of Gran Canaria, on a cloudy day',
   'taghia-gorge-walls': 'Huge orange limestone walls and a deep narrow gorge in Taghia, in the High Atlas of Morocco',
   // Rocatrips trips to Taghia (Morocco)
@@ -130,6 +135,9 @@ const alts: Record<string, string> = {
   'arico-lowering-smile': 'Smiling climber in glasses being lowered off a pocketed orange wall in Arico, with quickdraws on the bolts',
   'arico-lead-quickdraws': 'Climber in a blue helmet with quickdraws on the harness, starting a lead on a pocketed volcanic wall in Arico',
   'arico-partner-check-guide': 'Guide checking a climber\'s figure-eight knot and harness before a route in Arico',
+  'arico-blue-helmet-pocket-wall': 'Climber in a blue helmet leading a pocketed volcanic wall in the Arico gorge, with Canary pines on the skyline',
+  'arico-yellow-helmet-gully': 'Climber in a yellow helmet leading a shady volcanic wall in a narrow gully of the Arico gorge, under a deep blue sky with pines above',
+  'arico-lead-from-below-pines': 'Looking up at a climber leading a tall orange volcanic wall in the Arico gorge, the rope running down, with pines against a blue sky',
   'arico-red-helmet-pines': 'Climber in a red helmet leading a pocketed volcanic wall in the Arico gorge, with Canary pines behind',
   'tamadaya-gorge-pair': 'Two climbers waving from the floor of the narrow, high-walled Tamadaya gorge',
   'tamadaya-course-hanging-rope': 'Smiling course participant hanging on the rope against a grey volcanic wall in Tamadaya',
@@ -159,7 +167,7 @@ const byKey: Record<string, string> = {
   'exp-families': 'family-kids-crag',
   'exp-courses': 'arico-climber-corner',
   'exp-sport': 'arico-climber-blue-sky',
-  'exp-multipitch': 'taganana-coast-ridges',
+  'exp-multipitch': 'anaga-multipitch-summit-selfie',
   'exp-private': 'multipitch-belay-team',
   trips: 'levante-abseil-sea',
   'climbing-guides': 'taghia-gorge-walls',
@@ -199,7 +207,7 @@ const hash = (s: string) => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >
 // Photos shown on an area or experience page (in this order) and, all together, on /gallery/.
 export const areaPhotos: Record<string, string[]> = {
   'area-arico': ['arico-climber-pockets', 'arico-climber-blue-sky', 'arico-climber-grey-wall', 'arico-guide-orange-wall', 'arico-gorge-climber', 'arico-belayer-pines', 'arico-climber-gorge-view', 'arico-scramble', 'arico-lead-pockets',
-    'arico-climber-corner', 'arico-lowering-smile', 'arico-lead-quickdraws', 'arico-partner-check-guide', 'arico-red-helmet-pines'],
+    'arico-climber-corner', 'arico-lowering-smile', 'arico-lead-quickdraws', 'arico-partner-check-guide', 'arico-red-helmet-pines', 'arico-blue-helmet-pocket-wall', 'arico-yellow-helmet-gully', 'arico-lead-from-below-pines'],
   'area-tamadaya': [
     'tamadaya-gorge-group', 'tamadaya-guide-high-five', 'tamadaya-parent-belaying-kids', 'tamadaya-family-group',
     'tamadaya-family-break', 'tamadaya-girl-climbing', 'tamadaya-reach', 'tamadaya-teen-climber',
@@ -210,10 +218,13 @@ export const areaPhotos: Record<string, string[]> = {
   // Experience pages with their own photo grid (not added to /gallery/ again).
   'exp-sport': ['sport-group-lead-climber', 'sport-group-belayers', 'sport-group-partner-check',
     'sport-belayer-lead', 'sport-gorge-cardones', 'sport-lowering-off-smiles', 'arico-lead-pockets'],
+  'exp-multipitch': ['anaga-multipitch-summit-selfie', 'taganana-multipitch-climber', 'multipitch-orange-wall-second', 'multipitch-hanging-belay', 'multipitch-belay-selfie', 'taganana-climber-coast', 'multipitch-belay-team'],
   'exp-courses': ['course-slab-gorge-pines', 'gorge-slab-clipping', 'gorge-belayer-blue-sky', 'gorge-climber-belayer', 'sport-group-partner-check'],
   'exp-beginners': ['gorge-slab-clipping', 'arico-scramble', 'gorge-young-belayer', 'sport-lowering-off-smiles'],
   // Costa Blanca climbing guide: Calpe and the Peñón de Ifach.
-  'guide-costa-blanca': ['ifach-climber-above-sea', 'ifach-summit-calpe-bay', 'levante-ifach-path', 'levante-limestone-crack', 'levante-sea-cliff-belay', 'levante-abseil-sea'],
+  'guide-costa-blanca': ['ifach-climber-above-sea', 'ifach-abseil-turquoise-sea', 'ifach-summit-calpe-bay', 'levante-ifach-path', 'levante-limestone-crack', 'levante-sea-cliff-belay', 'levante-abseil-sea'],
+  // Gran Canaria climbing guide.
+  'guide-gran-canaria': ['gran-canaria-guide-rope-cliff', 'gran-canaria-ridge-climber-valley', 'gran-canaria-guide-pointing-roque', 'gran-canaria-summit-guide', 'gran-canaria-group-crag', 'gran-canaria-pines-sunset'],
   // Taghia climbing guide: photos from our trips there.
   'guide-taghia': ['taghia-summit-pair-valley', 'taghia-lead-crack-orange', 'taghia-second-from-above', 'taghia-terrace-team-ropes', 'taghia-belay-selfie-pair', 'taghia-approach-thumbs-up',
     'taghia-berber-passage-wall', 'taghia-valley-stream-walls', 'taghia-group-ropes', 'taghia-peak-yellow-flowers', 'taghia-pink-hills-peak', 'taghia-window-gorge-view'],
@@ -244,7 +255,7 @@ export interface Photo { src: ImageMetadata; alt: string; position?: string; tex
 
 // Photos whose subject is on the left: page heroes put the title on the right
 // instead, so it doesn't cover the climber.
-const textRight = new Set(['ifach-ridge-climber-calpe-bay']);
+const textRight = new Set(['ifach-ridge-climber-calpe-bay', 'anaga-multipitch-summit-selfie']);
 
 // Where to anchor a photo when a wide hero crops it (CSS object-position).
 // Portrait shots need this to keep the important part in frame.
@@ -254,6 +265,7 @@ const positions: Record<string, string> = {
   'multipitch-belay-selfie': 'center 45%',
   'taganana-climber-coast': 'center 71%',
   'taganana-coast-ridges': 'center 22%',
+  'anaga-multipitch-summit-selfie': 'center 45%',
   'levante-abseil-sea': 'center 38%',
   'course-slab-gorge-pines': 'center 60%',
   'arico-climber-corner': 'center 40%',

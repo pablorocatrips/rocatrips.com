@@ -21,6 +21,7 @@ image: levante-sea-cliff-belay
 gallery:
   - levante-ifach-path
   - ifach-climber-above-sea
+  - ifach-abseil-turquoise-sea
   - ifach-ridge-climber-calpe-bay
   - ifach-summit-calpe-bay
   - levante-gully-climber-smile

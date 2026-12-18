@@ -22,6 +22,9 @@ gallery:
   - gran-canaria-pines-sunset
   - gran-canaria-group-crag
   - gran-canaria-summit-guide
+  - gran-canaria-guide-rope-cliff
+  - gran-canaria-ridge-climber-valley
+  - gran-canaria-guide-pointing-roque
 itinerary:
   - "Day 1: arrival, group introductions and the plan for the week."
   - "Day 2: around Roque Nublo, starting with sport climbing."
