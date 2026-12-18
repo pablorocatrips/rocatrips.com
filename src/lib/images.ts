@@ -138,6 +138,15 @@ const alts: Record<string, string> = {
   'arico-blue-helmet-pocket-wall': 'Climber in a blue helmet leading a pocketed volcanic wall in the Arico gorge, with Canary pines on the skyline',
   'arico-yellow-helmet-gully': 'Climber in a yellow helmet leading a shady volcanic wall in a narrow gully of the Arico gorge, under a deep blue sky with pines above',
   'arico-lead-from-below-pines': 'Looking up at a climber leading a tall orange volcanic wall in the Arico gorge, the rope running down, with pines against a blue sky',
+  'multipitch-course-rope-throw': 'Climber in an orange helmet at a belay on a multi-pitch course, throwing the ropes down a green gully with cardón cactus',
+  'teide-guided-belay-selfie': 'Two smiling climbers at a belay on a guided route in Las Cañadas del Teide, with the volcanic plain and crater walls behind',
+  'beginner-basalt-wall-clipping': 'Beginner in a yellow helmet clipping a quickdraw on a grey basalt wall in Tenerife',
+  'beginner-gorge-abseil-smile': 'Smiling beginner abseiling down smooth grey rock in a Tenerife gorge, with the group waiting below',
+  'beginner-red-wall-climber': 'Climber in a white top on a pocketed red volcanic wall under a blue sky with clouds and pines',
+  'arico-climber-flowering-tajinaste': 'Climber leading a pocketed wall in the Arico gorge beside a flowering tajinaste, under a blue sky',
+  'guaria-orange-wall-crack': 'Climber in an orange helmet laybacking a crack on the orange wall of Guaria, in the south of Tenerife',
+  'teide-guide-ridge-abseil': 'Guide in a blue jacket and orange helmet on a rock ridge in Las Cañadas, with Mount Teide and a blue sky behind',
+  'pedriza-guide-selfie': 'Selfie of a smiling guide in a white helmet carrying a rope among the granite domes of La Pedriza',
   'arico-red-helmet-pines': 'Climber in a red helmet leading a pocketed volcanic wall in the Arico gorge, with Canary pines behind',
   'tamadaya-gorge-pair': 'Two climbers waving from the floor of the narrow, high-walled Tamadaya gorge',
   'tamadaya-course-hanging-rope': 'Smiling course participant hanging on the rope against a grey volcanic wall in Tamadaya',
@@ -175,7 +184,7 @@ const byKey: Record<string, string> = {
   'area-capricho': 'teide-portrait',
   'area-dws': 'natural-pool',
   'area-bouldering': 'climber-boulder',
-  'area-guaria': 'multipitch-orange-wall-second',
+  'area-guaria': 'guaria-orange-wall-crack',
   'area-arico': 'arico-climber-pockets',
   'area-tamadaya': 'tamadaya-gorge-group',
   'area-el-rio': 'el-rio-climber-reservoir',
@@ -207,7 +216,7 @@ const hash = (s: string) => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >
 // Photos shown on an area or experience page (in this order) and, all together, on /gallery/.
 export const areaPhotos: Record<string, string[]> = {
   'area-arico': ['arico-climber-pockets', 'arico-climber-blue-sky', 'arico-climber-grey-wall', 'arico-guide-orange-wall', 'arico-gorge-climber', 'arico-belayer-pines', 'arico-climber-gorge-view', 'arico-scramble', 'arico-lead-pockets',
-    'arico-climber-corner', 'arico-lowering-smile', 'arico-lead-quickdraws', 'arico-partner-check-guide', 'arico-red-helmet-pines', 'arico-blue-helmet-pocket-wall', 'arico-yellow-helmet-gully', 'arico-lead-from-below-pines'],
+    'arico-climber-corner', 'arico-lowering-smile', 'arico-lead-quickdraws', 'arico-partner-check-guide', 'arico-red-helmet-pines', 'arico-climber-flowering-tajinaste', 'arico-blue-helmet-pocket-wall', 'arico-yellow-helmet-gully', 'arico-lead-from-below-pines'],
   'area-tamadaya': [
     'tamadaya-gorge-group', 'tamadaya-guide-high-five', 'tamadaya-parent-belaying-kids', 'tamadaya-family-group',
     'tamadaya-family-break', 'tamadaya-girl-climbing', 'tamadaya-reach', 'tamadaya-teen-climber',
@@ -216,13 +225,15 @@ export const areaPhotos: Record<string, string[]> = {
   ],
   'area-el-rio': ['el-rio-climber-reservoir', 'el-rio-orange-wall'],
   // Experience pages with their own photo grid (not added to /gallery/ again).
-  'exp-sport': ['sport-group-lead-climber', 'sport-group-belayers', 'sport-group-partner-check',
+  'exp-sport': ['sport-group-lead-climber', 'teide-guided-belay-selfie', 'sport-group-belayers', 'sport-group-partner-check',
     'sport-belayer-lead', 'sport-gorge-cardones', 'sport-lowering-off-smiles', 'arico-lead-pockets'],
-  'exp-multipitch': ['anaga-multipitch-summit-selfie', 'taganana-multipitch-climber', 'multipitch-orange-wall-second', 'multipitch-hanging-belay', 'multipitch-belay-selfie', 'taganana-climber-coast', 'multipitch-belay-team'],
-  'exp-courses': ['course-slab-gorge-pines', 'gorge-slab-clipping', 'gorge-belayer-blue-sky', 'gorge-climber-belayer', 'sport-group-partner-check'],
-  'exp-beginners': ['gorge-slab-clipping', 'arico-scramble', 'gorge-young-belayer', 'sport-lowering-off-smiles'],
+  'exp-multipitch': ['anaga-multipitch-summit-selfie', 'multipitch-course-rope-throw', 'taganana-multipitch-climber', 'multipitch-orange-wall-second', 'multipitch-hanging-belay', 'multipitch-belay-selfie', 'taganana-climber-coast', 'multipitch-belay-team'],
+  'exp-courses': ['course-slab-gorge-pines', 'multipitch-course-rope-throw', 'gorge-slab-clipping', 'gorge-belayer-blue-sky', 'gorge-climber-belayer', 'sport-group-partner-check'],
+  'exp-beginners': ['gorge-slab-clipping', 'beginner-gorge-abseil-smile', 'beginner-basalt-wall-clipping', 'beginner-red-wall-climber', 'arico-climber-flowering-tajinaste', 'arico-scramble', 'gorge-young-belayer', 'sport-lowering-off-smiles'],
   // Costa Blanca climbing guide: Calpe and the Peñón de Ifach.
   'guide-costa-blanca': ['ifach-climber-above-sea', 'ifach-abseil-turquoise-sea', 'ifach-summit-calpe-bay', 'levante-ifach-path', 'levante-limestone-crack', 'levante-sea-cliff-belay', 'levante-abseil-sea'],
+  // About page: our guides.
+  about: ['teide-guide-ridge-abseil', 'pedriza-guide-selfie'],
   // Gran Canaria climbing guide.
   'guide-gran-canaria': ['gran-canaria-guide-rope-cliff', 'gran-canaria-ridge-climber-valley', 'gran-canaria-guide-pointing-roque', 'gran-canaria-summit-guide', 'gran-canaria-group-crag', 'gran-canaria-pines-sunset'],
   // Taghia climbing guide: photos from our trips there.
