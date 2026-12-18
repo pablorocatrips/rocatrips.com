@@ -22,6 +22,9 @@ gallery:
   - levante-ifach-path
   - ifach-climber-above-sea
   - ifach-ridge-climber-calpe-bay
+  - ifach-summit-calpe-bay
+  - levante-gully-climber-smile
+  - levante-gully-selfie-sea
   - levante-limestone-crack
 itinerary: []
 requirements:
