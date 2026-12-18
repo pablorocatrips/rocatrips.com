@@ -266,7 +266,7 @@ export interface Photo { src: ImageMetadata; alt: string; position?: string; tex
 
 // Photos whose subject is on the left: page heroes put the title on the right
 // instead, so it doesn't cover the climber.
-const textRight = new Set(['ifach-ridge-climber-calpe-bay', 'anaga-multipitch-summit-selfie']);
+const textRight = new Set(['ifach-ridge-climber-calpe-bay', 'anaga-multipitch-summit-selfie', 'beginner-gorge-top-rope']);
 
 // Where to anchor a photo when a wide hero crops it (CSS object-position).
 // Portrait shots need this to keep the important part in frame.
@@ -276,6 +276,7 @@ const positions: Record<string, string> = {
   'multipitch-belay-selfie': 'center 45%',
   'taganana-climber-coast': 'center 71%',
   'taganana-coast-ridges': 'center 22%',
+  'beginner-gorge-top-rope': 'center 20%',
   'anaga-multipitch-summit-selfie': 'center 45%',
   'levante-abseil-sea': 'center 38%',
   'course-slab-gorge-pines': 'center 60%',
