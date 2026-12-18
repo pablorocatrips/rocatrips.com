@@ -22,6 +22,7 @@ image: todra-belayer-pointing-gorge
 gallery:
   - todra-belay-selfie
   - todra-lead-canyon-walls
+  - todra-multipitch-second-gorge
   - merzouga-dunes-sunrise
   - todra-lead-clipping-wall
   - todra-belay-selfie-pair
