@@ -70,7 +70,11 @@ const experiences = defineCollection({
     durationISO: z.string().optional(), // e.g. "PT4H" for schema.org
     durationShort: z.string().optional(), // big number in the facts card, e.g. "4–6½ h" (else hours from durationISO)
     gearIncluded: z.boolean().default(true), // "All gear included" tag in the facts card
-    priceFrom: z.number().nullable().default(null), // EUR per person; null = on request
+    priceFrom: z.number().nullable().default(null), // EUR per person; null = from `prices`, else on request
+    // Price options shown in "What it costs" (ExpPrices.astro): `one` = one climber alone,
+    // `two` = per person when two climb. `pricesNote`: a line under them (e.g. multi-day on request).
+    prices: z.array(z.object({ label: z.string(), one: z.number(), two: z.number() })).default([]),
+    pricesNote: z.string().optional(),
     groupSize: z.string().optional(),
     languages: z.array(z.string()).default(['English', 'Spanish']),
     meetingPoint: z.string().optional(),
@@ -87,7 +91,7 @@ const experiences = defineCollection({
     related: z.array(z.string()).default([]), // experience translationKeys
     kinecallUrl: z.url().optional(), // deep link; falls back to site default
     image: z.string().optional(), // TODO: hero photo path once photos arrive
-  }),
+  }).transform((d) => ({ ...d, priceFrom: d.priceFrom ?? (d.prices.length ? Math.min(...d.prices.map((p) => p.two)) : null) })),
 });
 
 // Multi-day climbing trips outside Tenerife (/climbing-trips/<id>/). Their job is

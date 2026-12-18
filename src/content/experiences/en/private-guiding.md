@@ -7,6 +7,10 @@ h1: Private climbing guide in Tenerife
 navLabel: Private guiding
 description: Hire a private climbing guide in Tenerife for a day or a full climbing week. Tailored to your level, goals and dates. Couples, families, teams and groups.
 summary: A private guide for your group alone, with the day or week built around your level and goals. It can be a first climb, coaching on a project, trad or multi-pitch, Teide National Park, or a full climbing week.
+prices:
+  - { label: "Half day · 4 h", one: 190, two: 110 }
+  - { label: "Full day · 6 h", one: 310, two: 175 }
+pricesNote: "Multi-day plans and climbing weeks: send us your dates and we’ll reply with a price."
 groupSize: Max 2 climbers per guide
 level: all
 duration: Half day, full day or multi-day

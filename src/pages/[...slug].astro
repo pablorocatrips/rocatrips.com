@@ -6,6 +6,7 @@ import Base from '../layouts/Base.astro';
 import Card from '../components/Card.astro';
 import Cta from '../components/Cta.astro';
 import TrustBar from '../components/TrustBar.astro';
+import ExpPrices from '../components/ExpPrices.astro';
 import ExpFacts from '../components/ExpFacts.astro';
 import Hero from '../components/Hero.astro';
 import Banner from '../components/Banner.astro';
@@ -274,7 +275,8 @@ const eyebrow = page?.tripDate ? page.tripDate : exp ? `${levelLabels[lang][exp.
       </div>
     )}
     {showConsiderations && !isHome && <Considerations lang={lang} />}
-    {exp && <p><a class="btn" data-cta="experience-body" href={bookUrl} rel="noopener" target="_blank">{t.book}</a></p>}
+    {exp && exp.prices.length > 0 && <ExpPrices prices={exp.prices} note={exp.pricesNote} lang={lang} bookUrl={bookUrl} />}
+    {exp && exp.prices.length === 0 && <p><a class="btn" data-cta="experience-body" href={bookUrl} rel="noopener" target="_blank">{t.book}</a></p>}
     {exp && <TripsBand lang={lang} variant="experience" />}
     {linkedAreas.length > 0 && (<><h2>{t.where}</h2><ul class="cards">{linkedAreas.map((e) => <Card entry={e} />)}</ul></>)}
 

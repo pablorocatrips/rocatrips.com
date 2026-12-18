@@ -11,7 +11,9 @@ groupSize: Maks. 2 wspinaczy na przewodnika
 level: intermediate
 duration: Pół dnia (ok. 4 godziny) lub cały dzień (ok. 6,5 godziny z podejściem)
 durationShort: "4–6 h"
-priceFrom: 80
+prices:
+  - { label: "Pół dnia · 4 h", one: 190, two: 110 }
+  - { label: "Cały dzień · 6 h", one: 310, two: 175 }
 languages: [Angielski, Hiszpański]
 season: Cały rok (rejon wybierany według słońca, cienia i wiatru)
 meetingPoint: Podajemy po rezerwacji, zależnie od rejonu

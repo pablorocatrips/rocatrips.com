@@ -127,7 +127,20 @@ export function forEntry(entry: AnyEntry, bookUrl: string, trips: AnyEntry[] = [
       touristType: e.level,
       provider: { '@id': `${site.url}/#org` },
       ...(e.durationISO ? { duration: e.durationISO } : {}),
-      ...(e.priceFrom != null
+      ...(e.prices.length > 0
+        ? {
+            // lowest: per person when two climb; highest: one climber alone.
+            offers: {
+              '@type': 'AggregateOffer',
+              lowPrice: Math.min(...e.prices.map((p) => p.two)),
+              highPrice: Math.max(...e.prices.map((p) => p.one)),
+              offerCount: e.prices.length,
+              priceCurrency: 'EUR',
+              url: bookUrl,
+              availability: 'https://schema.org/InStock',
+            },
+          }
+        : e.priceFrom != null
         ? {
             offers: {
               '@type': 'Offer',

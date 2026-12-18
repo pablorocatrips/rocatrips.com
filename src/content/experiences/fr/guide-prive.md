@@ -7,6 +7,10 @@ h1: Guide d'escalade privé à Tenerife
 navLabel: Guide privé
 description: Réservez un guide d'escalade privé à Tenerife pour une journée ou une semaine, selon votre niveau, vos objectifs et vos dates. Couples, familles, cordées et groupes.
 summary: Un guide privé pour votre groupe uniquement, avec une journée ou une semaine construite autour de votre niveau et de vos objectifs. Première grimpe, coaching sur un projet, terrain d'aventure ou grandes voies, parc national du Teide ou semaine complète d'escalade.
+prices:
+  - { label: "Demi-journée · 4 h", one: 190, two: 110 }
+  - { label: "Journée · 6 h", one: 310, two: 175 }
+pricesNote: "Plusieurs jours ou une semaine d’escalade : envoyez-nous vos dates, nous vous répondrons avec un prix."
 groupSize: 2 grimpeurs max. par guide
 level: all
 duration: Demi-journée, journée ou plusieurs jours

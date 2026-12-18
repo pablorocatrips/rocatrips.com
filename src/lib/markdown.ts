@@ -45,6 +45,9 @@ function factLines(entry: AnyEntry): string[] {
     const e = entry.data;
     facts.push(
       [t.from, e.priceFrom != null ? `€${e.priceFrom} ${t.perPerson}` : t.priceOnRequest],
+      // Every option spelled out, so AI answers quote the real prices.
+      ...e.prices.map((p): [string, unknown] => [p.label, `2 × €${p.two} = €${p.two * 2} · 1 × €${p.one}`]),
+      [t.priceOnRequest, e.pricesNote],
       [t.duration, e.duration],
       [t.level, levelLabels[lang][e.level]],
       [t.groupSize, e.groupSize],

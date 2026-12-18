@@ -10,7 +10,7 @@ summary: Una sesión de escalada en roca pensada para familias, con vías cortas
 groupSize: Grupos reducidos (según la edad de los niños)
 level: beginner
 duration: Unas 4 horas
-priceFrom: 45
+priceFrom: 60
 durationISO: PT4H
 languages: [Inglés, Español]
 season: Todo el año (por la mañana en verano)

@@ -42,8 +42,8 @@ courses:
     image: crack-climbing-lead
     duration: "1 dzień (6 godzin)"
     prices:
-      - "1 osoba: 250 €"
-      - "2 osoby: 180 € za osobę"
+      - "1 osoba: 340 €"
+      - "2 osoby: 210 € za osobę"
     text: "Naucz się poprawnie osadzać własną asekurację, podstaw wspinaczki hakowej i podstaw wspinaczki rysowej."
     points:
       - "Wprowadzenie do sprzętu: friendy i kości, jak je poprawnie osadzać i jak ich używać."
@@ -55,6 +55,9 @@ courses:
     title: "Kurs dróg wielowyciągowych"
     image: multipitch-course-belay-view
     duration: "2 dni (po 6 godzin dziennie)"
+    prices:
+      - "1 osoba: 680 €"
+      - "2 osoby: 400 € za osobę"
     text: "Dwa dni na naukę technik wielowyciągowych i wykorzystanie ich w praktyce na prawdziwej drodze."
     points:
       - "Dzień 1: techniki wielowyciągowe."
