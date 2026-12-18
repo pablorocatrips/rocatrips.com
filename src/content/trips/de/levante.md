@@ -20,6 +20,8 @@ bestSeason: Herbst bis Frühling
 image: levante-sea-cliff-belay
 gallery:
   - levante-ifach-path
+  - ifach-climber-above-sea
+  - ifach-ridge-climber-calpe-bay
   - levante-limestone-crack
 itinerary: []
 requirements:

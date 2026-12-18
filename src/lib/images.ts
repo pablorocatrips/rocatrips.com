@@ -60,6 +60,7 @@ const alts: Record<string, string> = {
   'course-slab-gorge-pines': 'Climber in a blue helmet leading a volcanic slab in a green gorge with pines, while the belayer watches from below',
   'multipitch-course-belay-view': 'Looking straight down a huge orange wall from the belay, with the ropes running to a climber in blue far below and a deep canyon underneath',
   'gran-canaria-wall-road': 'Climber on a big volcanic wall high above a winding mountain road in the centre of Gran Canaria',
+  'ifach-climber-above-sea': 'Climber in a blue helmet smiling up at the camera on orange limestone, seen from the belay above, with the sea breaking at the foot of the Peñón de Ifach far below',
   'ifach-ridge-climber-calpe-bay': 'Smiling climber in a blue jacket and helmet on a ledge of the Peñón de Ifach, high above the sea, with the Bay of Calpe and the Costa Blanca mountains behind',
   'levante-ifach-path': 'Climber walking the path below the Peñón de Ifach, with Calpe and its bay below at sunset',
   'levante-sea-cliff-belay': 'Looking down an orange sea cliff from the belay, with the ropes running down to the turquoise Mediterranean',
@@ -207,6 +208,8 @@ export const areaPhotos: Record<string, string[]> = {
     'sport-belayer-lead', 'sport-gorge-cardones', 'sport-lowering-off-smiles', 'arico-lead-pockets'],
   'exp-courses': ['course-slab-gorge-pines', 'gorge-slab-clipping', 'gorge-belayer-blue-sky', 'gorge-climber-belayer', 'sport-group-partner-check'],
   'exp-beginners': ['gorge-slab-clipping', 'arico-scramble', 'gorge-young-belayer', 'sport-lowering-off-smiles'],
+  // Costa Blanca climbing guide: Calpe and the Peñón de Ifach.
+  'guide-costa-blanca': ['ifach-climber-above-sea', 'levante-ifach-path', 'levante-limestone-crack', 'levante-sea-cliff-belay', 'levante-abseil-sea'],
   // Taghia climbing guide: photos from our trips there.
   'guide-taghia': ['taghia-summit-pair-valley', 'taghia-lead-crack-orange', 'taghia-second-from-above', 'taghia-terrace-team-ropes', 'taghia-belay-selfie-pair', 'taghia-approach-thumbs-up',
     'taghia-berber-passage-wall', 'taghia-valley-stream-walls', 'taghia-group-ropes', 'taghia-peak-yellow-flowers', 'taghia-pink-hills-peak', 'taghia-window-gorge-view'],
