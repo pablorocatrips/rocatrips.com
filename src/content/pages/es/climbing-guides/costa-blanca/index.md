@@ -9,7 +9,7 @@ description: "Escalada en la Costa Blanca: miles de vías en caliza, de Sella al
 summary: La Costa Blanca, en la provincia de Alicante, tiene más de 4.000 vías de deportiva en caliza y vías largas clásicas en acantilados y montañas como el Peñón de Ifach y el Puig Campana. Su mejor época va de octubre a abril, y se llega fácilmente en avión a Alicante desde casi toda Europa.
 template: destination-hub
 destination: costa-blanca
-image: levante-ifach-path
+image: ifach-ridge-climber-calpe-bay
 order: 11
 updated: 2026-12-12
 faq:

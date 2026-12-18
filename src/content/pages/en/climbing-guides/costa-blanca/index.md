@@ -9,7 +9,7 @@ description: "Rock climbing on the Costa Blanca: thousands of limestone routes f
 summary: The Costa Blanca, in Alicante on Spain's Mediterranean coast, has more than 4,000 limestone sport routes plus multi-pitch classics on sea cliffs and mountains such as the Peñón de Ifach and the Puig Campana. It's at its best from October to April, an easy flight to Alicante from most of Europe.
 template: destination-hub
 destination: costa-blanca
-image: levante-ifach-path
+image: ifach-ridge-climber-calpe-bay
 order: 11
 updated: 2026-12-12
 faq:

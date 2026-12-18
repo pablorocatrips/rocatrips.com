@@ -9,7 +9,7 @@ description: "Escalade sur la Costa Blanca : des milliers de voies calcaires, de
 summary: La Costa Blanca, dans la province d'Alicante sur la côte méditerranéenne espagnole, compte plus de 4 000 voies sportives sur calcaire, ainsi que des grandes voies classiques sur falaises marines et montagnes comme le Peñón de Ifach et le Puig Campana. La meilleure saison va d'octobre à avril, à un vol facile d'Alicante depuis la plupart des villes d'Europe.
 template: destination-hub
 destination: costa-blanca
-image: levante-ifach-path
+image: ifach-ridge-climber-calpe-bay
 order: 11
 updated: 2026-12-12
 faq:

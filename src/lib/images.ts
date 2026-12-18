@@ -60,6 +60,7 @@ const alts: Record<string, string> = {
   'course-slab-gorge-pines': 'Climber in a blue helmet leading a volcanic slab in a green gorge with pines, while the belayer watches from below',
   'multipitch-course-belay-view': 'Looking straight down a huge orange wall from the belay, with the ropes running to a climber in blue far below and a deep canyon underneath',
   'gran-canaria-wall-road': 'Climber on a big volcanic wall high above a winding mountain road in the centre of Gran Canaria',
+  'ifach-ridge-climber-calpe-bay': 'Smiling climber in a blue jacket and helmet on a ledge of the Peñón de Ifach, high above the sea, with the Bay of Calpe and the Costa Blanca mountains behind',
   'levante-ifach-path': 'Climber walking the path below the Peñón de Ifach, with Calpe and its bay below at sunset',
   'levante-sea-cliff-belay': 'Looking down an orange sea cliff from the belay, with the ropes running down to the turquoise Mediterranean',
   'levante-abseil-sea': 'Climber abseiling a huge limestone wall above the Mediterranean on a sunny day',
@@ -232,7 +233,11 @@ export const galleryPhotos = [
   'pablo-vicens',
 ];
 
-export interface Photo { src: ImageMetadata; alt: string; position?: string; }
+export interface Photo { src: ImageMetadata; alt: string; position?: string; textRight?: boolean; }
+
+// Photos whose subject is on the left: page heroes put the title on the right
+// instead, so it doesn't cover the climber.
+const textRight = new Set(['ifach-ridge-climber-calpe-bay']);
 
 // Where to anchor a photo when a wide hero crops it (CSS object-position).
 // Portrait shots need this to keep the important part in frame.
@@ -246,6 +251,7 @@ const positions: Record<string, string> = {
   'course-slab-gorge-pines': 'center 60%',
   'arico-climber-corner': 'center 40%',
   'arico-red-helmet-pines': 'center 60%',
+  'ifach-ridge-climber-calpe-bay': 'center 42%',
   'todra-belay-pair-gorge': 'center 62%',
   'todra-belayer-rope-gorge': 'center 62%',
   'todra-belayer-pointing-gorge': 'center 60%',
@@ -257,7 +263,7 @@ export function photo(name: string): Photo {
   const src = photos[name];
   if (!src) throw new Error(`Unknown photo "${name}": no file src/assets/photos/${name}.jpg`);
   if (!(name in alts)) throw new Error(`Photo "${name}" has no alt text in src/lib/images.ts`);
-  return { src, alt: alts[name], position: positions[name] };
+  return { src, alt: alts[name], position: positions[name], textRight: textRight.has(name) };
 }
 
 export function photoFor(entry: AnyEntry): Photo {

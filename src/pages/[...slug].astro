@@ -174,12 +174,13 @@ const facts: Fact[] = exp
     : [];
 const shownFacts = facts.filter(([, , v]) => v);
 const areasHub = isHome || isPlanHub ? await byKey('areas', lang) : undefined;
+const heroPhoto = photoFor(entry);
 const lead = 'summary' in d && d.summary ? d.summary : isHome ? d.description : undefined;
 const eyebrow = page?.tripDate ? page.tripDate : exp ? `${levelLabels[lang][exp.level]} · ${withoutBrackets(exp.duration)}` : trip ? `${trip.country} · ${trip.duration}` : area ? area.region : undefined;
 ---
 
 <Base entry={entry} bookUrl={bookHref} schema={schema}>
-  <Hero slot="hero" photo={photoFor(entry)} title={d.h1 ?? d.title} lead={lead} eyebrow={eyebrow} size={isHome ? 'full' : 'page'}>
+  <Hero slot="hero" photo={heroPhoto} title={d.h1 ?? d.title} lead={lead} eyebrow={eyebrow} size={isHome ? 'full' : 'page'} align={heroPhoto.textRight && !isHome ? 'right' : 'left'}>
     {(isHome || exp) && <a class="btn" data-cta="hero" href={bookUrl} rel="noopener" target="_blank">{t.book}</a>}
     {isGuidePage && !guideTrip && <a class="btn" data-cta="hero" href={bookHref}>{t.bookExperience}</a>}
     {guideTrip && place && <a class="btn" data-cta="guide-hero" href={guideTrip.data.path}>{fill(t.guideHeroCta, place)}</a>}

@@ -9,7 +9,7 @@ description: "Wspinaczka na Costa Blanca: tysiące dróg na wapieniu od Selli po
 summary: Costa Blanca w Alicante, na śródziemnomorskim wybrzeżu Hiszpanii, ma ponad 4000 dróg sportowych na wapieniu oraz klasyczne wielowyciągówki na nadmorskich klifach i górach, takich jak Peñón de Ifach i Puig Campana. Najlepiej jest od października do kwietnia, a do Alicante łatwo dolecieć z prawie całej Europy.
 template: destination-hub
 destination: costa-blanca
-image: levante-ifach-path
+image: ifach-ridge-climber-calpe-bay
 order: 11
 updated: 2026-12-15
 faq:

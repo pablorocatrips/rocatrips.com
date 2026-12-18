@@ -9,7 +9,7 @@ description: "Klettern an der Costa Blanca: Tausende Kalkrouten von Sella bis zu
 summary: Die Costa Blanca in Alicante an Spaniens Mittelmeerküste hat über 4.000 Sportkletterrouten an Kalk, dazu Mehrseillängen-Klassiker an Meeresklippen und Bergen wie dem Peñón de Ifach und dem Puig Campana. Am besten ist sie von Oktober bis April, mit einem kurzen Flug nach Alicante aus fast ganz Europa.
 template: destination-hub
 destination: costa-blanca
-image: levante-ifach-path
+image: ifach-ridge-climber-calpe-bay
 order: 11
 updated: 2026-12-15
 faq:

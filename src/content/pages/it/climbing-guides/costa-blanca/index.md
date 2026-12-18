@@ -9,7 +9,7 @@ description: "Arrampicata in Costa Blanca: migliaia di vie su calcare da Sella a
 summary: La Costa Blanca, ad Alicante sulla costa mediterranea spagnola, ha oltre 4.000 vie sportive su calcare più vie lunghe classiche su scogliere e montagne come il Peñón de Ifach e il Puig Campana. Dà il meglio da ottobre ad aprile, con un volo breve per Alicante da quasi tutta Europa.
 template: destination-hub
 destination: costa-blanca
-image: levante-ifach-path
+image: ifach-ridge-climber-calpe-bay
 order: 11
 updated: 2026-12-15
 faq:
