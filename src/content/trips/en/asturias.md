@@ -17,7 +17,13 @@ languages:
   - English
   - Spanish
 bestSeason: Late spring to early autumn
-image: climber-yellow
+image: asturias-hermida-climber-looking-up
+gallery:
+  - asturias-picos-summit-team-selfie
+  - asturias-approach-naranjo-bulnes
+  - asturias-picos-slab-climber
+  - asturias-hermida-climber-gorge-road
+  - asturias-sport-climber-valley-road
 itinerary:
   - "Day 1: meet up, group introductions and the goals of the trip."
   - "Day 2: sport climbing and technical assessment: footwork, route reading, effort management and belaying."

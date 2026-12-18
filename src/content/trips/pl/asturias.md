@@ -17,7 +17,13 @@ languages:
   - Angielski
   - Hiszpański
 bestSeason: "Od późnej wiosny do wczesnej jesieni"
-image: climber-yellow
+image: asturias-hermida-climber-looking-up
+gallery:
+  - asturias-picos-summit-team-selfie
+  - asturias-approach-naranjo-bulnes
+  - asturias-picos-slab-climber
+  - asturias-hermida-climber-gorge-road
+  - asturias-sport-climber-valley-road
 itinerary:
   - "Dzień 1: spotkanie, przedstawienie się i cele wyjazdu."
   - "Dzień 2: wspinaczka sportowa i ocena techniki: praca nóg, czytanie drogi, gospodarowanie siłami i asekuracja."
