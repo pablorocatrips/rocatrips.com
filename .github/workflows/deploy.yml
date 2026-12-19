@@ -5,6 +5,11 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      indexnow_all:
+        description: Submit every page to IndexNow, not only the changed ones
+        type: boolean
+        default: false
   # Weekly rebuild (Mondays 05:00 UTC): trip departures that have started drop
   # off the pages, llms.txt and trips.json without anyone pushing a change.
   schedule:
@@ -77,9 +82,21 @@ jobs:
           name: dist
           path: dist
 
+      # IndexNow tells Bing and others which pages changed. The list has to be made
+      # while the old sitemap is still live. Never blocks or fails a deploy.
+      - name: List changed pages for IndexNow
+        id: indexnow
+        continue-on-error: true
+        run: node scripts/indexnow.mjs plan "$RUNNER_TEMP/indexnow.json" ${{ inputs.indexnow_all && '--all' || '' }}
+
       - name: Deploy
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: deploy
+
+      - name: Submit changed pages to IndexNow
+        if: steps.indexnow.outcome == 'success'
+        continue-on-error: true
+        run: node scripts/indexnow.mjs submit "$RUNNER_TEMP/indexnow.json"
