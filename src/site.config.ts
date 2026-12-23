@@ -62,9 +62,11 @@ export const site = {
   },
   social: {
     instagram: '', // TODO
-    tripadvisor: '', // TODO
+    tripadvisor: 'https://www.tripadvisor.es/Attraction_Review-g1185077-d34876203-Reviews-Rocatrips_Climbing-Arico_Tenerife_Canary_Islands.html',
     googleBusiness: '', // TODO
   },
+  // "Write a review" link in the footer (Tripadvisor's review form for the listing above).
+  tripadvisorReview: 'https://www.tripadvisor.es/UserReviewEdit-g1185077-d34876203-Reviews-Rocatrips_Climbing-Arico_Tenerife_Canary_Islands.html',
 } as const;
 
 // Legal identity for the Aviso Legal (required by Spanish LSSI law) and privacy policy.
