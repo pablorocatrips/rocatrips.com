@@ -7,7 +7,7 @@ h1: Politique de confidentialité
 description: Comment Rocatrips collecte, utilise et protège les données personnelles, conformément au Règlement général sur la protection des données de l'UE (RGPD).
 navLabel: Confidentialité
 order: 30
-updated: 2026-12-23
+updated: 2026-12-10
 cta: false
 ---
 
@@ -27,7 +27,7 @@ Pour répondre à vos questions, gérer votre réservation et assurer votre séc
 
 ## Avec qui nous les partageons
 
-Avec notre partenaire de réservation, qui traite les réservations pour notre compte, et avec Google Ireland Ltd. (Google Analytics et Google Ads), qui mesure les visites et les annonces pour notre compte si vous y consentez ; les transferts vers les États-Unis sont couverts par le Data Privacy Framework UE-États-Unis. Si vous acceptez les cookies publicitaires, également avec Travelpayouts, notre réseau d'affiliation pour les liens vers des partenaires de voyage comme Booking.com. Personne d'autre, sauf obligation légale. Nous ne vendons jamais vos données.
+Avec notre partenaire de réservation, qui traite les réservations pour notre compte, et avec Google Ireland Ltd. (Google Analytics et Google Ads), qui mesure les visites et les annonces pour notre compte si vous y consentez ; les transferts vers les États-Unis sont couverts par le Data Privacy Framework UE-États-Unis. Personne d'autre, sauf obligation légale. Nous ne vendons jamais vos données.
 
 ## Durée de conservation
 

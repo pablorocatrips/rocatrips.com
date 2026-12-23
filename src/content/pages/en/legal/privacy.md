@@ -7,7 +7,7 @@ h1: Privacy policy
 description: How Rocatrips collects, uses and protects personal data, in line with the EU General Data Protection Regulation (GDPR).
 navLabel: Privacy
 order: 30
-updated: 2026-12-23
+updated: 2026-12-10
 cta: false
 ---
 
@@ -27,7 +27,7 @@ To answer your questions, manage your booking, and keep you and the group safe d
 
 ## Who we share it with
 
-Our booking partner, which processes bookings on our behalf, and Google Ireland Ltd. (Google Analytics and Google Ads), which measures visits and ads on our behalf if you consent; transfers to the US are covered by the EU-US Data Privacy Framework. If you accept advertising cookies, also Travelpayouts, our affiliate network for travel partner links such as Booking.com. Nobody else, except where the law requires it. We never sell your data.
+Our booking partner, which processes bookings on our behalf, and Google Ireland Ltd. (Google Analytics and Google Ads), which measures visits and ads on our behalf if you consent; transfers to the US are covered by the EU-US Data Privacy Framework. Nobody else, except where the law requires it. We never sell your data.
 
 ## How long we keep it
 

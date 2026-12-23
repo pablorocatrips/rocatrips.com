@@ -24,11 +24,14 @@ export const site = {
   analytics: {
     gtmId: (import.meta.env.PUBLIC_GTM_ID as string | undefined) || 'GTM-WH4ZK62W',
   },
-  // Travelpayouts Drive: affiliate tracking for (future) Booking.com links, see
-  // docs/analytics.md. Loaded by Analytics.astro only after the visitor accepts
-  // advertising cookies. Empty = off.
+  // Travelpayouts affiliate IDs for Booking.com links (see src/lib/affiliate.ts).
+  // Same account and project (trs) as sarebus.com; subId tells Rocatrips
+  // bookings apart in the Travelpayouts reports.
   travelpayouts: {
-    scriptUrl: 'https://tpembars.com/NjIzNDI3.js?t=623427',
+    marker: '808964',
+    subId: 'rocatrips',
+    trs: '604098',
+    booking: { program: '2076', campaign: '84' },
   },
   // Trips newsletter (see docs/newsletter.md). Forms post to the Worker in
   // worker/index.ts, which adds the contact to Brevo with double opt-in.
