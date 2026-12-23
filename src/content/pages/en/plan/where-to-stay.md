@@ -7,7 +7,7 @@ h1: Where to stay for climbing in Tenerife
 navLabel: Where to stay
 description: Best places to stay for a climbing trip in Tenerife. Climbers' hostels in Arico such as Tenerife Climbing House, apartments, and resort bases with driving times.
 order: 7
-updated: 2026-11-17
+updated: 2026-12-23
 ---
 
 For a climbing-focused trip, stay in or near **Villa de Arico**, a few minutes from the main crags. For a family holiday with some climbing, the south-coast resorts work well with a car.
@@ -16,9 +16,9 @@ For a climbing-focused trip, stay in or near **Villa de Arico**, a few minutes f
 
 | Place | Type | Notes |
 |---|---|---|
-| [Tenerife Climbing House](https://tenerifeclimbinghouse.com/) | Climbers' hostel | In Villa de Arico, practically a rope length from the crags. Rooms, a garden and a climbers' atmosphere, in the same building as the Roxtar shop |
+| [Tenerife Climbing House](https://tenerifeclimbinghouse.com/) | Climbers' hostel | In Villa de Arico, practically a rope length from the crags. Rooms, a garden and a climbers' atmosphere, in the same building as the Roxtar shop. Also on [Booking.com](https://www.booking.com/hotel/es/tenerife-climbing-house.html) |
 | [Tenerife Lodge](https://tenerifelodge.com/) | Climbing accommodation | Accommodation in the south of Tenerife aimed at climbers |
-| Basecamp Ortiz | Community hostel | Hostel-style climbers' base in the Arico area |
+| [Basecamp Ortiz](https://www.basecamportiz.org/) | Community hostel | Hostel-style climbers' base in the Arico area |
 
 Holiday apartments in Villa de Arico, Arico Nuevo and Poris de Abona are also popular. Look for places with a kitchen and parking.
 

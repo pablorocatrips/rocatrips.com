@@ -8,7 +8,7 @@ navLabel: Getting there and where to stay
 description: "How to get to the Costa Blanca crags: Alicante, Valencia and Murcia airports, hire cars and driving times, and climbers' bases in Finestrat, Sella and Calpe."
 image: levante-abseil-sea
 order: 4
-updated: 2026-12-12
+updated: 2026-12-23
 faq:
   - q: Which airport is best for climbing on the Costa Blanca?
     a: Alicante, with direct flights from much of Europe. Valencia (about 2 hours north) and Murcia (about 1½ hours south) are alternatives.
@@ -42,7 +42,7 @@ The inland crags around Gandía and Xàtiva are further north, more than an hour
 
 ## Where to stay
 
-- **Finestrat**: the classic climbers' base, at the foot of the Puig Campana, with a British-run climbers' hostel offering rooms, bunks and camping, and bungalows and apartments nearby.
+- **Finestrat**: the classic climbers' base, at the foot of the Puig Campana, with [The Orange House](https://www.theorangehouse.co.uk/), a British-run climbers' hostel offering rooms, bunks and camping, and bungalows and apartments nearby.
 - **Sella**: a quiet village in the valley below the crags.
 - **Calpe**: the place to stay for the Peñón de Ifach and Toix, with every kind of accommodation.
 - **Benidorm**: big, cheap hotels and easy access to Finestrat and Sella.

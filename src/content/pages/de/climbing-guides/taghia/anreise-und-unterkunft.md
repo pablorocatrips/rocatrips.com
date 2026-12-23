@@ -8,7 +8,7 @@ navLabel: Anreise und Unterkunft
 description: "So kommst du von Marrakesch nach Taghia: Fahrt über Azilal nach Zaouiat Ahansal, die neue Piste oder der Fußweg mit Maultieren, und Gîtes mit Halbpension."
 image: taghia-gorge-walls
 order: 3
-updated: 2026-12-15
+updated: 2026-12-23
 faq:
   - q: Wie lange dauert die Fahrt von Marrakesch nach Taghia?
     a: Etwa 6 Stunden bis Zaouiat Ahansal (2–3 Stunden bis Azilal, dann 2–3 Stunden auf Asphalt und Schotter), dazu die Piste nach Taghia oder etwa 2 Stunden zu Fuß. Plane einen ganzen Tag ein.
@@ -36,6 +36,7 @@ Maultiere sind im Tal noch immer das wichtigste Transportmittel. Die Treiber war
 ## Unterkunft
 
 - **Gîtes in Taghia**: Familienhäuser, die Kletternde mit Bett, Abendessen und Frühstück aufnehmen. Die bekannteste führt das Buch mit neuen Routen und Topos und ist damit der Treffpunkt der Kletternden.
+- **[Gîte Baraka](https://www.booking.com/hotel/ma/maison-tourist.html)** (Booking.com): eine Gîte im Dorf mit Terrasse, Bergblick und Gemeinschaftsbädern.
 - **Zaouiat Ahansal**: einige Gîtes, praktisch bei später Ankunft oder gesperrter Piste.
 - **Zelten**: Seilschaften an großen Neutouren biwakieren manchmal unter den Wänden; frag vorher vor Ort.
 

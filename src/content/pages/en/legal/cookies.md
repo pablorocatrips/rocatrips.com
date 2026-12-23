@@ -4,10 +4,10 @@ path: /legal/cookies/
 translationKey: cookies
 title: Cookie Policy | Rocatrips
 h1: Cookie policy
-description: rocatrips.com uses Google Analytics and Google Ads cookies only with your consent. What each cookie does and how to change your choice.
+description: rocatrips.com uses Google Analytics, Google Ads and Travelpayouts cookies only with your consent. What each cookie does and how to change your choice.
 navLabel: Cookies
 order: 33
-updated: 2026-12-10
+updated: 2026-12-23
 cta: false
 ---
 
@@ -24,6 +24,7 @@ We only use cookies that measure visits or advertising **if you accept them** in
 | `_ga`, `_ga_*` | Google Analytics | **Analytics** (with consent): counts visits and tells us which pages are useful, without identifying you | 14 months |
 | `_gcl_au`, `_gcl_aw` | Google Ads | **Advertising** (with consent): tells us whether a visit or booking came from one of our Google ads | 90 days |
 | `rt-landing` (session storage) | Rocatrips | **Advertising** (with consent): keeps the ad or campaign you arrived from until you book | Until you close the tab |
+| Travelpayouts script | Travelpayouts | **Advertising** (with consent): recognises when a visit to a travel partner such as Booking.com started from a link on our site, so we can earn a commission | Set by Travelpayouts |
 
 Without consent, Google tags send only anonymous, cookieless signals (Google Consent Mode) that can't be linked to you.
 

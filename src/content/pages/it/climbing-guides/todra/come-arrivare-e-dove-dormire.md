@@ -8,7 +8,7 @@ navLabel: Come arrivare e dove dormire
 description: "Come arrivare alle gole del Todra: voli per Ouarzazate o Marrakech, auto, bus e grand taxi per Tinghir, e guesthouse e campeggi per arrampicatori vicino alla gola."
 image: todra-window-village-view
 order: 3
-updated: 2026-12-15
+updated: 2026-12-23
 faq:
   - q: Qual è l'aeroporto più vicino alle gole del Todra?
     a: Ouarzazate, a circa 165–180 km (2 ore e mezza–3 in auto). Marrakech ha molti più voli ma è a circa 400 km, una lunga giornata di guida attraverso l'Alto Atlante.
@@ -38,6 +38,9 @@ Una volta lì l'auto non serve. La strada attraversa la gola, quasi tutti i sett
 ## Dove dormire
 
 - **Guesthouse all'ingresso della gola e nel palmeto**: la base abituale degli arrampicatori, spesso in mezza pensione (cena e colazione). Alcune sono gestite da o per arrampicatori, e sono un buon posto per trovare compagni e informazioni aggiornate sui topo.
+- **[Riad La Fleur](https://www.booking.com/hotel/ma/riad-la-fleur.html)** (Booking.com): dove abbiamo alloggiato nel nostro viaggio a Todra del 2025.
+- **[Auberge Le Festival](https://www.booking.com/hotel/ma/auberge-le-festival-todra-gorge.html)** (Booking.com): sulla strada della gola, con camere nella roccia e arrampicata nelle vicinanze.
+- **[Auberge Tizgui](https://www.booking.com/hotel/ma/auberge-restaurant-tizgui.html)** (Booking.com): a circa 15 minuti a piedi dalla gola, frequentato da arrampicatori.
 - **Campeggi** lungo la valle, per tende e van.
 - **Tinghir**: hotel più grandi, banche e negozi, a 12–14 km dalle falesie.
 

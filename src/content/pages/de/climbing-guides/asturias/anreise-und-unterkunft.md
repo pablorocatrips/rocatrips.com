@@ -8,7 +8,7 @@ navLabel: Anreise, Unterkunft und Kletterführer
 description: "So kommst du zu den Felsen von Quirós und Teverga: Flughäfen Asturien, Santander und Bilbao, Fähren, Mietwagen, Unterkunft, der Führer Roca Verde und Ruhetage."
 image: climber-overhang
 order: 4
-updated: 2026-12-15
+updated: 2026-12-23
 faq:
   - q: Welcher Flughafen ist am besten zum Klettern in Quirós und Teverga?
     a: Der Flughafen Asturien, etwa eine Autostunde von den Felsen. Santander (etwa 2 h 15) und Bilbao sind Alternativen mit mehr Flügen aus manchen Ländern.
@@ -30,7 +30,7 @@ Die Felsen liegen südlich von Oviedo über Trubia, zwischen Proaza und Bárzana
 
 ## Unterkunft
 
-- **Refugio del Llano**: eine kleine Kletterhütte direkt unter dem Fels von Quirós, mit Mehrbettzimmern und Verpflegung.
+- **[Refugio del Llano](https://www.turismoasturias.es/de/organiza-tu-viaje/donde-dormir/alojamiento/refugios-de-montana/refugio-del-llano)**: eine kleine Kletterhütte direkt unter dem Fels von Quirós, mit Mehrbettzimmern und Verpflegung.
 - **Landhäuser**: zum Beispiel in Aciera, direkt unterhalb von Quirós.
 - **Dörfer**: Bárzana (Quirós), San Martín und Entrago (Teverga) und Proaza haben kleine Hotels, Läden und Bars.
 - **Oviedo**: die Regionalhauptstadt, unter einer Stunde entfernt, wenn du lieber in der Stadt wohnst.

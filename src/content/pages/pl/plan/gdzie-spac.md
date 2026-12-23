@@ -7,7 +7,7 @@ h1: Gdzie spać na wyjeździe wspinaczkowym na Teneryfę
 navLabel: Gdzie spać
 description: Najlepsze noclegi na wyjazd wspinaczkowy na Teneryfę. Hostele dla wspinaczy w Arico, jak Tenerife Climbing House, apartamenty i bazy w kurortach z czasem dojazdu.
 order: 7
-updated: 2026-11-17
+updated: 2026-12-23
 ---
 
 Na wyjazd nastawiony na wspinanie nocuj w **Villa de Arico** lub w okolicy, kilka minut od głównych rejonów. Na rodzinny urlop z odrobiną wspinania dobrze sprawdzają się kurorty na południowym wybrzeżu, jeśli masz samochód.
@@ -16,9 +16,9 @@ Na wyjazd nastawiony na wspinanie nocuj w **Villa de Arico** lub w okolicy, kilk
 
 | Miejsce | Typ | Uwagi |
 |---|---|---|
-| [Tenerife Climbing House](https://tenerifeclimbinghouse.com/) | Hostel dla wspinaczy | W Villa de Arico, praktycznie na długość liny od skał. Pokoje, ogród i wspinaczkowa atmosfera, w tym samym budynku co sklep Roxtar |
+| [Tenerife Climbing House](https://tenerifeclimbinghouse.com/) | Hostel dla wspinaczy | W Villa de Arico, praktycznie na długość liny od skał. Pokoje, ogród i wspinaczkowa atmosfera, w tym samym budynku co sklep Roxtar. Także na [Booking.com](https://www.booking.com/hotel/es/tenerife-climbing-house.html) |
 | [Tenerife Lodge](https://tenerifelodge.com/) | Nocleg dla wspinaczy | Noclegi na południu Teneryfy z myślą o wspinaczach |
-| Basecamp Ortiz | Hostel społecznościowy | Baza dla wspinaczy w stylu hostelu w okolicy Arico |
+| [Basecamp Ortiz](https://www.basecamportiz.org/) | Hostel społecznościowy | Baza dla wspinaczy w stylu hostelu w okolicy Arico |
 
 Popularne są też apartamenty wakacyjne w Villa de Arico, Arico Nuevo i Poris de Abona. Szukaj miejsc z kuchnią i parkingiem.
 

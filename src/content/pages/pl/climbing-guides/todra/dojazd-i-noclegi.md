@@ -8,7 +8,7 @@ navLabel: Dojazd i noclegi
 description: "Jak dojechać do wąwozu Todra: loty do Ouarzazate lub Marrakeszu, auto, autobusy i grand taxi do Tinghir oraz pensjonaty i kempingi dla wspinaczy przy wąwozie."
 image: todra-window-village-view
 order: 3
-updated: 2026-12-15
+updated: 2026-12-23
 faq:
   - q: Jakie lotnisko jest najbliżej wąwozu Todra?
     a: Ouarzazate, ok. 165–180 km (2,5–3 godziny autem). Marrakesz ma dużo więcej lotów, ale jest ok. 400 km dalej, to długi dzień jazdy przez Atlas Wysoki.
@@ -38,6 +38,9 @@ Na miejscu auto nie jest potrzebne. Droga biegnie przez wąwóz, większość se
 ## Gdzie spać
 
 - **Pensjonaty u wejścia do wąwozu i w gaju palmowym**: zwykła baza wspinaczy, często z obiadokolacją (kolacja i śniadanie). Niektóre prowadzą wspinacze lub są dla nich, więc łatwo tam o partnera i aktualne informacje o topo.
+- **[Riad La Fleur](https://www.booking.com/hotel/ma/riad-la-fleur.html)** (Booking.com): tu nocowaliśmy podczas naszego wyjazdu do Todry w 2025 r.
+- **[Auberge Le Festival](https://www.booking.com/hotel/ma/auberge-le-festival-todra-gorge.html)** (Booking.com): przy drodze przez wąwóz, z pokojami w skale i wspinaniem w pobliżu.
+- **[Auberge Tizgui](https://www.booking.com/hotel/ma/auberge-restaurant-tizgui.html)** (Booking.com): ok. 15 minut pieszo od wąwozu, zatrzymują się tu wspinacze.
 - **Kempingi** wzdłuż doliny, dla namiotów i kamperów.
 - **Tinghir**: większe hotele, banki i sklepy, 12–14 km od skał.
 

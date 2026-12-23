@@ -8,7 +8,7 @@ navLabel: Dojazd i noclegi
 description: "Jak dojechać do rejonów Costa Blanca: lotniska Alicante, Walencja i Murcja, wynajem auta i czasy dojazdu oraz bazy wspinaczy w Finestrat, Selli i Calpe."
 image: levante-abseil-sea
 order: 4
-updated: 2026-12-15
+updated: 2026-12-23
 faq:
   - q: Które lotnisko jest najlepsze na wspinanie na Costa Blanca?
     a: Alicante, z bezpośrednimi lotami z dużej części Europy. Walencja (ok. 2 godziny na północ) i Murcja (ok. 1,5 godziny na południe) to alternatywy.
@@ -42,7 +42,7 @@ Rejony w interiorze wokół Gandíi i Xàtivy są dalej na północ, ponad godzi
 
 ## Gdzie spać
 
-- **Finestrat**: klasyczna baza wspinaczy u stóp Puig Campana, z prowadzonym przez Brytyjczyków hostelem wspinaczkowym z pokojami, łóżkami piętrowymi i polem namiotowym, a w pobliżu bungalowy i apartamenty.
+- **Finestrat**: klasyczna baza wspinaczy u stóp Puig Campana, z [The Orange House](https://www.theorangehouse.co.uk/), prowadzonym przez Brytyjczyków hostelem wspinaczkowym z pokojami, łóżkami piętrowymi i polem namiotowym, a w pobliżu bungalowy i apartamenty.
 - **Sella**: spokojna wioska w dolinie pod skałami.
 - **Calpe**: miejsce na nocleg pod Peñón de Ifach i Toix, z noclegami każdego rodzaju.
 - **Benidorm**: duże, tanie hotele i szybki dojazd do Finestrat i Selli.

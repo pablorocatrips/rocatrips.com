@@ -8,7 +8,7 @@ navLabel: Anreise und Unterkunft
 description: "So kommst du zu den Klettergebieten der Costa Blanca: Flughäfen Alicante, Valencia und Murcia, Mietwagen und Fahrzeiten sowie Kletterbasen in Finestrat, Sella und Calpe."
 image: levante-abseil-sea
 order: 4
-updated: 2026-12-15
+updated: 2026-12-23
 faq:
   - q: Welcher Flughafen ist am besten zum Klettern an der Costa Blanca?
     a: Alicante, mit Direktflügen aus weiten Teilen Europas. Valencia (etwa 2 Stunden nördlich) und Murcia (etwa 1½ Stunden südlich) sind Alternativen.
@@ -42,7 +42,7 @@ Die Gebiete im Hinterland um Gandía und Xàtiva liegen weiter nördlich, mehr a
 
 ## Unterkunft
 
-- **Finestrat**: die klassische Kletterbasis am Fuß des Puig Campana, mit einem britisch geführten Kletterhostel mit Zimmern, Stockbetten und Camping, dazu Bungalows und Apartments in der Nähe.
+- **Finestrat**: die klassische Kletterbasis am Fuß des Puig Campana, mit [The Orange House](https://www.theorangehouse.co.uk/), einem britisch geführten Kletterhostel mit Zimmern, Stockbetten und Camping, dazu Bungalows und Apartments in der Nähe.
 - **Sella**: ein ruhiges Dorf im Tal unterhalb der Felsen.
 - **Calpe**: der Ort für den Peñón de Ifach und Toix, mit Unterkünften jeder Art.
 - **Benidorm**: große, günstige Hotels und schnelle Anbindung nach Finestrat und Sella.

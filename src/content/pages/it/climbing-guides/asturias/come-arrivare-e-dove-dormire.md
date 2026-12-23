@@ -8,7 +8,7 @@ navLabel: Come arrivare, alloggi e guida
 description: "Come arrivare alle falesie di Quirós e Teverga: aeroporti di Asturie, Santander e Bilbao, traghetti, auto a noleggio, dove dormire, guida Roca Verde e riposo."
 image: climber-overhang
 order: 4
-updated: 2026-12-15
+updated: 2026-12-23
 faq:
   - q: Qual è l'aeroporto migliore per arrampicare a Quirós e Teverga?
     a: L'aeroporto delle Asturie, a circa un'ora d'auto dalle falesie. Santander (circa 2 h 15) e Bilbao sono alternative con più voli da alcuni paesi.
@@ -30,7 +30,7 @@ Le falesie sono a sud di Oviedo passando da Trubia, tra Proaza e Bárzana. **Ser
 
 ## Dove dormire
 
-- **Refugio del Llano**: un piccolo rifugio per arrampicatori proprio sotto la falesia di Quirós, con camerate e pasti.
+- **[Refugio del Llano](https://www.turismoasturias.es/it/organiza-tu-viaje/donde-dormir/alojamiento/refugios-de-montana/refugio-del-llano)**: un piccolo rifugio per arrampicatori proprio sotto la falesia di Quirós, con camerate e pasti.
 - **Case rurali**: per esempio ad Aciera, appena sotto Quirós.
 - **Paesi**: Bárzana (Quirós), San Martín ed Entrago (Teverga) e Proaza hanno piccoli hotel, negozi e bar.
 - **Oviedo**: il capoluogo regionale, a meno di un'ora, se preferisci la città come base.

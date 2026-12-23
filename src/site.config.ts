@@ -24,6 +24,12 @@ export const site = {
   analytics: {
     gtmId: (import.meta.env.PUBLIC_GTM_ID as string | undefined) || 'GTM-WH4ZK62W',
   },
+  // Travelpayouts Drive: affiliate tracking for (future) Booking.com links, see
+  // docs/analytics.md. Loaded by Analytics.astro only after the visitor accepts
+  // advertising cookies. Empty = off.
+  travelpayouts: {
+    scriptUrl: 'https://tpembars.com/NjIzNDI3.js?t=623427',
+  },
   // Trips newsletter (see docs/newsletter.md). Forms post to the Worker in
   // worker/index.ts, which adds the contact to Brevo with double opt-in.
   // The Turnstile site key is public; leave it empty to skip the spam check

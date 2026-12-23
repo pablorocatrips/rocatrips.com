@@ -8,7 +8,7 @@ navLabel: Cómo llegar, dormir y guía
 description: "Cómo llegar a las escuelas de Quirós y Teverga: aeropuertos de Asturias, Santander y Bilbao, coche, dónde dormir, la guía Roca Verde y planes para días de descanso."
 image: climber-overhang
 order: 4
-updated: 2026-12-12
+updated: 2026-12-23
 faq:
   - q: ¿Qué aeropuerto es mejor para escalar en Quirós y Teverga?
     a: El aeropuerto de Asturias, a una hora en coche de las escuelas. Santander (unas 2 h 15) y Bilbao son alternativas con más vuelos desde algunos países.
@@ -29,7 +29,7 @@ Las escuelas están al sur de Oviedo, pasando por Trubia, entre Proaza y Bárzan
 
 ## Dónde dormir
 
-- **Refugio del Llano**: un pequeño refugio de escaladores justo debajo de la escuela de Quirós, con alojamiento compartido y comidas.
+- **[Refugio del Llano](https://www.turismoasturias.es/organiza-tu-viaje/donde-dormir/alojamiento/refugios-de-montana/refugio-del-llano)**: un pequeño refugio de escaladores justo debajo de la escuela de Quirós, con alojamiento compartido y comidas.
 - **Casas rurales**: por ejemplo en Aciera, justo debajo de Quirós.
 - **Pueblos**: Bárzana (Quirós), San Martín y Entrago (Teverga) y Proaza tienen pequeños hoteles, tiendas y bares.
 - **Oviedo**: la capital, a menos de una hora, si prefieres dormir en la ciudad.

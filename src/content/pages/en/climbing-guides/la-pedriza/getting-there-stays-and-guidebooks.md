@@ -8,7 +8,7 @@ navLabel: Getting there, stays and guidebooks
 description: "How to get to La Pedriza from Madrid by car or bus 724, parking at Canto Cochino, where to stay in Manzanares el Real, the main guidebooks and what to bring."
 image: climber-helmet
 order: 4
-updated: 2026-12-12
+updated: 2026-12-23
 faq:
   - q: How do I get to La Pedriza by public transport?
     a: Take interurban bus 724 from the Plaza de Castilla interchange in Madrid to Manzanares el Real, then walk about 15 minutes to the park entrance. The crags are a further walk from there.
@@ -29,6 +29,7 @@ faq:
 ## Where to stay
 
 - **Manzanares el Real**: the village at the foot of La Pedriza, with its castle, rural houses, apartments and restaurants.
+- **[Hostel La Pedriza](https://www.booking.com/hotel/es/hostel-la-pedriza.html)** (Booking.com): a hostel in the village, with dorm beds and private rooms.
 - **Nearby villages**: Soto del Real, El Boalo and Cerceda, a few minutes away.
 - **Madrid**: under an hour away by car if you'd rather stay in the city.
 - **Refugio Giner de los Ríos**: a historic hut at about 1,220 m inside La Pedriza, built in 1916 and run by the RSEA Peñalara. Check opening times with the society.

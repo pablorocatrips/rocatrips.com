@@ -8,7 +8,7 @@ navLabel: Anreise, Unterkunft und Kletterführer
 description: "So kommst du von Madrid nach La Pedriza, mit dem Auto oder Bus 724, Parken in Canto Cochino, Übernachten in Manzanares el Real, die Kletterführer und was mitnehmen."
 image: climber-helmet
 order: 4
-updated: 2026-12-15
+updated: 2026-12-23
 faq:
   - q: Wie komme ich mit öffentlichen Verkehrsmitteln nach La Pedriza?
     a: Mit dem Überlandbus 724 vom Busbahnhof Plaza de Castilla in Madrid nach Manzanares el Real, dann etwa 15 Minuten zu Fuß zum Parkeingang. Die Felsen liegen von dort noch ein Stück weiter.
@@ -29,6 +29,7 @@ faq:
 ## Unterkunft
 
 - **Manzanares el Real**: das Dorf am Fuß von La Pedriza, mit Burg, Landhäusern, Apartments und Restaurants.
+- **[Hostel La Pedriza](https://www.booking.com/hotel/es/hostel-la-pedriza.html)** (Booking.com): ein Hostel im Dorf, mit Betten im Schlafsaal und Privatzimmern.
 - **Nachbardörfer**: Soto del Real, El Boalo und Cerceda, wenige Minuten entfernt.
 - **Madrid**: unter einer Autostunde entfernt, wenn du lieber in der Stadt wohnst.
 - **Refugio Giner de los Ríos**: eine historische Hütte auf etwa 1.220 m in La Pedriza, 1916 erbaut und von der RSEA Peñalara betrieben. Öffnungszeiten beim Verein erfragen.

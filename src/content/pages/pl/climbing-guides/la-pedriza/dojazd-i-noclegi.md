@@ -8,7 +8,7 @@ navLabel: Dojazd, noclegi i przewodniki
 description: "Jak dojechać do La Pedrizy z Madrytu autem lub autobusem 724, parking w Canto Cochino, noclegi w Manzanares el Real, główne przewodniki i co zabrać."
 image: climber-helmet
 order: 4
-updated: 2026-12-15
+updated: 2026-12-23
 faq:
   - q: Jak dojechać do La Pedrizy komunikacją publiczną?
     a: Autobusem podmiejskim 724 z węzła Plaza de Castilla w Madrycie do Manzanares el Real, potem ok. 15 minut pieszo do wejścia do parku. Skały są jeszcze kawałek dalej.
@@ -29,6 +29,7 @@ faq:
 ## Gdzie spać
 
 - **Manzanares el Real**: wieś u stóp La Pedrizy, z zamkiem, domami wiejskimi, apartamentami i restauracjami.
+- **[Hostel La Pedriza](https://www.booking.com/hotel/es/hostel-la-pedriza.html)** (Booking.com): hostel we wsi, z łóżkami w dormitorium i pokojami prywatnymi.
 - **Pobliskie wsie**: Soto del Real, El Boalo i Cerceda, kilka minut drogi.
 - **Madryt**: niecała godzina autem, jeśli wolisz spać w mieście.
 - **Refugio Giner de los Ríos**: historyczne schronisko na ok. 1220 m w La Pedrizie, zbudowane w 1916 r. i prowadzone przez RSEA Peñalara. Godziny otwarcia sprawdź w towarzystwie.

@@ -8,7 +8,7 @@ navLabel: Cómo llegar, dormir y guías
 description: "Cómo llegar a La Pedriza desde Madrid en coche o en el autobús 724, aparcamiento en Canto Cochino, dónde dormir en Manzanares el Real, guías de escalada y material."
 image: climber-helmet
 order: 4
-updated: 2026-12-12
+updated: 2026-12-23
 faq:
   - q: ¿Cómo llegar a La Pedriza en transporte público?
     a: En el autobús interurbano 724 desde el Intercambiador de Plaza de Castilla hasta Manzanares el Real, y desde allí unos 15 minutos a pie hasta la entrada del parque. Las paredes quedan a otra caminata más.
@@ -29,6 +29,7 @@ faq:
 ## Dónde dormir
 
 - **Manzanares el Real**: el pueblo al pie de La Pedriza, con castillo, casas rurales, apartamentos y restaurantes.
+- **[Hostel La Pedriza](https://www.booking.com/hotel/es/hostel-la-pedriza.html)** (Booking.com): un hostel en el pueblo, con camas en dormitorio y habitaciones privadas.
 - **Pueblos cercanos**: Soto del Real, El Boalo y Cerceda, a pocos minutos.
 - **Madrid**: a menos de una hora en coche si prefieres dormir en la ciudad.
 - **Refugio Giner de los Ríos**: un refugio histórico a unos 1.220 m dentro de La Pedriza, construido en 1916 y gestionado por la RSEA Peñalara. Consulta la apertura con la sociedad.

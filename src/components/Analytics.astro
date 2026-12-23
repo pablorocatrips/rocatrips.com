@@ -9,10 +9,11 @@
 import { site } from '../site.config';
 
 const gtmId = site.analytics.gtmId;
+const tpUrl = site.travelpayouts.scriptUrl;
 ---
 
 {gtmId && (
-  <script is:inline data-astro-transition-persist="rt-analytics" define:vars={{ gtmId }}>
+  <script is:inline data-astro-transition-persist="rt-analytics" define:vars={{ gtmId, tpUrl }}>
     if (!window.rtAnalytics) {
       var dl = (window.dataLayer = window.dataLayer || []);
       var gtag = (window.gtag = function () { dl.push(arguments); });
@@ -28,7 +29,7 @@ const gtmId = site.analytics.gtmId;
       gtag('set', 'ads_data_redaction', true);
       gtag('set', 'url_passthrough', true); // keep gclid on links while cookies are denied
 
-      var KEY = 'rt-consent', VERSION = 1, MAX_AGE = 365 * 864e5;
+      var KEY = 'rt-consent', VERSION = 2, MAX_AGE = 365 * 864e5;
       var readConsent = function () {
         try {
           var c = JSON.parse(localStorage.getItem(KEY) || 'null');
@@ -36,9 +37,23 @@ const gtmId = site.analytics.gtmId;
         } catch (e) {}
         return null;
       };
+      // Travelpayouts (affiliate links): only with advertising consent, once per
+      // full page load. Withdrawing consent reloads the page to get rid of it.
+      var tpLoaded = false;
+      var syncTravelpayouts = function (allowed) {
+        if (!tpUrl || allowed === tpLoaded) return;
+        if (!allowed) { location.reload(); return; }
+        tpLoaded = true;
+        var s = document.createElement('script');
+        s.async = true;
+        s.setAttribute('data-cmp-ab', '2');
+        s.src = tpUrl;
+        document.head.appendChild(s);
+      };
       var applyConsent = function (c) {
         var a = c.analytics ? 'granted' : 'denied', ad = c.ads ? 'granted' : 'denied';
         gtag('consent', 'update', { analytics_storage: a, ad_storage: ad, ad_user_data: ad, ad_personalization: ad });
+        syncTravelpayouts(!!c.ads);
       };
       var stored = readConsent();
       if (stored) applyConsent(stored);
@@ -159,9 +174,9 @@ const gtmId = site.analytics.gtmId;
         c.v = VERSION;
         c.ts = Date.now();
         try { localStorage.setItem(KEY, JSON.stringify(c)); } catch (e) {}
-        applyConsent(c);
         saveLanding();
         dl.push({ event: 'consent_update', consent_analytics: c.analytics, consent_ads: c.ads });
+        applyConsent(c);
         var b = banner();
         if (b) b.hidden = true;
       };

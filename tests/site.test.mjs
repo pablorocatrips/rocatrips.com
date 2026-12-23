@@ -371,6 +371,15 @@ test('analytics: tracking code and banner only when a GTM ID is set', () => {
   }
 });
 
+test('Travelpayouts loads only through the consent script, never as a plain tag', () => {
+  if (!gtmId) return;
+  for (const f of contentPages) {
+    const html = read(f);
+    assert.doesNotMatch(html, /<script[^>]*src="[^"]*tpembars\.com/, `${url(f)}: Travelpayouts without consent`);
+    assert.match(html, /syncTravelpayouts\(!!c\.ads\)/, `${url(f)}: Travelpayouts tied to advertising consent`);
+  }
+});
+
 test('analytics: pages expose their key and type for events', () => {
   for (const f of contentPages) {
     assert.match(read(f), /<html[^>]* data-page-key="[^"]+" data-page-type="[^"]+"/, `${url(f)}: page data attributes`);

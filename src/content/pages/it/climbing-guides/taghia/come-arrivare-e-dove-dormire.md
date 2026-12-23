@@ -8,7 +8,7 @@ navLabel: Come arrivare e dove dormire
 description: "Come arrivare a Taghia da Marrakech: la strada via Azilal fino a Zaouiat Ahansal, la nuova pista o il sentiero con i muli, e i gîte in mezza pensione."
 image: taghia-gorge-walls
 order: 3
-updated: 2026-12-15
+updated: 2026-12-23
 faq:
   - q: Quanto ci vuole da Marrakech a Taghia?
     a: Circa 6 ore di strada fino a Zaouiat Ahansal (2–3 ore fino ad Azilal, poi 2–3 ore su asfalto e sterrato), più la pista per Taghia o circa 2 ore a piedi. Conta una giornata intera.
@@ -36,6 +36,7 @@ I muli sono ancora il principale mezzo di trasporto della valle. I mulattieri as
 ## Dove dormire
 
 - **Gîte a Taghia**: case di famiglia che ospitano gli arrampicatori con letto, cena e colazione. Il più noto tiene il quaderno delle vie recenti e dei topo, ed è il punto d'incontro degli arrampicatori.
+- **[Gîte Baraka](https://www.booking.com/hotel/ma/maison-tourist.html)** (Booking.com): un gîte nel villaggio con terrazza, vista sulle montagne e bagni in comune.
 - **Zaouiat Ahansal**: qualche gîte, comodo se arrivi tardi o la pista è chiusa.
 - **Campeggio**: le cordate su grandi vie nuove a volte bivaccano sotto le pareti; chiedi prima sul posto.
 

@@ -8,7 +8,7 @@ navLabel: Anreise und Unterkunft
 description: "So kommst du zur Todra-Schlucht: Flüge nach Ouarzazate oder Marrakesch, Auto, Busse und Sammeltaxis nach Tinghir, dazu Gästehäuser und Campingplätze an der Schlucht."
 image: todra-window-village-view
 order: 3
-updated: 2026-12-15
+updated: 2026-12-23
 faq:
   - q: Welcher Flughafen liegt der Todra-Schlucht am nächsten?
     a: Ouarzazate, etwa 165–180 km entfernt (2½–3 Stunden mit dem Auto). Marrakesch hat viel mehr Flüge, liegt aber rund 400 km entfernt, eine lange Tagesfahrt über den Hohen Atlas.
@@ -38,6 +38,9 @@ Vor Ort brauchst du kein Auto. Die Straße führt durch die Schlucht, die meiste
 ## Unterkunft
 
 - **Gästehäuser am Schluchteingang und im Palmenhain**: die übliche Basis für Kletternde, oft mit Halbpension (Abendessen und Frühstück). Manche werden von oder für Kletternde geführt und sind gut, um Partner und aktuelle Topo-Infos zu finden.
+- **[Riad La Fleur](https://www.booking.com/hotel/ma/riad-la-fleur.html)** (Booking.com): hier haben wir auf unserer Todra-Reise 2025 übernachtet.
+- **[Auberge Le Festival](https://www.booking.com/hotel/ma/auberge-le-festival-todra-gorge.html)** (Booking.com): an der Straße durch die Schlucht, mit Höhlenzimmern und Klettern in der Nähe.
+- **[Auberge Tizgui](https://www.booking.com/hotel/ma/auberge-restaurant-tizgui.html)** (Booking.com): etwa 15 Gehminuten von der Schlucht, bei Kletternden beliebt.
 - **Campingplätze** entlang des Tals, für Zelte und Vans.
 - **Tinghir**: größere Hotels, Banken und Läden, 12–14 km von den Felsen.
 

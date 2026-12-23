@@ -8,7 +8,7 @@ navLabel: Accès et hébergement
 description: "Comment rejoindre les sites d'escalade de la Costa Blanca : aéroports d'Alicante, Valence et Murcie, location de voiture et distances, bases à Finestrat, Sella et Calpe."
 image: levante-abseil-sea
 order: 4
-updated: 2026-12-12
+updated: 2026-12-23
 faq:
   - q: Quel aéroport choisir pour grimper sur la Costa Blanca ?
     a: Alicante, avec des vols directs depuis une bonne partie de l'Europe. Valence (environ 2 heures au nord) et Murcie (environ 1 h 30 au sud) sont des alternatives.
@@ -42,7 +42,7 @@ Les sites de l'intérieur autour de Gandía et de Xàtiva sont plus au nord, à 
 
 ## Où loger
 
-- **Finestrat** : la base classique des grimpeurs, au pied du Puig Campana, avec un refuge pour grimpeurs tenu par des Britanniques (chambres, dortoirs et camping) et des bungalows et appartements à proximité.
+- **Finestrat** : la base classique des grimpeurs, au pied du Puig Campana, avec [The Orange House](https://www.theorangehouse.co.uk/), un refuge pour grimpeurs tenu par des Britanniques (chambres, dortoirs et camping) et des bungalows et appartements à proximité.
 - **Sella** : un village tranquille dans la vallée, sous les falaises.
 - **Calpe** : l'endroit où loger pour le Peñón de Ifach et le Toix, avec tous les types d'hébergement.
 - **Benidorm** : de grands hôtels bon marché et un accès facile à Finestrat et Sella.
