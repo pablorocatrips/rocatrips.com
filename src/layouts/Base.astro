@@ -319,6 +319,8 @@ const jsonLd = [organization(), ...(trail.length > 1 ? [breadcrumbList(trail)] :
       .site-footer a:hover { color: #fff; text-decoration: underline; }
       .site-footer .contact { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 16px 0 0; }
       .site-footer .contact a { display: inline-flex; align-items: center; gap: 8px; }
+      .site-footer .reviews { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 12px 0 0; }
+      .site-footer .reviews a { display: inline-flex; align-items: center; gap: 8px; }
       .site-footer .footer-news { margin: 32px 0 0; padding: 28px 0 0; border-top: 1px solid #26282c; }
       .site-footer .legal { border-top: 1px solid #26282c; padding-top: 20px; margin: 0; font-size: 13px; }
       .site-footer .linklike { padding: 0; background: none; border: 0; color: #e6e7ea; font: inherit; cursor: pointer; }
@@ -411,6 +413,12 @@ const jsonLd = [organization(), ...(trail.length > 1 ? [breadcrumbList(trail)] :
           {phone && <a href={`tel:${phone}`}><Icon name="phone" size="18px" />{t.callUs}: {site.phone}</a>}
           {whatsapp && <a href={ask?.external ? ask.href : `https://wa.me/${whatsapp}`} rel="noopener"><Icon name="whatsapp" size="18px" />WhatsApp</a>}
         </p>
+        {site.social.tripadvisor && (
+          <p class="reviews">
+            <a href={site.social.tripadvisor} target="_blank" rel="noopener" data-cta="tripadvisor"><Icon name="star" size="18px" />{t.reviewsRead}</a>
+            <a href={site.tripadvisorReview} target="_blank" rel="noopener" data-cta="tripadvisor-review"><Icon name="edit-pencil" size="18px" />{t.reviewWrite}</a>
+          </p>
+        )}
         {!noindex && <div class="footer-news"><LeadForm lang={lang} location="footer" variant="compact" /></div>}
         <nav aria-label="Footer">{footer.map((n) => <a href={n.data.path}>{n.data.navLabel ?? n.data.title}</a>)}</nav>
         <p class="legal">© {new Date().getFullYear()} {site.name} · {site.address.locality}, Tenerife{site.analytics.gtmId && <> · <button type="button" class="linklike" data-consent="open">{t.consentSettings}</button></>}</p>
