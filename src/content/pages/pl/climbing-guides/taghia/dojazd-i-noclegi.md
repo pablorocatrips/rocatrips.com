@@ -8,7 +8,7 @@ navLabel: Dojazd i noclegi
 description: "Jak dojechać do Taghii z Marrakeszu: przez Azilal do Zaouiat Ahansal, nową szutrówką lub pieszo z mułami, oraz gîtes dla wspinaczy z obiadokolacją."
 image: taghia-gorge-walls
 order: 3
-updated: 2026-12-15
+updated: 2026-12-23
 faq:
   - q: Ile trwa podróż z Marrakeszu do Taghii?
     a: Ok. 6 godzin drogi do Zaouiat Ahansal (2–3 godziny do Azilal, potem 2–3 godziny po asfalcie i szutrze), plus szutrówka do Taghii albo ok. 2 godziny pieszo. Zaplanuj cały dzień.
@@ -36,6 +36,7 @@ Muły to wciąż główny transport w dolinie. Poganiacze czekają w Zaouiat Aha
 ## Gdzie spać
 
 - **Gîtes w Taghii**: rodzinne domy przyjmujące wspinaczy z łóżkiem, kolacją i śniadaniem. Najbardziej znany prowadzi zeszyt z nowymi drogami i topo, więc jest miejscem spotkań wspinaczy.
+- **[Gîte Baraka](https://www.booking.com/hotel/ma/maison-tourist.html)** (Booking.com): gîte w wiosce z tarasem, widokiem na góry i wspólnymi łazienkami.
 - **Zaouiat Ahansal**: kilka gîtes, przydatnych przy późnym przyjeździe albo zamkniętej drodze.
 - **Biwak**: zespoły na dużych nowych drogach czasem biwakują pod ścianami; najpierw zapytaj na miejscu.
 

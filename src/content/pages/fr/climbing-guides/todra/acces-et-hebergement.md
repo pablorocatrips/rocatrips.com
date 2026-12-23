@@ -8,7 +8,7 @@ navLabel: Accès et hébergement
 description: "Comment aller aux gorges du Todra : vols vers Ouarzazate ou Marrakech, voiture, bus et grands taxis jusqu'à Tinghir, maisons d'hôtes et campings pour grimpeurs."
 image: todra-window-village-view
 order: 3
-updated: 2026-12-12
+updated: 2026-12-23
 faq:
   - q: Quel est l'aéroport le plus proche des gorges du Todra ?
     a: Ouarzazate, à environ 165–180 km (2 h 30–3 h de route). Marrakech a beaucoup plus de vols mais se trouve à environ 400 km, une longue journée de route à travers le Haut Atlas.
@@ -38,6 +38,9 @@ Pas besoin de voiture une fois sur place. La route traverse les gorges, la plupa
 ## Où dormir
 
 - **Maisons d'hôtes à l'entrée des gorges et dans la palmeraie** : la base habituelle des grimpeurs, souvent en demi-pension (dîner et petit-déjeuner). Certaines sont tenues par des grimpeurs ou pensées pour eux : idéal pour trouver des partenaires et des infos à jour.
+- **[Riad La Fleur](https://www.booking.com/hotel/ma/riad-la-fleur.html)** (Booking.com) : là où nous avons logé lors de notre voyage à Todra en 2025.
+- **[Auberge Le Festival](https://www.booking.com/hotel/ma/auberge-le-festival-todra-gorge.html)** (Booking.com) : sur la route des gorges, avec des chambres troglodytes et de l'escalade à proximité.
+- **[Auberge Tizgui](https://www.booking.com/hotel/ma/auberge-restaurant-tizgui.html)** (Booking.com) : à environ 15 minutes à pied des gorges, fréquentée par des grimpeurs.
 - **Campings** le long de la vallée, pour tentes et vans.
 - **Tinghir** : hôtels plus grands, banques et commerces, à 12–14 km des falaises.
 

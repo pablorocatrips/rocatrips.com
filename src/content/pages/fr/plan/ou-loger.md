@@ -7,7 +7,7 @@ h1: Où loger pour un séjour d'escalade à Tenerife
 navLabel: Où loger
 description: Les meilleurs endroits où loger pour un séjour d'escalade à Tenerife. Auberges pour grimpeurs à Arico comme Tenerife Climbing House, appartements et stations balnéaires.
 order: 7
-updated: 2026-11-17
+updated: 2026-12-23
 ---
 
 Pour un séjour centré sur l'escalade, logez à **Villa de Arico** ou à proximité, à quelques minutes des principaux sites. Pour des vacances en famille avec un peu d'escalade, les stations de la côte sud conviennent très bien avec une voiture.
@@ -16,9 +16,9 @@ Pour un séjour centré sur l'escalade, logez à **Villa de Arico** ou à proxim
 
 | Lieu | Type | Remarques |
 |---|---|---|
-| [Tenerife Climbing House](https://tenerifeclimbinghouse.com/) | Auberge pour grimpeurs | À Villa de Arico, pratiquement à une longueur de corde des sites. Chambres, jardin et ambiance grimpeurs, dans le même bâtiment que la boutique Roxtar |
+| [Tenerife Climbing House](https://tenerifeclimbinghouse.com/) | Auberge pour grimpeurs | À Villa de Arico, pratiquement à une longueur de corde des sites. Chambres, jardin et ambiance grimpeurs, dans le même bâtiment que la boutique Roxtar. Aussi sur [Booking.com](https://www.booking.com/hotel/es/tenerife-climbing-house.html) |
 | [Tenerife Lodge](https://tenerifelodge.com/) | Hébergement pour grimpeurs | Hébergement dans le sud de Tenerife pensé pour les grimpeurs |
-| Basecamp Ortiz | Auberge communautaire | Base pour grimpeurs façon auberge dans le secteur d'Arico |
+| [Basecamp Ortiz](https://www.basecamportiz.org/) | Auberge communautaire | Base pour grimpeurs façon auberge dans le secteur d'Arico |
 
 Les locations de vacances à Villa de Arico, Arico Nuevo et Poris de Abona sont aussi très prisées. Cherchez un logement avec cuisine et parking.
 

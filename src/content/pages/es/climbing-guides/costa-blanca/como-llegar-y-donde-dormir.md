@@ -8,7 +8,7 @@ navLabel: Cómo llegar y dónde dormir
 description: "Cómo llegar a las zonas de escalada de la Costa Blanca: aeropuertos de Alicante, Valencia y Murcia, coche de alquiler y distancias, y bases en Finestrat, Sella y Calpe."
 image: levante-abseil-sea
 order: 4
-updated: 2026-12-12
+updated: 2026-12-23
 faq:
   - q: ¿Qué aeropuerto es mejor para escalar en la Costa Blanca?
     a: Alicante, con vuelos directos desde buena parte de Europa. Valencia (unas 2 horas al norte) y Murcia (1,5 horas al sur) son alternativas.
@@ -42,7 +42,7 @@ Las zonas del interior en torno a Gandía y Xàtiva quedan más al norte, a más
 
 ## Dónde dormir
 
-- **Finestrat**: la base clásica, al pie del Puig Campana, con un albergue para escaladores de gestión británica (habitaciones, literas y acampada) y bungalós y apartamentos cerca.
+- **Finestrat**: la base clásica, al pie del Puig Campana, con [The Orange House](https://www.theorangehouse.co.uk/), un albergue para escaladores de gestión británica (habitaciones, literas y acampada) y bungalós y apartamentos cerca.
 - **Sella**: un pueblo tranquilo en el valle, bajo las paredes.
 - **Calpe**: el sitio para el Peñón de Ifach y el Toix, con todo tipo de alojamiento.
 - **Benidorm**: hoteles grandes y baratos, con acceso fácil a Finestrat y Sella.

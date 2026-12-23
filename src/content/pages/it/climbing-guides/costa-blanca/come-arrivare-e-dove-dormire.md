@@ -8,7 +8,7 @@ navLabel: Come arrivare e dove dormire
 description: "Come arrivare alle falesie della Costa Blanca: aeroporti di Alicante, Valencia e Murcia, auto a noleggio, tempi di guida e basi a Finestrat, Sella e Calpe."
 image: levante-abseil-sea
 order: 4
-updated: 2026-12-15
+updated: 2026-12-23
 faq:
   - q: Qual è l'aeroporto migliore per arrampicare in Costa Blanca?
     a: Alicante, con voli diretti da gran parte d'Europa. Valencia (circa 2 ore a nord) e Murcia (circa 1 ora e mezza a sud) sono alternative.
@@ -42,7 +42,7 @@ Le falesie dell'entroterra intorno a Gandía e Xàtiva sono più a nord, a più 
 
 ## Dove dormire
 
-- **Finestrat**: la base classica degli arrampicatori, ai piedi del Puig Campana, con un ostello per arrampicatori a gestione britannica con camere, letti a castello e campeggio, più bungalow e appartamenti nei dintorni.
+- **Finestrat**: la base classica degli arrampicatori, ai piedi del Puig Campana, con [The Orange House](https://www.theorangehouse.co.uk/), un ostello per arrampicatori a gestione britannica con camere, letti a castello e campeggio, più bungalow e appartamenti nei dintorni.
 - **Sella**: un paese tranquillo nella valle sotto le falesie.
 - **Calpe**: il posto giusto per il Peñón de Ifach e Toix, con alloggi di ogni tipo.
 - **Benidorm**: grandi hotel economici e accesso rapido a Finestrat e Sella.

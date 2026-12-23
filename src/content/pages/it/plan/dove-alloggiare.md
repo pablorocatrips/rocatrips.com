@@ -7,7 +7,7 @@ h1: Dove alloggiare per arrampicare a Tenerife
 navLabel: Dove alloggiare
 description: Dove alloggiare per un viaggio di arrampicata a Tenerife. Ostelli per arrampicatori ad Arico come Tenerife Climbing House, appartamenti e basi con tempi in auto.
 order: 7
-updated: 2026-11-17
+updated: 2026-12-23
 ---
 
 Per un viaggio dedicato all'arrampicata, alloggia a **Villa de Arico** o nei dintorni, a pochi minuti dalle falesie principali. Per una vacanza in famiglia con un po' di arrampicata, le località turistiche della costa sud vanno bene con l'auto.
@@ -16,9 +16,9 @@ Per un viaggio dedicato all'arrampicata, alloggia a **Villa de Arico** o nei din
 
 | Posto | Tipo | Note |
 |---|---|---|
-| [Tenerife Climbing House](https://tenerifeclimbinghouse.com/) | Ostello per arrampicatori | A Villa de Arico, praticamente a una corda dalle falesie. Camere, un giardino e un'atmosfera da arrampicatori, nello stesso edificio del negozio Roxtar |
+| [Tenerife Climbing House](https://tenerifeclimbinghouse.com/) | Ostello per arrampicatori | A Villa de Arico, praticamente a una corda dalle falesie. Camere, un giardino e un'atmosfera da arrampicatori, nello stesso edificio del negozio Roxtar. Anche su [Booking.com](https://www.booking.com/hotel/es/tenerife-climbing-house.html) |
 | [Tenerife Lodge](https://tenerifelodge.com/) | Alloggio per arrampicatori | Alloggio nel sud di Tenerife pensato per chi arrampica |
-| Basecamp Ortiz | Ostello comunitario | Base per arrampicatori in stile ostello nella zona di Arico |
+| [Basecamp Ortiz](https://www.basecamportiz.org/) | Ostello comunitario | Base per arrampicatori in stile ostello nella zona di Arico |
 
 Sono molto richiesti anche gli appartamenti vacanza a Villa de Arico, Arico Nuevo e Poris de Abona. Cerca posti con cucina e parcheggio.
 

@@ -8,7 +8,7 @@ navLabel: Getting there, stays and guidebook
 description: "How to get to the Quirós and Teverga crags: Asturias, Santander and Bilbao airports, ferries, car hire, where to stay, the Roca Verde guidebook and rest days."
 image: climber-overhang
 order: 4
-updated: 2026-12-12
+updated: 2026-12-23
 faq:
   - q: Which airport is best for climbing in Quirós and Teverga?
     a: Asturias airport, about an hour's drive from the crags. Santander (about 2 h 15) and Bilbao are alternatives with more flights from some countries.
@@ -30,7 +30,7 @@ The crags are south of Oviedo via Trubia, between Proaza and Bárzana. **You nee
 
 ## Where to stay
 
-- **Refugio del Llano**: a small climbers' refuge right below the Quirós crag, with shared accommodation and meals.
+- **[Refugio del Llano](https://www.turismoasturias.es/en/organiza-tu-viaje/donde-dormir/alojamiento/refugios-de-montana/refugio-del-llano)**: a small climbers' refuge right below the Quirós crag, with shared accommodation and meals.
 - **Rural houses**: for example in Aciera, just below Quirós.
 - **Villages**: Bárzana (Quirós), San Martín and Entrago (Teverga) and Proaza have small hotels, shops and bars.
 - **Oviedo**: the regional capital, under an hour away, if you prefer a city base.

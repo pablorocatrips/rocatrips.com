@@ -8,7 +8,7 @@ navLabel: Dojazd, noclegi i przewodnik
 description: "Jak dotrzeć do skał Quirós i Tevergi: lotniska Asturia, Santander i Bilbao, promy, wynajem auta, noclegi, przewodnik Roca Verde i dni odpoczynku."
 image: climber-overhang
 order: 4
-updated: 2026-12-15
+updated: 2026-12-23
 faq:
   - q: Które lotnisko jest najlepsze na wspinanie w Quirós i Tevergi?
     a: Lotnisko Asturia, ok. godzinę jazdy od skał. Santander (ok. 2 h 15) i Bilbao to alternatywy z większą liczbą lotów z niektórych krajów.
@@ -30,7 +30,7 @@ Skały leżą na południe od Oviedo przez Trubię, między Proazą a Bárzaną.
 
 ## Gdzie spać
 
-- **Refugio del Llano**: małe schronisko wspinaczkowe tuż pod skałą Quirós, z pokojami wieloosobowymi i wyżywieniem.
+- **[Refugio del Llano](https://www.turismoasturias.es/en/organiza-tu-viaje/donde-dormir/alojamiento/refugios-de-montana/refugio-del-llano)**: małe schronisko wspinaczkowe tuż pod skałą Quirós, z pokojami wieloosobowymi i wyżywieniem.
 - **Domy wiejskie**: np. w Acierze, tuż pod Quirós.
 - **Wsie**: Bárzana (Quirós), San Martín i Entrago (Teverga) oraz Proaza mają małe hotele, sklepy i bary.
 - **Oviedo**: stolica regionu, niecała godzina drogi, jeśli wolisz bazę w mieście.

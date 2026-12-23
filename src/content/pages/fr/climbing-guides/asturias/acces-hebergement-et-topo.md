@@ -8,7 +8,7 @@ navLabel: Accès, hébergement et topo
 description: "Comment rejoindre Quirós et Teverga : aéroports des Asturies, de Santander et de Bilbao, voiture, où loger, le topo Roca Verde et idées pour les jours de repos."
 image: climber-overhang
 order: 4
-updated: 2026-12-12
+updated: 2026-12-23
 faq:
   - q: Quel aéroport choisir pour grimper à Quirós et Teverga ?
     a: L'aéroport des Asturies, à environ une heure de route des sites. Santander (environ 2 h 15) et Bilbao sont des alternatives avec plus de vols depuis certains pays.
@@ -29,7 +29,7 @@ Les sites sont au sud d'Oviedo, via Trubia, entre Proaza et Bárzana. **Une voit
 
 ## Où loger
 
-- **Refugio del Llano** : un petit refuge pour grimpeurs juste sous le site de Quirós, avec hébergement partagé et repas.
+- **[Refugio del Llano](https://www.turismoasturias.es/fr/organiza-tu-viaje/donde-dormir/alojamiento/refugios-de-montana/refugio-del-llano)** : un petit refuge pour grimpeurs juste sous le site de Quirós, avec hébergement partagé et repas.
 - **Gîtes** : par exemple à Aciera, juste sous Quirós.
 - **Villages** : Bárzana (Quirós), San Martín et Entrago (Teverga) et Proaza ont de petits hôtels, des commerces et des bars.
 - **Oviedo** : la capitale régionale, à moins d'une heure, si vous préférez loger en ville.

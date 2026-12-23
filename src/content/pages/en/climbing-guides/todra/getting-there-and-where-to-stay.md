@@ -8,7 +8,7 @@ navLabel: Getting there and where to stay
 description: "How to get to the Todra Gorge: flights to Ouarzazate or Marrakech, driving, buses and grand taxis to Tinghir, and climbers' guesthouses and campsites by the gorge."
 image: todra-window-village-view
 order: 3
-updated: 2026-12-12
+updated: 2026-12-23
 faq:
   - q: What is the nearest airport to the Todra Gorge?
     a: Ouarzazate, about 165–180 km away (2½–3 hours by car). Marrakech has far more flights but is about 400 km away, a long day's drive over the High Atlas.
@@ -38,6 +38,9 @@ You don't need a car once you're there. The road runs through the gorge, most se
 ## Where to stay
 
 - **Guesthouses at the gorge entrance and in the palm grove**: the usual climbers' base, often with half board (dinner and breakfast). Some are run by or for climbers and are a good place to find partners and current topo information.
+- **[Riad La Fleur](https://www.booking.com/hotel/ma/riad-la-fleur.html)** (Booking.com): where we stayed on our 2025 Todra trip.
+- **[Auberge Le Festival](https://www.booking.com/hotel/ma/auberge-le-festival-todra-gorge.html)** (Booking.com): on the gorge road, with cave rooms and climbing nearby.
+- **[Auberge Tizgui](https://www.booking.com/hotel/ma/auberge-restaurant-tizgui.html)** (Booking.com): about a 15-minute walk from the gorge, used by climbers.
 - **Campsites** along the valley, for tents and vans.
 - **Tinghir**: larger hotels, banks and shops, 12–14 km from the crags.
 

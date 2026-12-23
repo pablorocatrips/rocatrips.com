@@ -8,7 +8,7 @@ navLabel: Cómo llegar y dónde dormir
 description: "Cómo llegar a la garganta del Todra: vuelos a Ouarzazate o Marrakech, coche, autobuses y grands taxis hasta Tinghir, y alojamiento y campings para escaladores."
 image: todra-window-village-view
 order: 3
-updated: 2026-12-12
+updated: 2026-12-23
 faq:
   - q: ¿Cuál es el aeropuerto más cercano al Todra?
     a: Ouarzazate, a unos 165–180 km (2,5–3 horas en coche). Marrakech tiene muchos más vuelos, pero está a unos 400 km, un día largo de coche cruzando el Alto Atlas.
@@ -38,6 +38,9 @@ Una vez allí no hace falta coche. La carretera atraviesa la garganta, la mayor�
 ## Dónde dormir
 
 - **Casas de huéspedes a la entrada de la garganta y en el palmeral**: la base habitual de los escaladores, a menudo con media pensión (cena y desayuno). Algunas las llevan escaladores o están pensadas para ellos, y son un buen sitio para encontrar compañeros e información actualizada.
+- **[Riad La Fleur](https://www.booking.com/hotel/ma/riad-la-fleur.html)** (Booking.com): donde nos alojamos en nuestro viaje a Todra de 2025.
+- **[Auberge Le Festival](https://www.booking.com/hotel/ma/auberge-le-festival-todra-gorge.html)** (Booking.com): en la carretera de la garganta, con habitaciones en cueva y escalada cerca.
+- **[Auberge Tizgui](https://www.booking.com/hotel/ma/auberge-restaurant-tizgui.html)** (Booking.com): a unos 15 minutos a pie de la garganta, donde se alojan escaladores.
 - **Campings** a lo largo del valle, para tiendas y furgonetas.
 - **Tinghir**: hoteles más grandes, bancos y tiendas, a 12–14 km de los sectores.
 
