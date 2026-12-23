@@ -371,24 +371,6 @@ test('analytics: tracking code and banner only when a GTM ID is set', () => {
   }
 });
 
-test('Booking.com links go through Travelpayouts, marked as sponsored, with a commission note', () => {
-  let links = 0;
-  for (const f of contentPages) {
-    const html = read(f);
-    assert.doesNotMatch(html, /href="https:\/\/www\.booking\.com/, `${url(f)}: Booking.com link without the affiliate ID`);
-    const found = [...html.matchAll(/<a href="(https:\/\/tp\.media\/r\?[^"]+)"([^>]*)>/g)];
-    for (const [, href, attrs] of found) {
-      const q = new URL(href.replaceAll('&amp;', '&')).searchParams;
-      assert.equal(q.get('marker'), '808964.rocatrips', `${url(f)}: marker`);
-      assert.match(q.get('u'), /^https:\/\/www\.booking\.com\/hotel\//, `${url(f)}: hotel URL`);
-      assert.match(attrs, /rel="sponsored noopener"/, `${url(f)}: rel`);
-    }
-    links += found.length;
-    assert.equal(html.includes('class="affiliate-note"'), found.length > 0, `${url(f)}: commission note`);
-  }
-  assert.ok(links >= 36, `only ${links} Booking.com links`);
-});
-
 test('analytics: pages expose their key and type for events', () => {
   for (const f of contentPages) {
     assert.match(read(f), /<html[^>]* data-page-key="[^"]+" data-page-type="[^"]+"/, `${url(f)}: page data attributes`);

@@ -24,15 +24,6 @@ export const site = {
   analytics: {
     gtmId: (import.meta.env.PUBLIC_GTM_ID as string | undefined) || 'GTM-WH4ZK62W',
   },
-  // Travelpayouts affiliate IDs for Booking.com links (see src/lib/affiliate.ts).
-  // Same account and project (trs) as sarebus.com; subId tells Rocatrips
-  // bookings apart in the Travelpayouts reports.
-  travelpayouts: {
-    marker: '808964',
-    subId: 'rocatrips',
-    trs: '604098',
-    booking: { program: '2076', campaign: '84' },
-  },
   // Trips newsletter (see docs/newsletter.md). Forms post to the Worker in
   // worker/index.ts, which adds the contact to Brevo with double opt-in.
   // The Turnstile site key is public; leave it empty to skip the spam check

@@ -31,8 +31,6 @@ import { allEntries, byKey, listing, bookingUrl, sectionOf, upcoming, destinatio
 import { destinationGroup, destinationOfTrip } from '../lib/destinations';
 import { forEntry } from '../lib/schema';
 import { withoutBrackets } from '../lib/text';
-import AffiliateContent from '../components/AffiliateContent.astro';
-import { hasBookingLinks } from '../lib/affiliate';
 import { site } from '../site.config';
 import { ui, fill, levelLabels, showsConsiderations, type Locale } from '../i18n';
 
@@ -220,7 +218,7 @@ const eyebrow = page?.tripDate ? page.tripDate : exp ? `${levelLabels[lang][exp.
         {tripGroups.map(([g, list]) => (<><h3>{groupLabel[g]}</h3><ul class="cards">{list.map((e) => <Card entry={e} />)}</ul></>))}
       </section>
     )}
-    <div class:list={['prose', { 'home-intro': isHome, 'prose--report': page?.trip }]}>{hasBookingLinks(entry.body) ? <AffiliateContent lang={lang}><Content /></AffiliateContent> : <Content />}</div>
+    <div class:list={['prose', { 'home-intro': isHome, 'prose--report': page?.trip }]}><Content /></div>
     {routeAsk && !area && <RouteAdvice lang={lang} link={routeAsk} />}
     {tripGuide && (
       <aside class="trip-guide" data-cta="trip-guide">
