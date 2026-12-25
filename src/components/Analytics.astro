@@ -105,9 +105,12 @@ const gtmId = site.analytics.gtmId;
         else if (a.protocol === 'tel:') method = 'phone';
         else if (a.protocol === 'mailto:') method = 'email';
         if (method) ev = 'generate_lead';
+        // WhatsApp on the Tenerife climbing guide pages counts as a booking click.
+        // Not the trips sign-up's WhatsApp link: that is a lead for the trips.
+        if (method === 'whatsapp' && 'waBooks' in document.documentElement.dataset && !a.closest('[data-lead]')) ev = 'book_click';
         if (!ev) return;
 
-        if (ev === 'book_click') {
+        if (!method) { // Kinecall booking link
           // Pass attribution on to Kinecall (the Google tag adds _gl itself).
           // The static link carries utm_source=rocatrips.com; in a shared GA4
           // property that would overwrite the visitor's real source (Google,

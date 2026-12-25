@@ -29,11 +29,13 @@ While `gtmId` is empty, the site ships no tracking code, no cookie banner and no
 | Event | When | Parameters |
 |---|---|---|
 | `virtual_page_view` | Every page change after the first (the site uses Astro's ClientRouter, so pages swap without a full reload) | `page_location`, `page_title`, `page_referrer`, `page_key`, `page_type`, `page_lang` |
-| `book_click` | Click on any link to `*.kinecall.com` | `cta_location`, `link_url`, page params |
-| `generate_lead` | Click on WhatsApp, `tel:` or `mailto:` links, anywhere (including Markdown content) | `contact_method` (`whatsapp` / `phone` / `email`), `cta_location`, `link_url`, page params |
+| `book_click` | Click on any link to `*.kinecall.com`, or on a WhatsApp link on a Tenerife climbing guide page (not the trips sign-up's) | `cta_location`, `link_url`, `contact_method: whatsapp` (WhatsApp only), page params |
+| `generate_lead` | Click on WhatsApp (except where it is a `book_click`, above), `tel:` or `mailto:` links, anywhere (including Markdown content) | `contact_method` (`whatsapp` / `phone` / `email`), `cta_location`, `link_url`, page params |
 | `generate_lead` (newsletter) | Step 1 of the trips sign-up accepted (the email). Pushed by `LeadForm.astro`; never includes the email or phone | `contact_method: newsletter`, `cta_location` (`trip-signup` / `guide-signup` / `popup` / `footer`), `trip` (pre-selected trip, if any), page params |
 | `newsletter_details` | Step 2 of the trips sign-up saved (trips and season) | `trip`, `season`, `cta_location`, page params |
 | `newsletter_whatsapp` | Step 3 saved: WhatsApp number given with consent | `cta_location`, page params |
+| `popup_view` | A pop-up appears | `popup_name` (`newsletter` / `whatsapp_hint`), `popup_variant` (newsletter: the trip id, `tenerife` or `general`; hint: `routes`), page params |
+| `popup_close` | The visitor closes it | same, plus `close_method` (`button` / `backdrop` / `escape`) |
 | `consent_update` | Visitor makes a choice | `consent_analytics`, `consent_ads` |
 
 `cta_location`: `header`, `hero`, `experience-body`, `cta-band`, `home-promo`, `float` (WhatsApp button), `footer`, `content`, plus for the trips section: `trip-signup` (sign-up form on trip pages and the trips hub), `popup` (newsletter popup), `trips-band` ("climbing trips" band on home and Tenerife experience pages), `trips-note` (one-line "trips beyond Tenerife" note at the end of Tenerife guide pages and guides), `trips-to-tenerife` ("meanwhile, climb in Tenerife" block on trip pages), and for the climbing guides to trip destinations (Taghia, Todra…): `guide-hero` (hero buttons), `guide-banner` ("we run trips here" banners, top and bottom), `guide-signup` (sign-up form in the bottom banner, trip pre-selected), `guide-sticky` (mobile bottom bar: trip photo, place, "Notify me"), `trip-guide` ("planning it yourself?" link from a trip page to its guide), and on the Tenerife climbing guide pages (hub, sub pages, long-form guides, crags): `route-advice` ("climbing on your own? we'll tell you which routes" box) and `float-hint` (speech bubble above the WhatsApp button; pops up on every Tenerife guide page after a little scrolling, until closed with ✕ for the visit). There the WhatsApp button itself (`float`) also asks for route advice. The footer's Tripadvisor links are labelled `tripadvisor` (read reviews) and `tripadvisor-review` (write one); they do not send an event yet. Add `data-cta="name"` to any element to label the links inside it.
@@ -50,7 +52,7 @@ IDs: container `GTM-WH4ZK62W`, GA4 measurement ID `G-VKQC0Q5NVG`.
 **Quick start:** [gtm-container.json](gtm-container.json) holds everything below, ready to import: GTM → Admin → **Import container** → choose the file → workspace *Default Workspace* → **Merge**, *Overwrite conflicting tags, triggers and variables* → Confirm. Then **Preview** to test, and **Submit → Publish**. To regenerate it with other IDs, edit the IDs at the top of the JSON (`G-…` appears in every GA4 tag).
 
 
-Variables (Data Layer Variable): `page_key`, `page_type`, `page_lang`, `cta_location`, `contact_method`, `link_url`, `page_location`, `page_title`, `page_referrer`.
+Variables (Data Layer Variable): `page_key`, `page_type`, `page_lang`, `cta_location`, `contact_method`, `link_url`, `page_location`, `page_title`, `page_referrer`, `popup_name`, `popup_variant`, `close_method`.
 
 Tags:
 
@@ -59,8 +61,10 @@ Tags:
 | Google tag (GA4 `G-…`) | Initialization – All Pages | Config parameters: `page_key`, `page_type`, `page_lang`. Built-in consent checks. |
 | Conversion Linker | All Pages | Needed for Ads later; enable "linking across domains" for `kinecall.com` |
 | GA4 Event `page_view` | Custom Event `virtual_page_view` | Pass `page_location`, `page_title`, `page_referrer`, page params |
-| GA4 Event `book_click` | Custom Event `book_click` | `cta_location`, `link_url`, page params |
+| GA4 Event `book_click` | Custom Event `book_click` | `cta_location`, `link_url`, `contact_method`, page params |
 | GA4 Event `generate_lead` | Custom Event `generate_lead` | `contact_method`, `cta_location`, `link_url`, page params |
+| GA4 Event `popup_view` | Custom Event `popup_view` | `popup_name`, `popup_variant`, page params |
+| GA4 Event `popup_close` | Custom Event `popup_close` | `popup_name`, `popup_variant`, `close_method`, page params |
 
 > **Avoid double page views:** in GA4 → Data streams → Enhanced measurement → Page views → Show advanced settings, turn **off** "Page changes based on browser history events". The site already sends `virtual_page_view` for every in-site navigation; with that option on, each navigation would count twice. Full page loads send exactly one `page_view` (from the Google tag); hash links (`#section`) send none.
 
@@ -75,7 +79,7 @@ Later, for Google Ads: add a *Google Ads Conversion Tracking* tag on `book_click
 - Data retention: 14 months. Google Signals: off until Ads starts.
 - Admin → Data streams → Configure tag settings → **Configure your domains**: `rocatrips.com`, `kinecall.com` (cross-domain). **List unwanted referrals**: `rocatrips.com`, `kinecall.com`.
 - Define internal traffic (your IPs) and activate the filter.
-- Custom dimensions (event scope): `page_key`, `page_type`, `page_lang`, `cta_location`, `contact_method`.
+- Custom dimensions (event scope): `page_key`, `page_type`, `page_lang`, `cta_location`, `contact_method`, `popup_name`, `popup_variant`, `close_method`.
 - **Key events:** `generate_lead`, `book_click`, `begin_checkout`, `purchase` (from Kinecall; `purchase` is the one that matters).
 - Link Google Ads and Search Console when available.
 

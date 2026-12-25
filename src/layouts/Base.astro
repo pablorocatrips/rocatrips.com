@@ -92,7 +92,7 @@ const jsonLd = [organization(), ...(trail.length > 1 ? [breadcrumbList(trail)] :
 ---
 
 <!doctype html>
-<html lang={lang} data-page-key={d.translationKey} data-page-type={pageType} data-section={section} data-popup={popup ? 'on' : 'off'} transition:animate={pageAnim}>
+<html lang={lang} data-page-key={d.translationKey} data-page-type={pageType} data-section={section} data-popup={popup ? 'on' : 'off'} data-wa-books={topic === 'routes' ? '' : undefined} transition:animate={pageAnim}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
