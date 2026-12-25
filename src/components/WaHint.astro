@@ -19,6 +19,7 @@ const r = routeAdvice[lang];
 </div>
 
 <script>
+  import { trackPopup } from '../lib/track-popup';
   const KEY = 'rt-wa-hint';
   let cleanup: (() => void) | null = null;
   const seen = () => { try { return sessionStorage.getItem(KEY) === '1'; } catch { return true; } };
@@ -41,12 +42,17 @@ const r = routeAdvice[lang];
       if (seen()) return stop();
       if (scrollY < 150 || blocked()) return;
       hint.hidden = false;
+      trackPopup('popup_view', 'whatsapp_hint', 'routes');
       stop();
     };
     addEventListener('scroll', check, { passive: true, signal: ctrl.signal });
     timer = window.setInterval(check, 1000); // e.g. the cookie banner was just closed
     check(); // a page opened already scrolled (back button, anchor)
-    hint.querySelector('[data-wa-hint-close]')?.addEventListener('click', () => { markSeen(); hint.hidden = true; });
+    hint.querySelector('[data-wa-hint-close]')?.addEventListener('click', () => {
+      markSeen();
+      hint.hidden = true;
+      trackPopup('popup_close', 'whatsapp_hint', 'routes', 'button');
+    });
     cleanup = stop;
   });
 </script>

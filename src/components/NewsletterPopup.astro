@@ -22,7 +22,7 @@ const title = place ? fill(t.popupTitlePlace, place.name) : tenerife ? t.popupTi
 const text = place ? fill(t.popupTextPlace, place.name) : tenerife ? t.popupTextTenerife : t.popupText;
 ---
 
-<dialog class="nl-pop" data-nl-popup aria-labelledby="nl-pop-title">
+<dialog class="nl-pop" data-nl-popup data-popup-variant={place?.trip ?? (tenerife ? 'tenerife' : 'general')} aria-labelledby="nl-pop-title">
   <button type="button" class="nl-pop__close" data-nl-close aria-label={t.popupClose}><Icon name="xmark" size="24px" /></button>
   <p class="eyebrow">{t.destinations}: {t.groupMorocco} · {t.groupSpain} · {t.groupCanaries}</p>
   <h2 class="display" id="nl-pop-title">{title}</h2>
@@ -31,6 +31,7 @@ const text = place ? fill(t.popupTextPlace, place.name) : tenerife ? t.popupText
 </dialog>
 
 <script>
+  import { trackPopup } from '../lib/track-popup';
   const KEY = 'rt-nl';
   const DAYS_30 = 30 * 864e5;
   const state = (): { s?: string; ts?: number } => {
@@ -56,7 +57,9 @@ const text = place ? fill(t.popupTextPlace, place.name) : tenerife ? t.popupText
       const banner = document.querySelector<HTMLElement>('[data-consent-banner]');
       if (banner && !banner.hidden) { timer = window.setTimeout(open, 10_000); return; } // retry once the cookie choice is made
       cleanup?.();
+      dlg.returnValue = ''; // stays '' when closed with Esc
       dlg.showModal();
+      trackPopup('popup_view', 'newsletter', dlg.dataset.popupVariant!);
     };
     timer = window.setTimeout(open, 40_000);
     addEventListener('scroll', () => {
@@ -72,10 +75,14 @@ const text = place ? fill(t.popupTextPlace, place.name) : tenerife ? t.popupText
   document.addEventListener('click', (e) => {
     const dlg = document.querySelector<HTMLDialogElement>('[data-nl-popup]');
     if (!dlg?.open) return;
-    if ((e.target as Element).closest('[data-nl-close]') || e.target === dlg) dlg.close();
+    if ((e.target as Element).closest('[data-nl-close]')) dlg.close('button');
+    else if (e.target === dlg) dlg.close('backdrop');
   });
   document.addEventListener('close', (e) => {
-    if ((e.target as Element).matches?.('[data-nl-popup]') && state().s !== 'subscribed') save('dismissed');
+    const dlg = e.target as HTMLDialogElement;
+    if (!dlg.matches?.('[data-nl-popup]')) return;
+    trackPopup('popup_close', 'newsletter', dlg.dataset.popupVariant!, dlg.returnValue || 'escape');
+    if (state().s !== 'subscribed') save('dismissed');
   }, true);
 </script>
 
