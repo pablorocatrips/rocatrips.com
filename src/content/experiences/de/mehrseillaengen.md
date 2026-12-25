@@ -11,7 +11,8 @@ groupSize: Max. 2 Kletterer pro Guide
 level: intermediate-advanced
 duration: Ca. 6 Stunden
 durationShort: "6 h"
-priceFrom: 150
+prices:
+  - { label: "Ganzer Tag · 6 h", one: 400, two: 240 }
 languages: [Englisch, Spanisch]
 season: Oktober bis Mai (Sommer nach Absprache, mit frühem Start)
 meetingPoint: Kommt nach der Buchung, je nach Route

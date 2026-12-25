@@ -7,6 +7,8 @@ h1: Dzień wspinaczki dla początkujących na Teneryfie
 navLabel: Wspinaczka dla początkujących
 description: Spróbuj wspinaczki skałkowej na Teneryfie bez doświadczenia. Pół dnia z przewodnikiem na skale wulkanicznej na południu wyspy. Cały sprzęt w cenie.
 summary: Półdniowe wprowadzenie do wspinaczki skałkowej na Teneryfie dla zupełnie początkujących. Przewodnik uczy cię podstaw, zakłada bezpieczne wędki i pomaga przejść kilka dróg na prawdziwej skale wulkanicznej.
+prices:
+  - { label: "Pół dnia · 4 h", one: 190, two: 110 }
 groupSize: Maks. 2 wspinaczy na przewodnika
 level: beginner
 duration: Pół dnia (ok. 4 godziny)

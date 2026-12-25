@@ -42,8 +42,8 @@ courses:
     image: crack-climbing-lead
     duration: "1 Tag (6 Stunden)"
     prices:
-      - "1 Person: €250"
-      - "2 Personen: €180 pro Person"
+      - "1 Person: €340"
+      - "2 Personen: €210 pro Person"
     text: "Lerne, mobile Sicherungen richtig zu legen, sowie grundlegende Techniken des technischen Kletterns und grundlegende Risstechniken."
     points:
       - "Materialkunde: Friends und Klemmkeile richtig legen und verwenden."
@@ -55,6 +55,9 @@ courses:
     title: "Mehrseillängenkurs"
     image: multipitch-course-belay-view
     duration: "2 Tage (je 6 Stunden)"
+    prices:
+      - "1 Person: €680"
+      - "2 Personen: €400 pro Person"
     text: "Zwei Tage, um die Techniken für Mehrseillängen zu lernen und sie in einer echten Route anzuwenden."
     points:
       - "Tag 1: Techniken für Mehrseillängen."

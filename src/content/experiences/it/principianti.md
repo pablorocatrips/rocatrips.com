@@ -7,6 +7,8 @@ h1: Giornata di arrampicata per principianti a Tenerife
 navLabel: Arrampicata per principianti
 description: Prova l'arrampicata su roccia a Tenerife senza esperienza. Mezza giornata guidata su roccia vulcanica nel sud dell'isola. Tutta l'attrezzatura inclusa.
 summary: Mezza giornata di introduzione all'arrampicata su roccia a Tenerife per principianti assoluti. La guida ti insegna le basi, prepara le corde dall'alto in sicurezza e ti aiuta a salire diverse vie su vera roccia vulcanica.
+prices:
+  - { label: "Mezza giornata · 4 h", one: 190, two: 110 }
 groupSize: Max 2 arrampicatori per guida
 level: beginner
 duration: Mezza giornata (circa 4 ore)

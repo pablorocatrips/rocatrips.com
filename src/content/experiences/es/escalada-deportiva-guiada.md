@@ -11,7 +11,9 @@ groupSize: Máx. 2 escaladores por guía
 level: intermediate
 duration: Media jornada (4 h) o completa (6½ h)
 durationShort: "4–6 h"
-priceFrom: 80
+prices:
+  - { label: "Media jornada · 4 h", one: 190, two: 110 }
+  - { label: "Jornada completa · 6 h", one: 310, two: 175 }
 languages: [Inglés, Español]
 season: Todo el año (zona elegida según sol, sombra y viento)
 meetingPoint: Se envía tras la reserva, según la zona

@@ -1,0 +1,59 @@
+---
+// "What it costs" on experience pages, from the `prices` frontmatter. It sits
+// late on the page, after the story and what's included, so people meet the
+// value before the number: a short value line, then each option with the price
+// per person for two climbers (the usual booking), the total for the pair and
+// the solo price, then the booking button. The facts card at the top only shows
+// a quiet "From €…".
+import { ui, type Locale } from '../i18n';
+
+interface Price { label: string; one: number; two: number; }
+interface Props { prices: Price[]; note?: string; lang: Locale; bookUrl: string; }
+const { prices, note, lang, bookUrl } = Astro.props;
+const t = ui[lang];
+
+const L = {
+  en: { h: 'What it costs', value: 'A private guide for you alone, never more than two climbers. Gear, insurance and the plan for the day included.', two: 'when two of you climb', total: (n: string) => `${n} for the pair`, one: (n: string) => `Climbing on your own: ${n}` },
+  es: { h: 'Precio', value: 'Un guía solo para vosotros, nunca más de dos escaladores. Material, seguro y el plan del día incluidos.', two: 'si escaláis dos', total: (n: string) => `${n} la pareja`, one: (n: string) => `Si escalas solo: ${n}` },
+  de: { h: 'Was es kostet', value: 'Ein Guide nur für euch, nie mehr als zwei Kletternde. Ausrüstung, Versicherung und die Tagesplanung inklusive.', two: 'wenn ihr zu zweit klettert', total: (n: string) => `${n} für beide`, one: (n: string) => `Allein klettern: ${n}` },
+  fr: { h: 'Le prix', value: 'Un guide rien que pour vous, jamais plus de deux grimpeurs. Matériel, assurance et organisation de la journée compris.', two: 'si vous grimpez à deux', total: (n: string) => `${n} pour les deux`, one: (n: string) => `Seul : ${n}` },
+  it: { h: 'Quanto costa', value: 'Una guida solo per voi, mai più di due climber. Attrezzatura, assicurazione e organizzazione della giornata incluse.', two: 'se arrampicate in due', total: (n: string) => `${n} in due`, one: (n: string) => `Da solo: ${n}` },
+  pl: { h: 'Cena', value: 'Przewodnik tylko dla was, nigdy więcej niż dwie osoby. Sprzęt, ubezpieczenie i plan dnia w cenie.', two: 'gdy wspinacie się we dwoje', total: (n: string) => `${n} za dwie osoby`, one: (n: string) => `Jedna osoba: ${n}` },
+}[lang];
+const eur = (n: number) => `€${n}`;
+---
+
+<section class="xp" id="prices">
+  <h2>{L.h}</h2>
+  <p class="xp__value">{L.value}</p>
+  <ul>
+    {prices.map((p) => (
+      <li>
+        <span class="xp__label">{p.label}</span>
+        <span class="xp__main"><strong>{eur(p.two)}</strong> {t.perPerson} <span>{L.two}</span></span>
+        <span class="xp__more">{L.total(eur(p.two * 2))} · {L.one(eur(p.one))}</span>
+      </li>
+    ))}
+  </ul>
+  {note && <p class="xp__note">{note}</p>}
+  <p class="xp__cta"><a class="btn" data-cta="experience-body" href={bookUrl} rel="noopener" target="_blank">{t.book}</a></p>
+</section>
+
+<style>
+  .xp { margin: 0 0 48px; padding: clamp(20px, 3vw, 30px); background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--accent); }
+  .xp h2 { margin: 0 0 8px; }
+  .xp__value { margin: 0 0 18px; color: var(--muted); line-height: 1.5; }
+  .xp ul { margin: 0; padding: 0; list-style: none; }
+  .xp li { display: grid; gap: 4px; padding: 14px 0; border-top: 1px solid var(--line); }
+  .xp__label { font: 700 13px/1.3 var(--font); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+  .xp__main { color: var(--ink); line-height: 1.3; }
+  .xp__main strong { font-size: 22px; font-weight: 800; }
+  .xp__main span { color: var(--muted); }
+  .xp__more { font-size: 14px; color: var(--muted); }
+  .xp__note { margin: 4px 0 0; padding-top: 14px; border-top: 1px solid var(--line); font-size: 15px; color: var(--muted); }
+  .xp__cta { margin: 18px 0 0; }
+  @media (min-width: 720px) {
+    .xp li { grid-template-columns: 11em 1fr; align-items: baseline; column-gap: 20px; }
+    .xp__more { grid-column: 2; }
+  }
+</style>

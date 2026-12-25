@@ -11,7 +11,8 @@ groupSize: 2 grimpeurs max. par guide
 level: intermediate-advanced
 duration: Environ 6 heures
 durationShort: "6 h"
-priceFrom: 150
+prices:
+  - { label: "Journée · 6 h", one: 400, two: 240 }
 languages: [Anglais, Espagnol]
 season: D'octobre à mai (en été sur demande, avec départ matinal)
 meetingPoint: Communiqué après la réservation, selon la voie

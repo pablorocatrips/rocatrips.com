@@ -7,6 +7,10 @@ h1: Guía de escalada privado en Tenerife
 navLabel: Guía privado
 description: Contrata un guía de escalada privado en Tenerife para un día o una semana entera. A medida de tu nivel, tus objetivos y tus fechas. Parejas, familias, cordadas y grupos.
 summary: Un guía privado solo para tu grupo, con el día o la semana pensados en torno a tu nivel y tus objetivos. Puede ser una primera escalada, entrenamiento para un proyecto, clásica o vías largas, el Parque Nacional del Teide o una semana completa de escalada.
+prices:
+  - { label: "Media jornada · 4 h", one: 190, two: 110 }
+  - { label: "Jornada completa · 6 h", one: 310, two: 175 }
+pricesNote: "Varios días o una semana de escalada: cuéntanos tus fechas y te enviamos el precio."
 groupSize: Máx. 2 escaladores por guía
 level: all
 duration: Media jornada, jornada completa o varios días

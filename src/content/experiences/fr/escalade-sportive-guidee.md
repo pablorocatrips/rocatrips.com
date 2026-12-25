@@ -11,7 +11,9 @@ groupSize: 2 grimpeurs max. par guide
 level: intermediate
 duration: Demi-journée (environ 4 heures) ou journée (environ 6 h 30, approche comprise)
 durationShort: "4–6 h"
-priceFrom: 80
+prices:
+  - { label: "Demi-journée · 4 h", one: 190, two: 110 }
+  - { label: "Journée · 6 h", one: 310, two: 175 }
 languages: [Anglais, Espagnol]
 season: Toute l'année (site choisi selon le soleil, l'ombre et le vent)
 meetingPoint: Communiqué après la réservation, selon le site
