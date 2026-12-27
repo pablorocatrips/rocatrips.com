@@ -262,7 +262,7 @@ const eyebrow = page?.tripDate ? page.tripDate : exp ? `${levelLabels[lang][exp.
     )}
     {isTripsHub && (
       <section class="hub" id="get-dates">
-        <div id="signup"><LeadForm lang={lang} location="trip-signup" title={anyDates ? x.hubTitle : undefined} text={anyDates ? x.hubText : undefined} after={anyDates ? 'done' : 'phone'} /></div>
+        <div id="signup"><LeadForm lang={lang} location="trip-signup" title={anyDates ? x.hubTitle : undefined} text={anyDates ? x.hubText : undefined} quick /></div>
         {!anyDates && <Meanwhile lang={lang} />}
       </section>
     )}

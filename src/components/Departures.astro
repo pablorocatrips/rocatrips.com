@@ -40,7 +40,7 @@ const ask = await askUsLink(lang, d.translationKey, d.navLabel ?? d.title);
       <h2>{t.departuresTitle}</h2>
       <p class="departures__soon"><Icon name="calendar" size="22px" /><strong>{t.datesSoonTitle}.</strong> {t.datesSoonText}</p>
       {lastReport && <p class="departures__report"><Icon name="check-circle" size="22px" /><span>{reportText} <a href={lastReport.path}>{t.lastTripLink}&nbsp;→</a></span></p>}
-      <div id="signup"><LeadForm lang={lang} location="trip-signup" trip={id} after="phone" /></div>
+      <div id="signup"><LeadForm lang={lang} location="trip-signup" trip={id} quick /></div>
     </>
   )}
   {ask && (

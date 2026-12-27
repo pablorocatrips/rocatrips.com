@@ -70,7 +70,7 @@ const ask = variant === 'full' ? await askUsLink(lang, tr.translationKey, tr.nav
     {next && <div class="gband__dates"><TripCalendar lang={lang} variant="page" trip={tr.translationKey} /></div>}
     {!next && (
       <div class="gband__form">
-        <LeadForm lang={lang} location="guide-signup" trip={tripId} title={fill(t.guideFormTitle, place)} after="phone" />
+        <LeadForm lang={lang} location="guide-signup" trip={tripId} title={fill(t.guideFormTitle, place)} quick />
       </div>
     )}
   </section>

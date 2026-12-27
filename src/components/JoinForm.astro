@@ -2,8 +2,10 @@
 // "I want to join": an email (WhatsApp optional) for one trip date, or for the same
 // trip on other dates (stored as "<place>-other"). Posts to
 // /api/trip-lead (worker/leads-routes.ts). Asking for the plan is not a booking.
+// "None of these dates work for me" goes to the trips calendar for now, so nothing opens
+// the "other dates" version; a [data-join] link with data-join-other still would.
 import { ui, type Locale } from '../i18n';
-import { tripText } from '../i18n-trips';
+import { put, tripText } from '../i18n-trips';
 import { byKey } from '../lib/routes';
 import { site } from '../site.config';
 import type { TripDate } from '../lib/trip-dates';
@@ -13,6 +15,7 @@ interface Props { lang: Locale; dates: TripDate[]; location: 'join-dialog' }
 const { lang, dates, location } = Astro.props;
 const t = ui[lang];
 const x = tripText[lang];
+const hub = await byKey('trips', lang);
 const privacy = await byKey('privacy', lang);
 ---
 
@@ -35,8 +38,13 @@ const privacy = await byKey('privacy', lang);
     <label class="join__field" data-join-if="other" hidden><span>{x.when}</span><input type="text" name="when" placeholder={x.whenHint} maxlength="120" autocomplete="off" /></label>
     <p class="join__error" role="alert" hidden></p>
     <button class="btn" type="submit" data-sending={t.formSending} data-date={x.submit} data-other={x.submitOther}>{x.submit}</button>
-    <button class="join__switch" type="button" data-join-switch data-date={x.notDates} data-other={x.back}>{x.notDates}</button>
     <p class="join__privacy"><span data-join-if="date">{x.privacy}</span><span data-join-if="other" hidden>{x.agree}</span>{privacy && <> <a href={privacy.data.path}>{t.privacyLink}</a>.</>}</p>
+    {/* Last, so it never competes with the button: every trip's dates, on the trips page. */}
+    <a class="join__none" data-join-if="date" data-join-calendar href={`${hub?.data.path ?? ''}#calendar`}>
+      <Icon name="calendar" size="22px" />
+      <span><strong>{x.notDates}</strong><span>{put(x.seeAll, { n: dates.length })}</span></span>
+      <Icon name="arrow-right" size="20px" />
+    </a>
   </form>
   <div class="join__done" hidden tabindex="-1">
     <Icon name="check-circle" size="34px" />
@@ -86,8 +94,8 @@ const privacy = await byKey('privacy', lang);
     const dlg = document.querySelector<HTMLDialogElement>('[data-join-dialog]');
     if (!dlg) return;
     if (el === dlg || el.closest('[data-join-close]')) return dlg.close();
-    const swap = el.closest('[data-join-switch]')?.closest<HTMLElement>('[data-join-form]');
-    if (swap) return setMode(swap, !wantsOther(swap));
+    // To the calendar: on the trips page it is behind this dialog, so close it and let the link scroll.
+    if (el.closest('[data-join-calendar]')) { if (!e.ctrlKey && !e.metaKey && !e.shiftKey) dlg.close(); return; }
     const share = el.closest('[data-join-share]')?.closest<HTMLElement>('[data-join-form]');
     if (share) return trackTrip('trip_share', facts(share));
     const link = el.closest<HTMLElement>('[data-join]');
@@ -174,5 +182,8 @@ const privacy = await byKey('privacy', lang);
   .join__done :global(.icon) { color: var(--accent); }
   .join__done .btn :global(.icon) { color: inherit; }
   .join .join__trip { margin: 0 0 6px; font-weight: 700; color: var(--accent-dark); }
-  .join__switch { padding: 8px 0; border: 0; background: none; color: var(--accent-dark); font: 700 16px/1.3 var(--font); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .join__none { display: flex; align-items: center; gap: 14px; margin-top: 4px; padding: 16px 0 0; border-top: 1px solid var(--line); color: var(--ink); text-decoration: none; line-height: 1.4; }
+  .join__none > :global(.icon) { flex: none; color: var(--accent); }
+  .join__none > span { flex: 1; min-width: 0; display: grid; }
+  .join__none span span { color: var(--accent-dark); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 </style>
