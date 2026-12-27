@@ -22,7 +22,7 @@ export function noticeEmail(n: Notice, env: NotifyEnv) {
     `Language: ${n.lang}`,
     `Page: ${n.source}`,
     '',
-    n.kind === 'news' ? 'Newsletter sign-up: they are subscribed once they click the confirmation email.' : 'All leads: https://rocatrips.com/admin/',
+    n.kind === 'news' ? 'Newsletter sign-up: they are subscribed once they click the confirmation email.' : 'All leads: https://admin.rocatrips.com/',
     'Reply to this email to write to them.',
   ];
   return {

@@ -73,10 +73,17 @@ How it works for visitors (`src/lib/human-check.ts`):
   npx wrangler secret put TURNSTILE_SECRET
   npx wrangler secret put SIGNUP_SECRET   # any long random string; signs the step 2-3 tokens
   npx wrangler secret put NOTIFY_EMAILS   # who gets an email per sign-up, comma-separated
-  npx wrangler secret put ADMIN_USERS     # who can open /admin/, see below
   ```
 
-**Admin panel login:** `/admin/` asks for a username and password. Run `node scripts/admin-users.mjs enrique pablo` in your own terminal: it prints a new password for each person (keep them in a password manager) and the value for `ADMIN_USERS`. To change a password, or add or remove someone, run it again and replace the secret; everyone gets a new password and has to sign in again. A session lasts 7 days.
+**Leads panel:** `admin.rocatrips.com` is a separate Worker (`worker/admin.ts`, `wrangler.admin.jsonc`), kept apart from the public site so scripts loaded by Tag Manager can't reach the leads. Each person has their own login, stored as a hash in the secret `ADMIN_USER_<NAME>`:
+
+  ```sh
+  node scripts/admin-user.mjs add enrique      # new login, or a new password: copied to the clipboard, never shown
+  node scripts/admin-user.mjs remove enrique   # ends their access and their sessions
+  node scripts/admin-user.mjs add enrique --local   # only for wrangler dev on this computer (.dev.vars)
+  ```
+
+  Add `--profile <name>` to use a wrangler login profile. Sessions last 7 days and end on sign-out, a new password or removal. Sign-ins, failed tries and changes are logged for 90 days ("Recent activity" in the panel). Locally: `npx wrangler dev -c wrangler.admin.jsonc`.
 
 **Team emails:** every trip lead and newsletter sign-up sends a plain-text email to `NOTIFY_EMAILS` through Brevo, from `NOTIFY_FROM` (`wrangler.jsonc`; must be an active Brevo sender). Replying writes to the visitor. The same address signing up for the newsletter again within 10 minutes sends nothing. These emails count towards Brevo's daily sending limit. Unset `NOTIFY_EMAILS` to turn them off.
 

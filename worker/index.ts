@@ -27,7 +27,7 @@ interface Env extends LeadsEnv, NotifyEnv {
 }
 
 import { InputError, LANGS, clean, mergeTrips, parseDetails, parseSignup, signToken, verifyToken, type Details, type Lang, type Signup } from './signup.ts';
-import { adminRoute, otherDatesSignup, otherId, parseLead, saveLead, type LeadsEnv, type TripDate } from './leads-routes.ts';
+import { datesIn, otherDatesSignup, otherId, parseLead, saveLead, type LeadsEnv, type TripDate } from './leads-routes.ts';
 import { notifyTeam, type NotifyEnv } from './notify.ts';
 const SITE = 'https://rocatrips.com';
 // Where Brevo sends people after they click the confirmation link.
@@ -50,7 +50,6 @@ export default {
     if (url.pathname === '/api/subscribe') return subscribeRoute(request, env, ctx);
     if (url.pathname === '/api/verify') return verifyRoute(request, env);
     if (url.pathname === '/api/trip-lead') return tripLeadRoute(request, env, ctx);
-    if (/^\/(admin|api\/admin)(\/|$)/.test(url.pathname)) return adminRoute(request, env, () => tripDates(env, request), () => limited(env, request, 'admin'));
     if (url.pathname === '/mcp' || url.pathname === '/mcp/') return mcpRoute(request, env, ctx);
     return env.ASSETS.fetch(request);
   },
@@ -304,9 +303,7 @@ async function subscribeRoute(request: Request, env: Env, ctx: Ctx): Promise<Res
 // People who want the trip on other dates also go to Brevo, with double opt-in.
 
 async function tripDates(env: Env, request: Request): Promise<TripDate[]> {
-  return (await feed(env, request)).trips
-    .flatMap((t) => t.departures.map((d) => ({ id: d.id, trip: t.id, name: d.place ?? t.name.en, start: d.start, end: d.end, decideBy: d.decideBy, min: d.min, max: d.max })))
-    .sort((a, b) => a.start.localeCompare(b.start));
+  return datesIn(await feed(env, request));
 }
 
 async function tripLeadRoute(request: Request, env: Env, ctx: Ctx): Promise<Response> {

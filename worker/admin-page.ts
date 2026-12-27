@@ -1,4 +1,4 @@
-// The /admin/ page: people interested in each trip. Everything people typed is
+// The page at admin.rocatrips.com: people interested in each trip. Everything people typed is
 // added with textContent, never as HTML.
 export const adminPage = (nonce: string) => `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -12,9 +12,9 @@ section{background:#fff;border-top:4px solid #0a7d46;padding:16px;margin:0 0 20p
 .who a{display:inline-block;margin-right:14px;padding:4px 0;color:#00592d}.small{font-size:14px;color:#5c5f66}
 label{display:grid;gap:4px;font-size:14px}label.tick{display:flex;align-items:center;gap:8px}input[type=checkbox]{width:22px;height:22px}
 select,textarea{width:100%;padding:10px;font:inherit;border:1px solid #aaa69d;background:#fff}
-button{padding:9px 14px;font:inherit;font-weight:700;border:1px solid #fff;background:none;color:#fff;cursor:pointer}#msg{margin:0 0 16px;padding:10px 12px;background:#fbe4dc}#msg[hidden]{display:none}
+button{padding:9px 14px;font:inherit;font-weight:700;border:1px solid #fff;background:none;color:#fff;cursor:pointer}summary{padding:12px 0;font-weight:700;cursor:pointer}#log{margin:0;padding:0;list-style:none;font-size:14px}#log li{padding:6px 0;border-top:1px solid #dedad2;overflow-wrap:anywhere}#msg{margin:0 0 16px;padding:10px 12px;background:#fbe4dc}#msg[hidden]{display:none}
 @media(min-width:760px){.lead{grid-template-columns:1.4fr 1fr 1.4fr;align-items:start}}
-</style></head><body><header><h1>Trip leads</h1><button id="out" type="button">Sign out</button></header><main><p id="msg" role="alert" hidden></p><div id="trips">Loading…</div></main>
+</style></head><body><header><h1>Trip leads</h1><button id="out" type="button">Sign out</button></header><main><p id="msg" role="alert" hidden></p><div id="trips">Loading…</div><details><summary>Recent activity</summary><ul id="log"></ul></details></main>
 <script nonce="${nonce}">
 const LABELS={new:'New',details_sent:'Details sent',potential:'Potential client',joined:'Joined',not_interested:'Not interested'};
 const $=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
@@ -48,11 +48,17 @@ async function load(){
       ...(t.leads.length?t.leads.map(row):[$('p',{className:'small',textContent:'Nobody yet.'})]))));
   }catch{fail('The list could not be loaded. Reload the page to try again.')}
 }
+document.querySelector('details').ontoggle=async e=>{
+  if(!e.target.open)return;
+  try{const r=await fetch('/api/admin/log');if(!r.ok)throw 0;const d=await r.json();
+    document.getElementById('log').replaceChildren(...d.log.map(a=>$('li',{textContent:new Date(a.at).toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short'})+' · '+(a.user==='?'?'Unknown':a.user)+' '+a.action+(a.email?' ('+a.email+')':'')+(a.ip?' · '+a.ip:'')})));
+  }catch{fail('The activity could not be loaded.')}
+};
 document.getElementById('out').onclick=async()=>{await fetch('/api/admin/logout',{method:'POST'}).catch(()=>{});location.reload()};
 load();
 </script></body></html>`;
 
-/** Shown at /admin/ to anyone who isn't signed in. */
+/** Shown to anyone who isn't signed in. */
 export const loginPage = (nonce: string) => `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><title>Sign in | Rocatrips</title>
