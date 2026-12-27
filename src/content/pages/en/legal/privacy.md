@@ -7,7 +7,7 @@ h1: Privacy policy
 description: How Rocatrips collects, uses and protects personal data, in line with the EU General Data Protection Regulation (GDPR).
 navLabel: Privacy
 order: 30
-updated: 2026-12-10
+updated: 2026-12-27
 cta: false
 ---
 
@@ -32,6 +32,14 @@ Our booking partner, which processes bookings on our behalf, and Google Ireland 
 ## How long we keep it
 
 Only as long as needed for the purpose above, or as required by tax and accounting law.
+
+## When you ask to join a trip
+
+- **What we collect:** your email; optionally your phone number and the dates that would suit you; plus the trip, your language, the page you were on, and the date. We also keep our own notes on how your request is going.
+- **Why:** to send you the trip plan, talk to you about that trip and confirm it if enough climbers join. **Legal basis:** steps you ask us to take before a possible booking (GDPR art. 6.1.b).
+- **If you ask for other dates:** we also add your email to our trip news, so we can tell you about new dates. That part is based on your consent, starts only once you confirm by email, and works as described in the next section.
+- **Who processes it for us:** Cloudflare runs the form and stores the requests in a database in Western Europe; Brevo and our email provider carry the notice our team receives; WhatsApp Ireland Ltd. (Meta), if we write to you there.
+- **How long:** as long as we need it to organise the trip, or until you ask us to delete it.
 
 ## Trip newsletter and WhatsApp updates
 
