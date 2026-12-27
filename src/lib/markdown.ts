@@ -8,6 +8,8 @@
 import { site } from '../site.config';
 import { considerations, levelLabels, routeAdvice, showsConsiderations, ui, type Locale } from '../i18n';
 import { offersRouteAdvice } from './contact';
+import { tripText } from '../i18n-trips';
+import { tripDates } from './trip-dates';
 import { byKey, listing, sectionOf, upcoming, guideHub, guideHubs, type AnyEntry } from './routes';
 import { destinationOfTrip } from './destinations';
 
@@ -137,9 +139,9 @@ export async function entryToMarkdown(entry: AnyEntry, { level = 1 } = {}): Prom
     const dates = upcoming(tr.departures);
     out.push(`${h(2)} ${t.departuresTitle}`, '');
     if (dates.length) {
-      const status: Record<string, string> = { open: t.statusOpen, few: t.statusFew, guaranteed: t.statusGuaranteed, full: t.statusFull };
-      out.push(`| ${t.dateCol} | ${t.priceCol} | ${t.statusCol} |`, '|---|---|---|');
-      for (const dep of dates) out.push(`| ${isoRange(dep.start, dep.end)} | ${dep.price != null ? `€${dep.price}` : t.priceOnRequest} | ${status[dep.status]} |`);
+      out.push(`| ${t.dateCol} | ${t.statusCol} |`, '|---|---|');
+      for (const dep of await tripDates(lang, d.translationKey)) out.push(`| ${dep.name}: ${dep.dates} | ${dep.status} |`);
+      out.push('', tripText[lang].faq);
       out.push('');
     } else {
       out.push(`${t.datesSoonTitle} (${t.asOf} ${d.updated.toISOString().slice(0, 10)}). ${t.datesSoonText}`, '');

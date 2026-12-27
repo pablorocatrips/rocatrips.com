@@ -22,8 +22,9 @@ interface Props {
   heading?: boolean;
   /** Replaces the default heading (e.g. "Help us put Taghia on the calendar"). */
   title?: string;
+  text?: string;
 }
-const { lang, location, variant = 'inline', trip, heading = true, title } = Astro.props;
+const { lang, location, variant = 'inline', trip, heading = true, title, text } = Astro.props;
 const t = ui[lang];
 const trips = await listing('trips', lang);
 const privacy = await byKey('privacy', lang);
@@ -54,7 +55,7 @@ const seasons = [['', t.seasonAny], ['spring', t.seasonSpring], ['summer', t.sea
     {heading && (
       <div class="lead__head">
         <h2 class="display">{title ?? (compact ? t.footerNewsTitle : t.formTitle)}</h2>
-        {!compact && <p>{t.formText}</p>}
+        {!compact && <p>{text ?? t.formText}</p>}
       </div>
     )}
     {/* Honeypot: hidden from people, tempting for bots. */}

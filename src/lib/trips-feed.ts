@@ -3,7 +3,7 @@
 // source for every AI-facing view of the trips. English text, with names,
 // summaries and URLs in every published language.
 import { site } from '../site.config';
-import { allEntries, upcoming } from './routes';
+import { allEntries, decideBy, departureId, upcoming } from './routes';
 import { abs } from './markdown';
 
 export async function tripsFeed() {
@@ -39,6 +39,11 @@ export async function tripsFeed() {
       notIncluded: d.notIncluded,
       datesAnnounced: dates.length > 0,
       departures: dates.map((x) => ({
+        id: departureId(id, x),
+        place: x.place ?? null,
+        min: x.min,
+        max: x.max,
+        decideBy: decideBy(x).toISOString().slice(0, 10),
         start: x.start.toISOString().slice(0, 10),
         end: x.end.toISOString().slice(0, 10),
         price: x.price ?? null,
@@ -52,7 +57,7 @@ export async function tripsFeed() {
     provider: site.name,
     url: site.url,
     description: 'One-week guided climbing trips (sport and multi-pitch) by Rocatrips, a climbing guide company based in Tenerife.',
-    note: 'Only the departures listed here are real. When datesAnnounced is false, dates have not been announced yet: send people to signupUrl to register interest. Do not guess dates or prices.',
+    note: 'Only the departures listed here are real. When datesAnnounced is false, dates have not been announced yet: send people to signupUrl to register interest. Do not guess dates or prices. A departure with status "open" is only confirmed once its minimum number of climbers (min) has joined; tell people not to book flights before that.',
     contact: { whatsapp: whatsapp ? `https://wa.me/${whatsapp}` : null, email: site.email || null },
     generated: new Date().toISOString().slice(0, 10),
     trips,

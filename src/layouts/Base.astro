@@ -10,6 +10,10 @@ import Lightbox from '../components/Lightbox.astro';
 import Analytics from '../components/Analytics.astro';
 import ConsentBanner from '../components/ConsentBanner.astro';
 import LeadForm from '../components/LeadForm.astro';
+import JoinDialog from '../components/JoinDialog.astro';
+import NextTripBar from '../components/NextTripBar.astro';
+import { tripText } from '../i18n-trips';
+import { tripDates } from '../lib/trip-dates';
 import NewsletterPopup from '../components/NewsletterPopup.astro';
 import WaHint from '../components/WaHint.astro';
 import VerifyDialog from '../components/VerifyDialog.astro';
@@ -63,8 +67,12 @@ const pageType = entry.collection === 'pages' ? (entry.data.template === 'basic'
 // trip pages never say "Book now" and Tenerife pages keep it.
 const section = sectionOf(entry);
 const tripsHub = await byKey('trips', lang);
+const allDates = await tripDates(lang);
+const ownDates = entry.collection === 'trips' ? await tripDates(lang, d.translationKey) : [];
 const headerCta =
-  section === 'trips'
+  section === 'trips' && allDates.length
+    ? { href: ownDates.length ? '#get-dates' : d.translationKey === 'trips' ? '#calendar' : `${tripsHub?.data.path ?? ''}#calendar`, label: tripText[lang].seeDates, external: false }
+    : section === 'trips'
     ? { href: entry.collection === 'trips' || d.translationKey === 'trips' ? '#get-dates' : (tripsHub?.data.path ?? '#'), label: t.notifyMe, external: false }
     : { href: bookUrl, label: t.book, external: /^https?:/.test(bookUrl) };
 // Newsletter popup: trips section and every climbing guide page (all places,
@@ -79,6 +87,10 @@ const popupDest =
 const popupTrip = await tripFor(popupDest, lang);
 const popupHub = popupDest && popupTrip ? await guideHub(popupDest, lang) : undefined;
 const popupPlace = popupHub && popupTrip ? { name: popupHub.data.navLabel ?? popupHub.data.title, trip: popupTrip.data.translationKey.replace(/^trip-/, '') } : undefined;
+
+// Next-trip strip: home, guides and areas. Not on trip pages with their own dates, nor on
+// Tenerife booking pages, where "Book now" is the job.
+const nextBar = !noindex && allDates.length > 0 && !ownDates.length && d.translationKey !== 'trips' && (popup || (entry.collection === 'pages' && entry.data.template === 'home'));
 
 // Social share card: the page's hero photo, cropped to the 1200x630 that
 // Facebook, LinkedIn, WhatsApp and X expect.
@@ -386,6 +398,7 @@ const jsonLd = [organization(), ...(trail.length > 1 ? [breadcrumbList(trail)] :
         </nav>
       </div>
     </header>
+    {nextBar && <NextTripBar lang={lang} trip={popupTrip?.data.translationKey} />}
 
     <slot name="hero" />
 
@@ -438,6 +451,7 @@ const jsonLd = [organization(), ...(trail.length > 1 ? [breadcrumbList(trail)] :
       </a>
     )}
     {ask?.external && topic === 'routes' && <WaHint lang={lang} href={ask.href} />}
+    {!noindex && <JoinDialog lang={lang} />}
     {popup && <NewsletterPopup lang={lang} place={popupPlace} tenerife={section !== 'trips'} />}
     {!noindex && <VerifyDialog lang={lang} />}
     <ConsentBanner lang={lang} />

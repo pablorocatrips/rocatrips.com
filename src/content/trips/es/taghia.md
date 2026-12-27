@@ -56,7 +56,11 @@ includes:
 notIncluded:
   - Vuelos y transporte hasta el destino
   - Alojamiento
-departures: []
+departures:
+  - start: 2027-05-22
+    end: 2027-05-29
+  - start: 2027-09-18
+    end: 2027-09-25
 related:
   - trip-todra
   - trip-levante
@@ -66,9 +70,9 @@ faq:
   - q: ¿Qué incluye el precio?
     a: El guiaje de escalada durante toda la semana y ayuda para organizar el alojamiento y el transporte. Los vuelos y el alojamiento no están incluidos.
   - q: ¿Cuándo son las próximas fechas?
-    a: Anunciamos las nuevas fechas primero a nuestra lista de correo y por WhatsApp. Deja tu email en esta página y serás el primero en saberlo.
+    a: "Todas las fechas están en esta página. Cada una se confirma cuando se apuntan al menos 3 escaladores, con un máximo de 10 por viaje."
   - q: ¿Podemos hacer el viaje en privado, en nuestras fechas?
     a: "Sí. Organizamos viajes privados para tu grupo bajo petición: escríbenos por WhatsApp con tus fechas y tu nivel."
 order: 2
-updated: 2026-12-10
+updated: 2026-12-27
 ---

@@ -99,6 +99,8 @@ const gtmId = site.analytics.gtmId;
         if (e.type === 'auxclick' && e.button !== 1) return; // middle-click = open in new tab
         var a = e.target.closest && e.target.closest('a[href]');
         if (!a) return;
+        // Inviting friends is not a contact with us (tracked as trip_share by JoinForm.astro).
+        if ('joinShare' in a.dataset) return;
         var host = a.hostname, ev = null, method = null;
         if (/(^|\.)kinecall\.com$/.test(host)) ev = 'book_click';
         else if (host === 'wa.me' || /(^|\.)whatsapp\.com$/.test(host)) method = 'whatsapp';

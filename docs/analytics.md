@@ -34,11 +34,17 @@ While `gtmId` is empty, the site ships no tracking code, no cookie banner and no
 | `generate_lead` (newsletter) | Step 1 of the trips sign-up accepted (the email). Pushed by `LeadForm.astro`; never includes the email or phone | `contact_method: newsletter`, `cta_location` (`trip-signup` / `guide-signup` / `popup` / `footer`), `trip` (pre-selected trip, if any), page params |
 | `newsletter_details` | Step 2 of the trips sign-up saved (trips and season) | `trip`, `season`, `cta_location`, page params |
 | `newsletter_whatsapp` | Step 3 saved: WhatsApp number given with consent | `cta_location`, page params |
+| `trip_calendar_view` | Trip dates come on screen (once per page view) | `cta_location: trip-calendar`, page params |
+| `trip_cta_click` | "Get the trip plan" opens the form | `trip` (date id, e.g. `todra-2027-04-24`), `trip_status` (`open` / `on` / `full`), `cta_location`, page params |
+| `trip_form_start` | First field changed in the trip plan form | same, plus `form_location` (`join-page` / `join-dialog`) |
+| `trip_form_error` | The form shows an error | same, plus `error_field` (`name`, `email`, `phone`, or a server code such as `rate`) |
+| `generate_lead` (trip plan) | The form was accepted | `contact_method: trip_lead`, `trip`, `trip_status`, `cta_location` (the button that opened the form; `join-page` for the form on the page), `form_location`, page params |
+| `trip_share` | "Invite friends on WhatsApp" after sending the form. Not a `generate_lead` | `trip`, `trip_status`, `cta_location`, `form_location`, page params |
 | `popup_view` | A pop-up appears | `popup_name` (`newsletter` / `whatsapp_hint`), `popup_variant` (newsletter: the trip id, `tenerife` or `general`; hint: `routes`), page params |
-| `popup_close` | The visitor closes it | same, plus `close_method` (`button` / `backdrop` / `escape`) |
+| `popup_close` | The visitor closes it | same, plus `close_method` (`button` / `backdrop` / `escape` / `cta`: they pressed its trip button) |
 | `consent_update` | Visitor makes a choice | `consent_analytics`, `consent_ads` |
 
-`cta_location`: `header`, `hero`, `experience-body`, `cta-band`, `home-promo`, `float` (WhatsApp button), `footer`, `content`, plus for the trips section: `trip-signup` (sign-up form on trip pages and the trips hub), `popup` (newsletter popup), `trips-band` ("climbing trips" band on home and Tenerife experience pages), `trips-note` (one-line "trips beyond Tenerife" note at the end of Tenerife guide pages and guides), `trips-to-tenerife` ("meanwhile, climb in Tenerife" block on trip pages), and for the climbing guides to trip destinations (Taghia, Todra…): `guide-hero` (hero buttons), `guide-banner` ("we run trips here" banners, top and bottom), `guide-signup` (sign-up form in the bottom banner, trip pre-selected), `guide-sticky` (mobile bottom bar: trip photo, place, "Notify me"), `trip-guide` ("planning it yourself?" link from a trip page to its guide), and on the Tenerife climbing guide pages (hub, sub pages, long-form guides, crags): `route-advice` ("climbing on your own? we'll tell you which routes" box) and `float-hint` (speech bubble above the WhatsApp button; pops up on every Tenerife guide page after a little scrolling, until closed with ✕ for the visit). There the WhatsApp button itself (`float`) also asks for route advice. The footer's Tripadvisor links are labelled `tripadvisor` (read reviews) and `tripadvisor-review` (write one); they do not send an event yet. Add `data-cta="name"` to any element to label the links inside it.
+`cta_location`: `header`, `hero`, `experience-body`, `cta-band`, `home-promo`, `float` (WhatsApp button), `footer`, `content`, plus for the trips section: `trip-signup` (sign-up form on trip pages and the trips hub), `popup` (newsletter popup), `trips-band` ("climbing trips" band on home and Tenerife experience pages), `trips-note` (one-line "trips beyond Tenerife" note at the end of Tenerife guide pages and guides), `trips-to-tenerife` ("meanwhile, climb in Tenerife" block on trip pages), and for the climbing guides to trip destinations (Taghia, Todra…): `guide-hero` (hero buttons), `guide-banner` ("we run trips here" banners, top and bottom), `guide-signup` (sign-up form in the bottom banner, trip pre-selected), `guide-sticky` (mobile bottom bar: trip photo, place, "Notify me"), `trip-guide` ("planning it yourself?" link from a trip page to its guide), and on the Tenerife climbing guide pages (hub, sub pages, long-form guides, crags): `route-advice` ("climbing on your own? we'll tell you which routes" box) and `float-hint` (speech bubble above the WhatsApp button; pops up on every Tenerife guide page after a little scrolling, until closed with ✕ for the visit). There the WhatsApp button itself (`float`) also asks for route advice. The footer's Tripadvisor links are labelled `tripadvisor` (read reviews) and `tripadvisor-review` (write one); they do not send an event yet. For trip dates: `trip-calendar` (a date in the calendar), `next-trip` (strip under the header), `join-form`. Name, email and phone are never sent. Add `data-cta="name"` to any element to label the links inside it.
 
 ### Attribution passed on
 
@@ -52,7 +58,7 @@ IDs: container `GTM-WH4ZK62W`, GA4 measurement ID `G-VKQC0Q5NVG`.
 **Quick start:** [gtm-container.json](gtm-container.json) holds everything below, ready to import: GTM → Admin → **Import container** → choose the file → workspace *Default Workspace* → **Merge**, *Overwrite conflicting tags, triggers and variables* → Confirm. Then **Preview** to test, and **Submit → Publish**. To regenerate it with other IDs, edit the IDs at the top of the JSON (`G-…` appears in every GA4 tag).
 
 
-Variables (Data Layer Variable): `page_key`, `page_type`, `page_lang`, `cta_location`, `contact_method`, `link_url`, `page_location`, `page_title`, `page_referrer`, `popup_name`, `popup_variant`, `close_method`.
+Variables (Data Layer Variable): `page_key`, `page_type`, `page_lang`, `cta_location`, `contact_method`, `link_url`, `page_location`, `page_title`, `page_referrer`, `popup_name`, `popup_variant`, `close_method`, `trip`, `trip_status`, `form_location`, `error_field`.
 
 Tags:
 
@@ -63,6 +69,7 @@ Tags:
 | GA4 Event `page_view` | Custom Event `virtual_page_view` | Pass `page_location`, `page_title`, `page_referrer`, page params |
 | GA4 Event `book_click` | Custom Event `book_click` | `cta_location`, `link_url`, `contact_method`, page params |
 | GA4 Event `generate_lead` | Custom Event `generate_lead` | `contact_method`, `cta_location`, `link_url`, page params |
+| GA4 Events `trip_calendar_view`, `trip_cta_click`, `trip_form_start`, `trip_form_error`, `trip_share` | Custom Event of the same name (one tag each) | Parameters as in the events table above |
 | GA4 Event `popup_view` | Custom Event `popup_view` | `popup_name`, `popup_variant`, page params |
 | GA4 Event `popup_close` | Custom Event `popup_close` | `popup_name`, `popup_variant`, `close_method`, page params |
 
@@ -79,7 +86,7 @@ Later, for Google Ads: add a *Google Ads Conversion Tracking* tag on `book_click
 - Data retention: 14 months. Google Signals: off until Ads starts.
 - Admin → Data streams → Configure tag settings → **Configure your domains**: `rocatrips.com`, `kinecall.com` (cross-domain). **List unwanted referrals**: `rocatrips.com`, `kinecall.com`.
 - Define internal traffic (your IPs) and activate the filter.
-- Custom dimensions (event scope): `page_key`, `page_type`, `page_lang`, `cta_location`, `contact_method`, `popup_name`, `popup_variant`, `close_method`.
+- Custom dimensions (event scope): `page_key`, `page_type`, `page_lang`, `cta_location`, `contact_method`, `popup_name`, `popup_variant`, `close_method`, `trip`, `trip_status`, `form_location`, `error_field`.
 - **Key events:** `generate_lead`, `book_click`, `begin_checkout`, `purchase` (from Kinecall; `purchase` is the one that matters).
 - Link Google Ads and Search Console when available.
 
@@ -87,7 +94,8 @@ Later, for Google Ads: add a *Google Ads Conversion Tracking* tag on `book_click
 
 1. **Booking:** session start → `page_view` with `page_type = experiences` → `book_click` → `view_item` (Kinecall) → `begin_checkout` → `add_payment_info` → `purchase`. Break down by `session source / medium`, `page_lang`, device.
 2. **Contact:** session start → `page_view` → `generate_lead`. Break down by `contact_method` and `cta_location`.
-3. **Landing pages:** Landing page report with key events, to see which pages earn bookings and leads.
+3. **Trip plans:** `trip_calendar_view` → `trip_cta_click` → `trip_form_start` → `generate_lead` with `contact_method = trip_lead`. Break down by `trip`, `cta_location`, `page_lang` and device. `trip_form_error` by `error_field` shows what stops people.
+4. **Landing pages:** Landing page report with key events, to see which pages earn bookings and leads.
 
 ## Kinecall spec (to build in the Kinecall codebase)
 

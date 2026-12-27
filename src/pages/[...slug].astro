@@ -20,6 +20,7 @@ import Departures from '../components/Departures.astro';
 import LeadForm from '../components/LeadForm.astro';
 import Meanwhile from '../components/Meanwhile.astro';
 import TripsBand from '../components/TripsBand.astro';
+import TripCalendar from '../components/TripCalendar.astro';
 import TripsNote from '../components/TripsNote.astro';
 import GuideTripBanner from '../components/GuideTripBanner.astro';
 import GuideStickyBar from '../components/GuideStickyBar.astro';
@@ -32,6 +33,8 @@ import { destinationGroup, destinationOfTrip } from '../lib/destinations';
 import { forEntry } from '../lib/schema';
 import { withoutBrackets } from '../lib/text';
 import { site } from '../site.config';
+import { tripDates } from '../lib/trip-dates';
+import { put, tripText } from '../i18n-trips';
 import { ui, fill, levelLabels, showsConsiderations, type Locale } from '../i18n';
 
 export async function getStaticPaths() {
@@ -73,8 +76,13 @@ const area = entry.collection === 'areas' ? entry.data : null;
 const groupLabel: Record<string, string> = { morocco: t.groupMorocco, spain: t.groupSpain, canaries: t.groupCanaries };
 const tripGroups = [...Map.groupBy(tripList, (e) => e.data.destinationGroup)];
 const anyDates = tripList.some((e) => upcoming(e.data.departures).length > 0);
-const nextDep = trip ? upcoming(trip.departures)[0] : undefined;
-const dateFmt = new Intl.DateTimeFormat(lang, { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+const x = tripText[lang];
+// This trip's published dates; the first one is what the page sells.
+const ownDates = trip ? await tripDates(lang, d.translationKey) : [];
+const nextDate = ownDates[0];
+
+const anyTripDates = (await tripDates(lang)).length > 0;
+const hubNext = isTripsHub ? (await tripDates(lang))[0] : undefined;
 
 // Listings for hub templates
 const experiences = ['home', 'experiences-hub'].includes(template) ? await listing('experiences', lang) : [];
@@ -127,6 +135,7 @@ const reportsHub = reports.length > 0 && !isReportsHub ? await byKey('past-trips
 const section = (id: string) => page?.sections.find((s) => s.id === id);
 const tenerife = section('tenerife');
 const whyUs = section('why-us');
+const guideNext = guideTrip ? (await tripDates(lang, guideTrip.data.translationKey))[0] : undefined;
 const ask = isHome || trip || isTripsHub ? await askUsLink(lang, d.translationKey, askTopic(entry)) : undefined;
 // Tenerife guide pages: free route advice for climbers who climb on their own.
 const routeAsk = offersRouteAdvice(entry) ? await askUsLink(lang, d.translationKey, 'routes') : undefined;
@@ -152,11 +161,11 @@ const facts: Fact[] = exp
         ['clock', t.duration, trip.duration],
         ['graph-up', t.level, levelLabels[lang][trip.level]],
         ['euro', t.from, trip.priceFrom != null ? `€${trip.priceFrom}` : undefined],
-        ['group', t.groupSize, trip.groupSize],
+        ['size', x.group, nextDate ? put(x.size, { min: nextDate.min, max: nextDate.max }) : trip.groupSize],
         ['translate', t.languages, trip.languages.join(', ')],
         ['map-pin', t.meetingPoint, trip.meetingPoint],
         ['calendar', t.season, trip.bestSeason],
-        ['bell', t.nextDates, nextDep ? dateFmt.format(nextDep.start) : `${t.datesSoon} (${t.asOf} ${d.updated.toISOString().slice(0, 10)})`],
+        ['bell', t.nextDates, nextDate ? ownDates.map((q) => q.dates).join(' · ') : `${t.datesSoon} (${t.asOf} ${d.updated.toISOString().slice(0, 10)})`],
         ['airplane', t.notIncluded, trip.notIncluded.join(', ')],
       ]
   : area
@@ -176,7 +185,7 @@ const shownFacts = facts.filter(([, , v]) => v);
 const areasHub = isHome || isPlanHub ? await byKey('areas', lang) : undefined;
 const heroPhoto = photoFor(entry);
 const lead = 'summary' in d && d.summary ? d.summary : isHome ? d.description : undefined;
-const eyebrow = page?.tripDate ? page.tripDate : exp ? `${levelLabels[lang][exp.level]} · ${withoutBrackets(exp.duration)}` : trip ? `${trip.country} · ${trip.duration}` : area ? area.region : undefined;
+const eyebrow = page?.tripDate ? page.tripDate : exp ? `${levelLabels[lang][exp.level]} · ${withoutBrackets(exp.duration)}` : hubNext ? `${x.nextTrip}: ${hubNext.name} · ${hubNext.dates}` : nextDate ? `${nextDate.name === (d.navLabel ?? '').split(': ').pop() ? trip!.country : nextDate.name} · ${nextDate.dates}` : trip ? `${trip.country} · ${trip.duration}` : area ? area.region : undefined;
 ---
 
 <Base entry={entry} bookUrl={bookHref} schema={schema}>
@@ -184,10 +193,16 @@ const eyebrow = page?.tripDate ? page.tripDate : exp ? `${levelLabels[lang][exp.
     {(isHome || exp) && <a class="btn" data-cta="hero" href={bookUrl} rel="noopener" target="_blank">{t.book}</a>}
     {isGuidePage && !guideTrip && <a class="btn" data-cta="hero" href={bookHref}>{t.bookExperience}</a>}
     {guideTrip && place && <a class="btn" data-cta="guide-hero" href={guideTrip.data.path}>{fill(t.guideHeroCta, place)}</a>}
-    {guideTrip && <a class="btn btn--light" data-cta="guide-hero" href="#get-dates">{t.getDates}</a>}
+    {guideTrip && (guideNext
+      ? <a class="btn btn--light" data-cta="guide-hero" href={guideNext.href} data-join={guideNext.id}>{guideNext.cta}</a>
+      : <a class="btn btn--light" data-cta="guide-hero" href="#get-dates">{t.getDates}</a>)}
     {isHome && experiences.length > 0 && <a class="btn btn--light" href="#experiences">{t.ctaButton}</a>}
-    {(trip || isTripsHub) && <a class="btn" data-cta="hero" href="#get-dates">{t.getDates}</a>}
-    {(trip || isTripsHub) && ask && (
+    {nextDate && <a class="btn" data-cta="hero" data-gband="top" href="#get-dates" data-join={nextDate.id}>{nextDate.cta}</a>}
+    {nextDate && <a class="btn btn--light" data-cta="hero" href="#get-dates">{x.seeDates}</a>}
+    {hubNext && <a class="btn" data-cta="hero" href={hubNext.href} data-join={hubNext.id}>{hubNext.cta}</a>}
+    {isTripsHub && anyDates && <a class="btn btn--light" data-cta="hero" href="#calendar">{x.seeDates}</a>}
+    {((trip && !nextDate) || (isTripsHub && !anyDates)) && <a class="btn" data-cta="hero" href="#get-dates">{t.getDates}</a>}
+    {((trip && !nextDate) || (isTripsHub && !anyDates)) && ask && (
       <a class="btn btn--light" data-cta="hero" href={ask.href} {...(ask.external ? { target: '_blank', rel: 'noopener' } : {})}>{ask.external && <Icon name="whatsapp" size="18px" />}{t.ctaContact}</a>
     )}
   </Hero>
@@ -206,6 +221,7 @@ const eyebrow = page?.tripDate ? page.tripDate : exp ? `${levelLabels[lang][exp.
       </dl>
     )}
 
+    {isTripsHub && <TripCalendar lang={lang} />}
     {guideTrip && place && <GuideTripBanner lang={lang} trip={guideTrip} place={place} />}
     {showTrust && <TrustBar lang={lang} guide={!exp} ratio={!exp && !shownFacts.some(([icon]) => icon === 'group')} />}
     {cardsFirst && experiences.length > 0 && <ul class="cards">{experiences.map((e) => <Card entry={e} />)}</ul>}
@@ -220,15 +236,6 @@ const eyebrow = page?.tripDate ? page.tripDate : exp ? `${levelLabels[lang][exp.
     )}
     <div class:list={['prose', { 'home-intro': isHome, 'prose--report': page?.trip }]}><Content /></div>
     {routeAsk && !area && <RouteAdvice lang={lang} link={routeAsk} />}
-    {tripGuide && (
-      <aside class="trip-guide" data-cta="trip-guide">
-        <div>
-          <h2>{t.tripGuideTitle}</h2>
-          <p>{fill(t.tripGuideText, tripGuide.data.navLabel ?? tripGuide.data.title)}</p>
-        </div>
-        <a class="btn btn--ghost" href={tripGuide.data.path}><Icon name="map" size="18px" />{fill(t.tripGuideButton, tripGuide.data.navLabel ?? tripGuide.data.title)}</a>
-      </aside>
-    )}
     {hubGroups.length > 0 && (
       <section class="hub" id="destinations">
         <h2>{t.hubGuidesList}</h2>
@@ -244,9 +251,18 @@ const eyebrow = page?.tripDate ? page.tripDate : exp ? `${levelLabels[lang][exp.
       </section>
     )}
     {trip && <Departures trip={entry as Extract<AnyEntry, { collection: 'trips' }>} lastReport={lastReport?.data.tripDate ? { path: lastReport.data.path, tripDate: lastReport.data.tripDate, place: lastReportOwn ? undefined : lastReportHub?.data.navLabel } : undefined} />}
+    {tripGuide && (
+      <aside class="trip-guide" data-cta="trip-guide">
+        <div>
+          <h2>{t.tripGuideTitle}</h2>
+          <p>{fill(t.tripGuideText, tripGuide.data.navLabel ?? tripGuide.data.title)}</p>
+        </div>
+        <a class="btn btn--ghost" href={tripGuide.data.path}><Icon name="map" size="18px" />{fill(t.tripGuideButton, tripGuide.data.navLabel ?? tripGuide.data.title)}</a>
+      </aside>
+    )}
     {isTripsHub && (
       <section class="hub" id="get-dates">
-        <div id="signup"><LeadForm lang={lang} location="trip-signup" /></div>
+        <div id="signup"><LeadForm lang={lang} location="trip-signup" title={anyDates ? x.other : undefined} text={anyDates ? x.otherText : undefined} /></div>
         {!anyDates && <Meanwhile lang={lang} />}
       </section>
     )}
@@ -303,7 +319,7 @@ const eyebrow = page?.tripDate ? page.tripDate : exp ? `${levelLabels[lang][exp.
     )}
     {tenerife && <Tiles heading={tenerife.heading} items={tenerife.items} />}
     {whyUs && <Reasons heading={whyUs.heading} items={whyUs.items} link={whyUs.link} photo={photo('pablo-vicens')} badge={{ title: t.aegmTitle, text: `${t.aegmText} ${site.trust.association.memberNumber}`, href: site.trust.association.url, logo: site.trust.association.logo }} />}
-    {isHome && <TripsBand lang={lang} />}
+    {isHome && (anyTripDates ? <TripCalendar lang={lang} variant="teaser" /> : <TripsBand lang={lang} />)}
     {isHome && <Considerations lang={lang} />}
     {isHome && areasHub && (
       <Banner photo={photo('teide-roques-sunset')} title={t.bannerTitle} text={t.bannerText} href={areasHub.data.path} label={t.bannerButton} />
@@ -351,6 +367,7 @@ const eyebrow = page?.tripDate ? page.tripDate : exp ? `${levelLabels[lang][exp.
     {isPlanPage && !guideTrip && <TripsNote lang={lang} />}
   </article>
   {guideTrip && place && <GuideStickyBar lang={lang} place={place} trip={guideTrip} />}
+  {nextDate && <GuideStickyBar lang={lang} place={nextDate.name} trip={entry as Extract<AnyEntry, { collection: 'trips' }>} own />}
   {showCta && <Cta slot="after" lang={lang} bookUrl={bookHref} refKey={d.translationKey} section={pageSection} topic={askTopic(entry)} />}
 </Base>
 

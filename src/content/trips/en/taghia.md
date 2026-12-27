@@ -56,7 +56,11 @@ includes:
 notIncluded:
   - Flights and transport to the destination
   - Accommodation
-departures: []
+departures:
+  - start: 2027-05-22
+    end: 2027-05-29
+  - start: 2027-09-18
+    end: 2027-09-25
 related:
   - trip-todra
   - trip-levante
@@ -66,9 +70,9 @@ faq:
   - q: What's included in the price?
     a: The climbing guiding for the whole week, and help organising accommodation and transport. Flights and accommodation are not included.
   - q: When are the next dates?
-    a: We announce new dates to our mailing list and WhatsApp first. Leave your email on this page and you will be the first to know.
+    a: "All dates are on this page. Each one is confirmed once at least 3 climbers join, with a maximum of 10 per trip."
   - q: Can we do this trip privately, on our own dates?
     a: "Yes. Private trips for your own group are available on request: message us on WhatsApp with your dates and level."
 order: 2
-updated: 2026-12-10
+updated: 2026-12-27
 ---

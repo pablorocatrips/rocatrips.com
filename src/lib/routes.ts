@@ -149,6 +149,12 @@ export function sectionOf(entry: AnyEntry): Section {
 
 type Departure = CollectionEntry<'trips'>['data']['departures'][number];
 /** Departures that haven't started yet, soonest first (evaluated at build time). */
+/** Stable id of one trip date, e.g. "chulilla-2027-02-13". Leads are stored under it. */
+export const departureId = (trip: string, d: Departure) =>
+  `${d.place ? d.place.split(' (')[0].toLowerCase().replace(/[^a-z]+/g, '-') : trip}-${d.start.toISOString().slice(0, 10)}`;
+/** We confirm or cancel 30 days before the start. */
+export const decideBy = (d: Departure) => new Date(+d.start - 30 * 864e5);
+
 export function upcoming(departures: Departure[], now = new Date()): Departure[] {
   const today = new Date(now.toISOString().slice(0, 10));
   return departures.filter((d) => d.start >= today).sort((a, b) => +a.start - +b.start);

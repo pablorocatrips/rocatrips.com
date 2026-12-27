@@ -12,28 +12,33 @@ import type { CollectionEntry } from 'astro:content';
 import { fill, ui, type Locale } from '../i18n';
 import { photoFor } from '../lib/images';
 import Icon from './Icon.astro';
+import { tripDates } from '../lib/trip-dates';
 
-interface Props { lang: Locale; place: string; trip: CollectionEntry<'trips'>; }
-const { lang, place, trip } = Astro.props;
+// own: on the trip's own page (no "See the trip" link).
+interface Props { lang: Locale; place: string; trip: CollectionEntry<'trips'>; own?: boolean; }
+const { lang, place, trip, own = false } = Astro.props;
 const t = ui[lang];
 const tr = trip.data;
 const pic = photoFor(trip);
+const next = (await tripDates(lang, tr.translationKey))[0];
 // Desktop line under the title: the trip summary's first sentence.
 const lead = tr.summary.split(/(?<=[.!?])\s/)[0];
 ---
 
-<div class="gsticky" data-guide-sticky data-cta="guide-sticky" hidden>
-  <a class="gsticky__trip" href={tr.path}>
+<div class="gsticky" data-guide-sticky data-dated={next ? '' : undefined} data-cta="guide-sticky" hidden>
+  <a class="gsticky__trip" href={own ? '#get-dates' : tr.path}>
     <Image src={pic.src} alt="" widths={[96, 144, 216]} sizes="(min-width: 761px) 72px, 48px" class="gsticky__img" />
     <span class="gsticky__text">
-      <strong class="gsticky__short">{place}</strong>
-      <strong class="gsticky__long">{fill(t.guideBannerTitle, place)}</strong>
-      <span class="gsticky__short">{t.guideStickyLabel}</span>
-      <span class="gsticky__long">{lead}</span>
+      <strong class="gsticky__short">{next?.name ?? place}</strong>
+      <strong class="gsticky__long">{next ? `${next.name}: ${next.dates}` : fill(t.guideBannerTitle, place)}</strong>
+      <span class="gsticky__short">{next?.dates ?? t.guideStickyLabel}</span>
+      <span class="gsticky__long">{next?.status ?? lead}</span>
     </span>
   </a>
-  <a class="btn btn--ghost gsticky__see" href={tr.path}>{t.guideSeeTrip}</a>
-  <a class="btn gsticky__btn" href="#get-dates"><Icon name="bell" size="18px" />{t.notifyMe}</a>
+  {!own && <a class="btn btn--ghost gsticky__see" href={tr.path}>{t.guideSeeTrip}</a>}
+  {next
+    ? <a class="btn gsticky__btn" href="#get-dates" data-join={next.id}>{next.cta}</a>
+    : <a class="btn gsticky__btn" href="#get-dates"><Icon name="bell" size="18px" />{t.notifyMe}</a>}
   <button type="button" class="gsticky__close" data-guide-sticky-close aria-label={t.popupClose}>
     <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none" /></svg>
   </button>
@@ -41,7 +46,9 @@ const lead = tr.summary.split(/(?<=[.!?])\s/)[0];
 
 <script>
   let cleanup: (() => void) | null = null;
+  // A newsletter sign-up hides the "notify me" bar, not one that sells a real date.
   const subscribed = () => {
+    if (document.querySelector('[data-guide-sticky][data-dated]')) return false;
     try { return JSON.parse(localStorage.getItem('rt-nl') ?? '{}').s === 'subscribed'; } catch { return false; }
   };
   document.addEventListener('astro:page-load', () => {
@@ -77,7 +84,7 @@ const lead = tr.summary.split(/(?<=[.!?])\s/)[0];
     });
     io.observe(top);
     io.observe(form);
-    const onSub = () => { bar.hidden = true; io.disconnect(); };
+    const onSub = () => { if (!subscribed()) return; bar.hidden = true; io.disconnect(); };
     document.addEventListener('rt:subscribed', onSub);
     cleanup = () => { io.disconnect(); ro.disconnect();document.removeEventListener('rt:subscribed', onSub); close?.removeEventListener('click', onClose); };
   });
@@ -97,6 +104,11 @@ const lead = tr.summary.split(/(?<=[.!?])\s/)[0];
   .gsticky__close:hover { background: rgb(0 0 0 / 0.06); color: var(--ink, #111); }
   .gsticky__close:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .gsticky .gsticky__long, .gsticky__see { display: none; }
+  @media (max-width: 760px) {
+    .gsticky[data-dated] .gsticky__img { display: none; }
+    .gsticky[data-dated] .gsticky__btn { flex: 0 1 auto; max-width: 54%; padding: 11px 14px; font-size: 12px; line-height: 1.25; text-align: center; justify-content: center; text-wrap: balance; }
+    .gsticky[data-dated] .gsticky__text { flex: none; }
+  }
   /* The WhatsApp button moves up above the bar, by its measured height (--gsticky-space, set by the script). */
   :global(html:has(.gsticky:not([hidden])) .wa-float) { bottom: calc(var(--gsticky-space, 92px) + 14px); }
   /* Larger screens: a centred floating card, not a full-width strip. */

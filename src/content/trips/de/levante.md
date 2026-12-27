@@ -39,7 +39,13 @@ includes:
 notIncluded:
   - Flüge und Anreise zum Ziel
   - Unterkunft
-departures: []
+departures:
+  - start: 2027-02-13
+    end: 2027-02-20
+    place: "Chulilla (Valencia)"
+  - start: 2027-03-27
+    end: 2027-04-03
+    place: "Calpe (Alicante)"
 related:
   - trip-asturias
   - trip-gran-canaria
@@ -49,9 +55,9 @@ faq:
   - q: Was ist im Preis enthalten?
     a: Die Kletterführung für die ganze Woche und Hilfe bei der Organisation von Unterkunft und Transport. Flüge und Unterkunft sind nicht enthalten.
   - q: Wann sind die nächsten Termine?
-    a: Neue Termine kündigen wir zuerst über unseren Newsletter und WhatsApp an. Hinterlasse auf dieser Seite deine E-Mail, dann erfährst du es als Erstes.
+    a: "Alle Termine stehen auf dieser Seite. Jeder Termin wird bestätigt, sobald mindestens 3 Kletterer dabei sind, maximal 10 pro Reise."
   - q: Können wir die Reise privat zu eigenen Terminen machen?
     a: "Ja. Private Reisen für deine eigene Gruppe gibt es auf Anfrage: Schreib uns auf WhatsApp mit Terminen und Niveau."
 order: 5
-updated: 2026-12-15
+updated: 2026-12-27
 ---

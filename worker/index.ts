@@ -12,7 +12,7 @@
 
 interface Fetcher { fetch(input: Request | string | URL, init?: RequestInit): Promise<Response>; }
 interface RateLimit { limit(o: { key: string }): Promise<{ success: boolean }>; }
-interface Env {
+interface Env extends LeadsEnv {
   ASSETS: Fetcher;
   SIGNUP_LIMITER?: RateLimit;
   BREVO_API_KEY?: string; // secret
@@ -26,6 +26,7 @@ interface Env {
 }
 
 import { InputError, LANGS, clean, mergeTrips, parseDetails, parseSignup, signToken, verifyToken, type Details, type Lang, type Signup } from './signup.ts';
+import { adminRoute, parseLead, saveLead, type LeadsEnv, type TripDate } from './leads-routes.ts';
 const SITE = 'https://rocatrips.com';
 // Where Brevo sends people after they click the confirmation link.
 const CONFIRMED: Record<Lang, string> = {
@@ -46,6 +47,8 @@ export default {
     const url = new URL(request.url);
     if (url.pathname === '/api/subscribe') return subscribeRoute(request, env);
     if (url.pathname === '/api/verify') return verifyRoute(request, env);
+    if (url.pathname === '/api/trip-lead') return tripLeadRoute(request, env);
+    if (/^\/(admin|api\/admin)(\/|$)/.test(url.pathname)) return adminRoute(request, env, () => tripDates(env, request));
     if (url.pathname === '/mcp' || url.pathname === '/mcp/') return mcpRoute(request, env);
     return env.ASSETS.fetch(request);
   },
@@ -286,13 +289,46 @@ async function subscribeRoute(request: Request, env: Env): Promise<Response> {
 }
 
 // ---------------------------------------------------------------------------
+// POST /api/trip-lead: name, email and phone for one trip date (see leads-routes.ts)
+
+async function tripDates(env: Env, request: Request): Promise<TripDate[]> {
+  return (await feed(env, request)).trips
+    .flatMap((t) => t.departures.map((d) => ({ id: d.id, name: d.place ?? t.name.en, start: d.start, end: d.end, decideBy: d.decideBy, min: d.min, max: d.max })))
+    .sort((a, b) => a.start.localeCompare(b.start));
+}
+
+async function tripLeadRoute(request: Request, env: Env): Promise<Response> {
+  if (request.method !== 'POST') return json({ ok: false, error: 'method' }, 405, { Allow: 'POST' });
+  const origin = request.headers.get('Origin');
+  const sameHost = (() => { try { return !!origin && new URL(origin).host === new URL(request.url).host; } catch { return false; } })();
+  if (origin && !sameHost && !ALLOWED_ORIGINS.some((r) => r.test(origin))) return json({ ok: false, error: 'origin' }, 403);
+  let body: Record<string, unknown>;
+  try { body = (await request.json()) as Record<string, unknown>; } catch { return json({ ok: false, error: 'body' }, 400); }
+  if (!body || typeof body !== 'object') return json({ ok: false, error: 'body' }, 400);
+  if (clean(body.website, 200)) return json({ ok: true }); // honeypot
+  if (await limited(env, request, 'lead')) return json({ ok: false, error: 'rate' }, 429);
+  const secret = tokenSecret(env);
+  const pass = clean(body.pass, 200);
+  const human = pass && secret ? await verifyToken(secret, HUMAN, pass) : await turnstileOk(env, clean(body.turnstile, 4096), request.headers.get('CF-Connecting-IP'));
+  if (!human) return json({ ok: false, error: 'turnstile' }, 400);
+  try {
+    await saveLead(env, parseLead(body, new Set((await tripDates(env, request)).map((d) => d.id))));
+    return json({ ok: true });
+  } catch (e) {
+    if (e instanceof InputError) return json({ ok: false, error: e.message }, 400);
+    console.error('trip lead failed', String(e));
+    return json({ ok: false, error: 'server' }, 502);
+  }
+}
+
+// ---------------------------------------------------------------------------
 // POST /mcp: minimal stateless MCP server (JSON-RPC 2.0, JSON responses)
 
 interface Trip {
   id: string; name: Record<string, string>; summary: Record<string, string>; url: Record<string, string>;
   country: string; region: string; destinationGroup: string; duration: string; level: string;
   priceFrom: number | null; bestSeason: string | null; datesAnnounced: boolean;
-  departures: { start: string; end: string; price: number | null; status: string }[];
+  departures: { id: string; place: string | null; decideBy: string; min: number; max: number; start: string; end: string; price: number | null; status: string }[];
   signupUrl: string; [k: string]: unknown;
 }
 interface Feed { note: string; contact: Record<string, string | null>; trips: Trip[] }

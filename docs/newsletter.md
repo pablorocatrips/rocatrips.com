@@ -93,6 +93,12 @@ npx wrangler dev                                                    # http://loc
 
 MCP: `npx @modelcontextprotocol/inspector` → Streamable HTTP → `http://localhost:8787/mcp`.
 
+## Trips with dates
+
+A trip with a departure in its Markdown files sells that date everywhere (calendar, next-trip strip, hero, sticky bar, popup). Buttons marked `data-join` open the "Get the trip plan" form (`JoinForm.astro`), which posts name, email and WhatsApp to `/api/trip-lead`; leads are stored in the D1 database and listed in `/admin/`. The newsletter form only remains for trips without dates and in the footer.
+
+When someone joins, raise the number for that date in `src/data/joined.json`. The status text (group size, X to go, confirmed, full) follows from it in every language; the button stays "Get the trip plan" until the trip is full. Wording: `src/i18n-trips.ts`.
+
 ## Routine (by hand)
 
 ### Weekly: WhatsApp opt-ins

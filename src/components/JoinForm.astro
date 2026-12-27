@@ -1,0 +1,154 @@
+---
+// "Get the trip plan": name, email and WhatsApp for one trip date. Posts to
+// /api/trip-lead (worker/leads-routes.ts). Asking for the plan is not a booking.
+import { ui, type Locale } from '../i18n';
+import { tripText } from '../i18n-trips';
+import { byKey } from '../lib/routes';
+import { site } from '../site.config';
+import type { TripDate } from '../lib/trip-dates';
+import Icon from './Icon.astro';
+
+interface Props { lang: Locale; dates: TripDate[]; location: 'join-page' | 'join-dialog' }
+const { lang, dates, location } = Astro.props;
+const t = ui[lang];
+const x = tripText[lang];
+const privacy = await byKey('privacy', lang);
+---
+
+<div class="join" data-join-form data-cta="join-form" data-location={location} data-lang={lang} data-share={x.shareText}
+  data-msg-name={x.errName} data-msg-email={t.formEmailInvalid} data-msg-phone={t.formPhoneInvalid} data-msg-verify={t.formVerifyFailed} data-msg-error={t.formError}>
+  <form method="post" action="/api/trip-lead" novalidate data-astro-reload>
+    <div><h2 class="display">{x.formTitle}</h2><p>{x.formText}</p></div>
+    <div class="join__hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
+    <label class="join__field join__field--wide"><span>{x.which}</span>
+      <select name="departure">{dates.map((d) => <option value={d.id} data-state={d.state} data-trip={d.name} data-dates={d.dates} data-url={new URL(d.href, site.url).href} data-newsletter={d.trip.data.translationKey.replace(/^trip-/, '')}>{d.name} · {d.dates}</option>)}</select>
+    </label>
+    <label class="join__field"><span>{x.name}</span><input type="text" name="name" autocomplete="name" maxlength="80" required /></label>
+    <label class="join__field"><span>{t.formEmail}</span><input type="email" name="email" autocomplete="email" required /></label>
+    <label class="join__field join__field--wide"><span>{x.phone}</span><input type="tel" name="phone" autocomplete="tel" placeholder={t.formPhoneHint} maxlength="25" required /></label>
+    <label class="join__news"><input type="checkbox" name="news" value="yes" /><span>{x.news}</span></label>
+    <p class="join__error" role="alert" hidden></p>
+    <button class="btn" type="submit" data-sending={t.formSending}>{x.submit}</button>
+    <p class="join__privacy">{x.privacy}{privacy && <> <a href={privacy.data.path}>{t.privacyLink}</a>.</>}</p>
+  </form>
+  <div class="join__done" hidden tabindex="-1">
+    <Icon name="check-circle" size="34px" />
+    <h2 class="display">{x.doneTitle}</h2>
+    <p>{x.doneText}</p>
+    <a class="btn" data-join-share href="https://wa.me/" target="_blank" rel="noopener"><Icon name="whatsapp" size="18px" />{x.share}</a>
+  </div>
+</div>
+
+<script>
+  import { humanPass, warmUp } from '../lib/human-check';
+  import { trackTrip } from '../lib/track-trip';
+  // What every event says about the form: the date, its status and the button that led here.
+  const facts = (root: HTMLElement) => {
+    const opt = root.querySelector('select')!.selectedOptions[0];
+    return { trip: opt?.value, trip_status: opt?.dataset.state, cta_location: root.dataset.origin ?? 'join-page', form_location: root.dataset.location };
+  };
+  const started = new WeakSet<Element>(); // one trip_form_start per form and page view
+  document.addEventListener('input', (e) => {
+    const root = (e.target as Element).closest?.<HTMLElement>('[data-join-form]');
+    if (!root || started.has(root)) return;
+    started.add(root);
+    trackTrip('trip_form_start', facts(root));
+  });
+  const send = async (url: string, body: unknown) => {
+    const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    const out = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
+    if (!res.ok || !out.ok) throw new Error(out.error ?? 'error');
+  };
+
+  // Every "Get the trip plan" button opens the form with its date chosen.
+  document.addEventListener('click', (e) => {
+    const el = e.target as Element;
+    const dlg = document.querySelector<HTMLDialogElement>('[data-join-dialog]');
+    if (!dlg) return;
+    if (el === dlg || el.closest('[data-join-close]')) return dlg.close();
+    const share = el.closest('[data-join-share]')?.closest<HTMLElement>('[data-join-form]');
+    if (share) return trackTrip('trip_share', facts(share));
+    const link = el.closest<HTMLElement>('[data-join]');
+    if (!link || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    document.querySelectorAll<HTMLDialogElement>('dialog[open]').forEach((d) => d.close('cta'));
+    const root = dlg.querySelector<HTMLElement>('[data-join-form]')!;
+    root.querySelector('form')!.hidden = false;
+    root.querySelector<HTMLElement>('.join__done')!.hidden = true;
+    root.querySelector<HTMLSelectElement>('select')!.value = link.dataset.join!;
+    root.dataset.origin = link.closest('[data-nl-popup]') ? 'popup' : (link.closest<HTMLElement>('[data-cta]')?.dataset.cta ?? 'content');
+    trackTrip('trip_cta_click', facts(root));
+    dlg.showModal();
+    warmUp();
+  }, true);
+  document.addEventListener('focusin', (e) => { if ((e.target as Element).closest?.('[data-join-form]')) warmUp(); });
+
+  document.addEventListener('submit', async (e) => {
+    const form = e.target as HTMLFormElement;
+    const root = form.closest?.<HTMLElement>('[data-join-form]');
+    if (!root) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const err = form.querySelector<HTMLElement>('.join__error')!;
+    const btn = form.querySelector<HTMLButtonElement>('button')!;
+    const label = btn.textContent;
+    const fail = (k: string) => {
+      err.textContent = { name: root.dataset.msgName, email: root.dataset.msgEmail, phone: root.dataset.msgPhone, verify: root.dataset.msgVerify, turnstile: root.dataset.msgVerify }[k] ?? root.dataset.msgError ?? '';
+      err.hidden = false;
+      trackTrip('trip_form_error', { ...facts(root), error_field: k });
+      form.querySelector<HTMLElement>(`[name="${k}"]`)?.focus();
+    };
+    err.hidden = true;
+    const fd = new FormData(form);
+    const v = (k: string) => String(fd.get(k) ?? '').trim();
+    if (v('name').length < 2) return fail('name');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('email'))) return fail('email');
+    if (!/^(\+|00)[\d\s().\/-]{8,}$/.test(v('phone'))) return fail('phone');
+    btn.disabled = true;
+    btn.textContent = btn.dataset.sending ?? '…';
+    try {
+      const pass = await humanPass().catch(() => { throw new Error('verify'); });
+      const h = document.documentElement;
+      const base = { email: v('email'), lang: root.dataset.lang, website: v('website'), pass };
+      await send('/api/trip-lead', { ...base, departure: v('departure'), name: v('name'), phone: v('phone'), source: h.dataset.pageKey });
+      const opt = form.querySelector('select')!.selectedOptions[0];
+      // The newsletter is a separate, optional choice; if it fails, the trip request still stands.
+      if (fd.get('news')) send('/api/subscribe', { ...base, consentEmail: true, firstName: v('name'), trips: [opt.dataset.newsletter], page: h.dataset.pageKey, location: 'join' }).catch(() => {});
+      trackTrip('generate_lead', { ...facts(root), contact_method: 'trip_lead' });
+      const text = (root.dataset.share ?? '').replace('{trip}', opt.dataset.trip!).replace('{dates}', opt.dataset.dates!).replace('{url}', opt.dataset.url!);
+      root.querySelector<HTMLAnchorElement>('[data-join-share]')!.href = `https://wa.me/?text=${encodeURIComponent(text)}`;
+      form.hidden = true;
+      const done = root.querySelector<HTMLElement>('.join__done')!;
+      done.hidden = false;
+      done.focus();
+    } catch (x) {
+      const code = (x as Error).message;
+      if (code === 'turnstile') { try { sessionStorage.removeItem('rt-human'); } catch {} }
+      fail(code);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = label;
+    }
+  }, true);
+</script>
+
+<style>
+  .join { padding: clamp(20px, 3vw, 32px); background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--accent); color: var(--fg); }
+  .join form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .join form[hidden], .join__done[hidden] { display: none; }
+  .join form > :not(.join__field), .join__field--wide { grid-column: 1 / -1; }
+  .join h2 { margin: 0 0 6px; font-size: clamp(24px, 3vw, 32px); color: var(--ink); }
+  .join p { margin: 0; }
+  .join__field { display: grid; gap: 5px; font-weight: 700; font-size: 15px; min-width: 0; }
+  .join__field input, .join__field select { width: 100%; padding: 13px 12px; border: 1px solid #8d8a83; border-radius: 0; background: #fff; color: var(--fg); font: 400 16px/1.3 var(--font); }
+  .join :is(input, select):focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+  .join__news { display: flex; gap: 10px; font-size: 15px; }
+  .join__news input { flex: none; width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--accent); }
+  .join .join__privacy { font-size: 13px; color: var(--muted); }
+  .join .join__error { padding: 10px 12px; background: var(--accent-soft); color: var(--error); font-weight: 700; }
+  .join__hp { position: absolute; left: -9999px; }
+  .join__done { display: grid; gap: 12px; justify-items: start; outline: none; }
+  .join__done :global(.icon) { color: var(--accent); }
+  .join__done .btn :global(.icon) { color: inherit; }
+  @media (max-width: 560px) { .join form { grid-template-columns: 1fr; } }
+</style>
