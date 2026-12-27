@@ -10,7 +10,7 @@ const next = (trip ? await tripDates(lang, trip) : [])[0] ?? (await tripDates(la
 {next && (
   <aside class="nextbar" data-cta="next-trip" aria-label={tripText[lang].nextTrip}>
     <a class="nextbar__trip" href={next.href.split('#')[0]}><b>{tripText[lang].nextTrip}: {next.name}</b> <span>{next.dates}</span></a>
-    <a class="nextbar__go" href={next.href} data-join={next.id}>{next.cta}</a>
+    <a class="nextbar__go" href={next.href.split('#')[0]}>{tripText[lang].seeTrip}</a>
   </aside>
 )}
 <style>

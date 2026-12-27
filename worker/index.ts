@@ -26,7 +26,7 @@ interface Env extends LeadsEnv {
 }
 
 import { InputError, LANGS, clean, mergeTrips, parseDetails, parseSignup, signToken, verifyToken, type Details, type Lang, type Signup } from './signup.ts';
-import { adminRoute, parseLead, saveLead, type LeadsEnv, type TripDate } from './leads-routes.ts';
+import { adminRoute, otherDatesSignup, parseLead, saveLead, type LeadsEnv, type TripDate } from './leads-routes.ts';
 const SITE = 'https://rocatrips.com';
 // Where Brevo sends people after they click the confirmation link.
 const CONFIRMED: Record<Lang, string> = {
@@ -289,11 +289,12 @@ async function subscribeRoute(request: Request, env: Env): Promise<Response> {
 }
 
 // ---------------------------------------------------------------------------
-// POST /api/trip-lead: name, email and phone for one trip date (see leads-routes.ts)
+// POST /api/trip-lead: email and optional phone for one trip date (see leads-routes.ts).
+// People who want the trip on other dates also go to Brevo, with double opt-in.
 
 async function tripDates(env: Env, request: Request): Promise<TripDate[]> {
   return (await feed(env, request)).trips
-    .flatMap((t) => t.departures.map((d) => ({ id: d.id, name: d.place ?? t.name.en, start: d.start, end: d.end, decideBy: d.decideBy, min: d.min, max: d.max })))
+    .flatMap((t) => t.departures.map((d) => ({ id: d.id, trip: t.id, name: d.place ?? t.name.en, start: d.start, end: d.end, decideBy: d.decideBy, min: d.min, max: d.max })))
     .sort((a, b) => a.start.localeCompare(b.start));
 }
 
@@ -312,7 +313,12 @@ async function tripLeadRoute(request: Request, env: Env): Promise<Response> {
   const human = pass && secret ? await verifyToken(secret, HUMAN, pass) : await turnstileOk(env, clean(body.turnstile, 4096), request.headers.get('CF-Connecting-IP'));
   if (!human) return json({ ok: false, error: 'turnstile' }, 400);
   try {
-    await saveLead(env, parseLead(body, new Set((await tripDates(env, request)).map((d) => d.id))));
+    const dates = await tripDates(env, request);
+    const lead = parseLead(body, new Set(dates.map((d) => d.id)));
+    await saveLead(env, lead);
+    const signup = otherDatesSignup(lead, dates);
+    // The lead is already saved: a Brevo problem must not show the visitor an error.
+    if (signup) await addContact(env, signup).catch((e) => console.error('trip lead: brevo failed', String(e)));
     return json({ ok: true });
   } catch (e) {
     if (e instanceof InputError) return json({ ok: false, error: e.message }, 400);

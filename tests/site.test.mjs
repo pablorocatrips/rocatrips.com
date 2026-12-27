@@ -308,7 +308,7 @@ test('guides to trip destinations sell the trip: banners, form, sticky bar, popu
     assert.equal((html.match(/data-cta="guide-banner"/g) ?? []).length, 2, `${where}: top and bottom trip banners`);
     assert.match(html, /id="get-dates"/, `${where}: #get-dates form`);
     // A trip with dates sells the date; without dates, the newsletter form asks for interest.
-    if (/data-location="join-page"/.test(html)) assert.match(html, /data-dated[^>]*data-cta="guide-sticky"[\s\S]*?data-join="[a-z]+-\d{4}-\d\d-\d\d"/, `${where}: sticky bar sells a date`);
+    if (/id="get-dates"[^>]*data-has-dates/.test(html)) assert.match(html, /data-dated[^>]*data-cta="guide-sticky"[\s\S]*?data-join="[a-z]+-\d{4}-\d\d-\d\d"/, `${where}: sticky bar sells a date`);
     else {
       assert.match(html, /data-location="guide-signup"/, `${where}: sign-up form`);
       assert.match(html, /<input type="hidden" name="trips" value="[a-z-]+"/, `${where}: trip pre-selected`);
@@ -445,7 +445,7 @@ test('trip pages: key facts, dates block, schema, and no booking claims without 
     assert.match(html, /"@type":"TouristTrip"/, `${where}: TouristTrip`);
     assert.match(html, /"@type":"BreadcrumbList"/, `${where}: breadcrumbs`);
     assert.match(html, /data-section="trips"/, `${where}: trips section`);
-    if (!/data-location="join-page"/.test(html)) {
+    if (!/id="get-dates"[^>]*data-has-dates/.test(html)) {
       // No announced dates: no offers, no Kinecall booking, and the Tenerife alternative is shown.
       assert.doesNotMatch(html, /"@type":"Offer"/, `${where}: Offer without dates`);
       assert.doesNotMatch(html, /href="https:\/\/[^"]*kinecall\.com/, `${where}: booking link on an undated trip`);
@@ -469,6 +469,12 @@ test('sign-up forms: email first, then where/when, WhatsApp last; consents untic
       assert.match(step1, /name="email"/, `${p}: step 1 asks for the email`);
       assert.doesNotMatch(step1, /name="phone"|name="season"/, `${p}: step 1 asks only for the email`);
       assert.ok(step1.includes(`href="${privacy}"`), `${p}: privacy link ${privacy}`);
+      if (/data-after="/.test(lead)) {
+        // Short version: email and button only, then at most the optional WhatsApp question.
+        assert.doesNotMatch(step1, /type="checkbox"/, `${p}: nothing to tick`);
+        assert.doesNotMatch(lead, /data-step="2"/, `${p}: no extra step`);
+        continue;
+      }
       assert.match(lead, /<form[^>]*data-step="2"[^>]*hidden[\s\S]*?name="trips"[\s\S]*?name="season"/, `${p}: step 2 = trips + season`);
       assert.match(lead, /<form[^>]*data-step="3"[^>]*hidden[\s\S]*?name="phone"[\s\S]*?name="consentWhatsapp"/, `${p}: step 3 = WhatsApp`);
     }
@@ -527,13 +533,24 @@ test('trips with dates sell the dates: calendar, buttons that open the form, no 
   }
   for (const f of tripPages) {
     const html = read(f);
-    if (!/data-location="join-page"/.test(html)) continue;
+    if (!/id="get-dates"[^>]*data-has-dates/.test(html)) continue;
     const where = url(f);
     const hero = html.match(/data-cta="hero"[\s\S]*?<\/section>/)?.[0] ?? '';
     assert.match(hero, /data-join="/, `${where}: hero button opens the form`);
     assert.doesNotMatch(html, /Notify me|Price on request|Reserve your spot|Avísame del próximo viaje|Precio a consultar/, `${where}: old wording`);
+    assert.match(html, /data-join="[^"]+" data-join-other/, `${where}: a way in for people who can't make these dates`);
+    assert.doesNotMatch(html, /<input[^>]*name="phone"[^>]*required/, `${where}: WhatsApp is optional`);
     assert.equal((html.match(/data-join-dialog/g) ?? []).length, 1, `${where}: one form dialog`);
   }
+  // People who haven't chosen a trip are never asked to join one.
+  const hub = read(join(DIST, 'climbing-trips/index.html'));
+  assert.doesNotMatch(hub.match(/data-cta="hero"[\s\S]*?<\/section>/)[0], /data-join=/, 'trips page: see dates or get news, no trip pre-chosen');
+  for (const p of ['climbing-trips/', 'climbing-guides/todra/', 'climbing-guides/tenerife/']) {
+    const pop = read(join(DIST, p, 'index.html')).match(/<dialog[^>]*data-nl-popup[\s\S]*?<\/dialog>/)[0];
+    assert.doesNotMatch(pop, /data-join=/, `/${p}: popup only asks for an email`);
+    assert.equal((pop.match(/<input(?![^>]*(type="hidden"|name="website"))/g) ?? []).length, 1, `/${p}: popup has one field`);
+  }
+  assert.doesNotMatch(read(join(DIST, 'climbing-trips/gran-canaria/index.html')), /data-cta="next-trip"/, 'no other trip on an undated trip page');
   for (const p of ['', 'climbing-guides/', 'climbing-guides/tenerife/']) assert.match(read(join(DIST, p, 'index.html')), /data-cta="next-trip"/, `/${p}: next-trip banner`);
   assert.doesNotMatch(read(join(DIST, 'climbing-tenerife/beginners/index.html')), /data-cta="next-trip"/, 'no trip banner next to "Book now"');
 });

@@ -35,10 +35,10 @@ While `gtmId` is empty, the site ships no tracking code, no cookie banner and no
 | `newsletter_details` | Step 2 of the trips sign-up saved (trips and season) | `trip`, `season`, `cta_location`, page params |
 | `newsletter_whatsapp` | Step 3 saved: WhatsApp number given with consent | `cta_location`, page params |
 | `trip_calendar_view` | Trip dates come on screen (once per page view) | `cta_location: trip-calendar`, page params |
-| `trip_cta_click` | "Get the trip plan" opens the form | `trip` (date id, e.g. `todra-2027-04-24`), `trip_status` (`open` / `on` / `full`), `cta_location`, page params |
-| `trip_form_start` | First field changed in the trip plan form | same, plus `form_location` (`join-page` / `join-dialog`) |
-| `trip_form_error` | The form shows an error | same, plus `error_field` (`name`, `email`, `phone`, or a server code such as `rate`) |
-| `generate_lead` (trip plan) | The form was accepted | `contact_method: trip_lead`, `trip`, `trip_status`, `cta_location` (the button that opened the form; `join-page` for the form on the page), `form_location`, page params |
+| `trip_cta_click` | "I want to join" opens the form | `trip` (date id, e.g. `todra-2027-04-24`), `trip_status` (`open` / `on` / `full`, or `other` with a trip id like `todra-other`: wants this trip on other dates), `cta_location`, page params |
+| `trip_form_start` | First field changed in the trip plan form | same, plus `form_location` (`join-dialog`) |
+| `trip_form_error` | The form shows an error | same, plus `error_field` (`email`, `phone`, or a server code such as `rate`) |
+| `generate_lead` (trip plan) | The form was accepted | `contact_method: trip_lead`, `trip`, `trip_status`, `cta_location` (the button that opened the form), `form_location`, page params |
 | `trip_share` | "Invite friends on WhatsApp" after sending the form. Not a `generate_lead` | `trip`, `trip_status`, `cta_location`, `form_location`, page params |
 | `popup_view` | A pop-up appears | `popup_name` (`newsletter` / `whatsapp_hint`), `popup_variant` (newsletter: the trip id, `tenerife` or `general`; hint: `routes`), page params |
 | `popup_close` | The visitor closes it | same, plus `close_method` (`button` / `backdrop` / `escape` / `cta`: they pressed its trip button) |

@@ -46,6 +46,7 @@ const months = Array.from({ length: 12 }, (_, m) => ({ label: month.format(new D
         </li>
       ))}
     </ul>
+    {variant === 'page' && <p class="cal__other"><a class="btn btn--ghost" href={dates[0].href} data-join={dates[0].id} data-join-other>{x.notDates}</a></p>}
     {variant !== 'teaser' && <ol class="cal__steps"><li>{x.step1}</li><li>{x.step2}</li><li>{x.step3}</li></ol>}
     {variant === 'teaser' && hub && <p><a class="btn btn--ghost" href={`${hub.data.path}#calendar`}>{put(x.seeAll, { n: all.length })}<Icon name="arrow-right" size="18px" /></a></p>}
   </section>
@@ -98,6 +99,8 @@ const months = Array.from({ length: 12 }, (_, m) => ({ label: month.format(new D
   .cal__dots { display: inline-flex; gap: 4px; }
   .cal__dots i { width: 11px; height: 11px; border: 2px solid var(--accent); border-radius: 50%; }
   .cal__dots i.on { background: var(--accent); }
+  .cal .cal__other { margin-top: 16px; }
+  .cal__other a { text-align: center; }
   .cal__steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 24px 0 0; padding: 0; list-style: none; counter-reset: s; }
   .cal__steps li { counter-increment: s; display: flex; gap: 12px; line-height: 1.45; }
   .cal__steps li::before { content: counter(s); flex: none; width: 30px; height: 30px; display: grid; place-items: center; background: var(--ink); color: #fff; font-weight: 800; }

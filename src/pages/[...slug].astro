@@ -199,8 +199,8 @@ const eyebrow = page?.tripDate ? page.tripDate : exp ? `${levelLabels[lang][exp.
     {isHome && experiences.length > 0 && <a class="btn btn--light" href="#experiences">{t.ctaButton}</a>}
     {nextDate && <a class="btn" data-cta="hero" data-gband="top" href="#get-dates" data-join={nextDate.id}>{nextDate.cta}</a>}
     {nextDate && <a class="btn btn--light" data-cta="hero" href="#get-dates">{x.seeDates}</a>}
-    {hubNext && <a class="btn" data-cta="hero" href={hubNext.href} data-join={hubNext.id}>{hubNext.cta}</a>}
-    {isTripsHub && anyDates && <a class="btn btn--light" data-cta="hero" href="#calendar">{x.seeDates}</a>}
+    {isTripsHub && anyDates && <a class="btn" data-cta="hero" href="#calendar">{x.seeDates}</a>}
+    {isTripsHub && anyDates && <a class="btn btn--light" data-cta="hero" href="#get-dates">{x.submitOther}</a>}
     {((trip && !nextDate) || (isTripsHub && !anyDates)) && <a class="btn" data-cta="hero" href="#get-dates">{t.getDates}</a>}
     {((trip && !nextDate) || (isTripsHub && !anyDates)) && ask && (
       <a class="btn btn--light" data-cta="hero" href={ask.href} {...(ask.external ? { target: '_blank', rel: 'noopener' } : {})}>{ask.external && <Icon name="whatsapp" size="18px" />}{t.ctaContact}</a>
@@ -262,7 +262,7 @@ const eyebrow = page?.tripDate ? page.tripDate : exp ? `${levelLabels[lang][exp.
     )}
     {isTripsHub && (
       <section class="hub" id="get-dates">
-        <div id="signup"><LeadForm lang={lang} location="trip-signup" title={anyDates ? x.other : undefined} text={anyDates ? x.otherText : undefined} /></div>
+        <div id="signup"><LeadForm lang={lang} location="trip-signup" title={anyDates ? x.hubTitle : undefined} text={anyDates ? x.hubText : undefined} after={anyDates ? 'done' : 'phone'} /></div>
         {!anyDates && <Meanwhile lang={lang} />}
       </section>
     )}

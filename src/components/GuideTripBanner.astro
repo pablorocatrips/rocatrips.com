@@ -12,7 +12,6 @@ import { photoFor } from '../lib/images';
 import { askUsLink } from '../lib/contact';
 import Icon from './Icon.astro';
 import LeadForm from './LeadForm.astro';
-import JoinForm from './JoinForm.astro';
 import TripCalendar from './TripCalendar.astro';
 import { tripDates } from '../lib/trip-dates';
 
@@ -49,7 +48,7 @@ const ask = variant === 'full' ? await askUsLink(lang, tr.translationKey, tr.nav
     </div>
   </aside>
 ) : (
-  <section class="gband gband--full" id="get-dates" data-cta="guide-banner" data-gband="bottom" aria-label={fill(t.guideBannerTitle, place)}>
+  <section class="gband gband--full" id="get-dates" data-has-dates={next ? '' : undefined} data-cta="guide-banner" data-gband="bottom" aria-label={fill(t.guideBannerTitle, place)}>
     <div class="gband__intro">
       <Image src={pic.src} alt={pic.alt} widths={[480, 800, 1200]} sizes="(max-width: 760px) 100vw, 45vw" class="gband__img" />
       <div class="gband__text">
@@ -69,11 +68,11 @@ const ask = variant === 'full' ? await askUsLink(lang, tr.translationKey, tr.nav
       </div>
     </div>
     {next && <div class="gband__dates"><TripCalendar lang={lang} variant="page" trip={tr.translationKey} /></div>}
-    <div class="gband__form">
-      {next
-        ? <JoinForm lang={lang} dates={dates} location="join-page" />
-        : <LeadForm lang={lang} location="guide-signup" trip={tripId} title={fill(t.guideFormTitle, place)} />}
-    </div>
+    {!next && (
+      <div class="gband__form">
+        <LeadForm lang={lang} location="guide-signup" trip={tripId} title={fill(t.guideFormTitle, place)} after="phone" />
+      </div>
+    )}
   </section>
 )}
 

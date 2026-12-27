@@ -88,9 +88,9 @@ const popupTrip = await tripFor(popupDest, lang);
 const popupHub = popupDest && popupTrip ? await guideHub(popupDest, lang) : undefined;
 const popupPlace = popupHub && popupTrip ? { name: popupHub.data.navLabel ?? popupHub.data.title, trip: popupTrip.data.translationKey.replace(/^trip-/, '') } : undefined;
 
-// Next-trip strip: home, guides and areas. Not on trip pages with their own dates, nor on
+// Next-trip strip: home, guides and areas. Not on trip pages (they sell their own trip), nor on
 // Tenerife booking pages, where "Book now" is the job.
-const nextBar = !noindex && allDates.length > 0 && !ownDates.length && d.translationKey !== 'trips' && (popup || (entry.collection === 'pages' && entry.data.template === 'home'));
+const nextBar = !noindex && allDates.length > 0 && entry.collection !== 'trips' && d.translationKey !== 'trips' && (popup || (entry.collection === 'pages' && entry.data.template === 'home'));
 
 // Social share card: the page's hero photo, cropped to the 1200x630 that
 // Facebook, LinkedIn, WhatsApp and X expect.

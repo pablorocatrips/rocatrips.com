@@ -1,11 +1,11 @@
 ---
 // Dates for one trip (id="get-dates"). With announced dates: each date with its
-// button, then the trip plan form. Without: the newsletter form, then
+// button (they open the form, JoinDialog). Without: the newsletter form, then
 // the other trips that do have dates and the lighter "meanwhile, climb in Tenerife" block.
 import type { CollectionEntry } from 'astro:content';
 import { ui, type Locale } from '../i18n';
 import { tripDates } from '../lib/trip-dates';
-import JoinForm from './JoinForm.astro';
+import { tripText } from '../i18n-trips';
 import TripCalendar from './TripCalendar.astro';
 import { askUsLink } from '../lib/contact';
 import LeadForm from './LeadForm.astro';
@@ -29,24 +29,23 @@ const id = d.translationKey.replace(/^trip-/, '');
 const ask = await askUsLink(lang, d.translationKey, d.navLabel ?? d.title);
 ---
 
-<section class="departures" id="get-dates">
+<section class="departures" id="get-dates" data-has-dates={dates.length > 0 ? '' : undefined}>
   {dates.length > 0 ? (
     <>
       <TripCalendar lang={lang} variant="page" trip={d.translationKey} />
       {lastReport && <p class="departures__report"><Icon name="check-circle" size="22px" /><span>{reportText} <a href={lastReport.path}>{t.lastTripLink}&nbsp;→</a></span></p>}
-      <JoinForm lang={lang} dates={dates} location="join-page" />
     </>
   ) : (
     <>
       <h2>{t.departuresTitle}</h2>
       <p class="departures__soon"><Icon name="calendar" size="22px" /><strong>{t.datesSoonTitle}.</strong> {t.datesSoonText}</p>
       {lastReport && <p class="departures__report"><Icon name="check-circle" size="22px" /><span>{reportText} <a href={lastReport.path}>{t.lastTripLink}&nbsp;→</a></span></p>}
-      <div id="signup"><LeadForm lang={lang} location="trip-signup" trip={id} /></div>
+      <div id="signup"><LeadForm lang={lang} location="trip-signup" trip={id} after="phone" /></div>
     </>
   )}
   {ask && (
     <p class="departures__private">
-      {t.privateDates} <a href={ask.href} {...(ask.external ? { target: '_blank', rel: 'noopener' } : {})}>{t.privateDatesLink}</a>
+      {dates.length > 0 ? tripText[lang].privateGroup : t.privateDates} <a href={ask.href} {...(ask.external ? { target: '_blank', rel: 'noopener' } : {})}>{t.privateDatesLink}</a>
     </p>
   )}
   {dates.length === 0 && <><TripCalendar lang={lang} variant="teaser" /><Meanwhile lang={lang} /></>}

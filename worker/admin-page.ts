@@ -32,8 +32,8 @@ function row(l){
   const sent=$('input',{type:'checkbox',checked:!!l.details_sent_at,onchange:e=>save(l.id,{detailsSent:e.target.checked})});
   const notes=$('textarea',{rows:2,value:l.notes,maxLength:2000,onchange:e=>save(l.id,{notes:e.target.value})});
   return $('div',{className:'lead'},
-    $('div',{className:'who'},$('div',{className:'name',textContent:l.name}),
-      $('a',{href:'https://wa.me/'+l.phone.replace(/\\D/g,''),target:'_blank',rel:'noopener',textContent:'WhatsApp '+l.phone}),
+    $('div',{className:'who'},$('div',{className:'name',textContent:l.name||l.email}),
+      ...(l.phone?[$('a',{href:'https://wa.me/'+l.phone.replace(/\\D/g,''),target:'_blank',rel:'noopener',textContent:'WhatsApp '+l.phone})]:[]),
       $('a',{href:'mailto:'+encodeURIComponent(l.email),textContent:l.email}),
       $('div',{className:'small',textContent:l.lang.toUpperCase()+' · signed up '+date(l.created_at)})),
     $('div',{},$('label',{},'Status',status),$('label',{className:'tick'},sent,l.details_sent_at?'Details sent '+date(l.details_sent_at):'Details sent')),
@@ -44,7 +44,7 @@ async function load(){
     const r=await fetch('/api/admin/leads');if(!r.ok)throw 0;const d=await r.json();
     document.getElementById('trips').replaceChildren(...d.departures.map(t=>$('section',{},
       $('h2',{textContent:t.name}),
-      $('p',{className:'meta'},(t.start?date(t.start)+' to '+date(t.end)+' · decide by '+date(t.decideBy)+' · ':'No longer on the site · '),$('span',{className:'state '+t.progress.state,textContent:text(t.progress)})),
+      $('p',{className:'meta'},...(t.other?[$('span',{className:'state',textContent:t.leads.length+' interested, but not in the published dates'})]:[(t.start?date(t.start)+' to '+date(t.end)+' · decide by '+date(t.decideBy)+' · ':'No longer on the site · '),$('span',{className:'state '+t.progress.state,textContent:text(t.progress)})])),
       ...(t.leads.length?t.leads.map(row):[$('p',{className:'small',textContent:'Nobody yet.'})]))));
   }catch{fail('The list could not be loaded. Reload the page to try again.')}
 }
