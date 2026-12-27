@@ -1,7 +1,8 @@
 ---
 import { Image } from 'astro:assets';
-import { upcoming, type AnyEntry } from '../lib/routes';
+import type { AnyEntry } from '../lib/routes';
 import { photoFor } from '../lib/images';
+import { tripDates } from '../lib/trip-dates';
 import { withoutBrackets } from '../lib/text';
 import Icon from './Icon.astro';
 import { levelLabels, ui, type Locale } from '../i18n';
@@ -12,8 +13,7 @@ const lang = d.lang as Locale;
 const pic = photoFor(entry);
 // Trips: show the next announced date, or "Next dates: coming soon".
 const trip = entry.collection === 'trips' ? entry.data : null;
-const next = trip ? upcoming(trip.departures)[0] : undefined;
-const fmt = new Intl.DateTimeFormat(lang, { month: 'short', year: 'numeric', timeZone: 'UTC' });
+const next = trip ? (await tripDates(lang, d.translationKey))[0] : undefined;
 ---
 
 <li class="card">
@@ -22,13 +22,13 @@ const fmt = new Intl.DateTimeFormat(lang, { month: 'short', year: 'numeric', tim
     {entry.collection === 'experiences' && entry.data.priceFrom != null && (
       <span class="card__price">{ui[lang].from} €{entry.data.priceFrom}</span>
     )}
-    {trip && <span class:list={['card__price', { 'card__price--soon': !next }]}>{ui[lang].nextDates}: {next ? fmt.format(next.start) : ui[lang].datesSoon}</span>}
+    {trip && <span class:list={['card__price', { 'card__price--soon': !next }]}>{next ? next.dates : `${ui[lang].nextDates}: ${ui[lang].datesSoon}`}</span>}
   </div>
   <div class="card__body">
     {entry.collection === 'experiences' && (
       <p class="eyebrow">{levelLabels[lang][entry.data.level]} · {withoutBrackets(entry.data.duration)}</p>
     )}
-    {trip && <p class="eyebrow">{trip.country} · {trip.duration}</p>}
+    {trip && <p class="eyebrow">{trip.country} · {next ? next.status : trip.duration}</p>}
     {entry.collection === 'pages' && entry.data.tripDate && <p class="eyebrow">{entry.data.tripDate}</p>}
     {entry.collection === 'areas' && <p class="eyebrow">{entry.data.region}{entry.data.grades && <> · {entry.data.grades}</>}</p>}
     <h3><a href={d.path}>{d.navLabel ?? d.h1 ?? d.title}</a></h3>

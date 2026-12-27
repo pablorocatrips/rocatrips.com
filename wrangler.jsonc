@@ -28,18 +28,24 @@
     // Without this, not_found_handling would answer /api/* and /mcp with the 404 page.
     "run_worker_first": ["/api/*", "/mcp", "/mcp/"]
   },
+  // Trip leads (tables: migrations/). The panel that shows them is a separate Worker
+  // on admin.rocatrips.com: wrangler.admin.jsonc.
+  "d1_databases": [{ "binding": "DB", "database_name": "rocatrips-leads", "database_id": "80f042fa-a022-483c-9627-c89e291f6bc4", "migrations_dir": "migrations" }],
   // Abuse limit per visitor IP and route (spam check, form steps, MCP sign-ups): 10 per minute.
   "ratelimits": [
     { "name": "SIGNUP_LIMITER", "namespace_id": "1001", "simple": { "limit": 10, "period": 60 } }
   ],
   // Non-secret settings (see docs/newsletter.md). Secrets, set once with
-  // `npx wrangler secret put <NAME>`: BREVO_API_KEY, TURNSTILE_SECRET.
+  // `npx wrangler secret put <NAME>`: BREVO_API_KEY, TURNSTILE_SECRET, NOTIFY_EMAILS.
   "vars": {
     // Brevo list IDs ("Trips EN/ES/FR") and double opt-in template IDs per language.
     "BREVO_LISTS": "{\"en\":4,\"es\":5,\"fr\":6,\"de\":10,\"it\":11,\"pl\":12}",
     "BREVO_DOI_TEMPLATES": "{\"en\":1,\"es\":2,\"fr\":3,\"de\":4,\"it\":5,\"pl\":6}",
     // "Trips pending opt-in": sign-ups that haven't clicked the confirmation yet.
     "BREVO_PENDING_LIST": "9",
+    // Sender of the "new sign-up" email to the team (must be active in Brevo); the
+    // recipients are the secret NOTIFY_EMAILS (comma-separated).
+    "NOTIFY_FROM": "hello@rocatrips.com",
     // Kill switch for sign-ups made by AI assistants through /mcp ("true" / "false").
     "MCP_SIGNUP_ENABLED": "true"
   },

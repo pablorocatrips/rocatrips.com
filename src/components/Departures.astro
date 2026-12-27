@@ -1,10 +1,12 @@
 ---
-// Dates & prices for one trip (id="get-dates", the target of every "Get the
-// dates" button). With announced dates: a table with status badges. Without:
-// the sign-up form, then the lighter "meanwhile, climb in Tenerife" block.
+// Dates for one trip (id="get-dates"). With announced dates: each date with its
+// button (they open the form, JoinDialog). Without: the newsletter form, then
+// the other trips that do have dates and the lighter "meanwhile, climb in Tenerife" block.
 import type { CollectionEntry } from 'astro:content';
 import { ui, type Locale } from '../i18n';
-import { upcoming } from '../lib/routes';
+import { tripDates } from '../lib/trip-dates';
+import { tripText } from '../i18n-trips';
+import TripCalendar from './TripCalendar.astro';
 import { askUsLink } from '../lib/contact';
 import LeadForm from './LeadForm.astro';
 import Meanwhile from './Meanwhile.astro';
@@ -22,52 +24,31 @@ const reportText = lastReport
     ? t.lastTripOther.replace('{place}', lastReport.place).replace('{date}', lastReport.tripDate)
     : t.lastTrip.replace('{date}', lastReport.tripDate)
   : '';
-const dates = upcoming(d.departures);
+const dates = await tripDates(lang, d.translationKey);
 const id = d.translationKey.replace(/^trip-/, '');
 const ask = await askUsLink(lang, d.translationKey, d.navLabel ?? d.title);
-const fmt = new Intl.DateTimeFormat(lang, { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
-const status: Record<string, string> = { open: t.statusOpen, few: t.statusFew, guaranteed: t.statusGuaranteed, full: t.statusFull };
 ---
 
-<section class="departures" id="get-dates">
-  <h2>{t.departuresTitle}</h2>
+<section class="departures" id="get-dates" data-has-dates={dates.length > 0 ? '' : undefined}>
   {dates.length > 0 ? (
     <>
-      <div class="prose">
-        <table>
-          <thead><tr><th>{t.dateCol}</th><th>{t.priceCol}</th><th>{t.statusCol}</th><th><span class="sr">{t.reserveSpot}</span></th></tr></thead>
-          <tbody>
-            {dates.map((dep) => (
-              <tr>
-                <td>{fmt.formatRange(dep.start, dep.end)}</td>
-                <td>{dep.price != null ? `€${dep.price}` : (d.priceFrom != null ? `${t.from} €${d.priceFrom}` : t.priceOnRequest)}</td>
-                <td><span class:list={['badge', `badge--${dep.status}`]}>{status[dep.status]}</span></td>
-                <td>
-                  {dep.status === 'full'
-                    ? <a href="#signup">{t.joinWaitlist}</a>
-                    : <a href={dep.bookUrl ?? ask?.href} rel="noopener" target="_blank">{t.reserveSpot}</a>}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <TripCalendar lang={lang} variant="page" trip={d.translationKey} />
       {lastReport && <p class="departures__report"><Icon name="check-circle" size="22px" /><span>{reportText} <a href={lastReport.path}>{t.lastTripLink}&nbsp;→</a></span></p>}
-      <div id="signup"><LeadForm lang={lang} location="trip-signup" trip={id} /></div>
     </>
   ) : (
     <>
+      <h2>{t.departuresTitle}</h2>
       <p class="departures__soon"><Icon name="calendar" size="22px" /><strong>{t.datesSoonTitle}.</strong> {t.datesSoonText}</p>
       {lastReport && <p class="departures__report"><Icon name="check-circle" size="22px" /><span>{reportText} <a href={lastReport.path}>{t.lastTripLink}&nbsp;→</a></span></p>}
-      <div id="signup"><LeadForm lang={lang} location="trip-signup" trip={id} /></div>
+      <div id="signup"><LeadForm lang={lang} location="trip-signup" trip={id} after="phone" /></div>
     </>
   )}
   {ask && (
     <p class="departures__private">
-      {t.privateDates} <a href={ask.href} {...(ask.external ? { target: '_blank', rel: 'noopener' } : {})}>{t.privateDatesLink}</a>
+      {dates.length > 0 ? tripText[lang].privateGroup : t.privateDates} <a href={ask.href} {...(ask.external ? { target: '_blank', rel: 'noopener' } : {})}>{t.privateDatesLink}</a>
     </p>
   )}
-  {dates.length === 0 && <Meanwhile lang={lang} />}
+  {dates.length === 0 && <><TripCalendar lang={lang} variant="teaser" /><Meanwhile lang={lang} /></>}
 </section>
 
 <style>
@@ -79,9 +60,4 @@ const status: Record<string, string> = { open: t.statusOpen, few: t.statusFew, g
   .departures__report :global(.icon) { flex: none; color: #1d6b3a; }
   .departures__report a { font-weight: 700; white-space: nowrap; }
   .departures__private { margin: 18px 0 0; color: var(--muted); }
-  .badge { display: inline-block; padding: 4px 8px; font: 800 11px/1.2 var(--font); letter-spacing: 0.08em; text-transform: uppercase; background: #e9f6ee; color: #1d6b3a; }
-  .badge--few { background: var(--accent-soft); color: var(--accent-dark); }
-  .badge--guaranteed { background: var(--ink); color: #fff; }
-  .badge--full { background: #ececec; color: var(--muted); }
-  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 </style>

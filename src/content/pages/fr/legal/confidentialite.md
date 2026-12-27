@@ -7,7 +7,7 @@ h1: Politique de confidentialité
 description: Comment Rocatrips collecte, utilise et protège les données personnelles, conformément au Règlement général sur la protection des données de l'UE (RGPD).
 navLabel: Confidentialité
 order: 30
-updated: 2026-12-10
+updated: 2026-12-27
 cta: false
 ---
 
@@ -32,6 +32,14 @@ Avec notre partenaire de réservation, qui traite les réservations pour notre c
 ## Durée de conservation
 
 Uniquement le temps nécessaire à la finalité ci-dessus, ou celui exigé par la législation fiscale et comptable.
+
+## Quand vous demandez à participer à un voyage
+
+- **Ce que nous collectons :** votre e-mail ; si vous le souhaitez, votre numéro de téléphone et les dates qui vous conviendraient ; ainsi que le voyage, votre langue, la page où vous étiez et la date. Nous conservons aussi nos propres notes sur le suivi de votre demande.
+- **Pourquoi :** vous envoyer le programme du voyage, échanger avec vous à ce sujet et le confirmer si assez de grimpeurs s'inscrivent. **Base légale :** mesures prises à votre demande avant une éventuelle réservation (art. 6.1.b du RGPD).
+- **Si vous demandez d'autres dates :** nous ajoutons aussi votre e-mail à nos nouvelles de voyages pour vous prévenir des nouvelles dates. Cette partie repose sur votre consentement, ne commence qu'après votre confirmation par e-mail et fonctionne comme décrit dans la section suivante.
+- **Qui les traite pour nous :** Cloudflare gère le formulaire et stocke les demandes dans une base de données en Europe de l'Ouest ; Brevo et notre fournisseur de messagerie transmettent l'avis reçu par notre équipe ; WhatsApp Ireland Ltd. (Meta), si nous vous y écrivons.
+- **Combien de temps :** le temps nécessaire à l'organisation du voyage, ou jusqu'à ce que vous nous demandiez de les supprimer.
 
 ## Nouvelles des voyages et messages WhatsApp
 

@@ -7,7 +7,7 @@ h1: Polityka prywatności
 description: Jak Rocatrips zbiera, wykorzystuje i chroni dane osobowe, zgodnie z ogólnym rozporządzeniem UE o ochronie danych (RODO).
 navLabel: Prywatność
 order: 30
-updated: 2026-12-15
+updated: 2026-12-27
 cta: false
 ---
 
@@ -34,6 +34,14 @@ Naszemu partnerowi rezerwacyjnemu, który obsługuje rezerwacje w naszym imieniu
 ## Jak długo je przechowujemy
 
 Tylko tak długo, jak to potrzebne do wskazanego celu, lub tak długo, jak wymagają tego przepisy podatkowe i księgowe.
+
+## Gdy chcesz dołączyć do wyjazdu
+
+- **Co zbieramy:** twój e-mail; jeśli chcesz, numer telefonu i terminy, które by ci pasowały; a także wyjazd, język, stronę, na której byłeś lub byłaś, oraz datę. Przechowujemy też własne notatki o przebiegu twojego zgłoszenia.
+- **Po co:** aby wysłać ci plan wyjazdu, porozmawiać o nim z tobą i potwierdzić go, gdy zgłosi się wystarczająco dużo osób. **Podstawa prawna:** działania na twoje żądanie przed ewentualną rezerwacją (art. 6 ust. 1 lit. b RODO).
+- **Jeśli prosisz o inne terminy:** dodajemy też twój e-mail do naszych wiadomości o wyjazdach, aby dać ci znać o nowych terminach. Ta część opiera się na twojej zgodzie, zaczyna się dopiero po potwierdzeniu przez e-mail i działa tak, jak opisano w następnej sekcji.
+- **Kto przetwarza je dla nas:** Cloudflare obsługuje formularz i przechowuje zgłoszenia w bazie danych w Europie Zachodniej; Brevo i nasz dostawca poczty przekazują powiadomienie do naszego zespołu; WhatsApp Ireland Ltd. (Meta), jeśli tam do ciebie napiszemy.
+- **Jak długo:** tak długo, jak potrzebujemy ich do organizacji wyjazdu, lub do czasu, gdy poprosisz o ich usunięcie.
 
 ## Newsletter o wyjazdach i powiadomienia WhatsApp
 

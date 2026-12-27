@@ -56,7 +56,11 @@ includes:
 notIncluded:
   - Loty i dojazd na miejsce
   - Noclegi
-departures: []
+departures:
+  - start: 2027-04-24
+    end: 2027-05-01
+  - start: 2027-10-09
+    end: 2027-10-16
 related:
   - trip-taghia
   - trip-gran-canaria
@@ -66,9 +70,9 @@ faq:
   - q: Co jest w cenie?
     a: Prowadzenie wspinaczki przez cały tydzień i pomoc w organizacji noclegów i transportu. Loty i noclegi nie są wliczone.
   - q: Kiedy są kolejne terminy?
-    a: Nowe terminy ogłaszamy najpierw w newsletterze i na WhatsApp. Zostaw e-mail na tej stronie, a dowiesz się pierwszy.
+    a: "Wszystkie terminy są na tej stronie. Każdy jest potwierdzony, gdy zbiorą się co najmniej 3 osoby, maksymalnie 10 na wyjazd."
   - q: Czy możemy zrobić ten wyjazd prywatnie, w naszych terminach?
     a: "Tak. Prywatne wyjazdy dla twojej grupy są dostępne na życzenie: napisz do nas na WhatsApp z terminami i poziomem."
 order: 1
-updated: 2026-12-15
+updated: 2026-12-27
 ---

@@ -6,6 +6,7 @@
 //   3. WhatsApp number with its own consent (optional, last).
 // Steps 2-3 update the same contact, authorised by a token returned by step 1
 // (see worker/index.ts). Consent boxes are never pre-ticked. docs/newsletter.md.
+import { tripText } from '../i18n-trips';
 import { ui, type Locale } from '../i18n';
 import { byKey, listing } from '../lib/routes';
 import { site } from '../site.config';
@@ -22,8 +23,12 @@ interface Props {
   heading?: boolean;
   /** Replaces the default heading (e.g. "Help us put Taghia on the calendar"). */
   title?: string;
+  text?: string;
+  /** Short version: the button is the consent (it says what it is for; Brevo still confirms by email),
+   *  then straight to the end, or to the optional WhatsApp question. */
+  after?: 'done' | 'phone';
 }
-const { lang, location, variant = 'inline', trip, heading = true, title } = Astro.props;
+const { lang, location, variant = 'inline', trip, heading = true, title, text, after } = Astro.props;
 const t = ui[lang];
 const trips = await listing('trips', lang);
 const privacy = await byKey('privacy', lang);
@@ -39,6 +44,7 @@ const seasons = [['', t.seasonAny], ['spring', t.seasonSpring], ['summer', t.sea
   data-endpoint={site.newsletter.endpoint}
   data-lang={lang}
   data-location={location}
+  data-after={after}
   data-turnstile={site.newsletter.turnstileSiteKey || undefined}
   data-wa-number={whatsapp || undefined}
   data-wa-text={t.waOptinMessage}
@@ -54,7 +60,7 @@ const seasons = [['', t.seasonAny], ['spring', t.seasonSpring], ['summer', t.sea
     {heading && (
       <div class="lead__head">
         <h2 class="display">{title ?? (compact ? t.footerNewsTitle : t.formTitle)}</h2>
-        {!compact && <p>{t.formText}</p>}
+        {!compact && <p>{text ?? t.formText}</p>}
       </div>
     )}
     {/* Honeypot: hidden from people, tempting for bots. */}
@@ -67,19 +73,21 @@ const seasons = [['', t.seasonAny], ['spring', t.seasonSpring], ['summer', t.sea
       </label>
       <button class="btn" type="submit" data-label={t.formSubmit} data-sending={t.formSending}>{t.formSubmit}</button>
     </div>
-    <label class="lead__consent">
-      <input type="checkbox" name="consentEmail" value="yes" required />
-      <span>{t.consentEmail}</span>
-    </label>
+    {after ? <input type="hidden" name="consentEmail" value="yes" /> : (
+      <label class="lead__consent">
+        <input type="checkbox" name="consentEmail" value="yes" required />
+        <span>{t.consentEmail}</span>
+      </label>
+    )}
     <p class="lead__privacy">
-      {t.privacyNotice}{privacy && <> <a href={privacy.data.path}>{t.privacyLink}</a>.</>}
+      {after ? tripText[lang].agree : t.privacyNotice}{privacy && <> <a href={privacy.data.path}>{t.privacyLink}</a>.</>}
     </p>
     <p class="lead__error" role="alert" hidden data-lead-error></p>
     <noscript><p class="lead__privacy">{t.noscriptForm}</p></noscript>
   </form>
 
   {/* Step 2: where and when */}
-  <form novalidate data-step="2" hidden tabindex="-1" data-astro-reload>
+  {!after && <form novalidate data-step="2" hidden tabindex="-1" data-astro-reload>
     <p class="lead__ok"><Icon name="check-circle" size="20px" />{t.formStepSent}</p>
     <p class="lead__progress">{t.formStep} 2/3</p>
     <h3 class="display">{t.formWhereWhen}</h3>
@@ -100,11 +108,11 @@ const seasons = [['', t.seasonAny], ['spring', t.seasonSpring], ['summer', t.sea
       <button class="btn" type="submit" data-label={t.formNext} data-sending={t.formSending}>{t.formNext}</button>
       <button class="lead__skip" type="button" data-skip>{t.formSkip}</button>
     </div>
-  </form>
+  </form>}
 
   {/* Step 3: WhatsApp (optional, last) */}
-  <form novalidate data-step="3" hidden tabindex="-1" data-astro-reload>
-    <p class="lead__progress">{t.formStep} 3/3</p>
+  {after !== 'done' && <form novalidate data-step="3" hidden tabindex="-1" data-astro-reload>
+    {after ? <p class="lead__ok"><Icon name="check-circle" size="20px" />{t.formStepSent}</p> : <p class="lead__progress">{t.formStep} 3/3</p>}
     <h3 class="display">{t.formWaAsk}</h3>
     <p class="lead__sub">{t.formWaAskText}</p>
     <label class="lead__field">
@@ -120,7 +128,7 @@ const seasons = [['', t.seasonAny], ['spring', t.seasonSpring], ['summer', t.sea
       <button class="btn" type="submit" data-label={t.formFinish} data-sending={t.formSending}>{t.formFinish}</button>
       <button class="lead__skip" type="button" data-skip>{t.formNoThanks}</button>
     </div>
-  </form>
+  </form>}
 
   <div class="lead__done" hidden data-lead-done tabindex="-1">
     <Icon name="mail" size="32px" />
@@ -242,7 +250,9 @@ const seasons = [['', t.seasonAny], ['spring', t.seasonSpring], ['summer', t.sea
         try { localStorage.setItem('rt-nl', JSON.stringify({ s: 'subscribed', ts: Date.now() })); } catch {}
         track(root, { event: 'generate_lead', trip: (body.trips as string[]).join(',') });
         document.dispatchEvent(new CustomEvent('rt:subscribed'));
-        show(root, '2');
+        const { after } = root.dataset;
+        if (after === 'done') finish(root, false);
+        else show(root, after === 'phone' ? '3' : '2');
       } else if (step === '2') {
         track(root, { event: 'newsletter_details', trip: (body.trips as string[]).join(','), season: body.season });
         show(root, '3');
@@ -267,7 +277,7 @@ const seasons = [['', t.seasonAny], ['spring', t.seasonSpring], ['summer', t.sea
   .lead h3 { font-size: clamp(18px, 2vw, 22px); margin: 0; }
   .lead__head p { margin: 0 0 4px; color: var(--muted); max-width: 60ch; }
   .lead form, .lead__done { display: grid; gap: 16px; outline: none; }
-  .lead form[hidden], .lead__done[hidden] { display: none; }
+  .lead form[hidden], .lead__done[hidden], .lead .lead__wa[hidden] { display: none; }
   .lead__inline { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: end; max-width: 620px; }
   .lead__field { display: grid; gap: 6px; font: 800 12px/1.3 var(--font); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); max-width: 620px; }
   .lead input[type='email'], .lead input[type='tel'] { width: 100%; padding: 12px 14px; border: 1px solid #bdb9b0; background: #fff; color: var(--fg); font: 400 16px/1.3 var(--font); letter-spacing: 0; text-transform: none; border-radius: 0; }

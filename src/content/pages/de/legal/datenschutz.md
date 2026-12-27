@@ -7,7 +7,7 @@ h1: Datenschutzerklärung
 description: Wie Rocatrips personenbezogene Daten erhebt, nutzt und schützt, gemäß der EU-Datenschutz-Grundverordnung (DSGVO).
 navLabel: Datenschutz
 order: 30
-updated: 2026-12-10
+updated: 2026-12-27
 cta: false
 ---
 
@@ -32,6 +32,14 @@ An unseren Buchungspartner, der Buchungen in unserem Auftrag verarbeitet, und an
 ## Wie lange wir sie speichern
 
 Nur so lange, wie es für den genannten Zweck nötig ist oder steuer- und handelsrechtliche Vorschriften es verlangen.
+
+## Wenn du bei einer Reise mitmachen möchtest
+
+- **Was wir erheben:** deine E-Mail; auf Wunsch deine Telefonnummer und Termine, die dir passen würden; dazu die Reise, deine Sprache, die Seite, auf der du warst, und das Datum. Außerdem speichern wir eigene Notizen zum Stand deiner Anfrage.
+- **Wozu:** um dir den Reiseplan zu schicken, mit dir über diese Reise zu sprechen und sie zu bestätigen, wenn genug Kletterer dabei sind. **Rechtsgrundlage:** Maßnahmen auf deine Anfrage vor einer möglichen Buchung (Art. 6 Abs. 1 lit. b DSGVO).
+- **Wenn du nach anderen Terminen fragst:** nehmen wir deine E-Mail auch in unsere Reiseneuigkeiten auf, um dir neue Termine mitzuteilen. Das beruht auf deiner Einwilligung, beginnt erst nach deiner Bestätigung per E-Mail und läuft wie im nächsten Abschnitt beschrieben.
+- **Wer sie für uns verarbeitet:** Cloudflare betreibt das Formular und speichert die Anfragen in einer Datenbank in Westeuropa; Brevo und unser E-Mail-Anbieter übermitteln die Benachrichtigung an unser Team; WhatsApp Ireland Ltd. (Meta), falls wir dir dort schreiben.
+- **Wie lange:** solange wir sie für die Organisation der Reise brauchen oder bis du uns um Löschung bittest.
 
 ## Reiseneuigkeiten und WhatsApp-Nachrichten
 

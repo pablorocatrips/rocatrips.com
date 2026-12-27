@@ -39,7 +39,13 @@ includes:
 notIncluded:
   - Vols et transport jusqu’à la destination
   - Hébergement
-departures: []
+departures:
+  - start: 2027-02-13
+    end: 2027-02-20
+    place: "Chulilla (Valencia)"
+  - start: 2027-03-27
+    end: 2027-04-03
+    place: "Calpe (Alicante)"
 related:
   - trip-asturias
   - trip-gran-canaria
@@ -49,9 +55,9 @@ faq:
   - q: Qu'est-ce qui est inclus dans le prix ?
     a: L'encadrement en escalade pendant toute la semaine et de l'aide pour organiser l'hébergement et le transport. Les vols et l'hébergement ne sont pas inclus.
   - q: Quand sont les prochaines dates ?
-    a: Nous annonçons les nouvelles dates d'abord à notre liste e-mail et sur WhatsApp. Laissez votre e-mail sur cette page et vous serez le premier informé.
+    a: "Toutes les dates sont sur cette page. Chacune est confirmée dès qu'au moins 3 grimpeurs s'inscrivent, avec 10 personnes maximum par voyage."
   - q: Peut-on faire ce voyage en privé, à nos dates ?
     a: "Oui. Nous organisons des voyages privés pour votre groupe sur demande : écrivez-nous sur WhatsApp avec vos dates et votre niveau."
 order: 5
-updated: 2026-12-10
+updated: 2026-12-27
 ---

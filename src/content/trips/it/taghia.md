@@ -56,7 +56,11 @@ includes:
 notIncluded:
   - Voli e trasporto fino alla destinazione
   - Alloggio
-departures: []
+departures:
+  - start: 2027-05-22
+    end: 2027-05-29
+  - start: 2027-09-18
+    end: 2027-09-25
 related:
   - trip-todra
   - trip-levante
@@ -66,9 +70,9 @@ faq:
   - q: Cosa è incluso nel prezzo?
     a: La guida di arrampicata per tutta la settimana e l'aiuto nell'organizzare alloggio e trasporti. Voli e alloggio non sono inclusi.
   - q: Quando sono le prossime date?
-    a: Annunciamo le nuove date prima alla nostra newsletter e su WhatsApp. Lascia la tua email in questa pagina e sarai tra i primi a saperlo.
+    a: "Tutte le date sono in questa pagina. Ognuna è confermata quando si uniscono almeno 3 climber, con un massimo di 10 per viaggio."
   - q: Possiamo fare il viaggio in privato, nelle nostre date?
     a: "Sì. I viaggi privati per il tuo gruppo sono disponibili su richiesta: scrivici su WhatsApp con date e livello."
 order: 2
-updated: 2026-12-15
+updated: 2026-12-27
 ---

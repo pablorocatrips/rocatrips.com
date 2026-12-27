@@ -12,7 +12,8 @@
 
 interface Fetcher { fetch(input: Request | string | URL, init?: RequestInit): Promise<Response>; }
 interface RateLimit { limit(o: { key: string }): Promise<{ success: boolean }>; }
-interface Env {
+interface Ctx { waitUntil(p: Promise<unknown>): void }
+interface Env extends LeadsEnv, NotifyEnv {
   ASSETS: Fetcher;
   SIGNUP_LIMITER?: RateLimit;
   BREVO_API_KEY?: string; // secret
@@ -26,6 +27,8 @@ interface Env {
 }
 
 import { InputError, LANGS, clean, mergeTrips, parseDetails, parseSignup, signToken, verifyToken, type Details, type Lang, type Signup } from './signup.ts';
+import { datesIn, otherDatesSignup, otherId, parseLead, saveLead, type LeadsEnv, type TripDate } from './leads-routes.ts';
+import { notifyTeam, type NotifyEnv } from './notify.ts';
 const SITE = 'https://rocatrips.com';
 // Where Brevo sends people after they click the confirmation link.
 const CONFIRMED: Record<Lang, string> = {
@@ -42,11 +45,12 @@ const json = (body: unknown, status = 200, headers: Record<string, string> = {})
   new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...headers } });
 
 export default {
-  async fetch(request: Request, env: Env): Promise<Response> {
+  async fetch(request: Request, env: Env, ctx: Ctx): Promise<Response> {
     const url = new URL(request.url);
-    if (url.pathname === '/api/subscribe') return subscribeRoute(request, env);
+    if (url.pathname === '/api/subscribe') return subscribeRoute(request, env, ctx);
     if (url.pathname === '/api/verify') return verifyRoute(request, env);
-    if (url.pathname === '/mcp' || url.pathname === '/mcp/') return mcpRoute(request, env);
+    if (url.pathname === '/api/trip-lead') return tripLeadRoute(request, env, ctx);
+    if (url.pathname === '/mcp' || url.pathname === '/mcp/') return mcpRoute(request, env, ctx);
     return env.ASSETS.fetch(request);
   },
   // Cron (wrangler.jsonc triggers): daily tidy-up of the pending opt-in list.
@@ -96,9 +100,10 @@ async function upsertContact(env: Env, email: string, attributes: Attrs, listIds
 // attributes: on click Brevo would write them over what steps 2-3 saved.
 const RESEND_AFTER = 10 * 60 * 1000; // same address again within 10 minutes: no new email
 
-/** Step 1 (and MCP): save the contact and send the double opt-in email if needed. */
-async function addContact(env: Env, s: Signup): Promise<void> {
-  if (env.DRY_RUN === '1') { console.log('DRY_RUN signup', { ...s, email: '<redacted>', phone: s.phone ? '<redacted>' : '' }); return; }
+/** Step 1 (and MCP): save the contact and send the double opt-in email if needed.
+ *  False when the same address signed up in the last 10 minutes. */
+async function addContact(env: Env, s: Signup): Promise<boolean> {
+  if (env.DRY_RUN === '1') { console.log('DRY_RUN signup', { ...s, email: '<redacted>', phone: s.phone ? '<redacted>' : '' }); return true; }
   const lists = ids(env.BREVO_LISTS);
   const list = lists[s.lang] ?? lists.en;
   const template = ids(env.BREVO_DOI_TEMPLATES)[s.lang] ?? ids(env.BREVO_DOI_TEMPLATES).en;
@@ -121,9 +126,9 @@ async function addContact(env: Env, s: Signup): Promise<void> {
   if (pending) await upsertContact(env, s.email, attributes, confirmed ? [] : [pending]);
   if (confirmed) {
     if (!pending) await upsertContact(env, s.email, attributes, []);
-    return; // already subscribed: details saved, no confirmation email
+    return !recent; // already subscribed: details saved, no confirmation email
   }
-  if (pending && recent) return; // e.g. the popup and a page form in one visit: one email is enough
+  if (pending && recent) return false; // e.g. the popup and a page form in one visit: one email is enough
   const res = await brevo(env, 'POST', '/contacts/doubleOptinConfirmation', {
     email: s.email,
     // Without the pending list (not configured) the contact doesn't exist yet: send the details along.
@@ -133,6 +138,14 @@ async function addContact(env: Env, s: Signup): Promise<void> {
     redirectionUrl: CONFIRMED[s.lang],
   });
   if (!res.ok) throw await fail('optin', res);
+  return !recent;
+}
+
+/** Newsletter sign-up plus the email to the team, sent after the visitor has their answer. */
+async function signUp(env: Env, ctx: Ctx, s: Signup): Promise<void> {
+  if (!(await addContact(env, s))) return;
+  const what = s.trips.filter((t) => t !== 'any').join(', ') || 'new trips';
+  ctx.waitUntil(notifyTeam(env, { kind: 'news', email: s.email, what, lang: s.lang, source: s.source }));
 }
 
 /** Steps 2-3: add interests / WhatsApp to the contact created in step 1. Never sends an email. */
@@ -224,7 +237,7 @@ async function verifyRoute(request: Request, env: Env): Promise<Response> {
 // ---------------------------------------------------------------------------
 // POST /api/subscribe (site forms)
 
-async function subscribeRoute(request: Request, env: Env): Promise<Response> {
+async function subscribeRoute(request: Request, env: Env, ctx: Ctx): Promise<Response> {
   if (request.method !== 'POST') return json({ ok: false, error: 'method' }, 405, { Allow: 'POST' });
   const origin = request.headers.get('Origin');
   // Same-origin form posts only (blocks other sites posting sign-ups for their visitors).
@@ -276,11 +289,51 @@ async function subscribeRoute(request: Request, env: Env): Promise<Response> {
     // Keep only real trip ids, so the Brevo TRIPS attribute stays clean for segments.
     if (known) signup.trips = signup.trips.filter((t) => known.has(t));
     if (!signup.trips.length) signup.trips = ['any'];
-    await addContact(env, signup);
+    await signUp(env, ctx, signup);
     return json({ ok: true, token: secret ? await signToken(secret, signup.email) : null });
   } catch (e) {
     if (e instanceof InputError) return json({ ok: false, error: e.message }, 400);
     console.error('subscribe failed', String(e));
+    return json({ ok: false, error: 'server' }, 502);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// POST /api/trip-lead: email and optional phone for one trip date (see leads-routes.ts).
+// People who want the trip on other dates also go to Brevo, with double opt-in.
+
+async function tripDates(env: Env, request: Request): Promise<TripDate[]> {
+  return datesIn(await feed(env, request));
+}
+
+async function tripLeadRoute(request: Request, env: Env, ctx: Ctx): Promise<Response> {
+  if (request.method !== 'POST') return json({ ok: false, error: 'method' }, 405, { Allow: 'POST' });
+  const origin = request.headers.get('Origin');
+  const sameHost = (() => { try { return !!origin && new URL(origin).host === new URL(request.url).host; } catch { return false; } })();
+  if (origin && !sameHost && !ALLOWED_ORIGINS.some((r) => r.test(origin))) return json({ ok: false, error: 'origin' }, 403);
+  let body: Record<string, unknown>;
+  try { body = (await request.json()) as Record<string, unknown>; } catch { return json({ ok: false, error: 'body' }, 400); }
+  if (!body || typeof body !== 'object') return json({ ok: false, error: 'body' }, 400);
+  if (clean(body.website, 200)) return json({ ok: true }); // honeypot
+  if (await limited(env, request, 'lead')) return json({ ok: false, error: 'rate' }, 429);
+  const secret = tokenSecret(env);
+  const pass = clean(body.pass, 200);
+  const human = pass && secret ? await verifyToken(secret, HUMAN, pass) : await turnstileOk(env, clean(body.turnstile, 4096), request.headers.get('CF-Connecting-IP'));
+  if (!human) return json({ ok: false, error: 'turnstile' }, 400);
+  try {
+    const dates = await tripDates(env, request);
+    const lead = parseLead(body, new Set(dates.map((d) => d.id)));
+    await saveLead(env, lead);
+    const date = dates.find((d) => d.id === lead.departure);
+    const what = date ? `${date.name} (${date.start})` : dates.find((d) => otherId(d.id) === lead.departure)?.name ?? lead.departure;
+    ctx.waitUntil(notifyTeam(env, { kind: date ? 'date' : 'other', email: lead.email, what, phone: lead.phone, when: lead.when, lang: lead.lang, source: lead.source }));
+    const signup = otherDatesSignup(lead, dates);
+    // The lead is already saved: a Brevo problem must not show the visitor an error.
+    if (signup) await addContact(env, signup).catch((e) => console.error('trip lead: brevo failed', String(e)));
+    return json({ ok: true });
+  } catch (e) {
+    if (e instanceof InputError) return json({ ok: false, error: e.message }, 400);
+    console.error('trip lead failed', String(e));
     return json({ ok: false, error: 'server' }, 502);
   }
 }
@@ -292,7 +345,7 @@ interface Trip {
   id: string; name: Record<string, string>; summary: Record<string, string>; url: Record<string, string>;
   country: string; region: string; destinationGroup: string; duration: string; level: string;
   priceFrom: number | null; bestSeason: string | null; datesAnnounced: boolean;
-  departures: { start: string; end: string; price: number | null; status: string }[];
+  departures: { id: string; place: string | null; decideBy: string; min: number; max: number; start: string; end: string; price: number | null; status: string }[];
   signupUrl: string; [k: string]: unknown;
 }
 interface Feed { note: string; contact: Record<string, string | null>; trips: Trip[] }
@@ -375,7 +428,7 @@ function brief(t: Trip, lang: Lang) {
   };
 }
 
-async function callTool(name: string, args: Record<string, unknown>, env: Env, request: Request) {
+async function callTool(name: string, args: Record<string, unknown>, env: Env, request: Request, ctx: Ctx) {
   if (name === 'list_trips' || name === 'get_trip') {
     const data = await feed(env, request);
     const lang = pickLang(args.lang);
@@ -401,7 +454,7 @@ async function callTool(name: string, args: Record<string, unknown>, env: Env, r
     const trips = (Array.isArray(args.trips) ? args.trips : []).map((t) => String(t).toLowerCase()).filter((t) => !known || known.has(t));
     try {
       const s = parseSignup({ email: args.email, firstName: args.first_name, trips, lang: args.lang, consentEmail: true }, 'mcp');
-      await addContact(env, s);
+      await signUp(env, ctx, s);
       return text(`Done. Rocatrips has sent a confirmation email to ${s.email}. The user is subscribed only after clicking the link in that email (check spam if it doesn't arrive). Trips: ${s.trips.join(', ')}.`);
     } catch (e) {
       if (e instanceof InputError) return text(e.message === 'email' ? 'That email address is not valid.' : 'Invalid input.', true);
@@ -412,7 +465,7 @@ async function callTool(name: string, args: Record<string, unknown>, env: Env, r
   return null;
 }
 
-async function handleRpc(msg: Record<string, unknown>, env: Env, request: Request): Promise<object | null> {
+async function handleRpc(msg: Record<string, unknown>, env: Env, request: Request, ctx: Ctx): Promise<object | null> {
   const id = msg.id;
   const isNotification = !('id' in msg);
   const params = (msg.params ?? {}) as Record<string, unknown>;
@@ -432,7 +485,7 @@ async function handleRpc(msg: Record<string, unknown>, env: Env, request: Reques
     case 'tools/list':
       return rpc(id, { tools: TOOLS });
     case 'tools/call': {
-      const out = await callTool(String(params.name ?? ''), (params.arguments ?? {}) as Record<string, unknown>, env, request);
+      const out = await callTool(String(params.name ?? ''), (params.arguments ?? {}) as Record<string, unknown>, env, request, ctx);
       return out ? rpc(id, out) : rpcError(id, -32602, `Unknown tool: ${params.name}`);
     }
     default:
@@ -441,7 +494,7 @@ async function handleRpc(msg: Record<string, unknown>, env: Env, request: Reques
   }
 }
 
-async function mcpRoute(request: Request, env: Env): Promise<Response> {
+async function mcpRoute(request: Request, env: Env, ctx: Ctx): Promise<Response> {
   const cors = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'Content-Type, Accept, Mcp-Protocol-Version, Mcp-Session-Id', 'Access-Control-Allow-Methods': 'POST, OPTIONS' };
   if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
   // Stateless server: no server-initiated stream (GET) and no sessions (DELETE).
@@ -454,7 +507,7 @@ async function mcpRoute(request: Request, env: Env): Promise<Response> {
   for (const m of batch) {
     if (!m || typeof m !== 'object' || (m as { jsonrpc?: string }).jsonrpc !== '2.0') { out.push(rpcError(null, -32600, 'Invalid request')); continue; }
     try {
-      const r = await handleRpc(m as Record<string, unknown>, env, request);
+      const r = await handleRpc(m as Record<string, unknown>, env, request, ctx);
       if (r) out.push(r);
     } catch (e) {
       console.error('mcp error', String(e));

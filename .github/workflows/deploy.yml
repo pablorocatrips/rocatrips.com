@@ -96,6 +96,14 @@ jobs:
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: deploy
 
+      # The leads panel on admin.rocatrips.com, a separate Worker
+      - name: Deploy the leads panel
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy --config wrangler.admin.jsonc
+
       - name: Submit changed pages to IndexNow
         if: steps.indexnow.outcome == 'success'
         continue-on-error: true

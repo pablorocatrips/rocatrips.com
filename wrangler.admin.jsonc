@@ -1,0 +1,16 @@
+// The leads panel (worker/admin.ts) on its own address, apart from the public site:
+// no static assets, no marketing scripts, no workers.dev or preview address.
+// Logins: secrets ADMIN_USER_<NAME>, managed with scripts/admin-user.mjs.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "rocatrips-admin",
+  "main": "worker/admin.ts",
+  "compatibility_date": "2026-11-01",
+  "routes": [{ "pattern": "admin.rocatrips.com", "zone_name": "rocatrips.com", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false,
+  "d1_databases": [{ "binding": "DB", "database_name": "rocatrips-leads", "database_id": "80f042fa-a022-483c-9627-c89e291f6bc4", "migrations_dir": "migrations" }],
+  // Sign-in tries per IP: 10 per minute. Without it nobody can sign in.
+  "ratelimits": [{ "name": "LOGIN_LIMITER", "namespace_id": "1002", "simple": { "limit": 10, "period": 60 } }],
+  "observability": { "enabled": true }
+}

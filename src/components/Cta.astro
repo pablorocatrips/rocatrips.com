@@ -7,12 +7,16 @@ import { byKey, type Section } from '../lib/routes';
 import { photo } from '../lib/images';
 import Icon from './Icon.astro';
 import { askUsLink } from '../lib/contact';
+import { put, tripText } from '../i18n-trips';
+import { tripDates } from '../lib/trip-dates';
 
 interface Props { lang: Locale; bookUrl: string; refKey?: string; section?: Section; topic?: string; }
 const { lang, bookUrl, refKey, section = 'neutral', topic } = Astro.props;
 // Trips section: lead capture first ("Notify me of the next trip"), Tenerife as the fallback.
 const trips = section === 'trips';
 const t = ui[lang];
+const own = trips && refKey?.startsWith('trip-') ? (await tripDates(lang, refKey))[0] : undefined;
+const next = trips ? (own ?? (await tripDates(lang))[0]) : undefined;
 const experiences = await byKey('experiences', lang);
 const ask = await askUsLink(lang, refKey, topic);
 const pic = photo('anaga-ridges');
@@ -24,11 +28,11 @@ const external = /^https?:/.test(bookUrl);
   <Image src={pic.src} alt="" widths={[640, 1024, 1600, 2200]} sizes="100vw" class="cta__img" />
   <div class="cta__inner">
     <h2 class="display">{trips ? t.tripsCtaTitle : t.ctaTitle}</h2>
-    <p>{trips ? t.tripsCtaText : t.ctaText}</p>
+    <p>{next ? put(tripText[lang].band, { trip: next.name, dates: next.dates }) : trips ? t.tripsCtaText : t.ctaText}</p>
     <div class="cta__actions">
       {trips ? (
         <>
-          <a class="btn" href="#get-dates">{t.getDates}</a>
+          {next ? <a class="btn" href={next.href} data-join={next.id}>{next.cta}</a> : <a class="btn" href="#get-dates">{t.getDates}</a>}
           {experiences && <a class="btn btn--light" href={experiences.data.path}>{t.climbTenerife}</a>}
         </>
       ) : (

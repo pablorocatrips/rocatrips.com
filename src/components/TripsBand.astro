@@ -5,6 +5,8 @@ import { Image } from 'astro:assets';
 import { ui, type Locale } from '../i18n';
 import { byKey } from '../lib/routes';
 import { photo } from '../lib/images';
+import { put, tripText } from '../i18n-trips';
+import { tripDates } from '../lib/trip-dates';
 
 interface Props { lang: Locale; variant?: 'home' | 'experience'; }
 const { lang, variant = 'home' } = Astro.props;
@@ -12,7 +14,8 @@ const t = ui[lang];
 const hub = await byKey('trips', lang);
 const pic = photo('taghia-gorge-walls');
 const title = variant === 'experience' ? t.tenerifeTripsTitle : t.tripsBandTitle;
-const text = variant === 'experience' ? t.tenerifeTripsText : t.tripsBandText;
+const next = (await tripDates(lang))[0];
+const text = next ? put(tripText[lang].band, { trip: next.name, dates: next.dates }) : variant === 'experience' ? t.tenerifeTripsText : t.tripsBandText;
 ---
 
 {hub && (
@@ -22,7 +25,7 @@ const text = variant === 'experience' ? t.tenerifeTripsText : t.tripsBandText;
       <p class="eyebrow">{t.destinations}: {t.groupMorocco} · {t.groupSpain} · {t.groupCanaries}</p>
       <h2 class="display">{title}</h2>
       <p>{text}</p>
-      <a class="btn" href={hub.data.path}>{t.tripsBandButton}</a>
+      <a class="btn" href={next ? `${hub.data.path}#calendar` : hub.data.path}>{next ? tripText[lang].seeDates : t.tripsBandButton}</a>
     </div>
   </aside>
 )}

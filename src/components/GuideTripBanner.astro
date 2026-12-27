@@ -12,6 +12,8 @@ import { photoFor } from '../lib/images';
 import { askUsLink } from '../lib/contact';
 import Icon from './Icon.astro';
 import LeadForm from './LeadForm.astro';
+import TripCalendar from './TripCalendar.astro';
+import { tripDates } from '../lib/trip-dates';
 
 interface Props {
   lang: Locale;
@@ -23,7 +25,9 @@ const { lang, trip, place, variant = 'compact' } = Astro.props;
 const t = ui[lang];
 const tr = trip.data;
 const pic = photoFor(trip);
-const facts = [levelLabels[lang][tr.level], tr.duration, tr.bestSeason].filter(Boolean);
+const dates = await tripDates(lang, tr.translationKey);
+const next = dates[0];
+const facts = next ? [next.dates, next.status, levelLabels[lang][tr.level]] : [levelLabels[lang][tr.level], tr.duration, tr.bestSeason].filter(Boolean);
 const tripId = tr.translationKey.replace(/^trip-/, '');
 const ask = variant === 'full' ? await askUsLink(lang, tr.translationKey, tr.navLabel ?? tr.title) : undefined;
 ---
@@ -36,20 +40,22 @@ const ask = variant === 'full' ? await askUsLink(lang, tr.translationKey, tr.nav
       <h2 class="display">{fill(t.guideBannerTitle, place)}</h2>
       <ul class="gband__facts">{facts.map((f) => <li>{f}</li>)}</ul>
       <div class="gband__actions">
-        <a class="btn" href={tr.path}>{t.guideSeeTrip}</a>
-        <a class="gband__link" href="#get-dates">{t.guideDatesFirst}<Icon name="arrow-down" size="18px" /></a>
+        {next && <a class="btn" href="#get-dates" data-join={next.id}>{next.cta}</a>}
+        {next && <a class="gband__link" href={tr.path}>{t.guideSeeTrip}<Icon name="arrow-right" size="18px" /></a>}
+        {!next && <a class="btn" href={tr.path}>{t.guideSeeTrip}</a>}
+        {!next && <a class="gband__link" href="#get-dates">{t.guideDatesFirst}<Icon name="arrow-down" size="18px" /></a>}
       </div>
     </div>
   </aside>
 ) : (
-  <section class="gband gband--full" id="get-dates" data-cta="guide-banner" data-gband="bottom" aria-label={fill(t.guideBannerTitle, place)}>
+  <section class="gband gband--full" id="get-dates" data-has-dates={next ? '' : undefined} data-cta="guide-banner" data-gband="bottom" aria-label={fill(t.guideBannerTitle, place)}>
     <div class="gband__intro">
       <Image src={pic.src} alt={pic.alt} widths={[480, 800, 1200]} sizes="(max-width: 760px) 100vw, 45vw" class="gband__img" />
       <div class="gband__text">
         <p class="eyebrow">{t.guideEyebrow}</p>
         <h2 class="display">{fill(t.guideBannerTitle, place)}</h2>
         <p>{tr.summary}</p>
-        <p>{t.guideBannerText}</p>
+        {!next && <p>{t.guideBannerText}</p>}
         <ul class="gband__facts">{facts.map((f) => <li>{f}</li>)}</ul>
         <div class="gband__actions">
           <a class="btn" href={tr.path}>{t.guideSeeTrip}</a>
@@ -61,9 +67,12 @@ const ask = variant === 'full' ? await askUsLink(lang, tr.translationKey, tr.nav
         </div>
       </div>
     </div>
-    <div class="gband__form">
-      <LeadForm lang={lang} location="guide-signup" trip={tripId} title={fill(t.guideFormTitle, place)} />
-    </div>
+    {next && <div class="gband__dates"><TripCalendar lang={lang} variant="page" trip={tr.translationKey} /></div>}
+    {!next && (
+      <div class="gband__form">
+        <LeadForm lang={lang} location="guide-signup" trip={tripId} title={fill(t.guideFormTitle, place)} after="phone" />
+      </div>
+    )}
   </section>
 )}
 
@@ -78,6 +87,13 @@ const ask = variant === 'full' ? await askUsLink(lang, tr.translationKey, tr.nav
   .gband__facts li { padding: 5px 9px; background: rgb(255 255 255 / 0.1); font: 700 12px/1.2 var(--font); letter-spacing: 0.04em; }
   .gband__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
   .gband__link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: #fff; font: 800 13px/1 var(--font); letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; }
+  .gband--full .gband__dates, .gband--full:has(.gband__dates) .gband__form { grid-column: 1 / -1; }
+  .gband--full:has(.gband__dates) .gband__intro { grid-column: 1 / -1; }
+  .gband__dates { padding: 1px clamp(16px, 3vw, 32px); background: var(--bg); color: var(--fg); }
+  .gband__dates :global(h2) { color: var(--ink); }
+  .gband__dates :global(.btn) { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .gband__form :global(.join h2) { color: var(--ink); }
+  .gband__form :global(.join .btn) { background: var(--accent); border-color: var(--accent); color: #fff; }
   .gband__link:hover { text-decoration: underline; }
 
   /* Compact: photo beside the text; on phones a small thumbnail, so the card stays short. */
