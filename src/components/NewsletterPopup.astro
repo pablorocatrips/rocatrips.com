@@ -21,7 +21,7 @@ interface Props {
 }
 const { lang, place, tenerife } = Astro.props;
 const t = ui[lang];
-// The popup is for people who haven't chosen anything: it asks for one thing, their email.
+// The popup is for people who haven't chosen anything: it starts with one thing, their email.
 // The dates are one link away.
 const x = tripText[lang];
 const all = await tripDates(lang);
@@ -34,7 +34,7 @@ const see = own ? { href: own.href, label: `${own.name}: ${own.dates}` } : all.l
   <button type="button" class="nl-pop__close" data-nl-close aria-label={t.popupClose}><Icon name="xmark" size="24px" /></button>
   <h2 class="display" id="nl-pop-title">{x.popTitle}</h2>
   <p class="nl-pop__lead">{x.popText}</p>
-  <LeadForm lang={lang} location="popup" heading={false} trip={place?.trip} after="done" />
+  <LeadForm lang={lang} location="popup" heading={false} trip={place?.trip} quick />
   {see && <p class="nl-pop__see"><a href={see.href} data-nl-see>{see.label}</a></p>}
 </dialog>
 
@@ -119,4 +119,7 @@ const see = own ? { href: own.href, label: `${own.name}: ${own.dates}` } : all.l
   }
   @keyframes nl-up { from { transform: translateY(100%); } }
   @media (prefers-reduced-motion: reduce) { .nl-pop[open] { animation: none; } }
+  /* Email saved: the follow-up questions take the intro's place, so they fit on a phone. */
+  .nl-pop:has(:global(form[data-step='1'][hidden])) > :is(h2, .nl-pop__lead) { display: none; }
+  .nl-pop :global(.lead__ok), .nl-pop :global(.lead__progress) { padding-right: 44px; }
 </style>

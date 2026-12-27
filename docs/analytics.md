@@ -35,7 +35,7 @@ While `gtmId` is empty, the site ships no tracking code, no cookie banner and no
 | `newsletter_details` | Step 2 of the trips sign-up saved (trips and season) | `trip`, `season`, `cta_location`, page params |
 | `newsletter_whatsapp` | Step 3 saved: WhatsApp number given with consent | `cta_location`, page params |
 | `trip_calendar_view` | Trip dates come on screen (once per page view) | `cta_location: trip-calendar`, page params |
-| `trip_cta_click` | "I want to join" opens the form | `trip` (date id, e.g. `todra-2027-04-24`), `trip_status` (`open` / `on` / `full`, or `other` with a trip id like `todra-other`: wants this trip on other dates), `cta_location`, page params |
+| `trip_cta_click` | "I want to join" opens the form | `trip` (date id, e.g. `todra-2027-04-24`), `trip_status` (`open` / `on` / `full`, or `other` with a trip id like `todra-other`: wants this trip on other dates; not sent for now, "None of these dates work for me" links to the trips calendar), `cta_location`, page params |
 | `trip_form_start` | First field changed in the trip plan form | same, plus `form_location` (`join-dialog`) |
 | `trip_form_error` | The form shows an error | same, plus `error_field` (`email`, `phone`, or a server code such as `rate`) |
 | `generate_lead` (trip plan) | The form was accepted | `contact_method: trip_lead`, `trip`, `trip_status`, `cta_location` (the button that opened the form), `form_location`, page params |

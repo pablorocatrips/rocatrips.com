@@ -469,12 +469,8 @@ test('sign-up forms: email first, then where/when, WhatsApp last; consents untic
       assert.match(step1, /name="email"/, `${p}: step 1 asks for the email`);
       assert.doesNotMatch(step1, /name="phone"|name="season"/, `${p}: step 1 asks only for the email`);
       assert.ok(step1.includes(`href="${privacy}"`), `${p}: privacy link ${privacy}`);
-      if (/data-after="/.test(lead)) {
-        // Short version: email and button only, then at most the optional WhatsApp question.
-        assert.doesNotMatch(step1, /type="checkbox"/, `${p}: nothing to tick`);
-        assert.doesNotMatch(lead, /data-step="2"/, `${p}: no extra step`);
-        continue;
-      }
+      // The button is the consent: email and button only.
+      if (/data-quick/.test(lead)) assert.doesNotMatch(step1, /type="checkbox"/, `${p}: nothing to tick`);
       assert.match(lead, /<form[^>]*data-step="2"[^>]*hidden[\s\S]*?name="trips"[\s\S]*?name="season"/, `${p}: step 2 = trips + season`);
       assert.match(lead, /<form[^>]*data-step="3"[^>]*hidden[\s\S]*?name="phone"[\s\S]*?name="consentWhatsapp"/, `${p}: step 3 = WhatsApp`);
     }
@@ -538,17 +534,18 @@ test('trips with dates sell the dates: calendar, buttons that open the form, no 
     const hero = html.match(/data-cta="hero"[\s\S]*?<\/section>/)?.[0] ?? '';
     assert.match(hero, /data-join="/, `${where}: hero button opens the form`);
     assert.doesNotMatch(html, /Notify me|Price on request|Reserve your spot|Avísame del próximo viaje|Precio a consultar/, `${where}: old wording`);
-    assert.match(html, /data-join="[^"]+" data-join-other/, `${where}: a way in for people who can't make these dates`);
+    for (const c of ['cal__none', 'join__none']) assert.match(html, new RegExp(`class="${c}"[^>]*href="/[^"]+/#calendar"`), `${where}: "none of these dates" (${c}) leads to the trips calendar`);
     assert.doesNotMatch(html, /<input[^>]*name="phone"[^>]*required/, `${where}: WhatsApp is optional`);
     assert.equal((html.match(/data-join-dialog/g) ?? []).length, 1, `${where}: one form dialog`);
   }
+  assert.match(read(join(DIST, 'climbing-trips/index.html')), /class="cal__none"[^>]*href="#get-dates"/, 'trips calendar: no date suits, so ask for new ones');
   // People who haven't chosen a trip are never asked to join one.
   const hub = read(join(DIST, 'climbing-trips/index.html'));
   assert.doesNotMatch(hub.match(/data-cta="hero"[\s\S]*?<\/section>/)[0], /data-join=/, 'trips page: see dates or get news, no trip pre-chosen');
   for (const p of ['climbing-trips/', 'climbing-guides/todra/', 'climbing-guides/tenerife/']) {
     const pop = read(join(DIST, p, 'index.html')).match(/<dialog[^>]*data-nl-popup[\s\S]*?<\/dialog>/)[0];
     assert.doesNotMatch(pop, /data-join=/, `/${p}: popup only asks for an email`);
-    assert.equal((pop.match(/<input(?![^>]*(type="hidden"|name="website"))/g) ?? []).length, 1, `/${p}: popup has one field`);
+    assert.equal((pop.match(/<form[^>]*data-step="1"[\s\S]*?<\/form>/)[0].match(/<input(?![^>]*(type="hidden"|name="website"))/g) ?? []).length, 1, `/${p}: popup starts with one field`);
   }
   assert.doesNotMatch(read(join(DIST, 'climbing-trips/gran-canaria/index.html')), /data-cta="next-trip"/, 'no other trip on an undated trip page');
   for (const p of ['', 'climbing-guides/', 'climbing-guides/tenerife/']) assert.match(read(join(DIST, p, 'index.html')), /data-cta="next-trip"/, `/${p}: next-trip banner`);
