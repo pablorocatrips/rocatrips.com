@@ -72,7 +72,13 @@ How it works for visitors (`src/lib/human-check.ts`):
   npx wrangler secret put BREVO_API_KEY
   npx wrangler secret put TURNSTILE_SECRET
   npx wrangler secret put SIGNUP_SECRET   # any long random string; signs the step 2-3 tokens
+  npx wrangler secret put NOTIFY_EMAILS   # who gets an email per sign-up, comma-separated
+  npx wrangler secret put ADMIN_USERS     # who can open /admin/, see below
   ```
+
+**Admin panel login:** `/admin/` asks for a username and password. Run `node scripts/admin-users.mjs enrique pablo` in your own terminal: it prints a new password for each person (keep them in a password manager) and the value for `ADMIN_USERS`. To change a password, or add or remove someone, run it again and replace the secret; everyone gets a new password and has to sign in again. A session lasts 7 days.
+
+**Team emails:** every trip lead and newsletter sign-up sends a plain-text email to `NOTIFY_EMAILS` through Brevo, from `NOTIFY_FROM` (`wrangler.jsonc`; must be an active Brevo sender). Replying writes to the visitor. The same address signing up for the newsletter again within 10 minutes sends nothing. These emails count towards Brevo's daily sending limit. Unset `NOTIFY_EMAILS` to turn them off.
 
 Until these are set, the form answers "something went wrong" (the Worker can't reach Brevo). With `TURNSTILE_SECRET` unset the spam check is skipped.
 

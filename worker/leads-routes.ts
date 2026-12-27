@@ -1,15 +1,16 @@
 // Routes for trip leads:
 //   POST  /api/trip-lead        trip plan form on trip pages
-//   GET   /admin/               the panel (admins only)
+//   GET   /admin/               the panel, or the login page
+//   POST  /api/admin/login      username and password (admin-login.ts); also /logout
 //   GET   /api/admin/leads      its data (admins only)
 //   PATCH /api/admin/leads/:id  status, details sent, notes (admins only)
-import { adminEmail, type AccessEnv } from './access.ts';
-import { adminPage } from './admin-page.ts';
+import { LOGOUT, login, signedIn, type LoginEnv } from './admin-login.ts';
+import { adminPage, loginPage } from './admin-page.ts';
 import { otherDatesSignup, otherId, parseLead, parsePatch, progress, type LeadInput } from './leads.ts';
 import { InputError } from './signup.ts';
 
 interface Stmt { bind(...v: unknown[]): Stmt; run(): Promise<{ meta: { changes: number } }>; all<T>(): Promise<{ results: T[] }> }
-export interface LeadsEnv extends AccessEnv {
+export interface LeadsEnv extends LoginEnv {
   DB?: { prepare(sql: string): Stmt };
   ADMIN_DEV?: string; // "1" in .dev.vars only: open the panel without a login on this computer
 }
@@ -33,20 +34,35 @@ export async function saveLead(env: LeadsEnv, l: LeadInput): Promise<void> {
   ).bind(l.departure, l.name, l.email, l.phone, l.lang, l.source, now, l.when ? `Would like: ${l.when}` : '').run();
 }
 
-export { otherDatesSignup, parseLead };
+export { otherDatesSignup, otherId, parseLead };
 
-export async function adminRoute(request: Request, env: LeadsEnv, tripDates: () => Promise<TripDate[]>): Promise<Response> {
+export async function adminRoute(request: Request, env: LeadsEnv, tripDates: () => Promise<TripDate[]>, tooMany: () => Promise<boolean>): Promise<Response> {
   const url = new URL(request.url);
-  const who = env.ADMIN_DEV === '1' ? 'dev' : await adminEmail(request.headers.get('Cf-Access-Jwt-Assertion'), env);
-  if (!who) return new Response('Not allowed', { status: 403, headers: PRIVATE });
+  const who = env.ADMIN_DEV === '1' ? 'dev' : await signedIn(env, request.headers.get('Cookie'));
+  // Another website must not be able to use an admin's login.
+  const foreign = request.headers.get('Origin') !== url.origin && env.ADMIN_DEV !== '1';
+
+  if (/^\/api\/admin\/log(in|out)$/.test(url.pathname)) {
+    if (request.method !== 'POST') return json({ ok: false, error: 'method' }, 405);
+    if (foreign) return json({ ok: false, error: 'origin' }, 403);
+    let cookie: string | null = LOGOUT;
+    if (url.pathname.endsWith('login')) {
+      if (await tooMany()) return json({ ok: false, error: 'rate' }, 429);
+      const b = (await request.json().catch(() => null)) as Record<string, unknown> | null;
+      cookie = await login(env, b?.user, b?.password);
+      if (!cookie) return json({ ok: false, error: 'login' }, 401);
+    }
+    return Response.json({ ok: true }, { headers: { ...PRIVATE, 'Set-Cookie': cookie } });
+  }
 
   if (url.pathname === '/admin' || url.pathname === '/admin/') {
     if (request.method !== 'GET') return json({ ok: false, error: 'method' }, 405);
     const nonce = crypto.randomUUID();
-    return new Response(adminPage(nonce), {
+    return new Response(who ? adminPage(nonce) : loginPage(nonce), {
       headers: { ...PRIVATE, 'Content-Type': 'text/html; charset=utf-8', 'Content-Security-Policy': `default-src 'none'; connect-src 'self'; style-src 'nonce-${nonce}'; script-src 'nonce-${nonce}'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'` },
     });
   }
+  if (!who) return json({ ok: false, error: 'login' }, 401);
   if (!env.DB) return json({ ok: false, error: 'database' }, 503);
 
   if (url.pathname === '/api/admin/leads' && request.method === 'GET') {
@@ -64,8 +80,7 @@ export async function adminRoute(request: Request, env: LeadsEnv, tripDates: () 
 
   const id = url.pathname.match(/^\/api\/admin\/leads\/(\d+)$/)?.[1];
   if (id && request.method === 'PATCH') {
-    // Another website must not be able to use an admin's login.
-    if (request.headers.get('Origin') !== url.origin && env.ADMIN_DEV !== '1') return json({ ok: false, error: 'origin' }, 403);
+    if (foreign) return json({ ok: false, error: 'origin' }, 403);
     try {
       const p = parsePatch((await request.json()) as Record<string, unknown>);
       const now = new Date().toISOString();
