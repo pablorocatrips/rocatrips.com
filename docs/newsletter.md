@@ -25,6 +25,8 @@ Two sections, two jobs (see `sectionOf()` in `src/lib/routes.ts`):
 | Popup | never | yes (also on areas, guides, Plan your trip) |
 | Conversion | `book_click` | `generate_lead` with `contact_method: newsletter` |
 
+**When the popup opens** (`NewsletterPopup.astro`): never on the first page of a visit; from the second page on, after 8 s or on exit intent (desktop). It waits while a sign-up form is on screen and stays shut on a page where they pressed a sign-up button. Closed: 30 days away.
+
 A trip only shows "Reserve your spot" once it has a departure with real dates.
 
 ## One-time set-up

@@ -457,6 +457,9 @@ const jsonLd = [organization(), ...(trail.length > 1 ? [breadcrumbList(trail)] :
     <ConsentBanner lang={lang} />
     <Lightbox lang={lang} />
     <script>
+      import { countPage } from '../lib/page-count';
+      document.addEventListener('astro:page-load', countPage);
+
       // Mobile submenu: tapping "Experiences" slides to its panel instead of
       // navigating (without JS, or on desktop, the link works as usual).
       const mobile = matchMedia('(max-width: 1180px)'); // keep in sync with the CSS breakpoint

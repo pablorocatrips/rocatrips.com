@@ -19,6 +19,7 @@ We only use cookies that measure visits or advertising **if you accept them** in
 |---|---|---|---|
 | `rt-consent` (local storage) | Rocatrips | Remembers your cookie choice | 12 months |
 | `rt-nl` (local storage) | Rocatrips | Remembers that you closed the trips newsletter popup (so it stays away for 30 days) or already signed up | Until you clear it |
+| `rt-pages` (session storage) | Rocatrips | Remembers the first two pages you visit, so the trips newsletter popup never shows on the first one | Until you close the tab |
 | Cloudflare Turnstile | Cloudflare | Spam check for the sign-up forms, run in the background when a form is on screen. Necessary for security; no advertising or tracking | Session |
 | `rt-human` (session storage) | Rocatrips | Remembers that the spam check passed, so you aren't checked again on every sign-up | 2 hours, or until you close the tab |
 | `_ga`, `_ga_*` | Google Analytics | **Analytics** (with consent): counts visits and tells us which pages are useful, without identifying you | 14 months |

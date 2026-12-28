@@ -19,6 +19,7 @@ Nous n'utilisons des cookies de mesure d'audience ou de publicité **que si vous
 |---|---|---|---|
 | `rt-consent` (stockage local) | Rocatrips | Mémorise votre choix concernant les cookies | 12 mois |
 | `rt-nl` (stockage local) | Rocatrips | Mémorise que vous avez fermé la fenêtre des nouvelles de voyages (pour ne plus l'afficher pendant 30 jours) ou que vous êtes déjà inscrit | Jusqu'à ce que vous l'effaciez |
+| `rt-pages` (stockage de session) | Rocatrips | Mémorise les deux premières pages que vous visitez, pour ne pas afficher la fenêtre des nouvelles de voyages dès la première | Jusqu'à la fermeture de l'onglet |
 | Cloudflare Turnstile | Cloudflare | Contrôle anti-spam des formulaires d'inscription, en arrière-plan quand un formulaire est à l'écran. Nécessaire pour la sécurité ; ni publicité ni suivi | Session |
 | `rt-human` (stockage de session) | Rocatrips | Mémorise que le contrôle anti-spam a réussi, pour ne pas le refaire à chaque inscription | 2 heures, ou jusqu'à la fermeture de l'onglet |
 | `_ga`, `_ga_*` | Google Analytics | **Mesure d'audience** (avec consentement) : compte les visites et nous indique quelles pages sont utiles, sans vous identifier | 14 mois |

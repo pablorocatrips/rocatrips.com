@@ -21,6 +21,7 @@ Cookies mierzące odwiedziny lub reklamy używamy **tylko jeśli je zaakceptujes
 |---|---|---|---|
 | `rt-consent` (local storage) | Rocatrips | Zapamiętuje twój wybór dotyczący cookies | 12 miesięcy |
 | `rt-nl` (local storage) | Rocatrips | Zapamiętuje, że zamknąłeś okienko newslettera o wyjazdach (żeby nie pojawiało się przez 30 dni) albo że już się zapisałeś | Do czasu usunięcia |
+| `rt-pages` (session storage) | Rocatrips | Zapamiętuje dwie pierwsze odwiedzone strony, żeby okienko newslettera o wyjazdach nie pojawiało się już na pierwszej | Do zamknięcia karty |
 | Cloudflare Turnstile | Cloudflare | Ochrona formularzy zapisu przed spamem, działająca w tle, gdy formularz jest na ekranie. Niezbędna dla bezpieczeństwa; bez reklam i śledzenia | Sesja |
 | `rt-human` (session storage) | Rocatrips | Zapamiętuje, że weryfikacja antyspamowa przeszła, żebyś nie był sprawdzany przy każdym zapisie | 2 godziny lub do zamknięcia karty |
 | `_ga`, `_ga_*` | Google Analytics | **Statystyki** (za zgodą): liczy odwiedziny i mówi nam, które strony są przydatne, bez identyfikowania cię | 14 miesięcy |

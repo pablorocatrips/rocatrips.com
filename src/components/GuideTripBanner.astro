@@ -1,7 +1,7 @@
 ---
 // "We run trips here" banner on the climbing guides to trip destinations
-// (Taghia, Todra…). Guide readers are still researching, so the ask is small:
-// see the trip, or leave an email so we know there's interest (interest sets the dates).
+// (Taghia, Todra…): "Want to come climbing with us for a week? Sign up and we'll let
+// you know". Guide readers are still researching, so the ask is small.
 // - compact: near the top, one thumb-sized card (short on phones).
 // - full: before the FAQ, with the sign-up form (#get-dates, trip pre-selected).
 // Facts come from the trip's own frontmatter, so they never drift from the trip page.
@@ -38,12 +38,12 @@ const ask = variant === 'full' ? await askUsLink(lang, tr.translationKey, tr.nav
     <div class="gband__text">
       <p class="eyebrow">{t.guideEyebrow}</p>
       <h2 class="display">{fill(t.guideBannerTitle, place)}</h2>
+      {next && <p class="gband__ask">{t.guideDatesFirst}.</p>}
       <ul class="gband__facts">{facts.map((f) => <li>{f}</li>)}</ul>
       <div class="gband__actions">
         {next && <a class="btn" href="#get-dates" data-join={next.id}>{next.cta}</a>}
-        {next && <a class="gband__link" href={tr.path}>{t.guideSeeTrip}<Icon name="arrow-right" size="18px" /></a>}
-        {!next && <a class="btn" href={tr.path}>{t.guideSeeTrip}</a>}
-        {!next && <a class="gband__link" href="#get-dates">{t.guideDatesFirst}<Icon name="arrow-down" size="18px" /></a>}
+        {!next && <a class="btn" href="#get-dates">{t.guideDatesFirst}</a>}
+        <a class="gband__link" href={tr.path}>{t.guideSeeTrip}<Icon name="arrow-right" size="18px" /></a>
       </div>
     </div>
   </aside>
@@ -54,6 +54,7 @@ const ask = variant === 'full' ? await askUsLink(lang, tr.translationKey, tr.nav
       <div class="gband__text">
         <p class="eyebrow">{t.guideEyebrow}</p>
         <h2 class="display">{fill(t.guideBannerTitle, place)}</h2>
+        {next && <p class="gband__ask">{t.guideDatesFirst}.</p>}
         <p>{tr.summary}</p>
         {!next && <p>{t.guideBannerText}</p>}
         <ul class="gband__facts">{facts.map((f) => <li>{f}</li>)}</ul>
@@ -83,6 +84,7 @@ const ask = variant === 'full' ? await askUsLink(lang, tr.translationKey, tr.nav
   .gband .btn { background: #fff; border-color: #fff; color: #0f3a28; }
   .gband .btn:hover { background: transparent; color: #fff; }
   .gband__img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .gband__ask { margin: 0 0 12px; font-weight: 700; color: #fff; }
   .gband__facts { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; padding: 0; list-style: none; }
   .gband__facts li { padding: 5px 9px; background: rgb(255 255 255 / 0.1); font: 700 12px/1.2 var(--font); letter-spacing: 0.04em; }
   .gband__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
