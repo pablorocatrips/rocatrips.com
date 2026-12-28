@@ -1,9 +1,12 @@
 ---
 // Trips newsletter popup. Only on pages marked data-popup="on" (trip pages,
 // trips hub, every climbing guide page: see Base.astro), never on Tenerife
-// booking pages. Opens once, after 40 s, 50 % scroll or exit intent (desktop),
-// whichever comes first; not while the cookie banner is open; then stays away
-// for 30 days after a close, and for good after a sign-up (localStorage rt-nl).
+// booking pages. Never on the first page of a visit: people need to see who we are
+// first. From the second page on it opens after 8 s on the page, or on exit intent
+// (desktop). It waits while the cookie banner, another dialog, the menu or a sign-up
+// form is on screen, and stays shut on a page where they already pressed a sign-up
+// button. Then it stays away for 30 days after a close, and for good after a sign-up
+// (localStorage rt-nl).
 // On phones it is a bottom sheet, not a full-screen interstitial.
 import { ui, type Locale } from '../i18n';
 import Icon from './Icon.astro';
@@ -39,6 +42,7 @@ const see = own ? { href: own.href, label: `${own.name}: ${own.dates}` } : all.l
 </dialog>
 
 <script>
+  import { pagesSeen } from '../lib/page-count';
   import { trackPopup } from '../lib/track-popup';
   const KEY = 'rt-nl';
   const DAYS_30 = 30 * 864e5;
@@ -58,26 +62,33 @@ const see = own ? { href: own.href, label: `${own.name}: ${own.dates}` } : all.l
     const dlg = document.querySelector<HTMLDialogElement>('[data-nl-popup]');
     if (!dlg || dlg.open || document.documentElement.dataset.popup !== 'on' || suppressed()) return;
     const ctrl = new AbortController();
-    const opts = { signal: ctrl.signal, passive: true } as const;
-    let timer = 0;
+    let seconds = 0;
+    let wentToForm = ['#get-dates', '#signup'].includes(location.hash);
+    // A sign-up form on screen or being filled in already asks what we would.
+    const formInUse = () =>
+      [...document.querySelectorAll<HTMLElement>('[data-lead]')].some((el) => {
+        if (dlg.contains(el)) return false;
+        const r = el.getBoundingClientRect();
+        return el.contains(document.activeElement) || (r.height > 0 && r.top < innerHeight && r.bottom > 0);
+      });
     const open = () => {
-      if (document.querySelector('dialog[open]')) { clearTimeout(timer); timer = window.setTimeout(open, 20_000); return; } // e.g. the trip plan form
-      if (dlg.open || suppressed() || document.documentElement.dataset.popup !== 'on') return;
       const banner = document.querySelector<HTMLElement>('[data-consent-banner]');
-      if (banner && !banner.hidden) { timer = window.setTimeout(open, 10_000); return; } // retry once the cookie choice is made
+      if (suppressed() || wentToForm || pagesSeen() < 2) return;
+      if ((banner && !banner.hidden) || document.querySelector('dialog[open], .menu-toggle[open]') || formInUse()) return; // tried again a second later
       cleanup?.();
       dlg.returnValue = ''; // stays '' when closed with Esc
       dlg.showModal();
       trackPopup('popup_view', 'newsletter', dlg.dataset.popupVariant!);
     };
-    timer = window.setTimeout(open, 40_000);
-    addEventListener('scroll', () => {
-      const max = document.documentElement.scrollHeight - innerHeight;
-      if (max > 0 && scrollY / max >= 0.5) open();
-    }, opts);
+    const timer = window.setInterval(() => {
+      if (!document.hidden && ++seconds >= 8) open(); // only seconds they can see the page
+    }, 1000);
+    document.addEventListener('click', (e) => {
+      if ((e.target as Element).closest('a[href$="#get-dates"], a[href$="#signup"], [data-join]')) wentToForm = true;
+    }, { signal: ctrl.signal, capture: true });
     if (matchMedia('(pointer: fine)').matches)
-      document.addEventListener('mouseout', (e) => { if (!e.relatedTarget && e.clientY <= 0) open(); }, opts);
-    cleanup = () => { ctrl.abort(); clearTimeout(timer); };
+      document.addEventListener('mouseout', (e) => { if (!e.relatedTarget && e.clientY <= 0) open(); }, { signal: ctrl.signal });
+    cleanup = () => { ctrl.abort(); clearInterval(timer); };
   });
 
   // Close button, Esc and backdrop click all count as "not now" for 30 days.
