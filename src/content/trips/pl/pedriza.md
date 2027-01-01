@@ -13,6 +13,7 @@ destinationGroup: spain
 level: intermediate
 duration: 7 dni
 durationISO: P7D
+priceFrom: 2000
 languages:
   - Angielski
   - Hiszpański
@@ -39,11 +40,11 @@ faq:
   - q: "Jaki poziom jest potrzebny na wyjazd do La Pedrizy?"
     a: "Wyjazd jest dla wspinaczy z pewnym doświadczeniem sportowym, którzy chcą wejść na wielowyciągi. Powinieneś już wspinać się na drogach sportowych w skałach; drogi dobieramy do poziomu grupy i pogody."
   - q: "Co jest w cenie?"
-    a: "Prowadzenie wspinaczki przez cały tydzień i pomoc w organizacji noclegów i transportu. Loty i noclegi nie są wliczone."
+    a: "Prowadzenie wspinaczki przez cały tydzień i pomoc w organizacji noclegów i transportu. Loty i noclegi nie są wliczone. Ceny wyjazdów zaczynają się od 2000 € za osobę."
   - q: "Kiedy są kolejne terminy?"
-    a: "Wszystkie terminy są na tej stronie. Każdy jest potwierdzony, gdy zbiorą się co najmniej 3 osoby, maksymalnie 10 na wyjazd."
+    a: "Wszystkie terminy są na tej stronie. Każdy jest potwierdzony, gdy zbiorą się co najmniej 2 osoby, maksymalnie 10 na wyjazd."
   - q: "Czy możemy zrobić ten wyjazd prywatnie, w naszych terminach?"
     a: "Tak. Prywatne wyjazdy dla twojej grupy są dostępne na życzenie: napisz do nas na WhatsApp z terminami i poziomem."
 order: 6
-updated: 2026-12-27
+updated: 2027-01-01
 ---

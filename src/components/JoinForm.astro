@@ -1,5 +1,5 @@
 ---
-// "I want to join": an email (WhatsApp optional) for one trip date, or for the same
+// "Send me the plan": an email (WhatsApp optional) for one trip date, or for the same
 // trip on other dates (stored as "<place>-other"). Posts to
 // /api/trip-lead (worker/leads-routes.ts). Asking for the plan is not a booking.
 // "None of these dates work for me" goes to the trips calendar for now, so nothing opens
@@ -88,7 +88,7 @@ const privacy = await byKey('privacy', lang);
     if (!res.ok || !out.ok) throw new Error(out.error ?? 'error');
   };
 
-  // Every "I want to join" button opens the form with its date chosen.
+  // Every "Send me the plan" button opens the form with its date chosen.
   document.addEventListener('click', (e) => {
     const el = e.target as Element;
     const dlg = document.querySelector<HTMLDialogElement>('[data-join-dialog]');

@@ -13,6 +13,7 @@ destinationGroup: morocco
 level: intermediate-advanced
 duration: 7 days
 durationISO: P7D
+priceFrom: 2000
 languages:
   - English
   - Spanish
@@ -68,11 +69,11 @@ faq:
   - q: What level do I need for the Taghia trip?
     a: This trip is for climbers with multi-pitch experience. You should already climb sport routes outdoors; we choose routes for the group's level and the weather.
   - q: What's included in the price?
-    a: The climbing guiding for the whole week, and help organising accommodation and transport. Flights and accommodation are not included.
+    a: The climbing guiding for the whole week, and help organising accommodation and transport. Flights and accommodation are not included. Trips start at €2000 per person.
   - q: When are the next dates?
-    a: "All dates are on this page. Each one is confirmed once at least 3 climbers join, with a maximum of 10 per trip."
+    a: "All dates are on this page. Each one is confirmed once at least 2 climbers join, with a maximum of 10 per trip."
   - q: Can we do this trip privately, on our own dates?
     a: "Yes. Private trips for your own group are available on request: message us on WhatsApp with your dates and level."
 order: 2
-updated: 2026-12-27
+updated: 2027-01-01
 ---

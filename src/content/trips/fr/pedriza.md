@@ -13,6 +13,7 @@ destinationGroup: spain
 level: intermediate
 duration: 7 jours
 durationISO: P7D
+priceFrom: 2000
 languages:
   - Anglais
   - Espagnol
@@ -39,11 +40,11 @@ faq:
   - q: Quel niveau faut-il pour le voyage La Pedriza ?
     a: Ce voyage est destiné aux grimpeurs ayant un peu d'expérience en escalade sportive qui veulent passer aux grandes voies. Vous devez déjà grimper des voies sportives en falaise ; nous choisissons les voies selon le niveau du groupe et la météo.
   - q: Qu'est-ce qui est inclus dans le prix ?
-    a: L'encadrement en escalade pendant toute la semaine et de l'aide pour organiser l'hébergement et le transport. Les vols et l'hébergement ne sont pas inclus.
+    a: L'encadrement en escalade pendant toute la semaine et de l'aide pour organiser l'hébergement et le transport. Les vols et l'hébergement ne sont pas inclus. Les voyages sont à partir de 2000 € par personne.
   - q: Quand sont les prochaines dates ?
-    a: "Toutes les dates sont sur cette page. Chacune est confirmée dès qu'au moins 3 grimpeurs s'inscrivent, avec 10 personnes maximum par voyage."
+    a: "Toutes les dates sont sur cette page. Chacune est confirmée dès qu'au moins 2 grimpeurs s'inscrivent, avec 10 personnes maximum par voyage."
   - q: Peut-on faire ce voyage en privé, à nos dates ?
     a: "Oui. Nous organisons des voyages privés pour votre groupe sur demande : écrivez-nous sur WhatsApp avec vos dates et votre niveau."
 order: 6
-updated: 2026-12-27
+updated: 2027-01-01
 ---

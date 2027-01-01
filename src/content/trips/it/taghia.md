@@ -13,6 +13,7 @@ destinationGroup: morocco
 level: intermediate-advanced
 duration: 7 giorni
 durationISO: P7D
+priceFrom: 2000
 languages:
   - Inglese
   - Spagnolo
@@ -68,11 +69,11 @@ faq:
   - q: Che livello serve per il viaggio a Taghia?
     a: Il viaggio è per arrampicatori con esperienza di vie lunghe. Devi già arrampicare su vie sportive all'aperto; scegliamo le vie in base al livello del gruppo e al meteo.
   - q: Cosa è incluso nel prezzo?
-    a: La guida di arrampicata per tutta la settimana e l'aiuto nell'organizzare alloggio e trasporti. Voli e alloggio non sono inclusi.
+    a: La guida di arrampicata per tutta la settimana e l'aiuto nell'organizzare alloggio e trasporti. Voli e alloggio non sono inclusi. I viaggi partono da 2000 € a persona.
   - q: Quando sono le prossime date?
-    a: "Tutte le date sono in questa pagina. Ognuna è confermata quando si uniscono almeno 3 climber, con un massimo di 10 per viaggio."
+    a: "Tutte le date sono in questa pagina. Ognuna è confermata quando si uniscono almeno 2 climber, con un massimo di 10 per viaggio."
   - q: Possiamo fare il viaggio in privato, nelle nostre date?
     a: "Sì. I viaggi privati per il tuo gruppo sono disponibili su richiesta: scrivici su WhatsApp con date e livello."
 order: 2
-updated: 2026-12-27
+updated: 2027-01-01
 ---

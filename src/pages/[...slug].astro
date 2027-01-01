@@ -160,7 +160,7 @@ const facts: Fact[] = exp
         ['position', t.destination, `${trip.region}, ${trip.country}`],
         ['clock', t.duration, trip.duration],
         ['graph-up', t.level, levelLabels[lang][trip.level]],
-        ['euro', t.from, trip.priceFrom != null ? `€${trip.priceFrom}` : undefined],
+        ['euro', t.from, trip.priceFrom != null ? `€${trip.priceFrom} ${t.perPerson}` : undefined],
         ['size', x.group, nextDate ? put(x.size, { min: nextDate.min, max: nextDate.max }) : trip.groupSize],
         ['translate', t.languages, trip.languages.join(', ')],
         ['map-pin', t.meetingPoint, trip.meetingPoint],

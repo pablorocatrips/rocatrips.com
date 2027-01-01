@@ -85,7 +85,7 @@ async function route(request: Request, env: AdminEnv): Promise<Response> {
     // People who want a trip on other dates: one group per trip, once somebody asks.
     const other = [...new Map(dates.map((d) => [otherId(d.id), d])).entries()].filter(([id]) => results.some((r) => r.departure === id)).map(([id, d]) => ({ ...d, id, name: `${d.name}: other dates`, start: '', end: '', decideBy: '', other: true }));
     // People on dates that are over or withdrawn stay visible, after the current ones.
-    const gone = [...new Set(results.map((r) => r.departure))].filter((id) => ![...dates, ...other].some((d) => d.id === id)).map((id) => ({ id, name: id, start: '', end: '', decideBy: '', min: 3, max: 10 }));
+    const gone = [...new Set(results.map((r) => r.departure))].filter((id) => ![...dates, ...other].some((d) => d.id === id)).map((id) => ({ id, name: id, start: '', end: '', decideBy: '', min: 2, max: 10 }));
     return json({ departures: [...dates, ...other, ...gone].map((d) => {
       const leads = results.filter((r) => r.departure === d.id);
       return { ...d, leads, progress: progress(leads.filter((l) => l.status === 'joined').length, d.min, d.max) };

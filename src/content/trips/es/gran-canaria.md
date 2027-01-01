@@ -13,6 +13,7 @@ destinationGroup: canaries
 level: intermediate
 duration: 7 días
 durationISO: P7D
+priceFrom: 2000
 languages:
   - Inglés
   - Español
@@ -49,11 +50,11 @@ faq:
   - q: ¿Qué nivel necesito para el viaje a Gran Canaria?
     a: Este viaje es para escaladores con cierta experiencia en deportiva que quieren dar el salto a los varios largos. Debes escalar ya vías de deportiva en roca; elegimos las vías según el nivel del grupo y el tiempo.
   - q: ¿Qué incluye el precio?
-    a: El guiaje de escalada durante toda la semana y ayuda para organizar el alojamiento y el transporte. Los vuelos y el alojamiento no están incluidos.
+    a: El guiaje de escalada durante toda la semana y ayuda para organizar el alojamiento y el transporte. Los vuelos y el alojamiento no están incluidos. Los viajes cuestan desde 2000 € por persona.
   - q: ¿Cuándo son las próximas fechas?
     a: Anunciamos las nuevas fechas primero a nuestra lista de correo y por WhatsApp. Deja tu email en esta página y serás el primero en saberlo.
   - q: ¿Podemos hacer el viaje en privado, en nuestras fechas?
     a: "Sí. Organizamos viajes privados para tu grupo bajo petición: escríbenos por WhatsApp con tus fechas y tu nivel."
 order: 3
-updated: 2026-12-10
+updated: 2027-01-01
 ---
