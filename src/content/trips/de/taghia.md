@@ -13,7 +13,7 @@ destinationGroup: morocco
 level: intermediate-advanced
 duration: 7 Tage
 durationISO: P7D
-priceFrom: 2000
+priceFrom: 1000
 languages:
   - Englisch
   - Spanisch
@@ -53,10 +53,10 @@ requirements:
   - Erfahrung in Mehrseillängen
 includes:
   - Kletterführung die ganze Woche
-  - Unterkunft während der Reise
-  - Beratung und Hilfe bei der Transportlogistik
+  - Beratung und Hilfe bei Unterkunft und Transportlogistik
 notIncluded:
   - Flüge und Anreise zum Ziel
+  - Unterkunft
 departures:
   - start: 2027-05-22
     end: 2027-05-29
@@ -69,7 +69,7 @@ faq:
   - q: Welches Niveau brauche ich für die Taghia-Reise?
     a: Die Reise richtet sich an Kletternde mit Mehrseillängen-Erfahrung. Du solltest schon draußen Sportrouten klettern; die Routen wählen wir nach dem Niveau der Gruppe und dem Wetter.
   - q: Was ist im Preis enthalten?
-    a: Die Kletterführung für die ganze Woche, die Unterkunft während der Reise und Hilfe bei der Organisation des Transports. Flüge und Transport sind nicht enthalten. Die Reisen kosten ab 2000 € pro Person.
+    a: Die Kletterführung für die ganze Woche und Hilfe bei der Organisation von Unterkunft und Transport. Flüge und Unterkunft sind nicht enthalten. Die Reisen kosten ab 1000 € pro Person.
   - q: Wann sind die nächsten Termine?
     a: "Alle Termine stehen auf dieser Seite. Jeder Termin wird bestätigt, sobald mindestens 2 Kletterer dabei sind, maximal 6 pro Reise."
   - q: Können wir die Reise privat zu eigenen Terminen machen?

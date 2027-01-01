@@ -18,7 +18,7 @@ Una settimana di arrampicata che alterna giornate di sportiva e vie lunghe. Sceg
 
 ## Alloggio e trasporti
 
-Il prezzo comprende la guida di arrampicata e l'alloggio durante il viaggio. Voli e trasporti non sono inclusi, ma ti aiutiamo e ti consigliamo sulla logistica, così devi pensare solo ad arrampicare.
+Offriamo la guida di arrampicata. Alloggio e trasporti non sono inclusi, ma ti aiutiamo e ti consigliamo su tutta la logistica, così devi pensare solo ad arrampicare.
 
 ## Per chi è
 

@@ -18,7 +18,7 @@ Tydzień wspinania łączący dni sportowe z drogami wielowyciągowymi. Drogi do
 
 ## Noclegi i transport
 
-Cena obejmuje prowadzenie wspinaczki i noclegi podczas wyjazdu. Loty i transport nie są wliczone, ale pomagamy i doradzamy w logistyce, żebyś myślał tylko o wspinaniu.
+Oferujemy prowadzenie wspinaczki. Noclegi i transport nie są wliczone, ale pomagamy i doradzamy w całej logistyce, żebyś myślał tylko o wspinaniu.
 
 ## Dla kogo
 

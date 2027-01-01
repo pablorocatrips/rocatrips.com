@@ -13,7 +13,7 @@ destinationGroup: spain
 level: intermediate
 duration: 7 dni
 durationISO: P7D
-priceFrom: 2000
+priceFrom: 1000
 languages:
   - Angielski
   - Hiszpański
@@ -37,10 +37,10 @@ requirements:
   - "Pewne doświadczenie we wspinaczce sportowej"
 includes:
   - Prowadzenie wspinaczki przez cały tydzień
-  - Noclegi podczas wyjazdu
-  - Porady i pomoc w logistyce transportu
+  - Porady i pomoc w logistyce noclegów i transportu
 notIncluded:
   - Loty i dojazd na miejsce
+  - Noclegi
 departures: []
 related:
   - trip-levante
@@ -49,7 +49,7 @@ faq:
   - q: "Jaki poziom jest potrzebny na wyjazd do Asturii?"
     a: "Wyjazd jest dla wspinaczy z pewnym doświadczeniem sportowym, którzy chcą wejść na wielowyciągi. Powinieneś już wspinać się na drogach sportowych w skałach; drogi dobieramy do poziomu grupy i pogody."
   - q: "Co jest w cenie?"
-    a: "Prowadzenie wspinaczki przez cały tydzień, noclegi podczas wyjazdu i pomoc w organizacji transportu. Loty i transport nie są wliczone. Ceny wyjazdów zaczynają się od 2000 € za osobę."
+    a: "Prowadzenie wspinaczki przez cały tydzień i pomoc w organizacji noclegów i transportu. Loty i noclegi nie są wliczone. Ceny wyjazdów zaczynają się od 1000 € za osobę."
   - q: "Kiedy są kolejne terminy?"
     a: "Nowe terminy ogłaszamy najpierw w newsletterze i na WhatsApp. Zostaw e-mail na tej stronie, a dowiesz się pierwszy."
   - q: "Czy możemy zrobić ten wyjazd prywatnie, w naszych terminach?"

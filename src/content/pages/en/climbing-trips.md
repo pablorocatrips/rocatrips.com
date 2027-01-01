@@ -18,7 +18,7 @@ A week of climbing that mixes sport climbing days with multi-pitch routes. We ch
 
 ## Accommodation and transport
 
-The price covers the climbing guiding and your accommodation during the trip. Flights and transport are not included, but we help and advise you with the logistics so you only have to think about climbing.
+We offer the climbing guiding. Accommodation and transport are not included, but we help and advise you with all the logistics so you only have to think about climbing.
 
 ## Who it's for
 

@@ -18,7 +18,7 @@ Eine Woche Klettern, die Sportklettertage mit Mehrseill채ngen kombiniert. Wir w�
 
 ## Unterkunft und Transport
 
-Im Preis enthalten sind die Kletterf체hrung und die Unterkunft w채hrend der Reise. Fl체ge und Transport sind nicht enthalten, aber wir helfen und beraten dich bei der Logistik, damit du nur ans Klettern denken musst.
+Wir bieten die Kletterf체hrung an. Unterkunft und Transport sind nicht enthalten, aber wir helfen und beraten dich bei der ganzen Logistik, damit du nur ans Klettern denken musst.
 
 ## F체r wen
 

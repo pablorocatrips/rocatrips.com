@@ -18,7 +18,7 @@ Una semana de escalada en la que combinamos días de escalada deportiva con vía
 
 ## Alojamiento y transporte
 
-El precio cubre el guiaje de escalada y el alojamiento durante el viaje. Los vuelos y el transporte no están incluidos, pero te ayudamos y asesoramos con la logística para que solo tengas que preocuparte de escalar.
+Ofrecemos el guiaje de escalada. El alojamiento y el transporte no están incluidos, pero te ayudamos y asesoramos con toda la logística para que solo tengas que preocuparte de escalar.
 
 ## Para quién es
 

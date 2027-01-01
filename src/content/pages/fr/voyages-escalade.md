@@ -18,7 +18,7 @@ Une semaine d'escalade qui alterne journées en couennes et grandes voies. Nous 
 
 ## Hébergement et transport
 
-Le prix comprend l'encadrement en escalade et l'hébergement pendant le voyage. Les vols et le transport ne sont pas inclus, mais nous vous aidons et vous conseillons pour la logistique, pour que vous n'ayez qu'à penser à grimper.
+Nous proposons l'encadrement en escalade. L'hébergement et le transport ne sont pas inclus, mais nous vous aidons et vous conseillons pour toute la logistique, pour que vous n'ayez qu'à penser à grimper.
 
 ## Pour qui
 
