@@ -122,7 +122,7 @@ const trips = defineCollection({
           end: z.coerce.date(),
           place: z.string().optional(), // when it differs from the trip page, e.g. "Chulilla (Valencia)"
           min: z.number().default(2), // climbers needed to confirm the date
-          max: z.number().default(10),
+          max: z.number().default(6),
           price: z.number().optional(), // EUR per person
           status: z.enum(['open', 'few', 'guaranteed', 'full']).default('open'),
           bookUrl: z.url().optional(), // "Reserve your spot" target; WhatsApp when missing

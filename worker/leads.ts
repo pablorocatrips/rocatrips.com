@@ -53,7 +53,7 @@ export function parsePatch(b: Record<string, unknown>): LeadPatch {
 }
 
 /** Only people marked "joined" count: a request for the plan is not a commitment. */
-export function progress(joined: number, min = 2, max = 10) {
+export function progress(joined: number, min = 2, max = 6) {
   return {
     joined,
     state: joined >= max ? 'full' : joined >= min ? 'confirmed' : 'open',

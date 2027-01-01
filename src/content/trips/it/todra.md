@@ -71,7 +71,7 @@ faq:
   - q: Cosa è incluso nel prezzo?
     a: La guida di arrampicata per tutta la settimana, l'alloggio durante il viaggio e l'aiuto nell'organizzare i trasporti. Voli e trasporti non sono inclusi. I viaggi partono da 2000 € a persona.
   - q: Quando sono le prossime date?
-    a: "Tutte le date sono in questa pagina. Ognuna è confermata quando si uniscono almeno 2 climber, con un massimo di 10 per viaggio."
+    a: "Tutte le date sono in questa pagina. Ognuna è confermata quando si uniscono almeno 2 climber, con un massimo di 6 per viaggio."
   - q: Possiamo fare il viaggio in privato, nelle nostre date?
     a: "Sì. I viaggi privati per il tuo gruppo sono disponibili su richiesta: scrivici su WhatsApp con date e livello."
 order: 1

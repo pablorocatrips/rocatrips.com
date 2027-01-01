@@ -71,7 +71,7 @@ faq:
   - q: What's included in the price?
     a: The climbing guiding for the whole week, accommodation during the trip, and help organising transport. Flights and transport are not included. Trips start at €2000 per person.
   - q: When are the next dates?
-    a: "All dates are on this page. Each one is confirmed once at least 2 climbers join, with a maximum of 10 per trip."
+    a: "All dates are on this page. Each one is confirmed once at least 2 climbers join, with a maximum of 6 per trip."
   - q: Can we do this trip privately, on our own dates?
     a: "Yes. Private trips for your own group are available on request: message us on WhatsApp with your dates and level."
 order: 2

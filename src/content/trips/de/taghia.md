@@ -71,7 +71,7 @@ faq:
   - q: Was ist im Preis enthalten?
     a: Die Kletterführung für die ganze Woche, die Unterkunft während der Reise und Hilfe bei der Organisation des Transports. Flüge und Transport sind nicht enthalten. Die Reisen kosten ab 2000 € pro Person.
   - q: Wann sind die nächsten Termine?
-    a: "Alle Termine stehen auf dieser Seite. Jeder Termin wird bestätigt, sobald mindestens 2 Kletterer dabei sind, maximal 10 pro Reise."
+    a: "Alle Termine stehen auf dieser Seite. Jeder Termin wird bestätigt, sobald mindestens 2 Kletterer dabei sind, maximal 6 pro Reise."
   - q: Können wir die Reise privat zu eigenen Terminen machen?
     a: "Ja. Private Reisen für deine eigene Gruppe gibt es auf Anfrage: Schreib uns auf WhatsApp mit Terminen und Niveau."
 order: 2

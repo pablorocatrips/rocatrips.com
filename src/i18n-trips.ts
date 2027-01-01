@@ -3,7 +3,7 @@ import type { Locale } from './i18n';
 
 const en = {
   priceNote: "Guiding and accommodation included. Flights and transport not included.",
-  calTitle: 'Climbing trips {year}', calText: 'Pick your week. Each trip runs as soon as 2 climbers join, with a maximum of 10.',
+  calTitle: 'Climbing trips {year}', calText: 'Pick your week. Each trip runs as soon as 2 climbers join, with a maximum of 6.',
   nextTrip: 'Next trip', seeAll: 'See all {n} trip dates', seeDates: 'See trip dates', datesTitle: 'Dates', seeTrip: 'See the trip', upcoming: 'Coming up',
   cta: "Send me the plan", waitlist: 'Join the waiting list',
   stateOpen: 'Group of {min} to {max}', stateMore: '{joined} in, {n} to go', stateOne: "1 more and it's on", stateOn: 'Confirmed · places left: {n}', stateFull: 'Full',
@@ -15,13 +15,13 @@ const en = {
   submitOther: "Tell me about new dates", when: "When would suit you? (optional)", whenHint: "e.g. October, or any week in spring",
   doneTitle: "Done! The plan is on its way", doneText: "We'll email you the plan. The date is only confirmed once 2 climbers join, so please don't book flights yet.",
   share: 'Invite friends on WhatsApp', shareText: "I'm looking at this climbing trip: {trip}, {dates}. It runs with 2 people. Are you in? {url}",
-  band: 'Next up: {trip}, {dates}. Week-long trips in Spain and Morocco that run as soon as 2 climbers join.', faq: 'All dates are on this page. Each one is confirmed once at least 2 climbers join, with a maximum of 10 per trip.',
+  band: 'Next up: {trip}, {dates}. Week-long trips in Spain and Morocco that run as soon as 2 climbers join.', faq: 'All dates are on this page. Each one is confirmed once at least 2 climbers join, with a maximum of 6 per trip.',
   notDates: "None of these dates work for me", otherTitle: "Which dates would suit you?", otherText: "Leave your email and we'll tell you when this trip has new dates.", doneOther: "If you get a confirmation email, click its link so we can tell you about new dates.", agree: "By signing up you agree to get emails about new trips and dates. Unsubscribe at any time.", popTitle: "Want to come climbing with us for a week?", popText: "We take small groups to Spain and Morocco. Sign up and we'll let you know when there are new dates.", hubTitle: "Not ready to choose?", hubText: "Leave your email and we'll tell you when there are new dates.", privateGroup: "Private trips for your own group on request.",
 };
 export type TripText = typeof en;
 const es: TripText = {
   priceNote: "Guiaje y alojamiento incluidos. Vuelos y transporte no incluidos.",
-  calTitle: 'Viajes de escalada {year}', calText: 'Elige tu semana. Cada viaje sale en cuanto se apuntan 2 escaladores, con un máximo de 10.',
+  calTitle: 'Viajes de escalada {year}', calText: 'Elige tu semana. Cada viaje sale en cuanto se apuntan 2 escaladores, con un máximo de 6.',
   nextTrip: 'Próximo viaje', seeAll: 'Ver las {n} fechas', seeDates: 'Ver fechas', datesTitle: 'Fechas', seeTrip: 'Ver el viaje', upcoming: 'Próximos viajes',
   cta: "Envíame el plan", waitlist: 'Apúntate a la lista de espera',
   stateOpen: 'Grupo de {min} a {max}', stateMore: 'Van {joined}, faltan {n}', stateOne: 'Falta 1 y salimos', stateOn: 'Confirmado · plazas libres: {n}', stateFull: 'Completo',
@@ -33,12 +33,12 @@ const es: TripText = {
   submitOther: "Avisadme de nuevas fechas", when: "¿Cuándo te vendría bien? (opcional)", whenHint: "p. ej. octubre, o cualquier semana de primavera",
   doneTitle: "¡Listo! Te enviaremos el plan", doneText: "Te enviaremos el plan por email. La fecha solo se confirma cuando se apuntan 2 escaladores, así que no compres vuelos todavía.",
   share: 'Invita a tus amigos por WhatsApp', shareText: 'Estoy mirando este viaje de escalada: {trip}, {dates}. Sale con 2 personas. ¿Te apuntas? {url}',
-  band: 'El próximo: {trip}, {dates}. Viajes de una semana por España y Marruecos que salen en cuanto se apuntan 2 escaladores.', faq: 'Todas las fechas están en esta página. Cada una se confirma cuando se apuntan al menos 2 escaladores, con un máximo de 10 por viaje.',
+  band: 'El próximo: {trip}, {dates}. Viajes de una semana por España y Marruecos que salen en cuanto se apuntan 2 escaladores.', faq: 'Todas las fechas están en esta página. Cada una se confirma cuando se apuntan al menos 2 escaladores, con un máximo de 6 por viaje.',
   notDates: "No me va bien ninguna de estas fechas", otherTitle: "¿Qué fechas te vendrían bien?", otherText: "Déjanos tu email y te avisamos cuando este viaje tenga nuevas fechas.", doneOther: "Si recibes un email de confirmación, pulsa el enlace para que podamos avisarte de nuevas fechas.", agree: "Al apuntarte aceptas recibir emails sobre nuevos viajes y fechas. Puedes darte de baja cuando quieras.", popTitle: "¿Quieres venir con nosotros una semana a escalar?", popText: "Llevamos grupos pequeños por España y Marruecos. Apúntate y te avisamos cuando haya nuevas fechas.", hubTitle: "¿Aún no lo tienes claro?", hubText: "Déjanos tu email y te avisamos cuando haya nuevas fechas.", privateGroup: "Viajes privados para tu grupo bajo petición.",
 };
 const fr: TripText = {
   priceNote: "Encadrement et hébergement inclus. Vols et transport non inclus.",
-  calTitle: 'Voyages escalade {year}', calText: "Choisissez votre semaine. Chaque voyage part dès que 2 grimpeurs s'inscrivent, avec 10 personnes maximum.",
+  calTitle: 'Voyages escalade {year}', calText: "Choisissez votre semaine. Chaque voyage part dès que 2 grimpeurs s'inscrivent, avec 6 personnes maximum.",
   nextTrip: 'Prochain voyage', seeAll: 'Voir les {n} dates', seeDates: 'Voir les dates', datesTitle: 'Dates', seeTrip: 'Voir le voyage', upcoming: 'Prochains voyages',
   cta: "Recevoir le programme", waitlist: "Rejoindre la liste d'attente",
   stateOpen: 'Groupe de {min} à {max}', stateMore: 'Inscrits : {joined}, encore {n}', stateOne: 'Encore 1 et on part', stateOn: 'Confirmé · places restantes : {n}', stateFull: 'Complet',
@@ -50,12 +50,12 @@ const fr: TripText = {
   submitOther: "Prévenez-moi des nouvelles dates", when: "Quand cela vous conviendrait-il ? (facultatif)", whenHint: "ex. octobre, ou n'importe quelle semaine au printemps",
   doneTitle: "C'est noté ! Le programme arrive", doneText: "Nous vous enverrons le programme par e-mail. La date n'est confirmée que lorsque 2 grimpeurs sont inscrits : n'achetez pas encore vos vols.",
   share: 'Inviter des amis sur WhatsApp', shareText: 'Je regarde ce voyage escalade : {trip}, {dates}. Il part dès 2 personnes. Tu viens ? {url}',
-  band: "Le prochain : {trip}, {dates}. Des voyages d'une semaine en Espagne et au Maroc, qui partent dès que 2 grimpeurs s'inscrivent.", faq: "Toutes les dates sont sur cette page. Chacune est confirmée dès qu'au moins 2 grimpeurs s'inscrivent, avec 10 personnes maximum par voyage.",
+  band: "Le prochain : {trip}, {dates}. Des voyages d'une semaine en Espagne et au Maroc, qui partent dès que 2 grimpeurs s'inscrivent.", faq: "Toutes les dates sont sur cette page. Chacune est confirmée dès qu'au moins 2 grimpeurs s'inscrivent, avec 6 personnes maximum par voyage.",
   notDates: "Aucune de ces dates ne me convient", otherTitle: "Quelles dates vous conviendraient ?", otherText: "Laissez votre e-mail et nous vous préviendrons dès que ce voyage aura de nouvelles dates.", doneOther: "Si vous recevez un e-mail de confirmation, cliquez sur le lien pour que nous puissions vous prévenir des nouvelles dates.", agree: "En vous inscrivant, vous acceptez de recevoir des e-mails sur les nouveaux voyages et dates. Désinscription à tout moment.", popTitle: "Envie de venir grimper une semaine avec nous ?", popText: "Nous emmenons de petits groupes en Espagne et au Maroc. Inscrivez-vous et on vous prévient des nouvelles dates.", hubTitle: "Pas encore décidé ?", hubText: "Laissez votre e-mail et nous vous préviendrons des nouvelles dates.", privateGroup: "Voyages privés pour votre groupe sur demande.",
 };
 const de: TripText = {
   priceNote: "Kletterführung und Unterkunft inklusive. Flüge und Transport nicht enthalten.",
-  calTitle: 'Kletterreisen {year}', calText: 'Such dir deine Woche aus. Jede Reise findet statt, sobald 2 Kletterer dabei sind. Maximal 10 pro Reise.',
+  calTitle: 'Kletterreisen {year}', calText: 'Such dir deine Woche aus. Jede Reise findet statt, sobald 2 Kletterer dabei sind. Maximal 6 pro Reise.',
   nextTrip: 'Nächste Reise', seeAll: 'Alle {n} Termine ansehen', seeDates: 'Termine ansehen', datesTitle: 'Termine', seeTrip: 'Zur Reise', upcoming: 'Nächste Reisen',
   cta: "Schick mir den Plan", waitlist: 'Auf die Warteliste',
   stateOpen: 'Gruppe von {min} bis {max}', stateMore: '{joined} dabei, noch {n}', stateOne: 'Noch 1, dann geht es los', stateOn: 'Bestätigt · freie Plätze: {n}', stateFull: 'Ausgebucht',
@@ -67,12 +67,12 @@ const de: TripText = {
   submitOther: "Über neue Termine informieren", when: "Wann würde es dir passen? (optional)", whenHint: "z. B. Oktober oder irgendeine Woche im Frühling",
   doneTitle: "Fertig! Der Plan kommt per E-Mail", doneText: "Wir schicken dir den Plan per E-Mail. Der Termin steht erst fest, wenn 2 Kletterer dabei sind. Bitte buche noch keine Flüge.",
   share: 'Freunde auf WhatsApp einladen', shareText: 'Ich schaue mir diese Kletterreise an: {trip}, {dates}. Sie findet ab 2 Personen statt. Bist du dabei? {url}',
-  band: 'Als Nächstes: {trip}, {dates}. Einwöchige Reisen in Spanien und Marokko, die stattfinden, sobald 2 Kletterer dabei sind.', faq: 'Alle Termine stehen auf dieser Seite. Jeder Termin wird bestätigt, sobald mindestens 2 Kletterer dabei sind, maximal 10 pro Reise.',
+  band: 'Als Nächstes: {trip}, {dates}. Einwöchige Reisen in Spanien und Marokko, die stattfinden, sobald 2 Kletterer dabei sind.', faq: 'Alle Termine stehen auf dieser Seite. Jeder Termin wird bestätigt, sobald mindestens 2 Kletterer dabei sind, maximal 6 pro Reise.',
   notDates: "Keiner dieser Termine passt mir", otherTitle: "Welche Termine würden dir passen?", otherText: "Hinterlass deine E-Mail, und wir sagen dir Bescheid, sobald es neue Termine für diese Reise gibt.", doneOther: "Wenn du eine Bestätigungsmail bekommst, klick bitte auf den Link, damit wir dich über neue Termine informieren können.", agree: "Mit der Anmeldung stimmst du zu, E-Mails über neue Reisen und Termine zu erhalten. Abmeldung jederzeit möglich.", popTitle: "Willst du eine Woche mit uns klettern?", popText: "Wir fahren mit kleinen Gruppen nach Spanien und Marokko. Melde dich an, und wir sagen dir bei neuen Terminen Bescheid.", hubTitle: "Noch unentschlossen?", hubText: "Hinterlass deine E-Mail, und wir sagen dir bei neuen Terminen Bescheid.", privateGroup: "Private Reisen für deine Gruppe auf Anfrage.",
 };
 const it: TripText = {
   priceNote: "Guida e alloggio inclusi. Voli e trasporti non inclusi.",
-  calTitle: 'Viaggi di arrampicata {year}', calText: 'Scegli la tua settimana. Ogni viaggio parte appena si uniscono 2 climber, con un massimo di 10.',
+  calTitle: 'Viaggi di arrampicata {year}', calText: 'Scegli la tua settimana. Ogni viaggio parte appena si uniscono 2 climber, con un massimo di 6.',
   nextTrip: 'Prossimo viaggio', seeAll: 'Vedi tutte le {n} date', seeDates: 'Vedi le date', datesTitle: 'Date', seeTrip: 'Vedi il viaggio', upcoming: 'Prossimi viaggi',
   cta: "Mandami il programma", waitlist: "Mettiti in lista d'attesa",
   stateOpen: 'Gruppo da {min} a {max}', stateMore: 'Iscritti: {joined}, ne mancano {n}', stateOne: 'Ancora 1 e si parte', stateOn: 'Confermato · posti liberi: {n}', stateFull: 'Completo',
@@ -84,12 +84,12 @@ const it: TripText = {
   submitOther: "Avvisatemi delle nuove date", when: "Quando ti andrebbe bene? (facoltativo)", whenHint: "es. ottobre, o una settimana qualsiasi in primavera",
   doneTitle: "Fatto! Il programma è in arrivo", doneText: "Ti manderemo il programma via email. La data è confermata solo quando si uniscono 2 climber, quindi non comprare ancora i voli.",
   share: 'Invita gli amici su WhatsApp', shareText: 'Sto guardando questo viaggio di arrampicata: {trip}, {dates}. Parte con 2 persone. Vieni? {url}',
-  band: 'Il prossimo: {trip}, {dates}. Viaggi di una settimana in Spagna e Marocco che partono appena si uniscono 2 climber.', faq: 'Tutte le date sono in questa pagina. Ognuna è confermata quando si uniscono almeno 2 climber, con un massimo di 10 per viaggio.',
+  band: 'Il prossimo: {trip}, {dates}. Viaggi di una settimana in Spagna e Marocco che partono appena si uniscono 2 climber.', faq: 'Tutte le date sono in questa pagina. Ognuna è confermata quando si uniscono almeno 2 climber, con un massimo di 6 per viaggio.',
   notDates: "Nessuna di queste date va bene per me", otherTitle: "Quali date ti andrebbero bene?", otherText: "Lascia la tua email e ti avviseremo quando questo viaggio avrà nuove date.", doneOther: "Se ricevi un'email di conferma, clicca sul link così possiamo avvisarti delle nuove date.", agree: "Iscrivendoti accetti di ricevere email su nuovi viaggi e date. Puoi disiscriverti in qualsiasi momento.", popTitle: "Vuoi venire ad arrampicare una settimana con noi?", popText: "Portiamo piccoli gruppi in Spagna e Marocco. Iscriviti e ti avvisiamo quando ci sono nuove date.", hubTitle: "Non hai ancora deciso?", hubText: "Lascia la tua email e ti avviseremo delle nuove date.", privateGroup: "Viaggi privati per il tuo gruppo su richiesta.",
 };
 const pl: TripText = {
   priceNote: "Prowadzenie i noclegi w cenie. Loty i transport nie są wliczone.",
-  calTitle: 'Wyjazdy wspinaczkowe {year}', calText: 'Wybierz swój tydzień. Każdy wyjazd rusza, gdy zbiorą się 2 osoby. Maksymalnie 10 osób.',
+  calTitle: 'Wyjazdy wspinaczkowe {year}', calText: 'Wybierz swój tydzień. Każdy wyjazd rusza, gdy zbiorą się 2 osoby. Maksymalnie 6 osób.',
   nextTrip: 'Najbliższy wyjazd', seeAll: 'Zobacz wszystkie terminy ({n})', seeDates: 'Zobacz terminy', datesTitle: 'Terminy', seeTrip: 'Zobacz wyjazd', upcoming: 'Najbliższe wyjazdy',
   cta: "Wyślijcie mi plan", waitlist: 'Zapisz się na listę rezerwową',
   stateOpen: 'Grupa od {min} do {max} osób', stateMore: 'Zapisani: {joined}, brakuje: {n}', stateOne: 'Jeszcze 1 osoba i jedziemy', stateOn: 'Potwierdzony · wolne miejsca: {n}', stateFull: 'Brak miejsc',
@@ -101,7 +101,7 @@ const pl: TripText = {
   submitOther: "Dajcie znać o nowych terminach", when: "Kiedy by ci pasowało? (opcjonalnie)", whenHint: "np. październik albo dowolny tydzień wiosną",
   doneTitle: "Gotowe! Wyślemy ci plan", doneText: "Wyślemy ci plan e-mailem. Termin jest potwierdzony dopiero, gdy zbiorą się 2 osoby, więc nie kupuj jeszcze lotów.",
   share: 'Zaproś znajomych na WhatsAppie', shareText: 'Patrzę na ten wyjazd wspinaczkowy: {trip}, {dates}. Rusza od 2 osób. Jedziesz? {url}',
-  band: 'Najbliższy: {trip}, {dates}. Tygodniowe wyjazdy do Hiszpanii i Maroka, które ruszają, gdy zbiorą się 2 osoby.', faq: 'Wszystkie terminy są na tej stronie. Każdy jest potwierdzony, gdy zbiorą się co najmniej 2 osoby, maksymalnie 10 na wyjazd.',
+  band: 'Najbliższy: {trip}, {dates}. Tygodniowe wyjazdy do Hiszpanii i Maroka, które ruszają, gdy zbiorą się 2 osoby.', faq: 'Wszystkie terminy są na tej stronie. Każdy jest potwierdzony, gdy zbiorą się co najmniej 2 osoby, maksymalnie 6 na wyjazd.',
   notDates: "Żaden z tych terminów mi nie pasuje", otherTitle: "Jakie terminy by ci pasowały?", otherText: "Zostaw e-mail, a damy ci znać, gdy ten wyjazd będzie miał nowe terminy.", doneOther: "Jeśli dostaniesz e-mail z potwierdzeniem, kliknij link, abyśmy mogli dać ci znać o nowych terminach.", agree: "Zapisując się, zgadzasz się na e-maile o nowych wyjazdach i terminach. Możesz wypisać się w każdej chwili.", popTitle: "Chcesz pojechać z nami na tydzień wspinania?", popText: "Zabieramy małe grupy do Hiszpanii i Maroka. Zapisz się, a damy ci znać o nowych terminach.", hubTitle: "Jeszcze nie wiesz?", hubText: "Zostaw e-mail, a damy ci znać o nowych terminach.", privateGroup: "Prywatne wyjazdy dla twojej grupy na zapytanie.",
 };
 export const tripText: Record<Locale, TripText> = { en, es, fr, de, it, pl };

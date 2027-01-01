@@ -56,7 +56,7 @@ faq:
   - q: Qu'est-ce qui est inclus dans le prix ?
     a: L'encadrement en escalade pendant toute la semaine, l'hébergement pendant le voyage et de l'aide pour organiser le transport. Les vols et le transport ne sont pas inclus. Les voyages sont à partir de 2000 € par personne.
   - q: Quand sont les prochaines dates ?
-    a: "Toutes les dates sont sur cette page. Chacune est confirmée dès qu'au moins 2 grimpeurs s'inscrivent, avec 10 personnes maximum par voyage."
+    a: "Toutes les dates sont sur cette page. Chacune est confirmée dès qu'au moins 2 grimpeurs s'inscrivent, avec 6 personnes maximum par voyage."
   - q: Peut-on faire ce voyage en privé, à nos dates ?
     a: "Oui. Nous organisons des voyages privés pour votre groupe sur demande : écrivez-nous sur WhatsApp avec vos dates et votre niveau."
 order: 5

@@ -71,7 +71,7 @@ faq:
   - q: Co jest w cenie?
     a: Prowadzenie wspinaczki przez cały tydzień, noclegi podczas wyjazdu i pomoc w organizacji transportu. Loty i transport nie są wliczone. Ceny wyjazdów zaczynają się od 2000 € za osobę.
   - q: Kiedy są kolejne terminy?
-    a: "Wszystkie terminy są na tej stronie. Każdy jest potwierdzony, gdy zbiorą się co najmniej 2 osoby, maksymalnie 10 na wyjazd."
+    a: "Wszystkie terminy są na tej stronie. Każdy jest potwierdzony, gdy zbiorą się co najmniej 2 osoby, maksymalnie 6 na wyjazd."
   - q: Czy możemy zrobić ten wyjazd prywatnie, w naszych terminach?
     a: "Tak. Prywatne wyjazdy dla twojej grupy są dostępne na życzenie: napisz do nas na WhatsApp z terminami i poziomem."
 order: 2

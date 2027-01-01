@@ -42,7 +42,7 @@ faq:
   - q: ¿Qué incluye el precio?
     a: El guiaje de escalada durante toda la semana, el alojamiento durante el viaje y ayuda para organizar el transporte. Los vuelos y el transporte no están incluidos. Los viajes cuestan desde 2000 € por persona.
   - q: ¿Cuándo son las próximas fechas?
-    a: "Todas las fechas están en esta página. Cada una se confirma cuando se apuntan al menos 2 escaladores, con un máximo de 10 por viaje."
+    a: "Todas las fechas están en esta página. Cada una se confirma cuando se apuntan al menos 2 escaladores, con un máximo de 6 por viaje."
   - q: ¿Podemos hacer el viaje en privado, en nuestras fechas?
     a: "Sí. Organizamos viajes privados para tu grupo bajo petición: escríbenos por WhatsApp con tus fechas y tu nivel."
 order: 6
