@@ -13,6 +13,7 @@ destinationGroup: morocco
 level: intermediate
 duration: 7 giorni
 durationISO: P7D
+priceFrom: 2000
 languages:
   - Inglese
   - Spagnolo
@@ -52,10 +53,10 @@ requirements:
   - Un po' di esperienza di arrampicata sportiva
 includes:
   - Guida di arrampicata per tutta la settimana
-  - Consigli e aiuto con alloggio e logistica dei trasporti
+  - Alloggio durante il viaggio
+  - Consigli e aiuto con la logistica dei trasporti
 notIncluded:
   - Voli e trasporto fino alla destinazione
-  - Alloggio
 departures:
   - start: 2027-04-24
     end: 2027-05-01
@@ -68,11 +69,11 @@ faq:
   - q: Che livello serve per il viaggio nelle gole del Todra?
     a: Il viaggio è per chi ha un po' di esperienza di arrampicata sportiva e vuole passare alle vie lunghe. Devi già arrampicare su vie sportive all'aperto; scegliamo le vie in base al livello del gruppo e al meteo.
   - q: Cosa è incluso nel prezzo?
-    a: La guida di arrampicata per tutta la settimana e l'aiuto nell'organizzare alloggio e trasporti. Voli e alloggio non sono inclusi.
+    a: La guida di arrampicata per tutta la settimana, l'alloggio durante il viaggio e l'aiuto nell'organizzare i trasporti. Voli e trasporti non sono inclusi. I viaggi partono da 2000 € a persona.
   - q: Quando sono le prossime date?
-    a: "Tutte le date sono in questa pagina. Ognuna è confermata quando si uniscono almeno 3 climber, con un massimo di 10 per viaggio."
+    a: "Tutte le date sono in questa pagina. Ognuna è confermata quando si uniscono almeno 2 climber, con un massimo di 6 per viaggio."
   - q: Possiamo fare il viaggio in privato, nelle nostre date?
     a: "Sì. I viaggi privati per il tuo gruppo sono disponibili su richiesta: scrivici su WhatsApp con date e livello."
 order: 1
-updated: 2026-12-27
+updated: 2027-01-01
 ---

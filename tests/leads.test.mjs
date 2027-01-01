@@ -46,10 +46,10 @@ test('panel changes accept only known statuses and fields', () => {
   assert.throws(() => parsePatch({}), InputError);
 });
 
-test('a trip is confirmed at 3 and full at 10', () => {
-  assert.deepEqual(progress(0), { joined: 0, state: 'open', toConfirm: 3, placesLeft: 10 });
-  assert.equal(progress(2).toConfirm, 1);
-  assert.equal(progress(3).state, 'confirmed');
-  assert.equal(progress(9).placesLeft, 1);
-  assert.equal(progress(10).state, 'full');
+test('a trip is confirmed at 2 and full at 6', () => {
+  assert.deepEqual(progress(0), { joined: 0, state: 'open', toConfirm: 2, placesLeft: 6 });
+  assert.equal(progress(1).toConfirm, 1);
+  assert.equal(progress(2).state, 'confirmed');
+  assert.equal(progress(5).placesLeft, 1);
+  assert.equal(progress(6).state, 'full');
 });

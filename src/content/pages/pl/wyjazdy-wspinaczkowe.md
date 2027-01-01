@@ -9,7 +9,7 @@ description: "Tygodniowe wyjazdy wspinaczkowe: drogi sportowe i wielowyciągowe 
 summary: Tydzień wspinania, sportowego i wielowyciągowego, dla wspinaczy z pewnym doświadczeniem, którzy chcą wejść na drogi wielowyciągowe. Nauczysz się rozwiązywać problemy, które mogą pojawić się w ścianie, a nad techniką popracujemy tak, by podnieść twój poziom we wspinaczce sportowej.
 template: trips-hub
 order: 7
-updated: 2026-12-15
+updated: 2027-01-01
 ---
 
 ## Jak wygląda wyjazd
@@ -18,7 +18,7 @@ Tydzień wspinania łączący dni sportowe z drogami wielowyciągowymi. Drogi do
 
 ## Noclegi i transport
 
-Oferujemy prowadzenie wspinaczki. Noclegi i transport nie są wliczone, ale pomagamy i doradzamy w całej logistyce, żebyś myślał tylko o wspinaniu.
+Cena obejmuje prowadzenie wspinaczki i noclegi podczas wyjazdu. Loty i transport nie są wliczone, ale pomagamy i doradzamy w logistyce, żebyś myślał tylko o wspinaniu.
 
 ## Dla kogo
 

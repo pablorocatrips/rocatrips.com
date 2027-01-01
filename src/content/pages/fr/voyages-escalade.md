@@ -9,7 +9,7 @@ description: "Voyages d'escalade d'une semaine : couennes et grandes voies au Ma
 summary: Une semaine d'escalade, en couennes et en grandes voies, pour des grimpeurs ayant un peu d'expérience qui veulent passer aux grandes voies. Vous apprendrez à résoudre les problèmes qui peuvent survenir en paroi, et nous travaillerons la technique pour progresser en escalade sportive.
 template: trips-hub
 order: 7
-updated: 2026-12-10
+updated: 2027-01-01
 ---
 
 ## Le déroulement du voyage
@@ -18,7 +18,7 @@ Une semaine d'escalade qui alterne journées en couennes et grandes voies. Nous 
 
 ## Hébergement et transport
 
-Nous proposons l'encadrement en escalade. L'hébergement et le transport ne sont pas inclus, mais nous vous aidons et vous conseillons pour toute la logistique, pour que vous n'ayez qu'à penser à grimper.
+Le prix comprend l'encadrement en escalade et l'hébergement pendant le voyage. Les vols et le transport ne sont pas inclus, mais nous vous aidons et vous conseillons pour la logistique, pour que vous n'ayez qu'à penser à grimper.
 
 ## Pour qui
 

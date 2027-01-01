@@ -13,6 +13,7 @@ destinationGroup: morocco
 level: intermediate
 duration: 7 días
 durationISO: P7D
+priceFrom: 2000
 languages:
   - Inglés
   - Español
@@ -52,10 +53,10 @@ requirements:
   - Cierta experiencia previa en escalada deportiva
 includes:
   - El guiaje de escalada durante toda la semana
-  - Asesoramiento con la logística de alojamiento y transporte
+  - Alojamiento durante el viaje
+  - Asesoramiento con la logística del transporte
 notIncluded:
   - Vuelos y transporte hasta el destino
-  - Alojamiento
 departures:
   - start: 2027-04-24
     end: 2027-05-01
@@ -68,11 +69,11 @@ faq:
   - q: ¿Qué nivel necesito para el viaje a Las gargantas del Todra?
     a: Este viaje es para escaladores con cierta experiencia en deportiva que quieren dar el salto a los varios largos. Debes escalar ya vías de deportiva en roca; elegimos las vías según el nivel del grupo y el tiempo.
   - q: ¿Qué incluye el precio?
-    a: El guiaje de escalada durante toda la semana y ayuda para organizar el alojamiento y el transporte. Los vuelos y el alojamiento no están incluidos.
+    a: El guiaje de escalada durante toda la semana, el alojamiento durante el viaje y ayuda para organizar el transporte. Los vuelos y el transporte no están incluidos. Los viajes cuestan desde 2000 € por persona.
   - q: ¿Cuándo son las próximas fechas?
-    a: "Todas las fechas están en esta página. Cada una se confirma cuando se apuntan al menos 3 escaladores, con un máximo de 10 por viaje."
+    a: "Todas las fechas están en esta página. Cada una se confirma cuando se apuntan al menos 2 escaladores, con un máximo de 6 por viaje."
   - q: ¿Podemos hacer el viaje en privado, en nuestras fechas?
     a: "Sí. Organizamos viajes privados para tu grupo bajo petición: escríbenos por WhatsApp con tus fechas y tu nivel."
 order: 1
-updated: 2026-12-27
+updated: 2027-01-01
 ---

@@ -13,6 +13,7 @@ destinationGroup: spain
 level: intermediate
 duration: 7 days
 durationISO: P7D
+priceFrom: 2000
 languages:
   - English
   - Spanish
@@ -36,10 +37,10 @@ requirements:
   - Some previous sport climbing experience
 includes:
   - Climbing guiding for the whole week
-  - Advice and help with accommodation and transport logistics
+  - Accommodation during the trip
+  - Advice and help with transport logistics
 notIncluded:
   - Flights and transport to the destination
-  - Accommodation
 departures: []
 related:
   - trip-levante
@@ -48,11 +49,11 @@ faq:
   - q: What level do I need for the Asturias trip?
     a: This trip is for climbers with some sport climbing experience who want to step up to multi-pitch. You should already climb sport routes outdoors; we choose routes for the group's level and the weather.
   - q: What's included in the price?
-    a: The climbing guiding for the whole week, and help organising accommodation and transport. Flights and accommodation are not included.
+    a: The climbing guiding for the whole week, accommodation during the trip, and help organising transport. Flights and transport are not included. Trips start at €2000 per person.
   - q: When are the next dates?
     a: We announce new dates to our mailing list and WhatsApp first. Leave your email on this page and you will be the first to know.
   - q: Can we do this trip privately, on our own dates?
     a: "Yes. Private trips for your own group are available on request: message us on WhatsApp with your dates and level."
 order: 4
-updated: 2026-12-10
+updated: 2027-01-01
 ---
