@@ -5,7 +5,7 @@ translationKey: trip-pedriza
 title: "Viaggio di arrampicata a La Pedriza | Settimana guidata | Rocatrips"
 h1: "Viaggio di arrampicata: La Pedriza"
 navLabel: "La Pedriza"
-description: "Una settimana guidata di arrampicata sportiva e vie lunghe a La Pedriza (Spagna). Programma, cosa è incluso e come aiutarci a fissare le prossime date."
+description: "Una settimana guidata di arrampicata sportiva e vie lunghe a La Pedriza (Spagna). Dove si arrampica, cosa è incluso e come aiutarci a fissare le prossime date."
 summary: "Granito sulle montagne vicino a Madrid, famoso per le placche d'aderenza e le fessure."
 country: Spagna
 region: "Sierra de Guadarrama, Madrid"

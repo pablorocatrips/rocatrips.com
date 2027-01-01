@@ -5,7 +5,7 @@ translationKey: trip-levante
 title: Kletterreise Levante, Spanien | Geführte Woche | Rocatrips
 h1: "Kletterreise: die Levante"
 navLabel: Die Levante (Ostspanien)
-description: Eine geführte Woche Sport- und Mehrseillängenklettern in der Levante (Spanien). Tagesplan, Leistungen und wie du die nächsten Termine mitbestimmst.
+description: Eine geführte Woche Sport- und Mehrseillängenklettern in der Levante (Spanien). Klettergebiete, Leistungen und wie du die nächsten Termine mitbestimmst.
 summary: Kalk und Sonne am Mittelmeer, mit viel Sportklettern und Mehrseillängen.
 country: Spanien
 region: Mittelmeerküste, Ostspanien
