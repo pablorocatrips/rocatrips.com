@@ -31,7 +31,7 @@ const pic = photo('arico-climber-blue-sky');
             <li>
               <a href={e.data.path}>
                 <span class="meanwhile__name">{e.data.navLabel ?? e.data.title}</span>
-                {x && <span class="meanwhile__meta">{levelLabels[lang][x.level]}{x.priceFrom != null && <> · {t.from} €{x.priceFrom}</>}</span>}
+                {x && <span class="meanwhile__meta">{levelLabels[lang][x.level]}{x.priceFrom != null && <> · {t.from} {x.priceFrom} €</>}</span>}
                 <Icon name="arrow-right" size="18px" />
               </a>
             </li>

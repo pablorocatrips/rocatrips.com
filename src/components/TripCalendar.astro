@@ -39,7 +39,7 @@ const months = Array.from({ length: 12 }, (_, m) => ({ label: month.format(new D
             <h3>{variant === 'page' ? d.dates : <a href={d.href.split('#')[0]}>{d.name}</a>}</h3>
             <p>{variant === 'page' ? (d.trip.data.departures.some((q) => q.place) ? `${d.name}, ${d.where}` : d.where) : <><b>{d.dates}</b> · {d.where}</>}</p>
             <p>{d.nights} · {levelLabels[lang][d.trip.data.level]}</p>
-            {d.trip.data.priceFrom != null && <p><b>{ui[lang].from} €{d.trip.data.priceFrom}</b> {ui[lang].perPerson}</p>}
+            {d.trip.data.priceFrom != null && <p><b>{ui[lang].from} {d.trip.data.priceFrom} €</b> {ui[lang].perPerson}</p>}
           </div>
           <div class="cal__go">
             {/* Only news: the group size is already in the intro above. */}

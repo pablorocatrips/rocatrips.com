@@ -46,7 +46,7 @@ function factLines(entry: AnyEntry): string[] {
   if (entry.collection === 'experiences') {
     const e = entry.data;
     facts.push(
-      [t.from, e.priceFrom != null ? `€${e.priceFrom} ${t.perPerson}` : t.priceOnRequest],
+      [t.from, e.priceFrom != null ? `${e.priceFrom} € ${t.perPerson}` : t.priceOnRequest],
       [t.duration, e.duration],
       [t.level, levelLabels[lang][e.level]],
       [t.groupSize, e.groupSize],
@@ -66,7 +66,7 @@ function factLines(entry: AnyEntry): string[] {
       [t.destination, `${tr.region}, ${tr.country}`],
       [t.duration, tr.duration],
       [t.level, levelLabels[lang][tr.level]],
-      [t.from, tr.priceFrom != null ? `€${tr.priceFrom} ${t.perPerson}` : undefined],
+      [t.from, tr.priceFrom != null ? `${tr.priceFrom} € ${t.perPerson}` : undefined],
       [t.groupSize, tr.groupSize],
       [t.languages, tr.languages.join(', ')],
       [t.meetingPoint, tr.meetingPoint],

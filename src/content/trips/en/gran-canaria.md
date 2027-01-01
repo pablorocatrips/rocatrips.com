@@ -50,7 +50,7 @@ faq:
   - q: What level do I need for the Gran Canaria trip?
     a: This trip is for climbers with some sport climbing experience who want to step up to multi-pitch. You should already climb sport routes outdoors; we choose routes for the group's level and the weather.
   - q: What's included in the price?
-    a: The climbing guiding for the whole week, and help organising accommodation and transport. Flights and accommodation are not included. Trips start at €1000 per person.
+    a: The climbing guiding for the whole week, and help organising accommodation and transport. Flights and accommodation are not included. Trips start at 1000 € per person.
   - q: When are the next dates?
     a: We announce new dates to our mailing list and WhatsApp first. Leave your email on this page and you will be the first to know.
   - q: Can we do this trip privately, on our own dates?

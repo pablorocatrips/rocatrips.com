@@ -42,8 +42,8 @@ courses:
     image: crack-climbing-lead
     duration: "1 día (6 horas)"
     prices:
-      - "1 persona: €250"
-      - "2 personas: €180 por persona"
+      - "1 persona: 250 €"
+      - "2 personas: 180 € por persona"
     text: "Aprende la correcta colocación de seguros flotantes, técnicas básicas de escalada artificial y técnicas básicas de escalada en fisura."
     points:
       - "Presentación del material: friends y fisureros, su correcta colocación y su uso."

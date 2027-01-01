@@ -56,7 +56,7 @@ export const GET: APIRoute = async () => {
     ['WhatsApp', site.whatsapp],
     ...experiences
       .filter((e) => e.data.priceFrom != null)
-      .map((e) => [`Price: ${e.data.navLabel}`, `from €${e.data.priceFrom} per person`]),
+      .map((e) => [`Price: ${e.data.navLabel}`, `from ${e.data.priceFrom} € per person`]),
   ].filter(([, v]) => ok(v));
 
   const home = page('home');
@@ -98,7 +98,7 @@ export const GET: APIRoute = async () => {
       const when = next.length
         ? `Next dates: ${next.map((d) => `${d.start.toISOString().slice(0, 10)} to ${d.end.toISOString().slice(0, 10)}`).join('; ')}`
         : `No dates published yet (as of ${tr.updated.toISOString().slice(0, 10)}); register interest at ${abs(tr.path)}#get-dates or on WhatsApp`;
-      const price = tr.priceFrom != null ? `, from €${tr.priceFrom}` : '';
+      const price = tr.priceFrom != null ? `, from ${tr.priceFrom} €` : '';
       return `- [${tr.h1 ?? tr.title}](${abs(tr.path)}): ${tr.region}, ${tr.country}. ${tr.duration}, ${tr.level}${price}. ${when}.`;
     }),
     '',
