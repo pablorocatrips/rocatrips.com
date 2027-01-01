@@ -5,7 +5,7 @@ translationKey: trip-levante
 title: Wyjazd wspinaczkowy do Lewantu, Hiszpania | Tydzień z przewodnikiem | Rocatrips
 h1: "Wyjazd wspinaczkowy: Lewant"
 navLabel: Lewant (wschodnia Hiszpania)
-description: Tydzień wspinaczki sportowej i wielowyciągowej z przewodnikiem w Lewancie (Hiszpania). Plan dzień po dniu, co jest w cenie i jak pomóc ustalić kolejne terminy.
+description: Tydzień wspinaczki sportowej i wielowyciągowej z przewodnikiem w Lewancie (Hiszpania). Gdzie się wspinamy, co jest w cenie i jak pomóc ustalić kolejne terminy.
 summary: Wapień i słońce nad Morzem Śródziemnym, z mnóstwem wspinaczki sportowej i wielowyciągówek.
 country: Hiszpania
 region: Wybrzeże śródziemnomorskie, wschodnia Hiszpania

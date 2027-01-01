@@ -5,7 +5,7 @@ translationKey: trip-pedriza
 title: "Kletterreise La Pedriza | Geführte Woche | Rocatrips"
 h1: "Kletterreise: La Pedriza"
 navLabel: "La Pedriza"
-description: "Eine geführte Woche Sport- und Mehrseillängenklettern in La Pedriza (Spanien). Tagesplan, Leistungen und wie du die nächsten Termine mitbestimmst."
+description: "Eine geführte Woche Sport- und Mehrseillängenklettern in La Pedriza (Spanien). Klettergebiete, Leistungen und wie du die nächsten Termine mitbestimmst."
 summary: "Granit in den Bergen bei Madrid, berühmt für seine Reibungsplatten und Risse."
 country: Spanien
 region: "Sierra de Guadarrama, Madrid"

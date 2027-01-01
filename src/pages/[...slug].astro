@@ -247,12 +247,10 @@ const eyebrow = page?.tripDate ? page.tripDate : exp ? `${levelLabels[lang][exp.
         {hubGroups.map(([g, list]) => (<><h3>{groupLabel[g]}</h3><ul class="cards">{list.map((e) => <Card entry={e} />)}</ul></>))}
       </section>
     )}
-    {trip && (
+    {trip && trip.itinerary.length > 0 && (
       <section class="itinerary">
         <h2>{t.itinerary}</h2>
-        {trip.itinerary.length > 0
-          ? <ol>{trip.itinerary.map((p) => <li>{p}</li>)}</ol>
-          : <p>{t.itineraryLater}</p>}
+        <ol>{trip.itinerary.map((p) => <li>{p}</li>)}</ol>
       </section>
     )}
     {trip && <Departures trip={entry as Extract<AnyEntry, { collection: 'trips' }>} lastReport={lastReport?.data.tripDate ? { path: lastReport.data.path, tripDate: lastReport.data.tripDate, place: lastReportOwn ? undefined : lastReportHub?.data.navLabel } : undefined} />}

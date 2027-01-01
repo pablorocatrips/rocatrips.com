@@ -134,8 +134,7 @@ export async function entryToMarkdown(entry: AnyEntry, { level = 1 } = {}): Prom
   if (entry.collection === 'trips') {
     const tr = entry.data;
     const t = ui[lang];
-    out.push(`${h(2)} ${t.itinerary}`, '');
-    out.push(...(tr.itinerary.length ? tr.itinerary.map((p) => `- ${p}`) : [t.itineraryLater]), '');
+    if (tr.itinerary.length) out.push(`${h(2)} ${t.itinerary}`, '', ...tr.itinerary.map((p) => `- ${p}`), '');
     const dates = upcoming(tr.departures);
     out.push(`${h(2)} ${t.departuresTitle}`, '');
     if (dates.length) {

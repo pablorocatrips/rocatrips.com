@@ -5,7 +5,7 @@ translationKey: trip-pedriza
 title: "Wyjazd wspinaczkowy do La Pedrizy | Tydzień z przewodnikiem | Rocatrips"
 h1: "Wyjazd wspinaczkowy: La Pedriza"
 navLabel: "La Pedriza"
-description: "Tydzień wspinaczki sportowej i wielowyciągowej z przewodnikiem w La Pedrizie (Hiszpania). Plan dzień po dniu, co jest w cenie i jak pomóc ustalić kolejne terminy."
+description: "Tydzień wspinaczki sportowej i wielowyciągowej z przewodnikiem w La Pedrizie (Hiszpania). Gdzie się wspinamy, co jest w cenie i jak pomóc ustalić kolejne terminy."
 summary: "Granit w górach koło Madrytu, słynący z płyt tarciowych i rys."
 country: Hiszpania
 region: "Sierra de Guadarrama, Madryt"

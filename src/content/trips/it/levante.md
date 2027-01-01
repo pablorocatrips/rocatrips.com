@@ -5,7 +5,7 @@ translationKey: trip-levante
 title: Viaggio di arrampicata nel Levante, Spagna | Settimana guidata | Rocatrips
 h1: "Viaggio di arrampicata: il Levante"
 navLabel: Il Levante (Spagna orientale)
-description: Una settimana guidata di arrampicata sportiva e vie lunghe nel Levante (Spagna). Programma, cosa è incluso e come aiutarci a fissare le prossime date.
+description: Una settimana guidata di arrampicata sportiva e vie lunghe nel Levante (Spagna). Dove si arrampica, cosa è incluso e come aiutarci a fissare le prossime date.
 summary: Calcare e sole sul Mediterraneo, con tanta arrampicata sportiva e vie lunghe.
 country: Spagna
 region: Costa mediterranea, Spagna orientale
