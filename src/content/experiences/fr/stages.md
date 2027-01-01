@@ -42,8 +42,8 @@ courses:
     image: crack-climbing-lead
     duration: "1 jour (6 heures)"
     prices:
-      - "1 personne : €250"
-      - "2 personnes : €180 par personne"
+      - "1 personne : €340"
+      - "2 personnes : €210 par personne"
     text: "Apprenez la bonne pose des protections amovibles, les techniques de base de l'escalade artificielle et les techniques de base de l'escalade en fissure."
     points:
       - "Présentation du matériel : friends et coinceurs, leur bonne pose et leur utilisation."
@@ -55,6 +55,9 @@ courses:
     title: "Stage grandes voies"
     image: multipitch-course-belay-view
     duration: "2 jours (6 heures par jour)"
+    prices:
+      - "1 personne : €680"
+      - "2 personnes : €400 par personne"
     text: "Deux jours pour apprendre les techniques de grande voie et les mettre en pratique sur une vraie voie."
     points:
       - "Jour 1 : techniques de grande voie."

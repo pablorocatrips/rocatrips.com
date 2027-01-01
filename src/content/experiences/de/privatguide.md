@@ -7,6 +7,10 @@ h1: Privater Kletterguide auf Teneriffa
 navLabel: Privatguide
 description: Buche einen privaten Kletterguide auf Teneriffa für einen Tag oder eine ganze Kletterwoche, abgestimmt auf Niveau, Ziele und Termine. Für Paare, Familien und Gruppen.
 summary: Ein privater Guide nur für deine Gruppe, mit einem Tag oder einer Woche rund um dein Niveau und deine Ziele. Das kann die erste Kletterei sein, Coaching für ein Projekt, Clean-Klettern oder Mehrseillängen, der Teide-Nationalpark oder eine ganze Kletterwoche.
+prices:
+  - { label: "Halber Tag · 4 h", one: 190, two: 110 }
+  - { label: "Ganzer Tag · 6 h", one: 310, two: 175 }
+pricesNote: "Mehrere Tage oder eine Kletterwoche: Schick uns deine Daten, wir antworten mit einem Preis."
 groupSize: Max. 2 Kletterer pro Guide
 level: all
 duration: Halber Tag, ganzer Tag oder mehrere Tage

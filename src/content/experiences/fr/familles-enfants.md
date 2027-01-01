@@ -10,7 +10,7 @@ summary: Une séance d'escalade en falaise pensée pour les familles, avec des v
 groupSize: 2 grimpeurs max. par guide
 level: beginner
 duration: Environ 4 heures
-priceFrom: 45
+priceFrom: 60
 durationISO: PT4H
 languages: [Anglais, Espagnol]
 season: Toute l'année (le matin en été)

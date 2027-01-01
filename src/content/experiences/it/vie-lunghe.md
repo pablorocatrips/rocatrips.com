@@ -11,7 +11,8 @@ groupSize: Max 2 arrampicatori per guida
 level: intermediate-advanced
 duration: Circa 6 ore
 durationShort: "6 h"
-priceFrom: 150
+prices:
+  - { label: "Giornata intera · 6 h", one: 400, two: 240 }
 languages: [Inglese, Spagnolo]
 season: Da ottobre a maggio (in estate su accordo, con partenze presto)
 meetingPoint: Comunicato dopo la prenotazione, a seconda della via

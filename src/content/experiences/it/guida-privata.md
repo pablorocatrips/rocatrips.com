@@ -7,6 +7,10 @@ h1: Guida di arrampicata privata a Tenerife
 navLabel: Guida privata
 description: Guida di arrampicata privata a Tenerife per un giorno o una settimana. Su misura per il tuo livello, obiettivi e date. Coppie, famiglie, cordate e gruppi.
 summary: Una guida privata solo per il tuo gruppo, con la giornata o la settimana costruita attorno al tuo livello e ai tuoi obiettivi. Può essere la prima arrampicata, coaching su un progetto, trad o vie lunghe, il Parco Nazionale del Teide o un'intera settimana di arrampicata.
+prices:
+  - { label: "Mezza giornata · 4 h", one: 190, two: 110 }
+  - { label: "Giornata intera · 6 h", one: 310, two: 175 }
+pricesNote: "Più giorni o una settimana di arrampicata: mandaci le date e ti rispondiamo con un prezzo."
 groupSize: Max 2 arrampicatori per guida
 level: all
 duration: Mezza giornata, giornata intera o più giorni

@@ -11,7 +11,9 @@ groupSize: Max 2 arrampicatori per guida
 level: intermediate
 duration: Mezza giornata (circa 4 ore) o giornata intera (circa 6 ore e mezza, avvicinamento compreso)
 durationShort: "4–6 h"
-priceFrom: 80
+prices:
+  - { label: "Mezza giornata · 4 h", one: 190, two: 110 }
+  - { label: "Giornata intera · 6 h", one: 310, two: 175 }
 languages: [Inglese, Spagnolo]
 season: Tutto l'anno (falesia scelta in base a sole, ombra e vento)
 meetingPoint: Comunicato dopo la prenotazione, a seconda della falesia

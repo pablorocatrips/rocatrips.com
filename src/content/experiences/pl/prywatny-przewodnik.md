@@ -7,6 +7,10 @@ h1: Prywatny przewodnik wspinaczkowy na Teneryfie
 navLabel: Prywatny przewodnik
 description: Prywatny przewodnik wspinaczkowy na Teneryfie na dzień lub cały tydzień. Dopasowany do twojego poziomu, celów i terminów. Pary, rodziny, zespoły i grupy.
 summary: Prywatny przewodnik tylko dla twojej grupy, z dniem lub tygodniem zbudowanym wokół twojego poziomu i celów. Może to być pierwsze wspinanie, trening pod projekt, trad lub drogi wielowyciągowe, Park Narodowy Teide albo cały tydzień wspinaczkowy.
+prices:
+  - { label: "Pół dnia · 4 h", one: 190, two: 110 }
+  - { label: "Cały dzień · 6 h", one: 310, two: 175 }
+pricesNote: "Kilka dni lub tydzień wspinaczki: podaj daty, a odpowiemy z ceną."
 groupSize: Maks. 2 wspinaczy na przewodnika
 level: all
 duration: Pół dnia, cały dzień lub kilka dni

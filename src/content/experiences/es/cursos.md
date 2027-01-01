@@ -42,8 +42,8 @@ courses:
     image: crack-climbing-lead
     duration: "1 día (6 horas)"
     prices:
-      - "1 persona: €250"
-      - "2 personas: €180 por persona"
+      - "1 persona: €340"
+      - "2 personas: €210 por persona"
     text: "Aprende la correcta colocación de seguros flotantes, técnicas básicas de escalada artificial y técnicas básicas de escalada en fisura."
     points:
       - "Presentación del material: friends y fisureros, su correcta colocación y su uso."
@@ -55,6 +55,9 @@ courses:
     title: "Curso de varios largos"
     image: multipitch-course-belay-view
     duration: "2 días (6 horas cada día)"
+    prices:
+      - "1 persona: €680"
+      - "2 personas: €400 por persona"
     text: "Dos días para aprender las técnicas de varios largos y ponerlas en práctica en una vía real."
     points:
       - "Día 1: técnicas de varios largos."

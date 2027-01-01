@@ -53,7 +53,7 @@ const rows = ([
   [t.duration, bigDuration ? undefined : split(exp.duration)],
   [t.meetingPoint, split(exp.meetingPoint, true)],
   [t.season, split(exp.season)],
-  [L.price, [exp.priceFrom != null ? `${t.from} €${exp.priceFrom}` : t.priceOnRequest]],
+  [L.price, exp.priceFrom != null ? [`${t.from} €${exp.priceFrom}`, t.perPerson] : [t.priceOnRequest]],
 ] as [string, [string, string?] | undefined][]).flatMap(([label, v]): Row[] => (v ? [[label, ...v]] : []));
 ---
 

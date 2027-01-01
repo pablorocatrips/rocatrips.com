@@ -7,6 +7,8 @@ h1: Schnupperklettern am Fels auf Teneriffa
 navLabel: Schnupperklettern
 description: Felsklettern auf Teneriffa ohne Vorkenntnisse. Geführter halber Tag am Vulkangestein im Süden der Insel. Komplette Ausrüstung inklusive.
 summary: Ein halber Tag Einführung ins Felsklettern auf Teneriffa für absolute Anfänger. Dein Guide bringt dir die Grundlagen bei, baut sichere Toprope-Stände und hilft dir, mehrere Routen am echten Vulkangestein zu klettern.
+prices:
+  - { label: "Halber Tag · 4 h", one: 190, two: 110 }
 groupSize: Max. 2 Kletterer pro Guide
 level: beginner
 duration: Halber Tag (ca. 4 Stunden)

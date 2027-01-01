@@ -42,8 +42,8 @@ courses:
     image: crack-climbing-lead
     duration: "1 giorno (6 ore)"
     prices:
-      - "1 persona: 250 €"
-      - "2 persone: 180 € a persona"
+      - "1 persona: 340 €"
+      - "2 persone: 210 € a persona"
     text: "Impara a posizionare correttamente le tue protezioni, le tecniche di base dell'artificiale e le tecniche di base dell'arrampicata in fessura."
     points:
       - "Introduzione al materiale: friend e nut, come posizionarli correttamente e come usarli."
@@ -55,6 +55,9 @@ courses:
     title: "Corso di vie lunghe"
     image: multipitch-course-belay-view
     duration: "2 giorni (6 ore al giorno)"
+    prices:
+      - "1 persona: 680 €"
+      - "2 persone: 400 € a persona"
     text: "Due giorni per imparare le tecniche delle vie lunghe e metterle in pratica su una via vera."
     points:
       - "Giorno 1: tecniche per le vie lunghe."

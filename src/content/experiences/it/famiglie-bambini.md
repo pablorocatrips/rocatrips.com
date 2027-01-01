@@ -10,7 +10,7 @@ summary: Una sessione di arrampicata all'aperto pensata per le famiglie, con vie
 groupSize: Max 2 arrampicatori per guida
 level: beginner
 duration: Circa 4 ore
-priceFrom: 45
+priceFrom: 60
 durationISO: PT4H
 languages: [Inglese, Spagnolo]
 season: Tutto l'anno (la mattina in estate)

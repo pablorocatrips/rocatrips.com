@@ -11,7 +11,9 @@ groupSize: Max 2 climbers per guide
 level: intermediate
 duration: Half day (about 4 hours) or full day (about 6½ hours, including the approach)
 durationShort: "4–6 h"
-priceFrom: 80
+prices:
+  - { label: "Half day · 4 h", one: 190, two: 110 }
+  - { label: "Full day · 6 h", one: 310, two: 175 }
 season: All year (crag chosen by sun, shade and wind)
 meetingPoint: Sent after booking, depending on the crag
 requirements:

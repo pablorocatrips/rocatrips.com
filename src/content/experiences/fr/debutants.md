@@ -7,6 +7,8 @@ h1: Initiation à l'escalade en falaise à Tenerife
 navLabel: Initiation à l'escalade
 description: Découvrez l'escalade en falaise à Tenerife sans aucune expérience. Demi-journée guidée sur roche volcanique dans le sud de l'île. Tout le matériel inclus.
 summary: Une demi-journée d'initiation à l'escalade en falaise à Tenerife pour grands débutants. Votre guide vous apprend les bases, installe des moulinettes sûres et vous aide à grimper plusieurs voies sur une vraie roche volcanique.
+prices:
+  - { label: "Demi-journée · 4 h", one: 190, two: 110 }
 groupSize: 2 grimpeurs max. par guide
 level: beginner
 duration: Demi-journée (environ 4 heures)

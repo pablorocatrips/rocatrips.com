@@ -10,7 +10,7 @@ summary: Zajęcia wspinaczkowe w skałach stworzone dla rodzin, z łatwymi, kró
 groupSize: Maks. 2 wspinaczy na przewodnika
 level: beginner
 duration: Ok. 4 godziny
-priceFrom: 45
+priceFrom: 60
 durationISO: PT4H
 languages: [Angielski, Hiszpański]
 season: Cały rok (latem rano)

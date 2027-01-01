@@ -41,8 +41,8 @@ courses:
     image: crack-climbing-lead
     duration: "1 day (6 hours)"
     prices:
-      - "1 person: €250"
-      - "2 people: €180 per person"
+      - "1 person: €340"
+      - "2 people: €210 per person"
     text: "Learn how to place your own protection correctly, basic aid climbing techniques and basic crack climbing techniques."
     points:
       - "Introduction to the gear: cams and nuts, how to place them correctly and how to use them."
@@ -54,6 +54,9 @@ courses:
     title: "Multi-pitch course"
     image: multipitch-course-belay-view
     duration: "2 days (6 hours each day)"
+    prices:
+      - "1 person: €680"
+      - "2 people: €400 per person"
     text: "Two days to learn multi-pitch techniques and put them into practice on a real route."
     points:
       - "Day 1: multi-pitch techniques."
