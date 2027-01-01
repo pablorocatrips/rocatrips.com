@@ -9,7 +9,7 @@ description: "Einwöchige Kletterreisen: Sport- und Mehrseillängenrouten in Mar
 summary: Eine Woche Klettern, Sport und Mehrseillängen, für Kletternde mit etwas Erfahrung, die den Schritt zu Mehrseillängen machen wollen. Du lernst, die Probleme zu lösen, die in der Wand auftreten können, und wir arbeiten an der Technik, um deinen Sportklettergrad zu steigern.
 template: trips-hub
 order: 7
-updated: 2026-12-15
+updated: 2027-01-01
 ---
 
 ## Wie die Reise abläuft
@@ -18,7 +18,7 @@ Eine Woche Klettern, die Sportklettertage mit Mehrseillängen kombiniert. Wir w�
 
 ## Unterkunft und Transport
 
-Wir bieten die Kletterführung an. Unterkunft und Transport sind nicht enthalten, aber wir helfen und beraten dich bei der ganzen Logistik, damit du nur ans Klettern denken musst.
+Im Preis enthalten sind die Kletterführung und die Unterkunft während der Reise. Flüge und Transport sind nicht enthalten, aber wir helfen und beraten dich bei der Logistik, damit du nur ans Klettern denken musst.
 
 ## Für wen
 

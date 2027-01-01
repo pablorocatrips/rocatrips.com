@@ -38,10 +38,10 @@ requirements:
   - Un peu d'expérience en escalade sportive
 includes:
   - L'encadrement en escalade pendant toute la semaine
-  - Conseils et aide pour la logistique d'hébergement et de transport
+  - Hébergement pendant le voyage
+  - Conseils et aide pour la logistique du transport
 notIncluded:
   - Vols et transport jusqu’à la destination
-  - Hébergement
 departures: []
 related:
   - trip-asturias
@@ -50,7 +50,7 @@ faq:
   - q: Quel niveau faut-il pour le voyage Gran Canaria ?
     a: Ce voyage est destiné aux grimpeurs ayant un peu d'expérience en escalade sportive qui veulent passer aux grandes voies. Vous devez déjà grimper des voies sportives en falaise ; nous choisissons les voies selon le niveau du groupe et la météo.
   - q: Qu'est-ce qui est inclus dans le prix ?
-    a: L'encadrement en escalade pendant toute la semaine et de l'aide pour organiser l'hébergement et le transport. Les vols et l'hébergement ne sont pas inclus. Les voyages sont à partir de 2000 € par personne.
+    a: L'encadrement en escalade pendant toute la semaine, l'hébergement pendant le voyage et de l'aide pour organiser le transport. Les vols et le transport ne sont pas inclus. Les voyages sont à partir de 2000 € par personne.
   - q: Quand sont les prochaines dates ?
     a: Nous annonçons les nouvelles dates d'abord à notre liste e-mail et sur WhatsApp. Laissez votre e-mail sur cette page et vous serez le premier informé.
   - q: Peut-on faire ce voyage en privé, à nos dates ?

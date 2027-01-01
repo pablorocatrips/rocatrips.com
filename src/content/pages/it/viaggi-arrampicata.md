@@ -9,7 +9,7 @@ description: "Viaggi di arrampicata di una settimana: vie sportive e vie lunghe 
 summary: Una settimana di arrampicata, sportiva e vie lunghe, per chi ha un po' di esperienza e vuole fare il salto alle vie di più tiri. Imparerai a risolvere i problemi che possono capitare in parete, e lavoreremo sulla tecnica per alzare il tuo grado in sportiva.
 template: trips-hub
 order: 7
-updated: 2026-12-15
+updated: 2027-01-01
 ---
 
 ## Com'è il viaggio
@@ -18,7 +18,7 @@ Una settimana di arrampicata che alterna giornate di sportiva e vie lunghe. Sceg
 
 ## Alloggio e trasporti
 
-Offriamo la guida di arrampicata. Alloggio e trasporti non sono inclusi, ma ti aiutiamo e ti consigliamo su tutta la logistica, così devi pensare solo ad arrampicare.
+Il prezzo comprende la guida di arrampicata e l'alloggio durante il viaggio. Voli e trasporti non sono inclusi, ma ti aiutiamo e ti consigliamo sulla logistica, così devi pensare solo ad arrampicare.
 
 ## Per chi è
 

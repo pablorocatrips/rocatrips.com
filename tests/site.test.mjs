@@ -382,7 +382,7 @@ test('analytics: pages expose their key and type for events', () => {
 });
 
 test('analytics: CTA locations come from the documented list', () => {
-  const allowed = new Set(['header', 'hero', 'experience-body', 'cta-band', 'home-promo', 'float', 'footer', 'content', 'trip-signup', 'popup', 'trips-band', 'trips-note', 'trips-to-tenerife', 'guide-hero', 'guide-banner', 'guide-sticky', 'guide-signup', 'trip-guide', 'route-advice', 'float-hint', 'tripadvisor', 'tripadvisor-review', 'trip-calendar', 'next-trip', 'join-form']);
+  const allowed = new Set(['header', 'hero', 'experience-body', 'cta-band', 'home-promo', 'float', 'footer', 'content', 'trip-signup', 'popup', 'trips-band', 'trips-note', 'trips-to-tenerife', 'guide-hero', 'guide-banner', 'guide-sticky', 'guide-signup', 'trip-guide', 'route-advice', 'float-hint', 'tripadvisor', 'tripadvisor-review', 'trip-facts', 'trip-calendar', 'next-trip', 'join-form']);
   for (const f of contentPages) {
     for (const [, name] of read(f).matchAll(/data-cta="([^"]+)"/g)) assert.ok(allowed.has(name), `${url(f)}: unknown data-cta "${name}" (add it to docs/analytics.md and this list)`);
   }
@@ -440,7 +440,7 @@ test('trip pages: key facts, dates block, schema, and no booking claims without 
   for (const f of tripPages) {
     const html = read(f);
     const where = url(f);
-    assert.match(html, /<dl class="facts/, `${where}: key facts`);
+    assert.match(html, /<section class="tf"[\s\S]*?€\d+/, `${where}: key facts with the price`);
     assert.match(html, /id="get-dates"/, `${where}: #get-dates block`);
     assert.match(html, /"@type":"TouristTrip"/, `${where}: TouristTrip`);
     assert.match(html, /"@type":"BreadcrumbList"/, `${where}: breadcrumbs`);

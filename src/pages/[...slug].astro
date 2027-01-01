@@ -7,6 +7,8 @@ import Card from '../components/Card.astro';
 import Cta from '../components/Cta.astro';
 import TrustBar from '../components/TrustBar.astro';
 import ExpFacts from '../components/ExpFacts.astro';
+import TripFacts from '../components/TripFacts.astro';
+import TripLife from '../components/TripLife.astro';
 import Hero from '../components/Hero.astro';
 import Banner from '../components/Banner.astro';
 import Stats from '../components/Stats.astro';
@@ -210,7 +212,8 @@ const eyebrow = page?.tripDate ? page.tripDate : exp ? `${levelLabels[lang][exp.
   <article>
 
     {exp && <ExpFacts exp={exp} lang={lang} />}
-    {!exp && shownFacts.length > 0 && (
+    {trip && <TripFacts trip={trip} dates={ownDates} lang={lang} />}
+    {!exp && !trip && shownFacts.length > 0 && (
       <dl class:list={['facts', { 'facts--warn': area?.permit }]}>
         {shownFacts.map(([icon, label, value]) => (
           <div class:list={{ warn: icon === 'warning-triangle', wide: String(value).length > 48 }}>
@@ -223,7 +226,7 @@ const eyebrow = page?.tripDate ? page.tripDate : exp ? `${levelLabels[lang][exp.
 
     {isTripsHub && <TripCalendar lang={lang} />}
     {guideTrip && place && <GuideTripBanner lang={lang} trip={guideTrip} place={place} />}
-    {showTrust && <TrustBar lang={lang} guide={!exp} ratio={!exp && !shownFacts.some(([icon]) => icon === 'group')} />}
+    {showTrust && <TrustBar lang={lang} guide={!exp} short={!!trip} ratio={!exp && !shownFacts.some(([icon]) => icon === 'group')} />}
     {cardsFirst && experiences.length > 0 && <ul class="cards">{experiences.map((e) => <Card entry={e} />)}</ul>}
 
 
@@ -234,7 +237,9 @@ const eyebrow = page?.tripDate ? page.tripDate : exp ? `${levelLabels[lang][exp.
         {tripGroups.map(([g, list]) => (<><h3>{groupLabel[g]}</h3><ul class="cards">{list.map((e) => <Card entry={e} />)}</ul></>))}
       </section>
     )}
-    <div class:list={['prose', { 'home-intro': isHome, 'prose--report': page?.trip }]}><Content /></div>
+    {isTripsHub
+      ? <TripLife body={entry.body ?? ''} reports={reports} hubPath={reportsHub?.data.path} lang={lang} />
+      : <div class:list={['prose', { 'home-intro': isHome, 'prose--report': page?.trip }]}><Content /></div>}
     {routeAsk && !area && <RouteAdvice lang={lang} link={routeAsk} />}
     {hubGroups.length > 0 && (
       <section class="hub" id="destinations">
@@ -267,7 +272,7 @@ const eyebrow = page?.tripDate ? page.tripDate : exp ? `${levelLabels[lang][exp.
       </section>
     )}
     {galleryNames.length > 0 && <Gallery names={galleryNames} lang={lang} heading={d.translationKey !== 'gallery' ? t.photos : undefined} />}
-    {reports.length > 0 && (
+    {reports.length > 0 && !isTripsHub && (
       <section class="hub" id="past-trips">
         {!isReportsHub && <h2>{t.pastTrips}</h2>}
         <ul class="cards">{reports.map((e) => <Card entry={e} />)}</ul>

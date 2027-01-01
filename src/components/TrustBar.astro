@@ -7,9 +7,10 @@ import type { Locale } from '../i18n';
 import { qualification } from '../lib/credentials';
 
 // ratio=false when the page's own facts already state the group size;
+// short: only the strongest four (trip pages, where TripFacts states the group size);
 // guide=false when ExpFacts already shows the guide's qualification, AEGM number and years.
-interface Props { lang: Locale; ratio?: boolean; guide?: boolean; }
-const { lang, ratio = true, guide = true } = Astro.props;
+interface Props { lang: Locale; ratio?: boolean; guide?: boolean; short?: boolean; }
+const { lang, ratio = true, guide = true, short = false } = Astro.props;
 const t = site.trust;
 const years = t.guidingSince ? new Date().getFullYear() - t.guidingSince : null;
 
@@ -70,8 +71,8 @@ const items: [string, string, string][] = [
   [t.climbersGuided ? L.guided(t.climbersGuided) : '', 'climbers guided', 'community'],
 ];
 const dev = import.meta.env.DEV;
-const dropped = [!guide, !guide, !guide, !ratio];
-const shown = items.filter(([text], i) => text || (dev && !dropped[i]));
+const dropped = [!guide, !guide || short, !guide, !ratio || short, false, short, false, short];
+const shown = items.filter(([text], i) => !dropped[i] && (text || dev));
 ---
 
 {shown.length > 0 && (
@@ -83,7 +84,7 @@ const shown = items.filter(([text], i) => text || (dev && !dropped[i]));
 <style>
   /* Credentials as a compact checklist under the facts: plain text, small ticks, no tiles. */
   .trust { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 8px 24px; margin: 0 0 40px; padding: 16px 18px; list-style: none; background: var(--accent-soft); border: 1px solid var(--line); font-size: 14px; line-height: 1.4; font-weight: 600; color: var(--ink); }
-  :global(.facts) + .trust, :global(.xf) + .trust { border-top: 0; }
+  :global(.facts) + .trust, :global(.tf) + .trust, :global(.xf) + .trust { border-top: 0; }
   .trust li { position: relative; padding-left: 22px; }
   .trust li::before { content: ''; position: absolute; left: 2px; top: 4px; width: 10px; height: 5px; border: solid var(--accent); border-width: 0 0 2px 2px; transform: rotate(-45deg); }
   .todo { color: #b00; }

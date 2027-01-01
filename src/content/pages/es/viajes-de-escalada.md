@@ -9,7 +9,7 @@ description: "Viajes de escalada de una semana: deportiva y vías de varios larg
 summary: Una semana de escalada, deportiva y de varios largos, para escaladores con cierta experiencia que quieren dar el salto a las vías de varios largos. Aprenderás a resolver los problemas que pueden surgir en la pared y trabajaremos la técnica para progresar de nivel en deportiva.
 template: trips-hub
 order: 7
-updated: 2026-12-10
+updated: 2027-01-01
 ---
 
 ## Cómo es el viaje
@@ -18,7 +18,7 @@ Una semana de escalada en la que combinamos días de escalada deportiva con vía
 
 ## Alojamiento y transporte
 
-Ofrecemos el guiaje de escalada. El alojamiento y el transporte no están incluidos, pero te ayudamos y asesoramos con toda la logística para que solo tengas que preocuparte de escalar.
+El precio cubre el guiaje de escalada y el alojamiento durante el viaje. Los vuelos y el transporte no están incluidos, pero te ayudamos y asesoramos con la logística para que solo tengas que preocuparte de escalar.
 
 ## Para quién es
 

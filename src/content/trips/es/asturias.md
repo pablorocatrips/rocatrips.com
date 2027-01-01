@@ -37,10 +37,10 @@ requirements:
   - Cierta experiencia previa en escalada deportiva
 includes:
   - El guiaje de escalada durante toda la semana
-  - Asesoramiento con la logística de alojamiento y transporte
+  - Alojamiento durante el viaje
+  - Asesoramiento con la logística del transporte
 notIncluded:
   - Vuelos y transporte hasta el destino
-  - Alojamiento
 departures: []
 related:
   - trip-levante
@@ -49,7 +49,7 @@ faq:
   - q: ¿Qué nivel necesito para el viaje a Asturias?
     a: Este viaje es para escaladores con cierta experiencia en deportiva que quieren dar el salto a los varios largos. Debes escalar ya vías de deportiva en roca; elegimos las vías según el nivel del grupo y el tiempo.
   - q: ¿Qué incluye el precio?
-    a: El guiaje de escalada durante toda la semana y ayuda para organizar el alojamiento y el transporte. Los vuelos y el alojamiento no están incluidos. Los viajes cuestan desde 2000 € por persona.
+    a: El guiaje de escalada durante toda la semana, el alojamiento durante el viaje y ayuda para organizar el transporte. Los vuelos y el transporte no están incluidos. Los viajes cuestan desde 2000 € por persona.
   - q: ¿Cuándo son las próximas fechas?
     a: Anunciamos las nuevas fechas primero a nuestra lista de correo y por WhatsApp. Deja tu email en esta página y serás el primero en saberlo.
   - q: ¿Podemos hacer el viaje en privado, en nuestras fechas?
