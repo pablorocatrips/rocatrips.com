@@ -41,9 +41,6 @@ notIncluded:
   - Loty i dojazd na miejsce
   - Noclegi
 departures:
-  - start: 2027-02-13
-    end: 2027-02-20
-    place: "Chulilla (Valencia)"
   - start: 2027-03-27
     end: 2027-04-03
     place: "Calpe (Alicante)"
