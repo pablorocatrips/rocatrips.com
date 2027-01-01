@@ -41,8 +41,8 @@ courses:
     image: crack-climbing-lead
     duration: "1 day (6 hours)"
     prices:
-      - "1 person: €250"
-      - "2 people: €180 per person"
+      - "1 person: 250 €"
+      - "2 people: 180 € per person"
     text: "Learn how to place your own protection correctly, basic aid climbing techniques and basic crack climbing techniques."
     points:
       - "Introduction to the gear: cams and nuts, how to place them correctly and how to use them."

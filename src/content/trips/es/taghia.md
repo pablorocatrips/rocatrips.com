@@ -13,7 +13,7 @@ destinationGroup: morocco
 level: intermediate-advanced
 duration: 7 días
 durationISO: P7D
-priceFrom: 2000
+priceFrom: 1000
 languages:
   - Inglés
   - Español
@@ -53,10 +53,10 @@ requirements:
   - Experiencia en vías de varios largos
 includes:
   - El guiaje de escalada durante toda la semana
-  - Alojamiento durante el viaje
-  - Asesoramiento con la logística del transporte
+  - Asesoramiento con la logística de alojamiento y transporte
 notIncluded:
   - Vuelos y transporte hasta el destino
+  - Alojamiento
 departures:
   - start: 2027-05-22
     end: 2027-05-29
@@ -69,7 +69,7 @@ faq:
   - q: ¿Qué nivel necesito para el viaje a Taghia?
     a: Este viaje es para escaladores con experiencia en vías de varios largos. Debes escalar ya vías de deportiva en roca; elegimos las vías según el nivel del grupo y el tiempo.
   - q: ¿Qué incluye el precio?
-    a: El guiaje de escalada durante toda la semana, el alojamiento durante el viaje y ayuda para organizar el transporte. Los vuelos y el transporte no están incluidos. Los viajes cuestan desde 2000 € por persona.
+    a: El guiaje de escalada durante toda la semana y ayuda para organizar el alojamiento y el transporte. Los vuelos y el alojamiento no están incluidos. Los viajes cuestan desde 1000 € por persona.
   - q: ¿Cuándo son las próximas fechas?
     a: "Todas las fechas están en esta página. Cada una se confirma cuando se apuntan al menos 2 escaladores, con un máximo de 6 por viaje."
   - q: ¿Podemos hacer el viaje en privado, en nuestras fechas?

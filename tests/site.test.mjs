@@ -182,9 +182,9 @@ test('courses page lists every course, with the trad course price and duration',
     const html = read(join(DIST, p, 'index.html'));
     assert.equal((html.match(/<article class="course[ "]/g) ?? []).length, 6, `${p}: six courses`);
     const trad = html.match(/<article[^>]* id="trad"[\s\S]*?<\/article>/)?.[0] ?? '';
-    assert.match(trad, /€250[\s\S]*€180/, `${p}: trad prices`);
+    assert.match(trad, /250\s€[\s\S]*180\s€/, `${p}: trad prices`);
     assert.match(trad, /6 (hours|horas|Stunden|heures)/, `${p}: trad duration`);
-    assert.match(read(join(DIST, p, 'index.md')), /€250.*€180/, `${p}: Markdown twin`);
+    assert.match(read(join(DIST, p, 'index.md')), /250\s€.*180\s€/, `${p}: Markdown twin`);
   }
 });
 
@@ -440,7 +440,7 @@ test('trip pages: key facts, dates block, schema, and no booking claims without 
   for (const f of tripPages) {
     const html = read(f);
     const where = url(f);
-    assert.match(html, /<section class="tf"[\s\S]*?€\d+/, `${where}: key facts with the price`);
+    assert.match(html, /<section class="tf"[\s\S]*?\d+\s€/, `${where}: key facts with the price`);
     assert.match(html, /id="get-dates"/, `${where}: #get-dates block`);
     assert.match(html, /"@type":"TouristTrip"/, `${where}: TouristTrip`);
     assert.match(html, /"@type":"BreadcrumbList"/, `${where}: breadcrumbs`);

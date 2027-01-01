@@ -42,8 +42,8 @@ courses:
     image: crack-climbing-lead
     duration: "1 jour (6 heures)"
     prices:
-      - "1 personne : €250"
-      - "2 personnes : €180 par personne"
+      - "1 personne : 250 €"
+      - "2 personnes : 180 € par personne"
     text: "Apprenez la bonne pose des protections amovibles, les techniques de base de l'escalade artificielle et les techniques de base de l'escalade en fissure."
     points:
       - "Présentation du matériel : friends et coinceurs, leur bonne pose et leur utilisation."

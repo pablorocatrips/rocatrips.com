@@ -20,7 +20,7 @@ const next = trip ? (await tripDates(lang, d.translationKey))[0] : undefined;
   <div class="card__media">
     <Image src={pic.src} alt="" widths={[400, 640, 900]} sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 380px" />
     {entry.collection === 'experiences' && entry.data.priceFrom != null && (
-      <span class="card__price">{ui[lang].from} €{entry.data.priceFrom}</span>
+      <span class="card__price">{ui[lang].from} {entry.data.priceFrom} €</span>
     )}
     {trip && <span class:list={['card__price', { 'card__price--soon': !next }]}>{next ? next.dates : `${ui[lang].nextDates}: ${ui[lang].datesSoon}`}</span>}
   </div>

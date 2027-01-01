@@ -149,7 +149,7 @@ const galleryNames = d.translationKey === 'gallery' ? galleryPhotos : trip ? tri
 type Fact = [string, string, string | undefined | null];
 const facts: Fact[] = exp
   ? [
-      ['euro', t.from, exp.priceFrom != null ? `€${exp.priceFrom}` : t.priceOnRequest],
+      ['euro', t.from, exp.priceFrom != null ? `${exp.priceFrom} €` : t.priceOnRequest],
       ['clock', t.duration, exp.duration],
       ['graph-up', t.level, levelLabels[lang][exp.level]],
       ['group', t.groupSize, exp.groupSize],
@@ -162,7 +162,7 @@ const facts: Fact[] = exp
         ['position', t.destination, `${trip.region}, ${trip.country}`],
         ['clock', t.duration, trip.duration],
         ['graph-up', t.level, levelLabels[lang][trip.level]],
-        ['euro', t.from, trip.priceFrom != null ? `€${trip.priceFrom} ${t.perPerson}` : undefined],
+        ['euro', t.from, trip.priceFrom != null ? `${trip.priceFrom} € ${t.perPerson}` : undefined],
         ['size', x.group, nextDate ? put(x.size, { min: nextDate.min, max: nextDate.max }) : trip.groupSize],
         ['translate', t.languages, trip.languages.join(', ')],
         ['map-pin', t.meetingPoint, trip.meetingPoint],
